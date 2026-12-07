@@ -95,8 +95,12 @@ export class Chat extends APIResource {
   /**
    * Create a persistent stream of updates for a conversation.
    *
-   * Responses from the bot will arrive as events. Consuming clients must aggregate
-   * multiple chunks into a single message based on the `messageId` field.
+   * Responses from the bot will arrive as events. A `new-message` event announces
+   * a reply; its `content` is often empty and the text follows as `message-chunk`
+   * events with the same `messageId`. Append each chunk's `contentDelta` to the
+   * message, ordered by `sortOrder`. When a chunk has `replace: true`, discard the
+   * text received so far and use its `contentDelta` instead. `message-complete`
+   * marks the text as final, but a later `replace` chunk can still change it.
    *
    * This stream is open indefinitely and does not automatically close — avoid
    * blocking other operations while listening to events from this generator.
@@ -135,11 +139,13 @@ export class Chat extends APIResource {
       const data = JSON.parse(evt.data);
       switch (data.type) {
         case 'new-message':
+          // The server nests the message under `message`.
           output.push({
             type: 'new-message',
-            createdAt: data.createdAt,
-            messageId: data.messageId,
-            content: data.content,
+            createdAt: data.message.createdAt,
+            messageId: data.message.id,
+            messageType: data.message.messageType,
+            content: data.message.content,
           });
           break;
         case 'message-chunk':
@@ -147,6 +153,8 @@ export class Chat extends APIResource {
             type: 'message-chunk',
             contentDelta: data.contentDelta,
             messageId: data.messageId,
+            sortOrder: data.sortOrder,
+            replace: data.replace === true,
           });
           break;
         case 'message-complete':
@@ -478,6 +486,14 @@ export interface ChatStreamNewMessageEvent {
   type: 'new-message';
   createdAt: string;
   messageId: string;
+  /**
+   * The type of the message, such as `BOT_RESPONSE`.
+   */
+  messageType: string;
+  /**
+   * The message text when the event was sent. Empty for a streamed reply: its
+   * text arrives as `message-chunk` events.
+   */
   content: string;
 }
 
@@ -488,6 +504,15 @@ export interface ChatStreamMessageChunkEvent {
   type: 'message-chunk';
   contentDelta: string;
   messageId: string;
+  /**
+   * Sort chunks of one message by this value (ascending) if they arrive out of order.
+   */
+  sortOrder: number;
+  /**
+   * When true, `contentDelta` is the whole message text and replaces the text
+   * received so far.
+   */
+  replace: boolean;
 }
 
 /**
