@@ -72,8 +72,11 @@ export class DeferredAsyncIterable<T> implements AsyncIterable<T> {
    */
   reject(error: unknown): void {
     this.isComplete = true;
+    // The iterator rethrows from `done` once it has drained the queue. Mark it
+    // handled so a rejection nobody awaits is not an unhandled rejection.
+    this.donePromise.promise.catch(() => {});
     this.donePromise.reject(error);
-    this.next.reject(error);
+    this.next.resolve();
   }
 
   get done() {
@@ -82,20 +85,18 @@ export class DeferredAsyncIterable<T> implements AsyncIterable<T> {
 
   async *[Symbol.asyncIterator](): AsyncIterator<T> {
     for (;;) {
-      try {
-        await this.next.promise;
-        yield* this.queue;
-        this.queue = [];
-        if (this.isComplete) {
-          return;
-        }
-      } catch (error) {
-        // If the next iteration went wrong, try to yield
-        // the values we have so far.
-        yield* this.queue;
-        this.queue = [];
-        throw error;
+      // Drain first: values pushed before iteration started, or while the
+      // consumer was busy, resolved an earlier `next` promise, not the
+      // current one.
+      while (this.queue.length > 0) {
+        yield this.queue.shift()!;
       }
+      if (this.isComplete) {
+        // Throws if the iterator was rejected.
+        await this.donePromise.promise;
+        return;
+      }
+      await this.next.promise;
     }
   }
 }
