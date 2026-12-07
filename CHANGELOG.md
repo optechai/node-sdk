@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.1 (2026-12-07)
+
+Full Changelog: [v3.0.0...v3.0.1](https://github.com/optechai/node-sdk/compare/v3.0.0...v3.0.1)
+
+### Bug Fixes
+
+* **chat:** `streamUpdates()` reads Concierge 2 replies. `new-message` events now carry `messageId`, `createdAt`, `content` and `messageType` (they were `undefined`). `message-chunk` events now carry `sortOrder` and `replace`. Events that arrive together are no longer held until the next event. ([df748dd](https://github.com/optechai/node-sdk/commit/df748ddf90cff132fa1f9aa5877f484b9a336876))
+
 ## 3.0.0 (2026-11-09)
 
 Full Changelog: [v2.4.0...v3.0.0](https://github.com/optechai/node-sdk/compare/v2.4.0...v3.0.0)
