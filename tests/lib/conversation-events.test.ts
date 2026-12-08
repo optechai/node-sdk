@@ -61,6 +61,27 @@ describe('conversation.streamEvents', () => {
     expect(seen[0]!['x-lorikeet-signature']).toBe(generateSignature(undefined, 'secret'));
   });
 
+  test('uses the client fetch', async () => {
+    const { server, baseURL } = await serve((_req, res) => {
+      res.writeHead(200, { 'content-type': 'text/event-stream' });
+      res.write(': keepalive\n\n');
+    });
+    const seen: string[] = [];
+    const client = new Lorikeet({
+      clientID: 'id',
+      clientSecret: 'secret',
+      baseURL,
+      fetch: (input: any, init: any) => {
+        seen.push(String(input));
+        return fetch(input, init);
+      },
+    });
+    const stream = await client.conversation.streamEvents('conv');
+    stream.close();
+    server.close();
+    expect(seen).toEqual([`${baseURL}/v1/conversation/conv/events`]);
+  });
+
   test('rejects when the server refuses the stream', async () => {
     const { server, baseURL } = await serve((_req, res) => {
       res.writeHead(404, { 'content-type': 'application/json' });

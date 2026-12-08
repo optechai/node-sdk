@@ -93,7 +93,7 @@ export class ConversationEventStream implements AsyncIterable<ConversationEventF
 
 /** @internal */
 export function openConversationEventStream(
-  client: { baseURL: string; clientID: string; clientSecret: string },
+  client: { baseURL: string; clientID: string; clientSecret: string; fetchOptions?: object | undefined },
   conversationId: string,
   params: ConversationStreamEventsParams = {},
 ): Promise<ConversationEventStream> {
@@ -105,10 +105,14 @@ export function openConversationEventStream(
     qs ? `?${qs}` : ''
   }`;
   const signature = generateSignature(undefined, client.clientSecret);
+  // Use the client's own fetch and fetchOptions (for example a proxy agent), as
+  // every other request does.
+  const clientFetch: typeof fetch = (client as unknown as { fetch: typeof fetch }).fetch ?? fetch;
   const source = new EventSource(url, {
     fetch: (input, init) =>
-      fetch(input, {
-        ...init, // keeps Last-Event-ID, so a reconnect resumes
+      clientFetch.call(undefined, input, {
+        ...(client.fetchOptions as RequestInit | undefined),
+        ...init, // keeps Last-Event-ID and the abort signal, so a reconnect resumes
         headers: {
           ...init.headers,
           Authorization: `Bearer ${client.clientID}`,
