@@ -22,12 +22,12 @@ scripts/fern-generate ../docs/api-reference/openapi.json cli   # CLI; then: (cd 
 
 ## Gates
 
-| Gate | Check | Result (8 Dec 2026) |
-|---|---|---|
-| v3 parity | `scripts/fern-parity.mjs` | 89 of 91 pass. 2 known gaps are in `ALLOWED` |
-| HMAC signing, SDK | `fern/smoke/sdk.mts` with `fern/ts/signing-fetch.ts` | PASS |
-| HMAC signing, CLI | `fern/smoke/cli.sh` with `fern/cli/signing.rs` | PASS, with `fern/cli/auth-after-body.patch` |
-| SSE `conversation.streamEvents` | both smoke tests | PASS |
+| Gate                            | Check                                                | Result (8 Dec 2026)                          |
+| ------------------------------- | ---------------------------------------------------- | -------------------------------------------- |
+| v3 parity                       | `scripts/fern-parity.mjs`                            | 89 of 91 pass. 2 known gaps are in `ALLOWED` |
+| HMAC signing, SDK               | `fern/smoke/sdk.mts` with `fern/ts/signing-fetch.ts` | PASS                                         |
+| HMAC signing, CLI               | `fern/smoke/cli.sh` with `fern/cli/signing.rs`       | PASS, with `fern/cli/auth-after-body.patch`  |
+| SSE `conversation.streamEvents` | both smoke tests                                     | PASS                                         |
 
 Run the smoke tests against the mock server: `node fern/smoke/mock-server.mjs &`.
 
