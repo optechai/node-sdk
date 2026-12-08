@@ -35,6 +35,38 @@ const response = await client.conversation.chat.start({
 console.log(response.conversationId);
 ```
 
+### Configure agents in code
+
+The configuration API needs a Full access key. Changes go to a draft until you publish.
+
+```ts
+const client = new Lorikeet(); // reads LORIKEET_CLIENT_ID and LORIKEET_CLIENT_SECRET
+
+const concierge = await client.concierges.create({ name: 'Support', description: 'Answers questions.' });
+await client.concierges.update(concierge.id, { instructions: 'Answer in two sentences.' });
+
+const batch = await client.simulationBatches.create({ conciergeId: concierge.id });
+await client.simulationBatches.poll(batch.id);
+await client.concierges.publish(concierge.id, { note: 'First version' });
+
+const live = await client.concierges.get(concierge.id, { version: 'live' });
+```
+
+Each POST sends an `Idempotency-Key`, so a retried request does not create a second object. Pass `{ idempotencyKey }` in the request options to set your own.
+
+### Stream conversation events
+
+```ts
+const stream = await client.conversation.streamEvents(conversationId, { types: ['message', 'conversation'] });
+await client.conversation.chat.generate({ conversationId, message: 'Hi' });
+for await (const event of stream) {
+  if (event.type === 'message.completed' && event.data.role === 'agent') console.log(event.data.content);
+  if (event.type === 'conversation.closed') stream.close();
+}
+```
+
+The configuration methods are generated from the public OpenAPI document with `node scripts/generate-config-api.mjs <openapi.json>`.
+
 ### Request & Response types
 
 This library includes TypeScript definitions for all request params and response fields. You may import and use them like so:

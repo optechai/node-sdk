@@ -54,6 +54,17 @@ import {
   CustomerUpdateParams,
   CustomerUpdateResponse,
 } from './resources/customer/customer';
+import { Concierges } from './resources/concierges';
+import { Outcomes } from './resources/outcomes';
+import { APIs } from './resources/apis';
+import { AuthConfigs } from './resources/auth-configs';
+import { Tools } from './resources/tools';
+import { Guardrails } from './resources/guardrails';
+import { Channels } from './resources/channels';
+import { Brands } from './resources/brands';
+import { Skills } from './resources/skills';
+import { Simulations } from './resources/simulations';
+import { SimulationBatches } from './resources/simulation-batches';
 import { type Fetch } from './internal/builtin-types';
 import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
 import { FinalRequestOptions, RequestOptions } from './internal/request-options';
@@ -234,6 +245,9 @@ export class Lorikeet {
 
     this.clientID = clientID;
     this.clientSecret = clientSecret;
+    // The configuration API replays the first response for a repeated key, so a
+    // retried POST does not create a second object.
+    this.idempotencyHeader = 'Idempotency-Key';
   }
 
   /**
@@ -292,7 +306,7 @@ export class Lorikeet {
   }
 
   protected defaultIdempotencyKey(): string {
-    return `stainless-node-retry-${uuid4()}`;
+    return `lorikeet-node-${uuid4()}`;
   }
 
   protected makeStatusError(
@@ -823,6 +837,50 @@ export class Lorikeet {
    */
   customerEvents: API.CustomerEvents = new API.CustomerEvents(this);
   apiKeys: API.APIKeys = new API.APIKeys(this);
+  /**
+   * Concierges: the agents that talk to your customers.
+   */
+  concierges: API.Concierges = new API.Concierges(this);
+  /**
+   * Outcomes: how a Concierge ends a conversation.
+   */
+  outcomes: API.Outcomes = new API.Outcomes(this);
+  /**
+   * APIs: the requests that tools send to your systems.
+   */
+  apis: API.APIs = new API.APIs(this);
+  /**
+   * Auth configs: the credentials that APIs use.
+   */
+  authConfigs: API.AuthConfigs = new API.AuthConfigs(this);
+  /**
+   * Tools: what a Concierge can call.
+   */
+  tools: API.Tools = new API.Tools(this);
+  /**
+   * Guardrails: checks on customer and agent messages.
+   */
+  guardrails: API.Guardrails = new API.Guardrails(this);
+  /**
+   * Channels: where customers reach a Concierge.
+   */
+  channels: API.Channels = new API.Channels(this);
+  /**
+   * Brands in the workspace.
+   */
+  brands: API.Brands = new API.Brands(this);
+  /**
+   * Skills: reusable procedures that a Concierge follows.
+   */
+  skills: API.Skills = new API.Skills(this);
+  /**
+   * Simulations: scripted test customers.
+   */
+  simulations: API.Simulations = new API.Simulations(this);
+  /**
+   * Simulation batches: runs of simulations on a Concierge version.
+   */
+  simulationBatches: API.SimulationBatches = new API.SimulationBatches(this);
 }
 
 Lorikeet.Conversation = Conversation;
@@ -830,6 +888,17 @@ Lorikeet.Customer = Customer;
 Lorikeet.Ingest = Ingest;
 Lorikeet.CustomerEvents = CustomerEvents;
 Lorikeet.APIKeys = APIKeys;
+Lorikeet.Concierges = Concierges;
+Lorikeet.Outcomes = Outcomes;
+Lorikeet.APIs = APIs;
+Lorikeet.AuthConfigs = AuthConfigs;
+Lorikeet.Tools = Tools;
+Lorikeet.Guardrails = Guardrails;
+Lorikeet.Channels = Channels;
+Lorikeet.Brands = Brands;
+Lorikeet.Skills = Skills;
+Lorikeet.Simulations = Simulations;
+Lorikeet.SimulationBatches = SimulationBatches;
 
 export declare namespace Lorikeet {
   export type RequestOptions = Opts.RequestOptions;
@@ -878,4 +947,16 @@ export declare namespace Lorikeet {
     type APIKeyGetResponse as APIKeyGetResponse,
     type APIKeyCreateParams as APIKeyCreateParams,
   };
+
+  export { Concierges as Concierges };
+  export { Outcomes as Outcomes };
+  export { APIs as APIs };
+  export { AuthConfigs as AuthConfigs };
+  export { Tools as Tools };
+  export { Guardrails as Guardrails };
+  export { Channels as Channels };
+  export { Brands as Brands };
+  export { Skills as Skills };
+  export { Simulations as Simulations };
+  export { SimulationBatches as SimulationBatches };
 }

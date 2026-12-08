@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.1.0 (2026-12-08)
+
+Full Changelog: [v3.0.1...v3.1.0](https://github.com/optechai/node-sdk/compare/v3.0.1...v3.1.0)
+
+### Features
+
+* **config:** typed methods for the configuration API: `concierges`, `outcomes`, `apis`, `authConfigs`, `tools`, `guardrails`, `channels`, `brands`, `skills`, `simulations` and `simulationBatches`. Methods are `list`, `create`, `get`, `update`, `delete`, and where the API has them `publish`, `discardDraft`, `listVersions`, `restore` and `cancel`. `get` takes `{ version: 'live' | 'draft' | n }`.
+* **config:** `simulationBatches.poll(batchId)` waits until a batch is completed.
+* **conversation:** `conversation.streamEvents(conversationId)` opens the v2 event stream (`GET /v1/conversation/{id}/events`). It resolves once the stream is open, yields typed events with their IDs, and resumes after a reconnect.
+* **client:** every POST, PATCH, PUT and DELETE sends an `Idempotency-Key` header. A retry reuses the key.
+
 ## 3.0.1 (2026-12-07)
 
 Full Changelog: [v3.0.0...v3.0.1](https://github.com/optechai/node-sdk/compare/v3.0.0...v3.0.1)

@@ -21,3 +21,11 @@ export {
   UnprocessableEntityError,
 } from './core/error';
 export { generateSignature } from './lib/generate-signature';
+export {
+  ConversationEventStream,
+  ConversationEventStreamError,
+  type ConversationEventFrame,
+  type ConversationEventCategory,
+  type ConversationStreamEventsParams,
+} from './lib/conversation-events';
+export * from './resources/index';

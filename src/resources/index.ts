@@ -36,3 +36,15 @@ export {
   type CustomerEventPaymentFailedData,
   type CustomerEventIngestParams,
 } from './customer-events';
+export { Concierges, type ConciergeListParams, type ConciergeGetParams } from './concierges';
+export { Outcomes, type OutcomeListParams, type OutcomeGetParams } from './outcomes';
+export { APIs, type APIListParams } from './apis';
+export { AuthConfigs, type AuthConfigListParams } from './auth-configs';
+export { Tools, type ToolListParams, type ToolGetParams } from './tools';
+export { Guardrails, type GuardrailListParams, type GuardrailGetParams } from './guardrails';
+export { Channels, type ChannelListParams, type ChannelGetParams } from './channels';
+export { Brands, type BrandListParams } from './brands';
+export { Skills, type SkillListParams, type SkillGetParams } from './skills';
+export { Simulations, type SimulationListParams } from './simulations';
+export { SimulationBatches } from './simulation-batches';
+export * from './config-types';

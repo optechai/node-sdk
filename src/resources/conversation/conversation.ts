@@ -26,6 +26,11 @@ import { Voice, VoiceOutboundParams, VoiceOutboundResponse } from './voice';
 import { APIPromise } from '../../core/api-promise';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
+import {
+  ConversationEventStream,
+  ConversationStreamEventsParams,
+  openConversationEventStream,
+} from '../../lib/conversation-events';
 
 /**
  * Endpoints for managing conversations
@@ -53,6 +58,36 @@ export class Conversation extends APIResource {
     options?: RequestOptions,
   ): APIPromise<ConversationUpdateResponse> {
     return this._client.patch(path`/v1/conversation/${conversationID}`, { body, ...options });
+  }
+
+  /**
+   * Open the event stream of a conversation. Resolves once the stream is open, so
+   * open it before you send a message and no reply is missed. Rejects with a
+   * `ConversationEventStreamError` when the stream cannot open, for example on a
+   * 401 or 404.
+   *
+   * Events: `message.created`, `message.delta` and `message.completed` for each
+   * message, `conversation.escalated` and `conversation.closed`, `agent.*` and
+   * `wait_time.*` activity, and `stream.reset` when the stream cannot replay what
+   * you missed. The stream reconnects by itself and resumes after the last event.
+   *
+   * @example
+   * ```ts
+   * const stream = await client.conversation.streamEvents(conversationId, { types: ['message'] });
+   * await client.conversation.chat.generate({ conversationId, message: 'Hi' });
+   * for await (const event of stream) {
+   *   if (event.type === 'message.completed' && event.data.role === 'agent') {
+   *     console.log(event.data.content);
+   *     stream.close();
+   *   }
+   * }
+   * ```
+   */
+  streamEvents(
+    conversationId: string,
+    params?: ConversationStreamEventsParams,
+  ): Promise<ConversationEventStream> {
+    return openConversationEventStream(this._client, conversationId, params);
   }
 }
 
