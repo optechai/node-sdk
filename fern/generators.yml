@@ -1,0 +1,31 @@
+# Fern workspace for @lorikeetai/node-sdk v4 and the `lorikeet` CLI.
+# Run scripts/fern-generate <path to optechai/docs api-reference/openapi.json>.
+api:
+  specs:
+    - openapi: openapi.json
+      overrides: openapi-overrides.yml
+      settings:
+        title-as-schema-name: false
+default-group: ts
+groups:
+  ts:
+    generators:
+      - name: fernapi/fern-typescript-sdk
+        version: latest
+        output:
+          location: local-file-system
+          path: ../.fern-out/ts
+        config:
+          namespaceExport: Lorikeet
+          allowCustomFetcher: true
+          noSerdeLayer: true
+          inlinePathParameters: false
+  cli:
+    generators:
+      - name: fernapi/fern-cli-generator
+        version: latest
+        output:
+          location: local-file-system
+          path: ../.fern-out/cli
+        config:
+          binaryName: lorikeet

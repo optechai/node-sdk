@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Generates SDK v4 (.fern-out/ts) and the CLI (.fern-out/cli) with Fern, then runs the v3 parity gate.
+# Needs Docker. Usage: scripts/fern-generate <path to optechai/docs api-reference/openapi.json> [ts|cli]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+SPEC="${1:?path to openapi.json}"
+GROUP="${2:-ts}"
+FERN_VERSION="$(node -p "require('./fern/fern.config.json').version")"
+
+cp "$SPEC" fern/openapi.json
+node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
+rm -rf ".fern-out/$GROUP"
+npx --yes "fern-api@$FERN_VERSION" generate --local --group "$GROUP"
+
+if [ "$GROUP" = ts ]; then
+  node scripts/fern-parity.mjs .fern-out/ts
+else
+  # The generated runtime authenticates before it attaches the body. Sign after the body.
+  (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch)
+  cp fern/cli/signing.rs .fern-out/cli/cli/lorikeet/signing.rs
+fi

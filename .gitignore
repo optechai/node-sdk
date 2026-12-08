@@ -10,3 +10,5 @@ dist-deno
 .idea/
 .eslintcache
 oidc
+fern/openapi.json
+.fern-out/
