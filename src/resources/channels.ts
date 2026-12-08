@@ -12,6 +12,7 @@ import type {
   ChannelPublishRequest,
   ChannelUpdateRequest,
   ChannelVersionListResponse,
+  ChatChannel,
 } from './config-types';
 
 /**
@@ -32,7 +33,10 @@ export class Channels extends APIResource {
    *
    * Creates a `CHAT` channel on the Concierge's brand, with its own chat widget key. It is live at once.
    */
-  create(body: ChannelCreateRequest, options?: RequestOptions): APIPromise<Channel> {
+  create(
+    body: ChannelCreateRequest,
+    options?: RequestOptions,
+  ): APIPromise<ChatChannel & { publicKey: string }> {
     return this._client.post('/v1/channels', { body, ...options });
   }
 

@@ -210,7 +210,7 @@ Methods:
 Methods:
 
 - <code title="get /v1/channels">client.channels.<a href="./src/resources/channels.ts">list</a>({ ...params }) -> ChannelListResponse</code>
-- <code title="post /v1/channels">client.channels.<a href="./src/resources/channels.ts">create</a>({ ...params }) -> Channel</code>
+- <code title="post /v1/channels">client.channels.<a href="./src/resources/channels.ts">create</a>({ ...params }) -> ChatChannel & { publicKey: string }</code>
 - <code title="get /v1/channels/{channelId}">client.channels.<a href="./src/resources/channels.ts">get</a>(channelId, { ...params }) -> Channel</code>
 - <code title="patch /v1/channels/{channelId}">client.channels.<a href="./src/resources/channels.ts">update</a>(channelId, { ...params }) -> Channel</code>
 - <code title="delete /v1/channels/{channelId}">client.channels.<a href="./src/resources/channels.ts">delete</a>(channelId) -> void</code>
