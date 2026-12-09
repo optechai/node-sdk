@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Generates SDK v4 (.fern-out/ts) and the CLI (.fern-out/cli) with Fern, then runs the v3 parity gate.
-# Needs Docker. Usage: scripts/fern-generate <path to optechai/docs api-reference/openapi.json> [ts|cli]
+# Needs Docker. Usage: scripts/fern-generate [ts|cli] [path to optechai/docs api-reference/openapi.json]
+# Without a spec path it uses the committed snapshot fern/openapi.json.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-SPEC="${1:?path to openapi.json}"
-GROUP="${2:-ts}"
+GROUP="${1:-ts}"
+SPEC="${2:-}"
 FERN_VERSION="$(node -p "require('./fern/fern.config.json').version")"
 
-cp "$SPEC" fern/openapi.json
+[ -n "$SPEC" ] && cp "$SPEC" fern/openapi.json
 node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
 rm -rf ".fern-out/$GROUP"
 npx --yes "fern-api@$FERN_VERSION" generate --local --group "$GROUP"

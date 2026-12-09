@@ -1,7 +1,7 @@
 # Fern: SDK v4 and the `lorikeet` CLI
 
 Fern generates the TypeScript SDK v4 and the Rust `lorikeet` CLI from the public OpenAPI spec
-(`optechai/docs`, `api-reference/openapi.json`). The generated code is not committed yet.
+(`optechai/docs`, `api-reference/openapi.json`; snapshot in `fern/openapi.json`). The generated code is not committed yet. CI: `.github/workflows/fern.yml`.
 
 ```
 spec (docs repo) ─► scripts/fern-names.mjs ─► fern/openapi-overrides.yml
@@ -16,8 +16,9 @@ spec (docs repo) ─► scripts/fern-names.mjs ─► fern/openapi-overrides.yml
 Docker must run.
 
 ```sh
-scripts/fern-generate ../docs/api-reference/openapi.json ts    # SDK v4 + parity gate
-scripts/fern-generate ../docs/api-reference/openapi.json cli   # CLI; then: (cd .fern-out/cli && cargo build)
+scripts/fern-generate ts    # SDK v4 + parity gate (spec: fern/openapi.json)
+scripts/fern-generate cli   # CLI; then: (cd .fern-out/cli && cargo build)
+scripts/fern-generate ts ../docs/api-reference/openapi.json   # refresh the spec snapshot first
 ```
 
 ## Gates
@@ -38,6 +39,16 @@ The generated CLI runtime calls the auth provider before it attaches the request
 `auth-after-body.patch` moves that call. `main.patch` replaces the static signature header
 with the `LorikeetSignature` provider, and reads `LORIKEET_CLIENT_ID` and `LORIKEET_CLIENT_SECRET`.
 Remove the patch when Fern runs auth after the body.
+
+## Signing: what Fern does not do
+
+| #   | Need                                            | Fern                                                                                | Our fix                                                                   | Upstream ask to Fern                                                     |
+| --- | ----------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1   | SDK signs the raw body (`x-lorikeet-signature`) | No signing hook. The spec scheme becomes a static header option                     | `fern/ts/signing-fetch.ts` through the `fetch` option. Retries sign again | A before-request hook that gets the serialized body                      |
+| 2   | CLI signs the raw body                          | `auth_provider` hook exists, but the executor runs auth before it attaches the body | `fern/cli/auth-after-body.patch` + `signing.rs`                           | Run auth after the body, or pass the body bytes to `AuthProvider::apply` |
+| 3   | CLI stores the client secret                    | `lorikeet auth login` keyring does not know our custom scheme                       | `LORIKEET_CLIENT_SECRET` env var only                                     | Keyring support for custom auth providers                                |
+| 4   | Customers verify webhooks that Lorikeet signs   | The spec has no `webhooks`, so Fern generates no verify helper                      | Keep `generateSignature` as custom code in v4                             | None                                                                     |
+| 5   | Non-JSON bodies (upload, stream)                | Not in the public spec today                                                        | The signer throws on FormData, Blob and streams                           | None                                                                     |
 
 ## Known gaps
 
