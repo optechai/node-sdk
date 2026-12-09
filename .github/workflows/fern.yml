@@ -28,6 +28,10 @@ jobs:
           node fern/smoke/mock-server.mjs &
           sleep 1
           npx --yes tsx@4 fern/smoke/sdk.mts
+      - name: Compare v3 and v4 requests
+        run: |
+          yarn install --frozen-lockfile
+          npx --yes tsx@4 fern/compare/v3-vs-v4.mts
 
   cli:
     name: fern cli
