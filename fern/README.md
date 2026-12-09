@@ -16,8 +16,8 @@ spec (docs repo) ─► scripts/fern-names.mjs ─► fern/openapi-overrides.yml
 Docker must run.
 
 ```sh
-scripts/fern-generate ts    # SDK v4 + parity gate (spec: fern/openapi.json)
-scripts/fern-generate cli   # CLI; then: (cd .fern-out/cli && cargo build)
+yarn fern:sdk    # = scripts/fern-generate ts: SDK v4 + parity gate (spec: fern/openapi.json)
+yarn fern:cli    # = scripts/fern-generate cli, then cargo build
 scripts/fern-generate ts ../docs/api-reference/openapi.json   # refresh the spec snapshot first
 ```
 
