@@ -19,8 +19,12 @@ const LISTS = [
   'outcomes',
   'simulations',
 ];
-const items = (r: any) => (Array.isArray(r) ? r : r?.data ?? r?.items ?? []);
-const norm = (x: any) => JSON.stringify(x, Object.keys(x ?? {}).sort());
+// A list returns an array or an object with one array field ({ brands: [...] }, { keys: [...] }).
+const items = (r: any): any[] =>
+  Array.isArray(r) ? r : (Object.values(r ?? {}).find((v) => Array.isArray(v)) as any[]) ?? [];
+// These lists need a Concierge ID.
+const NEEDS_CONCIERGE = new Set(['outcomes', 'simulations']);
+let conciergeId: string | undefined;
 const deepSort = (x: any): any =>
   Array.isArray(x) ? x.map(deepSort)
   : x && typeof x === 'object' ?
@@ -60,12 +64,18 @@ async function compare(label: string, a: () => Promise<any>, b: () => Promise<an
 }
 
 for (const r of LISTS) {
+  const params = NEEDS_CONCIERGE.has(r) ? { conciergeId } : undefined;
+  if (params && !conciergeId) {
+    console.log(`SKIP ${r}.list (no Concierge in this workspace)`);
+    continue;
+  }
   const list = await compare(
     `${r}.list`,
-    () => v3[r].list(),
-    () => v4[r].list(),
+    () => v3[r].list(params),
+    () => v4[r].list(params),
   );
   const first = items(list)[0];
+  if (r === 'concierges') conciergeId = first?.id;
   if (first?.id)
     await compare(
       `${r}.get`,
@@ -85,4 +95,3 @@ await compare(
   () => v4.apiKeys.list(),
 );
 console.log(`${same} of ${total} live read-only calls return the same result in v3 and v4`);
-void norm;

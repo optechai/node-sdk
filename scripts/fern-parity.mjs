@@ -11,11 +11,11 @@ import { v3Methods } from './fern-v3-methods.mjs';
 const root = process.argv[2] ?? '.fern-out/ts';
 /** Known gaps, with the reason. Remove an entry when it is fixed. */
 const ALLOWED = {
-  'conversation.update': 'PATCH /v1/conversation/{conversationId} is not in the public spec',
   'ingest.submit': 'v3 takes only workflowId; the route has 4 path parameters',
 };
 
 let pass = 0;
+let allowed = 0;
 const fail = [];
 for (const m of v3Methods()) {
   const key = `${m.group.join('.')}.${m.method}`;
@@ -32,10 +32,10 @@ for (const m of v3Methods()) {
     : positional.length !== m.positional.length ? `positional args v3 [${m.positional}] v4 [${positional}]`
     : null;
   if (!why) pass++;
-  else if (ALLOWED[key]) console.log(`allowed  ${key}: ${ALLOWED[key]}`);
+  else if (ALLOWED[key] && ++allowed) console.log(`allowed  ${key}: ${ALLOWED[key]}`);
   else fail.push(`${key} (${m.http} ${m.path}): ${why}`);
 }
-console.log(`${pass} of ${pass + fail.length + Object.keys(ALLOWED).length} v3 methods match v4`);
+console.log(`${pass} of ${pass + fail.length + allowed} v3 methods match v4`);
 if (fail.length) {
   console.error(fail.join('\n'));
   process.exit(1);

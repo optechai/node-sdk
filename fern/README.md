@@ -59,7 +59,7 @@ Remove the patch when Fern runs auth after the body.
 
 ## Known gaps
 
-- `conversation.update` (`PATCH /v1/conversation/{conversationId}`) is not in the public spec.
+- Spec source: `fern/openapi.json` is the docs spec (optechai/docs `api-reference/openapi.json`). The server spec (`/api-json`) leaves out request bodies and query parameters for the config API routes, so it cannot replace the docs spec yet. `scripts/fern-spec.mjs <server-openapi.json>` adds the routes in its `ADD` list from the server spec. Today that is `PATCH /v1/conversation/{conversationId}` (CSAT).
 - `ingest.submit`: v3 takes `workflowId` only. The route has 4 path parameters.
 - Generator images are not pinned (`version: latest`). Tested digests:
   `fern-typescript-sdk@sha256:d64042c9…a4aa`, `fern-cli-generator@sha256:99ca9cfa…217b`.

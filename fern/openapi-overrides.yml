@@ -138,6 +138,9 @@ paths:
     get:
       x-fern-sdk-group-name: [conversation]
       x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [conversation]
+      x-fern-sdk-method-name: update
   "/v1/conversation/{conversationId}/events":
     get:
       x-fern-sdk-group-name: [conversation]

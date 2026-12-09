@@ -142,6 +142,6 @@ for (const r of rows.filter((r) => !r.same)) console.log(`DIFF ${r.key} (${r.rou
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(rows, null, 2));
 
 // Known differences, listed in fern/MIGRATION-v4.md. Any other difference fails the run.
-const KNOWN = ['conversation.update', 'ingest.submit', 'authConfigs.update'];
+const KNOWN = ['ingest.submit', 'authConfigs.update'];
 const unexpected = rows.filter((r) => !r.same && !KNOWN.includes(r.key));
 if (unexpected.length) process.exit(1);

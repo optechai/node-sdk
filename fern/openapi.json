@@ -489,6 +489,64 @@
           "Conversation"
         ],
         "x-public-api": true
+      },
+      "patch": {
+        "description": "Update fields on a conversation, such as a CSAT score collected in your own UI. Requires server-to-server API credentials.",
+        "operationId": "ConversationsController_updateConversation",
+        "parameters": [
+          {
+            "name": "conversationId",
+            "required": true,
+            "in": "path",
+            "description": "The Lorikeet conversation ID",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationUpdateDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationUpdateResponseDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The conversation ID or request body is invalid"
+          },
+          "403": {
+            "description": "Requires server-to-server API credentials"
+          },
+          "404": {
+            "description": "Conversation not found"
+          }
+        },
+        "summary": "Update a conversation",
+        "tags": [
+          "Conversation"
+        ],
+        "x-public-api": true,
+        "x-stainless-examples": {
+          "title": "Record a CSAT score",
+          "request": {
+            "node": "await client.conversation.update(\n  '182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e',\n  { csatScore: 5 },\n);"
+          }
+        }
       }
     },
     "/v1/conversation/{conversationId}/variables": {
@@ -2084,11 +2142,11 @@
           "400": {
             "description": "The segment ID is not a UUID."
           },
-          "404": {
-            "description": "The customer segment does not exist."
-          },
           "403": {
             "description": "The request does not use server-to-server API credentials."
+          },
+          "404": {
+            "description": "The customer segment does not exist."
           }
         },
         "tags": [
@@ -2136,11 +2194,11 @@
           "400": {
             "description": "The request body is invalid, or it sends `match` or `conditions` for a list segment."
           },
-          "404": {
-            "description": "The customer segment does not exist."
-          },
           "403": {
             "description": "The request does not use server-to-server API credentials."
+          },
+          "404": {
+            "description": "The customer segment does not exist."
           }
         },
         "tags": [
@@ -2168,14 +2226,14 @@
           "204": {
             "description": "The customer segment was deleted."
           },
+          "403": {
+            "description": "The request does not use server-to-server API credentials."
+          },
           "404": {
             "description": "The customer segment does not exist."
           },
           "409": {
             "description": "A customer goal uses the segment."
-          },
-          "403": {
-            "description": "The request does not use server-to-server API credentials."
           }
         },
         "tags": [
@@ -2238,11 +2296,11 @@
           "400": {
             "description": "The query is invalid."
           },
-          "404": {
-            "description": "The customer segment does not exist."
-          },
           "403": {
             "description": "The request does not use server-to-server API credentials."
+          },
+          "404": {
+            "description": "The customer segment does not exist."
           }
         },
         "tags": [
@@ -2290,11 +2348,11 @@
           "400": {
             "description": "The request body is invalid, or the segment is a rule segment."
           },
-          "404": {
-            "description": "The customer segment or a customer does not exist."
-          },
           "403": {
             "description": "The request does not use server-to-server API credentials."
+          },
+          "404": {
+            "description": "The customer segment or a customer does not exist."
           }
         },
         "tags": [
@@ -2337,11 +2395,11 @@
           "400": {
             "description": "The segment is a rule segment."
           },
-          "404": {
-            "description": "The customer segment does not exist."
-          },
           "403": {
             "description": "The request does not use server-to-server API credentials."
+          },
+          "404": {
+            "description": "The customer segment does not exist."
           }
         },
         "tags": [
@@ -15647,6 +15705,95 @@
             "additionalProperties": false,
             "description": "The stream cannot replay every event since your Last-Event-ID. Reload the conversation messages, then continue reading."
           }
+        ]
+      },
+      "ConversationUpdateDTO": {
+        "type": "object",
+        "properties": {
+          "csatScore": {
+            "type": "number",
+            "description": "Customer satisfaction score for the conversation, from 1 (very dissatisfied) to 5 (very satisfied). Use this to record a CSAT response collected in your own UI.",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "example": 5,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "csatCollectedAt": {
+            "type": "string",
+            "description": "When the CSAT response was collected (ISO 8601 format). Defaults to the time of the request. Only honoured together with csatScore.",
+            "example": "2024-01-15T10:35:00Z",
+            "format": "date-time"
+          },
+          "csatDidThatHelp": {
+            "type": "boolean",
+            "description": "The customer's answer to a \"did that help?\" style prompt."
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the conversation.",
+            "example": "Question about order tracking"
+          }
+        }
+      },
+      "ConversationUpdateResponseDTO": {
+        "type": "object",
+        "properties": {
+          "conversationId": {
+            "type": "string",
+            "description": "The ID of the conversation"
+          },
+          "csatScore": {
+            "type": "number",
+            "description": "Customer satisfaction score for the conversation",
+            "nullable": true
+          },
+          "csatCollectedAt": {
+            "type": "string",
+            "description": "When the CSAT response was collected (ISO 8601 format)",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "csatCollectionMethod": {
+            "type": "string",
+            "description": "How the CSAT was collected",
+            "nullable": true,
+            "enum": [
+              "workflow",
+              "widget_inactivity",
+              "widget_close",
+              "api"
+            ]
+          },
+          "csatDidThatHelp": {
+            "type": "boolean",
+            "description": "The customer's answer to a \"did that help?\" style prompt",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the conversation",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "The timestamp of when the conversation was last updated in our system."
+          }
+        },
+        "required": [
+          "conversationId",
+          "csatScore",
+          "csatCollectedAt",
+          "csatCollectionMethod",
+          "csatDidThatHelp",
+          "title",
+          "updatedAt"
         ]
       }
     }
