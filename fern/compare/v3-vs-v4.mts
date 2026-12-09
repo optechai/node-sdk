@@ -75,6 +75,7 @@ const server = http.createServer((req, res) => {
       body: raw.length ? JSON.parse(raw.toString()) : undefined,
       signed: req.headers['x-lorikeet-signature'] === sign(raw),
       auth: String(req.headers.authorization),
+      idem: typeof req.headers['idempotency-key'] === 'string',
     });
     if (noContent) {
       res.writeHead(204);
@@ -123,6 +124,7 @@ for (const m of v3Methods()) {
     if (JSON.stringify(a.req?.body) !== JSON.stringify(b.req?.body))
       diffs.push(`body ${JSON.stringify(a.req?.body)} vs ${JSON.stringify(b.req?.body)}`);
     if (!a.req?.signed || !b.req?.signed) diffs.push(`signed v3=${a.req?.signed} v4=${b.req?.signed}`);
+    if (a.req?.idem !== b.req?.idem) diffs.push(`idempotency-key v3=${a.req?.idem} v4=${b.req?.idem}`);
     if (a.req?.auth !== b.req?.auth) diffs.push(`auth ${a.req?.auth} vs ${b.req?.auth}`);
     // A void method returns null in v3 and undefined in v4.
     if (JSON.stringify(a.value ?? null) !== JSON.stringify(b.value ?? null))

@@ -3,6 +3,7 @@
 // This file is ours: copy it into the generated package and list it in .fernignore.
 import { LorikeetClient } from '../../.fern-out/ts/index.ts';
 import { signingFetch } from './signing-fetch.ts';
+import { retryingFetch } from './retrying-fetch.ts';
 import { createHmac } from 'node:crypto';
 
 export interface LorikeetOptions {
@@ -57,9 +58,10 @@ export class Lorikeet extends LorikeetClient {
       baseUrl: opts.baseURL ?? process.env['LORIKEET_BASE_URL'] ?? 'https://api.lorikeetcx.ai',
       token: clientID,
       lorikeetSignature: '',
-      maxRetries: opts.maxRetries,
+      // Retries run in retryingFetch, which keeps one Idempotency-Key per call (as v3 does).
+      maxRetries: 0,
       timeoutInSeconds: opts.timeout ? opts.timeout / 1000 : undefined,
-      fetch: signingFetch(clientSecret, opts.fetch),
+      fetch: retryingFetch(opts.maxRetries ?? 2, signingFetch(clientSecret, opts.fetch)),
     });
     const conversation = super.conversation as any;
     const chat = conversation.chat;

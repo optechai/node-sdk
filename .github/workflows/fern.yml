@@ -32,6 +32,7 @@ jobs:
         run: |
           yarn install --frozen-lockfile
           npx --yes tsx@4 fern/compare/v3-vs-v4.mts
+          npx --yes tsx@4 fern/compare/retry-key.mts
 
   cli:
     name: fern cli
