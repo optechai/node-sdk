@@ -3,6 +3,8 @@
 # Needs Docker. Usage: scripts/fern-generate [ts|cli] [path to optechai/docs api-reference/openapi.json]
 # Without a spec path it uses the committed snapshot fern/openapi.json.
 set -euo pipefail
+# No Fern account or token is needed. Turn off Fern telemetry (PostHog) in the CLI and the generator containers.
+export FERN_TELEMETRY_DISABLED=1 FERN_DISABLE_TELEMETRY=true
 cd "$(dirname "$0")/.."
 GROUP="${1:-ts}"
 SPEC="${2:-}"

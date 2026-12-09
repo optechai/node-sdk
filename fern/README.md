@@ -21,6 +21,13 @@ scripts/fern-generate cli   # CLI; then: (cd .fern-out/cli && cargo build)
 scripts/fern-generate ts ../docs/api-reference/openapi.json   # refresh the spec snapshot first
 ```
 
+## Account, network and telemetry
+
+- No Fern account, login or `FERN_TOKEN` is needed. `fern generate --local` runs the generators in Docker on our machine.
+- Tested offline (9 Dec 2026): the CLI in a namespace with no network, and generator containers with no network, produced both outputs.
+- Network is needed only to download `fern-api` from npm and the generator images from Docker Hub.
+- Telemetry (PostHog) is on by default. `scripts/fern-generate` and CI set `FERN_TELEMETRY_DISABLED=1` and `FERN_DISABLE_TELEMETRY=true`.
+
 ## Gates
 
 | Gate                            | Check                                                | Result (8 Dec 2026)                          |

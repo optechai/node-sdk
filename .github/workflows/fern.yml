@@ -6,6 +6,11 @@ on:
     branches: [main]
     paths: ['fern/**', 'scripts/fern-*', 'api.md', '.github/workflows/fern.yml']
 
+env:
+  # Fern needs no account or token here. Turn off its telemetry.
+  FERN_TELEMETRY_DISABLED: '1'
+  FERN_DISABLE_TELEMETRY: 'true'
+
 jobs:
   sdk:
     name: fern sdk v4
