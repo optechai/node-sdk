@@ -5,7 +5,14 @@
 //   with streamEvents, send one message, wait for the agent reply. Then chat.message (poll).
 //   The test customer and conversations stay in the workspace (the API cannot delete them).
 // Usage: LORIKEET_CLIENT_ID=... LORIKEET_CLIENT_SECRET=... npx tsx fern/compare/live-sandbox.mts
-import { Lorikeet, NotFoundError, type Channel } from '../../src/index.ts';
+import { createRequire } from 'node:module';
+import type { Channel } from '../../src/index.ts';
+
+// src/ is CommonJS. An ES module import does not see the names that it re-exports through
+// `export *` (NotFoundError), so load it with require. The built package has no such problem.
+const { Lorikeet, NotFoundError } = createRequire(import.meta.url)(
+  '../../src/index.ts',
+) as typeof import('../../src/index.ts');
 
 const client = new Lorikeet();
 let failed = 0;
