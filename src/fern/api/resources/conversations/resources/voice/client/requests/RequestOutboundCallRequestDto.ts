@@ -14,8 +14,10 @@ export interface RequestOutboundCallRequestDto {
     /** The ID of the customer to contact. If not provided, the customer will be looked up by phone number. If no customer is found, a new customer will be created. */
     customerId?: string;
     /** The ID of the concierge to run the conversation, in place of the channel config's own. Cannot be combined with workflowId. */
+    conciergeId?: string;
+    /** Deprecated. Pass conciergeId instead. */
     agentId?: string;
-    /** Deprecated. Pass channelConfigId or agentId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with agentId or outboundContext. */
+    /** Deprecated. Pass channelConfigId or conciergeId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with conciergeId or outboundContext. */
     workflowId?: string;
     /** The ID of the channel config to contact from. It sets the brand, the channel and the concierge that runs the conversation. If not provided, the first active config for the channel is used. */
     channelConfigId?: string;

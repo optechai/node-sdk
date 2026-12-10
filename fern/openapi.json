@@ -8139,10 +8139,10 @@
                             "nullable": true,
                             "type": "string",
                             "enum": [
-                              "test",
+                              "new",
                               "live",
-                              "test-fallback",
-                              "not-drawn"
+                              "switched-to-live",
+                              "not-in-rollout"
                             ]
                           },
                           "rolloutUnit": {
@@ -8169,6 +8169,10 @@
                           "rolloutVersions": {
                             "nullable": true,
                             "type": "string"
+                          },
+                          "rolloutVersionsExact": {
+                            "nullable": true,
+                            "type": "boolean"
                           },
                           "isAutomated": {
                             "nullable": true,
@@ -8550,7 +8554,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-lorikeet-signature",
-        "description": "HMAC-SHA256 of the exact raw request body using the client secret. Base64 encode the digest, replace '+' with '-' and '/' with '_', and retain '=' padding. Sign an empty payload for GET requests."
+        "description": "HMAC-SHA256 of the exact raw request body using the client secret. Base64 encode the digest, replace '+' with '-' and '/' with '_', and retain '=' padding. Sign an empty payload for GET requests. You may also send a v2 signature, in addition to this header, that covers the time, method and path. Set x-lorikeet-timestamp to the current Unix time in seconds, and set x-lorikeet-signature-v2 to 'v1=' followed by the HMAC-SHA256, encoded as above, of the timestamp, the uppercase method, the request path with its query string exactly as sent, and the raw body, joined by '\\n'. The server may reject a v2 signature whose timestamp is more than 300 seconds from its clock."
       },
       "consumerSetupToken": {
         "type": "http",
@@ -17117,9 +17121,14 @@
               "priorityTier": "gold"
             }
           },
+          "conciergeId": {
+            "type": "string",
+            "description": "The ID of the concierge that opens the conversation with the first message. The concierge must belong to the same brand as this channel. Cannot be combined with workflowId."
+          },
           "agentId": {
             "type": "string",
-            "description": "The UUID of the agent that opens the conversation with the first message. The agent must belong to the same concierge as this channel. Cannot be combined with workflowId."
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
           }
         },
         "required": [
@@ -17263,9 +17272,14 @@
               "priorityTier": "gold"
             }
           },
+          "conciergeId": {
+            "type": "string",
+            "description": "The ID of the concierge that opens the conversation with the first message. The concierge must belong to the same brand as this channel. Cannot be combined with workflowId."
+          },
           "agentId": {
             "type": "string",
-            "description": "The UUID of the agent that opens the conversation with the first message. The agent must belong to the same concierge as this channel. Cannot be combined with workflowId."
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
           }
         },
         "required": [
@@ -17674,13 +17688,18 @@
               "url": "http://localhost:5173/integrations"
             }
           },
+          "conciergeId": {
+            "type": "string",
+            "description": "The ID of the concierge that answers the call. The concierge must belong to the same brand as the Voice Widget channel. If neither conciergeId nor workflowId is given, the channel's default answers. Cannot be combined with workflowId."
+          },
           "agentId": {
             "type": "string",
-            "description": "The UUID of the agent that answers the call. The agent must belong to the same concierge as the Voice Widget channel. If neither agentId nor workflowId is given, the channel's default answers. Cannot be combined with workflowId."
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
           },
           "workflowId": {
             "type": "string",
-            "description": "For workflow-based accounts, the UUID of the workflow the call starts in. A workflow the Voice Widget cannot start is ignored, and the channel's default answers. Cannot be combined with agentId."
+            "description": "For workflow-based accounts, the UUID of the workflow the call starts in. A workflow the Voice Widget cannot start is ignored, and the channel's default answers. Cannot be combined with conciergeId."
           }
         },
         "required": [
@@ -17729,13 +17748,18 @@
             "type": "string",
             "description": "The ID of the customer to contact. If not provided, the customer will be looked up by phone number. If no customer is found, a new customer will be created."
           },
-          "agentId": {
+          "conciergeId": {
             "type": "string",
             "description": "The ID of the concierge to run the conversation, in place of the channel config's own. Cannot be combined with workflowId."
           },
+          "agentId": {
+            "type": "string",
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
+          },
           "workflowId": {
             "type": "string",
-            "description": "Deprecated. Pass channelConfigId or agentId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with agentId or outboundContext.",
+            "description": "Deprecated. Pass channelConfigId or conciergeId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with conciergeId or outboundContext.",
             "deprecated": true
           },
           "channelConfigId": {
@@ -17806,7 +17830,7 @@
           },
           "initialMessage": {
             "type": "string",
-            "description": "The initial message to send to the customer. If omitted, provide agentId or workflowId to generate it. Required with conversationId.",
+            "description": "The initial message to send to the customer. If omitted, provide conciergeId or workflowId to generate it. Required with conversationId.",
             "example": "Hi! This is a message from Acme Corp."
           },
           "brandId": {
@@ -17820,12 +17844,17 @@
           },
           "workflowId": {
             "type": "object",
-            "description": "Deprecated. Pass channelConfigId or agentId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with agentId or outboundContext.",
+            "description": "Deprecated. Pass channelConfigId or conciergeId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with conciergeId or outboundContext.",
             "deprecated": true
           },
-          "agentId": {
-            "type": "object",
+          "conciergeId": {
+            "type": "string",
             "description": "The ID of the concierge to run the conversation, in place of the channel config's own. Cannot be combined with workflowId."
+          },
+          "agentId": {
+            "type": "string",
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
           },
           "channelConfigId": {
             "type": "object",
@@ -17837,7 +17866,7 @@
           },
           "conversationId": {
             "type": "string",
-            "description": "The ID of an open SMS conversation to send initialMessage on, such as one returned by an earlier call. The text is added to that conversation as a business message and no new conversation is created; an agent working on the conversation is not interrupted. phoneNumber must be the conversation's number. Cannot be combined with a field that sets up a new conversation, such as agentId, channelConfigId, outboundContext, variables or inputData. A conversation that is closed returns 409: send without conversationId to start a new one. An unknown conversation returns 404.",
+            "description": "The ID of an open SMS conversation to send initialMessage on, such as one returned by an earlier call. The text is added to that conversation as a business message and no new conversation is created; an agent working on the conversation is not interrupted. phoneNumber must be the conversation's number. Cannot be combined with a field that sets up a new conversation, such as conciergeId, channelConfigId, outboundContext, variables or inputData. A conversation that is closed returns 409: send without conversationId to start a new one. An unknown conversation returns 404.",
             "format": "uuid"
           },
           "inputData": {
@@ -17885,7 +17914,7 @@
           },
           "initialMessage": {
             "type": "string",
-            "description": "The initial message to send to the customer. If omitted, provide contentSid, agentId, or workflowId. Required with conversationId.",
+            "description": "The initial message to send to the customer. If omitted, provide contentSid, conciergeId, or workflowId. Required with conversationId.",
             "example": "Hi! This is a message from Acme Corp."
           },
           "brandId": {
@@ -17912,12 +17941,17 @@
           },
           "workflowId": {
             "type": "object",
-            "description": "Deprecated. Pass channelConfigId or agentId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with agentId or outboundContext.",
+            "description": "Deprecated. Pass channelConfigId or conciergeId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with conciergeId or outboundContext.",
             "deprecated": true
           },
-          "agentId": {
-            "type": "object",
+          "conciergeId": {
+            "type": "string",
             "description": "The ID of the concierge to run the conversation, in place of the channel config's own. Cannot be combined with workflowId."
+          },
+          "agentId": {
+            "type": "string",
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
           },
           "channelConfigId": {
             "type": "object",
@@ -17929,7 +17963,7 @@
           },
           "conversationId": {
             "type": "string",
-            "description": "The ID of an open WhatsApp conversation to send initialMessage on, such as one returned by an earlier call. The message is added to that conversation as a business message and no new conversation is created; an agent working on the conversation is not interrupted. phoneNumber must be the conversation's number. Free text only, so the customer must have messaged in the last 24 hours. Cannot be combined with a field that sets up a new conversation, such as agentId, channelConfigId, contentSid, outboundContext, variables or inputData. A conversation that is closed returns 409: send without conversationId to start a new one. An unknown conversation returns 404.",
+            "description": "The ID of an open WhatsApp conversation to send initialMessage on, such as one returned by an earlier call. The message is added to that conversation as a business message and no new conversation is created; an agent working on the conversation is not interrupted. phoneNumber must be the conversation's number. Free text only, so the customer must have messaged in the last 24 hours. Cannot be combined with a field that sets up a new conversation, such as conciergeId, channelConfigId, contentSid, outboundContext, variables or inputData. A conversation that is closed returns 409: send without conversationId to start a new one. An unknown conversation returns 404.",
             "format": "uuid"
           },
           "inputData": {
@@ -17981,7 +18015,7 @@
           },
           "idempotencyKey": {
             "type": "string",
-            "description": "A key you choose for this email, up to 200 characters. Retrying with the same key and request returns the same conversation and never sends a second email. Reusing a key with a different request returns 409, as does a retry without agentId or workflowId after the channel config changes its concierge.",
+            "description": "A key you choose for this email, up to 200 characters. Retrying with the same key and request returns the same conversation and never sends a second email. Reusing a key with a different request returns 409, as does a retry without conciergeId or workflowId after the channel config changes its concierge.",
             "example": "order-A-4471-delay"
           },
           "subject": {
@@ -17994,13 +18028,18 @@
             "description": "The plain-text body of the email. Requires subject. If omitted, the concierge writes the email, using outboundContext.",
             "example": "Hi Jane, your order A-4471 will arrive two days late."
           },
-          "agentId": {
+          "conciergeId": {
             "type": "string",
             "description": "The ID of the concierge to run the conversation, in place of the channel config's own. Cannot be combined with workflowId."
           },
+          "agentId": {
+            "type": "string",
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
+          },
           "workflowId": {
             "type": "string",
-            "description": "Deprecated. Pass channelConfigId or agentId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with agentId or outboundContext.",
+            "description": "Deprecated. Pass channelConfigId or conciergeId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with conciergeId or outboundContext.",
             "deprecated": true
           },
           "customerId": {
@@ -18052,12 +18091,17 @@
           },
           "workflowId": {
             "type": "object",
-            "description": "Deprecated. Pass agentId instead, and a concierge runs the touch. The ID of the workflow (talk track) to run for this touch, resolved to the active version. Cannot be combined with agentId or outboundContext.",
+            "description": "Deprecated. Pass conciergeId instead, and a concierge runs the touch. The ID of the workflow (talk track) to run for this touch, resolved to the active version. Cannot be combined with conciergeId or outboundContext.",
             "deprecated": true
           },
-          "agentId": {
-            "type": "object",
+          "conciergeId": {
+            "type": "string",
             "description": "The ID of the concierge to run this touch. Cannot be combined with workflowId."
+          },
+          "agentId": {
+            "type": "string",
+            "description": "Deprecated. Pass conciergeId instead.",
+            "deprecated": true
           },
           "outboundContext": {
             "type": "string",

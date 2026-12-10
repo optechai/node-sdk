@@ -12,8 +12,10 @@ export interface VoiceWebCallCreateDto {
     customerId: string;
     /** The public key of the Voice Widget channel to call on. */
     publicKey: string;
-    /** The UUID of the agent that answers the call. The agent must belong to the same concierge as the Voice Widget channel. If neither agentId nor workflowId is given, the channel's default answers. Cannot be combined with workflowId. */
+    /** The ID of the concierge that answers the call. The concierge must belong to the same brand as the Voice Widget channel. If neither conciergeId nor workflowId is given, the channel's default answers. Cannot be combined with workflowId. */
+    conciergeId?: string;
+    /** Deprecated. Pass conciergeId instead. */
     agentId?: string;
-    /** For workflow-based accounts, the UUID of the workflow the call starts in. A workflow the Voice Widget cannot start is ignored, and the channel's default answers. Cannot be combined with agentId. */
+    /** For workflow-based accounts, the UUID of the workflow the call starts in. A workflow the Voice Widget cannot start is ignored, and the channel's default answers. Cannot be combined with conciergeId. */
     workflowId?: string;
 }

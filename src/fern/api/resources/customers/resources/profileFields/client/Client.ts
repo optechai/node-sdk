@@ -69,7 +69,10 @@ export class ProfileFieldsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.ProfileFieldListResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.ProfileFieldListResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -139,7 +142,10 @@ export class ProfileFieldsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.ProfileFieldResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.ProfileFieldResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -300,7 +306,10 @@ export class ProfileFieldsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.ProfileFieldResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.ProfileFieldResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

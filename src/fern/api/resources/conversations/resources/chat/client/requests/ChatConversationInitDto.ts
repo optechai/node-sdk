@@ -18,6 +18,8 @@ export interface ChatConversationInitDto {
     workflowId?: string;
     /** Value of variables on the conversation. */
     variables?: Record<string, unknown>;
-    /** The UUID of the agent that opens the conversation with the first message. The agent must belong to the same concierge as this channel. Cannot be combined with workflowId. */
+    /** The ID of the concierge that opens the conversation with the first message. The concierge must belong to the same brand as this channel. Cannot be combined with workflowId. */
+    conciergeId?: string;
+    /** Deprecated. Pass conciergeId instead. */
     agentId?: string;
 }

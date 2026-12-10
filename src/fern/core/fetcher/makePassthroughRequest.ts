@@ -109,7 +109,9 @@ export async function makePassthroughRequest(
     // Apply SDK default headers (resolve suppliers)
     if (clientOptions.headers != null) {
         for (const [key, value] of Object.entries(clientOptions.headers)) {
-            const resolved = await EndpointSupplier.get(value, { endpointMetadata: {} });
+            const resolved = await EndpointSupplier.get(value, {
+                endpointMetadata: {},
+            });
             if (resolved != null) {
                 mergedHeaders[key.toLowerCase()] = `${resolved}`;
             }

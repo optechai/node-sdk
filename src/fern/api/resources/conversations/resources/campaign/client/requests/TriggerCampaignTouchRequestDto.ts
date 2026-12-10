@@ -18,10 +18,12 @@ export interface TriggerCampaignTouchRequestDto {
     campaignId: Record<string, unknown>;
     /** The customer to contact for this touch. */
     customer: Lorikeet.CampaignTouchCustomerDto;
-    /** Deprecated. Pass agentId instead, and a concierge runs the touch. The ID of the workflow (talk track) to run for this touch, resolved to the active version. Cannot be combined with agentId or outboundContext. */
+    /** Deprecated. Pass conciergeId instead, and a concierge runs the touch. The ID of the workflow (talk track) to run for this touch, resolved to the active version. Cannot be combined with conciergeId or outboundContext. */
     workflowId?: Record<string, unknown>;
     /** The ID of the concierge to run this touch. Cannot be combined with workflowId. */
-    agentId?: Record<string, unknown>;
+    conciergeId?: string;
+    /** Deprecated. Pass conciergeId instead. */
+    agentId?: string;
     /** Why you are reaching out and what the conversation should achieve. The concierge opens the conversation with it, or continues from it after an initialMessage or template. A concierge must run the conversation, so it cannot be combined with workflowId. At most 4000 characters. */
     outboundContext?: string;
     /** The opening message for WhatsApp touches. If omitted, provide a workflowId or contentSid. */

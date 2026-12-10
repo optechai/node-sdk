@@ -13,15 +13,17 @@ export interface RequestOutboundEmailRequestDto {
     email: string;
     /** The ID of the email channel config to send from. It sets the brand, the email provider and the concierge that runs the conversation. */
     channelConfigId: string;
-    /** A key you choose for this email, up to 200 characters. Retrying with the same key and request returns the same conversation and never sends a second email. Reusing a key with a different request returns 409, as does a retry without agentId or workflowId after the channel config changes its concierge. */
+    /** A key you choose for this email, up to 200 characters. Retrying with the same key and request returns the same conversation and never sends a second email. Reusing a key with a different request returns 409, as does a retry without conciergeId or workflowId after the channel config changes its concierge. */
     idempotencyKey: string;
     /** The email's subject, on one line. If omitted, the channel config's outbound subject is used. */
     subject?: string;
     /** The plain-text body of the email. Requires subject. If omitted, the concierge writes the email, using outboundContext. */
     initialMessage?: string;
     /** The ID of the concierge to run the conversation, in place of the channel config's own. Cannot be combined with workflowId. */
+    conciergeId?: string;
+    /** Deprecated. Pass conciergeId instead. */
     agentId?: string;
-    /** Deprecated. Pass channelConfigId or agentId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with agentId or outboundContext. */
+    /** Deprecated. Pass channelConfigId or conciergeId instead, and a concierge runs the conversation. The ID of the workflow to use. Cannot be combined with conciergeId or outboundContext. */
     workflowId?: string;
     /** The ID of the customer to contact. If not provided, the customer will be looked up by phone number. If no customer is found, a new customer will be created. */
     customerId?: string;

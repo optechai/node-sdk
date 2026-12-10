@@ -40,6 +40,7 @@ export namespace ExportTicketsResponse {
             rolloutReason?: (Item.RolloutReason | null) | undefined;
             rolloutEndedAt?: (unknown | null) | undefined;
             rolloutVersions?: (string | null) | undefined;
+            rolloutVersionsExact?: (boolean | null) | undefined;
             isAutomated: boolean | null;
             impact: Item.Impact | null;
             actionedType: Item.ActionedType | null;
@@ -171,10 +172,10 @@ export namespace ExportTicketsResponse {
             }
 
             export const RolloutArm = {
-                Test: "test",
+                New: "new",
                 Live: "live",
-                TestFallback: "test-fallback",
-                NotDrawn: "not-drawn",
+                SwitchedToLive: "switched-to-live",
+                NotInRollout: "not-in-rollout",
             } as const;
             export type RolloutArm = (typeof RolloutArm)[keyof typeof RolloutArm];
             export const RolloutUnit = {

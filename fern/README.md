@@ -39,6 +39,12 @@ routes that need other credentials (security events).
 It writes method names in kebab case. Fern gives the SDK the camel-case form (`discardDraft`)
 and the CLI the kebab-case form (`discard-draft`), so the two surfaces always match.
 
+The CLI takes the resource ID as a positional argument: `lorikeet concierges get cng_1`,
+`lorikeet concierges publish cng_1`. `fern/cli/main.patch` turns on Fern's OperationId naming
+mode, which makes the trailing path parameter positional and keeps our group and method names.
+`fern/cli/positional-ids.patch` also makes the only path parameter of an action route
+(`/v1/concierges/{conciergeId}/publish`) positional. The `--concierge-id` flag still works.
+
 ## Generate
 
 Docker must run.

@@ -25,6 +25,6 @@ if [ "$GROUP" = ts ]; then
   cp .fern-out/ts/reference.md api.md
 else
   # The generated runtime authenticates before it attaches the body. Sign after the body.
-  (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch)
+  (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch && patch -p1 < ../../fern/cli/positional-ids.patch)
   cp fern/cli/signing.rs .fern-out/cli/cli/lorikeet/signing.rs
 fi

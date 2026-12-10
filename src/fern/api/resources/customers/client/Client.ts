@@ -114,7 +114,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -185,7 +188,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -261,7 +267,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerResponseDto[], rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerResponseDto[],
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -339,7 +348,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerConsentResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerConsentResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -409,7 +421,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -481,7 +496,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -547,7 +565,10 @@ export class CustomersClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as string, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as string,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

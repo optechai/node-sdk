@@ -14,6 +14,11 @@ Names follow one rule set, so the SDK and the `lorikeet` CLI use the same names.
 * **customers:** `customer.token` is now `customers.createToken`.
 * **types:** request types of the renamed groups take the plural name, for example `ListConversationsRequest` (was `ListConversationRequest`).
 
+### Added
+
+* **conversations:** start, outbound and campaign requests take `conciergeId`. `agentId` is its deprecated name.
+* **CLI:** the resource ID is a positional argument, for example `lorikeet concierges get cng_1`. The ID flag still works.
+
 ### Unchanged
 
 * Every other method name, argument and return type. Request signing, retries, `chat.message`, the `poll` helpers and `generateSignature`.

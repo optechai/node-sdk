@@ -170,7 +170,10 @@ export class CustomerSegmentsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerSegment, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerSegment,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -245,7 +248,10 @@ export class CustomerSegmentsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerSegment, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerSegment,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -412,7 +418,10 @@ export class CustomerSegmentsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.CustomerSegment, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.CustomerSegment,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {

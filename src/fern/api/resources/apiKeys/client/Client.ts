@@ -70,7 +70,10 @@ export class ApiKeysClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.ApiKeyListResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.ApiKeyListResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -142,7 +145,10 @@ export class ApiKeysClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.ApiKeyCreateResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.ApiKeyCreateResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -214,7 +220,10 @@ export class ApiKeysClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as Lorikeet.ApiKeyResponseDto, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as Lorikeet.ApiKeyResponseDto,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
