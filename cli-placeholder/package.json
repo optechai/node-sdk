@@ -9,7 +9,9 @@
     "type": "git",
     "url": "git+https://github.com/optechai/node-sdk.git"
   },
-  "files": ["README.md"],
+  "files": [
+    "README.md"
+  ],
   "publishConfig": {
     "access": "public"
   }
