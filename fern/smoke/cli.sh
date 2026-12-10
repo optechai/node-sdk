@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Gate: the generated CLI signs requests and streams SSE. Start fern/smoke/mock-server.mjs first.
+# Run inside an unlocked Secret Service (see fern/smoke/with-keyring.sh): tokens go only to the OS keyring.
 set -euo pipefail
 B="$(dirname "$0")/../../.fern-out/cli/target/debug/lorikeet"
 export LORIKEET_CLIENT_ID=test-client LORIKEET_CLIENT_SECRET=test-secret
@@ -19,6 +20,36 @@ keyring() {
     export HOME="$home" XDG_CONFIG_HOME="$home/.config"
     echo test-client | "$B" auth login --with-token >/dev/null 2>&1
     echo test-secret | "$B" auth login --with-token --scheme lorikeetSignatureAuthV1 >/dev/null 2>&1
-    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
+    "$B" auth logout >/dev/null 2>&1
+    "$B" auth logout --scheme lorikeetSignatureAuthV1 >/dev/null 2>&1 )
 }
 check 'keyring login signed' 'keyring'
+# No OS keyring: login refuses before it opens a browser, and writes no file.
+no_keyring() {
+  local home; home="$(mktemp -d)"
+  ( unset LORIKEET_CLIENT_ID LORIKEET_CLIENT_SECRET
+    export HOME="$home" XDG_CONFIG_HOME="$home/.config" DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent
+    export BROWSER=false
+    out="$("$B" auth login </dev/null 2>&1)" && exit 1
+    echo "$out" | grep -q 'No OS keyring' || exit 1
+    echo test-client | "$B" auth login --with-token >/dev/null 2>&1 && exit 1
+    [ -z "$(find "$home" -type f)" ] )
+}
+check 'no keyring: login refuses, no file' 'no_keyring'
+# Browser login: OAuth code + PKCE on the loopback listener, then a bearer token
+# (no signature) that refreshes once it expires.
+browser_login() {
+  local home; home="$(mktemp -d)"
+  ( unset LORIKEET_CLIENT_ID LORIKEET_CLIENT_SECRET
+    export HOME="$home" XDG_CONFIG_HOME="$home/.config"
+    export LORIKEET_BASE_URL=http://localhost:4010 BROWSER="$(cd "$(dirname "$0")" && pwd)/fake-browser.sh"
+    timeout 30 "$B" auth login </dev/null >/dev/null 2>&1
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
+    # An older --with-token secret in the keyring must not sign a login token.
+    echo stale-secret | "$B" auth login --with-token --scheme lorikeetSignatureAuthV1 >/dev/null 2>&1
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
+    sleep 2
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
+}
+check 'browser login (OAuth PKCE) + refresh' 'browser_login'

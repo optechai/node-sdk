@@ -1,0 +1,225 @@
+//! `lorikeet auth login`: OAuth 2.1 authorization code with PKCE (S256) on a
+//! loopback listener, against the Lorikeet API's CLI client `lorikeet-cli`.
+//! Fern runs the flow, stores the tokens in the OS keyring and refreshes them.
+//! An API key pair in LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET still wins,
+//! so CI and agents keep signing requests with HMAC.
+use std::sync::{Arc, OnceLock};
+
+use fern_cli_sdk::auth::login::LoginFlow;
+use fern_cli_sdk::auth::{
+    set_active_store, AuthCredentialSource, AuthProvider, BearerAuthProvider, DynAuthProvider,
+    EndpointAuthMetadata, KeyringStore, PkceLoginFlow,
+};
+use fern_cli_sdk::error::CliError;
+
+const SCHEME: &str = "lorikeetClientId";
+const CLIENT_ID: &str = "lorikeet-cli";
+const DEFAULT_BASE_URL: &str = "https://api.lorikeetcx.ai";
+
+/// The API region the CLI talks to. The token endpoint must be the region
+/// of the workspace, because that region signed the code.
+fn base_url() -> String {
+    std::env::var("LORIKEET_BASE_URL")
+        .ok()
+        .map(|v| v.trim().trim_end_matches('/').to_string())
+        .filter(|v| !v.is_empty())
+        .unwrap_or_else(|| DEFAULT_BASE_URL.to_string())
+}
+
+/// One web app serves every region; staging has its own.
+fn web_url(base: &str) -> &'static str {
+    if base.contains("staging") {
+        "https://app-staging.lorikeetcx.ai"
+    } else {
+        "https://app.lorikeetcx.ai"
+    }
+}
+
+const NO_KEYRING: &str = "No OS keyring is available on this machine, so `lorikeet auth login` \
+cannot store a token. Set LORIKEET_CLIENT_ID and LORIKEET_CLIENT_SECRET to an API key pair.";
+
+/// Tokens go only to the OS keyring (macOS Keychain, Windows Credential
+/// Manager, Linux Secret Service). Fern falls back to a file when there is no
+/// keyring; we refuse instead. Call before `CliApp::run`. `auth login` stops
+/// before it opens the browser when there is no keyring.
+pub fn use_os_keyring_only() {
+    let store = OsKeyringOnly::default();
+    let args: Vec<String> = std::env::args().skip(1).filter(|a| !a.starts_with('-')).collect();
+    if args.len() >= 2 && args[0] == "auth" && args[1] == "login" && store.os().is_none() {
+        eprintln!("error: {NO_KEYRING}");
+        std::process::exit(CliError::EXIT_CODE_AUTH);
+    }
+    set_active_store(Arc::new(store));
+}
+
+/// Probes the OS keyring on first use, so commands that run on env
+/// credentials never touch the keyring.
+#[derive(Debug, Default)]
+struct OsKeyringOnly {
+    os: OnceLock<Option<Arc<dyn KeyringStore>>>,
+}
+
+impl OsKeyringOnly {
+    fn os(&self) -> Option<&Arc<dyn KeyringStore>> {
+        self.os.get_or_init(os_keyring).as_ref()
+    }
+}
+
+#[cfg(not(target_env = "musl"))]
+fn os_keyring() -> Option<Arc<dyn KeyringStore>> {
+    use fern_cli_sdk::auth::keyring_store::{
+        CachingKeyringStore, ChunkedKeyringStore, OsKeyringStore,
+    };
+    OsKeyringStore::probe().ok()?;
+    Some(Arc::new(CachingKeyringStore::new(ChunkedKeyringStore::for_platform(OsKeyringStore))))
+}
+
+#[cfg(target_env = "musl")]
+fn os_keyring() -> Option<Arc<dyn KeyringStore>> {
+    None
+}
+
+impl KeyringStore for OsKeyringOnly {
+    fn get(&self, service: &str, account: &str) -> Result<Option<String>, CliError> {
+        match self.os() {
+            Some(os) => os.get(service, account),
+            None => Ok(None),
+        }
+    }
+    fn set(&self, service: &str, account: &str, value: &str) -> Result<(), CliError> {
+        match self.os() {
+            Some(os) => os.set(service, account, value),
+            None => Err(CliError::Auth(NO_KEYRING.to_string())),
+        }
+    }
+    fn delete(&self, service: &str, account: &str) -> Result<(), CliError> {
+        match self.os() {
+            Some(os) => os.delete(service, account),
+            None => Ok(()),
+        }
+    }
+    fn backend_label(&self) -> String {
+        match self.os() {
+            Some(os) => os.backend_label(),
+            None => "none (no OS keyring; use LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET)".to_string(),
+        }
+    }
+}
+
+pub fn login_flow() -> PkceLoginFlow {
+    let base = base_url();
+    PkceLoginFlow::new(SCHEME)
+        .client_id(CLIENT_ID)
+        .authorization_url(format!("{}/cli/authorize", web_url(&base)))
+        .token_url(format!("{base}/v1/oauth/cli/token"))
+        // The approval page grants Full access only when an admin ticks it.
+        .scopes(["api", "api:full"])
+}
+
+/// The provider that sends the token `lorikeet auth login` stored.
+pub fn login_provider(flow: &PkceLoginFlow) -> DynAuthProvider {
+    flow.build_auth_provider("lorikeet").unwrap_or_else(|| {
+        Arc::new(BearerAuthProvider::new(SCHEME, AuthCredentialSource::omitted()))
+    })
+}
+
+/// The `lorikeetSignatureAuthV1` scheme: an HMAC signature with an API key
+/// secret, or nothing for a login token, which the API takes unsigned. The
+/// spec requires both schemes, so this reports credentials for a login.
+#[derive(Debug)]
+pub struct SignatureOrLogin {
+    signature: crate::signing::LorikeetSignature,
+    login: DynAuthProvider,
+}
+
+impl SignatureOrLogin {
+    pub fn new(login: DynAuthProvider) -> Self {
+        Self { signature: crate::signing::LorikeetSignature, login }
+    }
+
+    /// The same choice as `ClientIdOrLogin`: an API key pair in the
+    /// environment wins, else a stored login token, which goes unsigned even
+    /// when an older `--with-token` secret is still in the keyring.
+    fn uses_login(&self) -> bool {
+        let unset = |name| std::env::var(name).map_or(true, |v: String| v.is_empty());
+        unset("LORIKEET_CLIENT_ID") && unset("LORIKEET_CLIENT_SECRET") && self.login.has_credentials()
+    }
+}
+
+impl AuthProvider for SignatureOrLogin {
+    fn name(&self) -> &str {
+        "lorikeetSignatureAuthV1"
+    }
+    fn has_credentials(&self) -> bool {
+        self.signature.has_credentials() || self.uses_login()
+    }
+    fn has_stored_credentials(&self) -> bool {
+        self.signature.has_stored_credentials() || self.login.has_stored_credentials()
+    }
+    fn credential_hints(&self) -> Vec<String> {
+        self.signature.credential_hints()
+    }
+    fn apply(
+        &self,
+        request: reqwest::RequestBuilder,
+        endpoint: &EndpointAuthMetadata,
+    ) -> Result<reqwest::RequestBuilder, CliError> {
+        if self.uses_login() {
+            return Ok(request);
+        }
+        self.signature.apply(request, endpoint)
+    }
+}
+
+/// The `lorikeetClientId` scheme: the API key client ID from the environment
+/// when it is set, else the access token from `lorikeet auth login`.
+#[derive(Debug)]
+pub struct ClientIdOrLogin {
+    client_id: BearerAuthProvider,
+    login: DynAuthProvider,
+}
+
+impl ClientIdOrLogin {
+    pub fn new(login: DynAuthProvider) -> Self {
+        Self {
+            client_id: BearerAuthProvider::new(
+                SCHEME,
+                AuthCredentialSource::from_env("LORIKEET_CLIENT_ID"),
+            ),
+            login,
+        }
+    }
+
+    fn active(&self) -> &dyn AuthProvider {
+        if self.client_id.has_credentials() {
+            &self.client_id
+        } else {
+            self.login.as_ref()
+        }
+    }
+}
+
+impl AuthProvider for ClientIdOrLogin {
+    fn name(&self) -> &str {
+        SCHEME
+    }
+    fn has_credentials(&self) -> bool {
+        self.client_id.has_credentials() || self.login.has_credentials()
+    }
+    fn has_stored_credentials(&self) -> bool {
+        self.login.has_stored_credentials()
+    }
+    fn credential_hints(&self) -> Vec<String> {
+        vec![
+            "lorikeet auth login".into(),
+            "or: LORIKEET_CLIENT_ID and LORIKEET_CLIENT_SECRET".into(),
+        ]
+    }
+    fn apply(
+        &self,
+        request: reqwest::RequestBuilder,
+        endpoint: &EndpointAuthMetadata,
+    ) -> Result<reqwest::RequestBuilder, CliError> {
+        self.active().apply(request, endpoint)
+    }
+}

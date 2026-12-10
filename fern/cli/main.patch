@@ -1,18 +1,22 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -3,29 +3,21 @@
+@@ -3,29 +3,25 @@
  
  mod custom;
++mod oauth;
  mod sdk;
 +mod signing;
  
  use fern_cli_sdk::app::CliApp;
  use fern_cli_sdk::openapi::OpenApiBinding;
- use fern_cli_sdk::auth::{BearerAuth};
+-use fern_cli_sdk::auth::{BearerAuth};
 -use fern_cli_sdk::openapi::discovery::{GlobalParameter, GlobalParameterApplyMode, GlobalParameterLocation};
 +
  
  fn main() {
++    oauth::use_os_keyring_only();
++    let login = oauth::login_flow();
++    let login_provider = oauth::login_provider(&login);
      let app = CliApp::new("lorikeet")
 -        .auth(BearerAuth::new("lorikeetClientId").env("LORIKEET_TOKEN"))
 -        .global_parameter(GlobalParameter {
@@ -26,12 +30,13 @@
 -            parameter_name: Some("lorikeetSignature".into()),
 -            docs: None,
 -        })
-+        .auth(BearerAuth::new("lorikeetClientId").env("LORIKEET_CLIENT_ID"))
++        .login_flow(login)
          .binding(
              OpenApiBinding::new()
                  .spec(include_str!("openapi0.json"))
 +                .command_naming(fern_cli_sdk::openapi::CommandNaming::OperationId)
-+                .auth_provider("lorikeetSignatureAuthV1", signing::LorikeetSignature)
++                .auth_provider("lorikeetClientId", oauth::ClientIdOrLogin::new(login_provider.clone()))
++                .auth_provider("lorikeetSignatureAuthV1", oauth::SignatureOrLogin::new(login_provider))
          );
  
      let app = custom::register(app);
