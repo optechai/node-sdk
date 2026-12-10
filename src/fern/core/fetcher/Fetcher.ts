@@ -140,9 +140,7 @@ async function getHeaders(args: Fetcher.Args): Promise<Headers> {
     }
 
     for (const [key, value] of Object.entries(args.headers)) {
-        const result = await EndpointSupplier.get(value, {
-            endpointMetadata: args.endpointMetadata ?? {},
-        });
+        const result = await EndpointSupplier.get(value, { endpointMetadata: args.endpointMetadata ?? {} });
         if (typeof result === "string") {
             newHeaders.set(key, result);
             continue;

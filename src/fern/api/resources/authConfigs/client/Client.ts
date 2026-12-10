@@ -83,10 +83,7 @@ export class AuthConfigsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.ListAuthConfigsResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.ListAuthConfigsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -164,10 +161,7 @@ export class AuthConfigsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.AuthConfig,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.AuthConfig, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -242,10 +236,7 @@ export class AuthConfigsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.AuthConfig,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.AuthConfig, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -418,10 +409,7 @@ export class AuthConfigsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.AuthConfig,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.AuthConfig, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

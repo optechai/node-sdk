@@ -87,10 +87,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.ListConciergesResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.ListConciergesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -170,10 +167,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Concierge,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Concierge, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -266,10 +260,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Concierge,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Concierge, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -431,10 +422,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Concierge,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Concierge, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -521,10 +509,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Concierge,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Concierge, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -609,10 +594,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Concierge,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Concierge, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -694,10 +676,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.ListChannelVersionsResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.ListChannelVersionsResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -784,10 +763,7 @@ export class ConciergesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Concierge,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Concierge, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

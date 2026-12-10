@@ -93,10 +93,7 @@ export class OutcomesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.ListOutcomesResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.ListOutcomesResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -182,10 +179,7 @@ export class OutcomesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Outcome,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Outcome, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -276,10 +270,7 @@ export class OutcomesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Outcome,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Outcome, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -436,10 +427,7 @@ export class OutcomesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.Outcome,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.Outcome, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

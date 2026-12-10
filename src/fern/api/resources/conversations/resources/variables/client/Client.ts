@@ -76,10 +76,7 @@ export class VariablesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.VariableValuesResponseDto,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.VariableValuesResponseDto, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -164,10 +161,7 @@ export class VariablesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.VariableValuesResponseDto,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as Lorikeet.VariableValuesResponseDto, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
