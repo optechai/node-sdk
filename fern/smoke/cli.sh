@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Gate: the generated CLI signs requests and streams SSE. Start fern/smoke/mock-server.mjs first.
+set -euo pipefail
+B="$(dirname "$0")/../../.fern-out/cli/target/debug/lorikeet"
+export LORIKEET_CLIENT_ID=test-client LORIKEET_CLIENT_SECRET=test-secret
+run() { "$B" --base-url http://localhost:4010 --format json "$@"; }
+check() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1" >&2; exit 1; fi; }
+check 'POST signed' 'run concierges create --name Support --description Billing | grep -q Support'
+check 'PATCH signed' 'run concierges update --concierge-id cng_1 --name S2 | grep -q S2'
+check 'GET signed' 'run concierges get --concierge-id cng_1 | grep -q cng_1'
+check 'DELETE signed' 'run concierges delete --concierge-id cng_1 >/dev/null'
+check 'SSE streamEvents' '[ "$("$B" --base-url http://localhost:4010 --format jsonl conversation streamEvents --conversation-id c1 | wc -l)" = 2 ]'

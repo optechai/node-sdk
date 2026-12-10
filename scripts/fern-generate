@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Generates SDK v4 (.fern-out/ts) and the CLI (.fern-out/cli) with Fern, then runs the v3 parity gate.
+# Needs Docker. Usage: scripts/fern-generate [ts|cli] [path to optechai/docs api-reference/openapi.json]
+# Without a spec path it uses the committed snapshot fern/openapi.json.
+set -euo pipefail
+# No Fern account or token is needed. Turn off Fern telemetry (PostHog) in the CLI and the generator containers.
+export FERN_TELEMETRY_DISABLED=1 FERN_DISABLE_TELEMETRY=true
+cd "$(dirname "$0")/.."
+GROUP="${1:-ts}"
+SPEC="${2:-}"
+FERN_VERSION="$(node -p "require('./fern/fern.config.json').version")"
+
+[ -n "$SPEC" ] && cp "$SPEC" fern/openapi.json
+node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
+rm -rf ".fern-out/$GROUP"
+npx --yes "fern-api@$FERN_VERSION" generate --local --group "$GROUP"
+
+if [ "$GROUP" = ts ]; then
+  node scripts/fern-parity.mjs .fern-out/ts
+else
+  # The generated runtime authenticates before it attaches the body. Sign after the body.
+  (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch)
+  cp fern/cli/signing.rs .fern-out/cli/cli/lorikeet/signing.rs
+fi

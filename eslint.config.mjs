@@ -3,6 +3,8 @@ import tseslint from 'typescript-eslint';
 import unusedImports from 'eslint-plugin-unused-imports';
 
 export default tseslint.config(
+  // Fern output is generated; scripts/fern-parity.mjs gates it.
+  { ignores: ['.fern-out/'] },
   {
     languageOptions: {
       parser: tseslint.parser,

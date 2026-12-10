@@ -1,0 +1,25 @@
+--- a/src/openapi/executor.rs
++++ b/src/openapi/executor.rs
+@@ -1237,9 +1237,6 @@
+     // providers) can't leak credentials onto an explicitly anonymous
+     // endpoint. RoutingAuthProvider already honors this internally; the
+     // executor-side check makes it universal.
+-    if !auth_metadata.is_explicit_anonymous() {
+-        request = auth_provider.apply(request, auth_metadata)?;
+-    }
+ 
+     // Prefer JSON when the API supports content negotiation (some providers
+     // return XML otherwise), plus the other media types the operation's
+@@ -1352,6 +1349,12 @@
+         request = encode_request_body(request, body_val, &method.body_encoding);
+     }
+ 
++    // Lorikeet patch: authenticate after the body is attached, so a provider
++    // can sign the exact bytes (x-lorikeet-signature).
++    if !auth_metadata.is_explicit_anonymous() {
++        request = auth_provider.apply(request, auth_metadata)?;
++    }
++
+     Ok(request)
+ }
+ 

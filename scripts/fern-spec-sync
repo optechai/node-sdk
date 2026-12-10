@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Updates fern/openapi.json from the public spec that the API serves.
+# The spec is generated and committed in optechai/support (apps/server/src/openapi/public.json).
+# fern/openapi.json is that file at one point in time, so each SDK release pins one spec.
+#
+# Usage: scripts/fern-spec-sync [url]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+URL="${1:-${LORIKEET_OPENAPI_URL:-https://api.lorikeetcx.ai/openapi.json}}"
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+curl -fsSL --retry 3 "$URL" -o "$tmp"
+# Same layout as the support file (2-space JSON), so a diff shows only real changes.
+node -e 'const fs=require("fs");const [src,dst]=process.argv.slice(1);fs.writeFileSync(dst,JSON.stringify(JSON.parse(fs.readFileSync(src,"utf8")),null,2)+"\n")' "$tmp" fern/openapi.json
+sha="$(sha256sum fern/openapi.json | cut -d' ' -f1)"
+printf '{\n  "url": "%s",\n  "sha256": "%s"\n}\n' "$URL" "$sha" > fern/openapi.source.json
+node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
+echo "fern/openapi.json sha256 $sha"

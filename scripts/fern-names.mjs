@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+// Writes fern/openapi-overrides.yml: the SDK and CLI name of every public operation.
+//
+// v3 names come from api.md, so v4 keeps every v3 method name. Operations that v3
+// does not have get a name from EXTRA, using the verbs get/list/create/update/delete.
+// Fails when an operation in the spec has no name.
+//
+// Usage: node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
+
+import fs from 'node:fs';
+import { v3Methods } from './fern-v3-methods.mjs';
+
+const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const HTTP = ['get', 'post', 'put', 'patch', 'delete'];
+
+/**
+ * "method path" -> request body to use in place of the spec's. The CSAT body is an
+ * anyOf that encodes field rules the server checks; Fern turns an anyOf body into
+ * `{ body }`, so the SDK sends the plain object.
+ */
+const BODY = {
+  'patch /v1/conversation/{conversationId}': {
+    required: true,
+    content: { 'application/json': { schema: { $ref: '#/components/schemas/ConversationUpdateDTO' } } },
+  },
+};
+
+/** "method path" -> [group path, method name] for operations that v3 does not have. */
+const EXTRA = {
+  'get /v1/conversation': [['conversation'], 'list'],
+  'get /v1/conversation/remote/{remoteConversationId}': [['conversation', 'remote'], 'get'],
+  'post /v1/conversation/sms/outbound': [['conversation', 'sms'], 'outbound'],
+  'post /v1/conversation/email/outbound': [['conversation', 'email'], 'outbound'],
+  'post /v1/conversation/campaign/touch': [['conversation', 'campaign'], 'touch'],
+  'post /v1/conversation/voice/create': [['conversation', 'voice'], 'create'],
+  'post /v1/conversation/whatsapp/outbound': [['conversation', 'whatsapp'], 'outbound'],
+  'get /v1/conversation/{conversationId}': [['conversation'], 'get'],
+  'get /v1/conversation/{conversationId}/events': [['conversation'], 'streamEvents'],
+  'get /v1/conversation/{conversationId}/variables': [['conversation', 'variables'], 'get'],
+  'patch /v1/conversation/{conversationId}/variables': [['conversation', 'variables'], 'update'],
+  'put /v1/customer': [['customer'], 'updateByQuery'],
+  'post /v1/customer-goals/enroll': [['customerGoals'], 'enroll'],
+  'get /v1/customer-segments': [['customerSegments'], 'list'],
+  'post /v1/customer-segments': [['customerSegments'], 'create'],
+  'get /v1/customer-segments/{customerSegmentId}': [['customerSegments'], 'get'],
+  'patch /v1/customer-segments/{customerSegmentId}': [['customerSegments'], 'update'],
+  'delete /v1/customer-segments/{customerSegmentId}': [['customerSegments'], 'delete'],
+  'get /v1/customer-segments/{customerSegmentId}/members': [['customerSegments', 'members'], 'list'],
+  'post /v1/customer-segments/{customerSegmentId}/members': [['customerSegments', 'members'], 'create'],
+  'delete /v1/customer-segments/{customerSegmentId}/members/{customerId}': [
+    ['customerSegments', 'members'],
+    'delete',
+  ],
+  'post /v1/customer/erasure': [['customer', 'erasure'], 'create'],
+  'get /v1/customer/erasure/{requestId}': [['customer', 'erasure'], 'get'],
+  'get /v1/customer/profile-fields': [['customer', 'profileFields'], 'list'],
+  'post /v1/customer/profile-fields': [['customer', 'profileFields'], 'create'],
+  'post /v1/customer/profile-fields/delete': [['customer', 'profileFields'], 'delete'],
+  'post /v1/customer/profile-fields/update': [['customer', 'profileFields'], 'update'],
+  'get /v1/customer/profile/{id}': [['customer', 'profile'], 'get'],
+  'patch /v1/customer/profile/{id}': [['customer', 'profile'], 'update'],
+  'get /v1/customer/profile/{id}/history': [['customer', 'profile'], 'listHistory'],
+  'get /v1/customer/{id}': [['customer'], 'getById'],
+  'get /v1/customer/{id}/conversation-starters': [['customer', 'conversationStarters'], 'list'],
+  'post /v1/knowledge/articles/import': [['knowledge', 'articles'], 'import'],
+  'post /v1/tickets/export': [['tickets'], 'export'],
+};
+
+/**
+ * Path prefixes that are not in the subscriber SDK: the consumer calling API (its own
+ * spec at /v1/consumer/openapi.json), and sign-up and showcase routes that run before
+ * a workspace has credentials.
+ */
+const OUTSIDE_SDK = ['/v1/consumer/', '/v1/agent-signup', '/v1/showcases'];
+
+const names = new Map(Object.entries(EXTRA));
+for (const m of v3Methods()) names.set(`${m.http} ${m.path}`, [m.group, m.method]);
+
+// Fern wraps a request body in `{ body }` when its schema is also used elsewhere.
+// v3 takes the fields directly, so inline such an object schema into the operation.
+const specText = JSON.stringify(spec);
+const refCount = (ref) => specText.split(`"${ref}"`).length - 1;
+function inlinedBody(op) {
+  const json = op.requestBody?.content?.['application/json'];
+  const ref = json?.schema?.$ref;
+  if (!ref || refCount(ref) < 2) return null;
+  const schema = spec.components.schemas[ref.split('/').pop()];
+  if (schema?.type !== 'object') return null;
+  return {
+    ...op.requestBody,
+    content: { 'application/json': { ...json, schema: { $ref: null, ...schema } } },
+  };
+}
+
+const out = ['# Generated by scripts/fern-names.mjs. Do not edit.', 'paths:'];
+const missing = [];
+for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCompare(b))) {
+  const ops = HTTP.filter((k) => item[k]);
+  if (!ops.length) continue;
+  out.push(`  ${JSON.stringify(p)}:`);
+  for (const k of ops) {
+    // Routes that need other credentials (security events) are not in the SDK either.
+    const security = item[k].security;
+    if (
+      OUTSIDE_SDK.some((prefix) => p.startsWith(prefix)) ||
+      (security && !security.some((s) => 'lorikeetClientId' in s))
+    ) {
+      out.push(`    ${k}:`, '      x-fern-ignore: true');
+      continue;
+    }
+    const name = names.get(`${k} ${p}`);
+    if (!name) {
+      missing.push(`${k} ${p}`);
+      continue;
+    }
+    out.push(`    ${k}:`);
+    out.push(`      x-fern-sdk-group-name: [${name[0].join(', ')}]`);
+    out.push(`      x-fern-sdk-method-name: ${name[1]}`);
+    const body = BODY[`${k} ${p}`] ?? inlinedBody(item[k]);
+    if (body) out.push(`      requestBody: ${JSON.stringify(body)}`);
+    if (item[k].responses?.['200']?.content?.['text/event-stream']) {
+      out.push('      x-fern-streaming:', '        format: sse');
+      // The Last-Event-ID header and the lastEventId query parameter would get the same name.
+      const params = item[k].parameters.map((x) =>
+        x.in === 'header' && x.name.toLowerCase() === 'last-event-id' ?
+          { ...x, 'x-fern-parameter-name': 'lastEventIdHeader' }
+        : x,
+      );
+      out.push(`      parameters: ${JSON.stringify(params)}`);
+    }
+  }
+}
+if (missing.length) {
+  console.error(`No SDK name for: ${missing.join(', ')}. Add them to EXTRA in scripts/fern-names.mjs.`);
+  process.exit(1);
+}
+console.log(out.join('\n'));
