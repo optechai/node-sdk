@@ -1,0 +1,28 @@
+--- a/src/openapi/parser.rs
++++ b/src/openapi/parser.rs
+@@ -2018,6 +2018,16 @@
+ }
+ 
+ /// The parameter name when the path's last segment is exactly `{name}`.
++/// The one path parameter of a path such as `/v1/skills/{skillId}/publish`:
++/// the ID of the resource that an action verb acts on.
++fn only_path_param(path: &str) -> Option<&str> {
++    let mut params = path
++        .split('/')
++        .filter_map(|segment| segment.strip_prefix('{')?.strip_suffix('}'));
++    let first = params.next()?;
++    params.next().is_none().then_some(first)
++}
++
+ fn trailing_path_param(path: &str) -> Option<&str> {
+     path.trim_end_matches('/')
+         .rsplit('/')
+@@ -3470,7 +3480,7 @@
+ 
+             let mut params = params;
+             if naming == CommandNaming::OperationId {
+-                if let Some(param) = trailing_path_param(path).and_then(|name| params.get_mut(name)) {
++                if let Some(param) = trailing_path_param(path).or_else(|| only_path_param(path)).and_then(|name| params.get_mut(name)) {
+                     if param.location.as_deref() == Some("path") {
+                         param.positional = true;
+                     }

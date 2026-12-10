@@ -1,6 +1,6 @@
-# Fern: SDK v4 and the `lorikeet` CLI
+# Fern: SDK and the `lorikeet` CLI
 
-Fern generates the TypeScript SDK v4 and the Rust `lorikeet` CLI from the public OpenAPI spec.
+Fern generates the TypeScript SDK (v4) and the Rust `lorikeet` CLI from the public OpenAPI spec.
 The SDK is committed in `src/fern` (`scripts/fern-generate ts`); CI fails when it differs from the
 generator output. The CLI is not committed yet.
 The generator formats its output only when its container has network access. When the check
@@ -32,13 +32,26 @@ flowchart LR
 `scripts/fern-names.mjs` leaves out the consumer calling API (`/v1/consumer/*`, its own spec), sign-up and showcase routes, and
 routes that need other credentials (security events).
 
+## Names
+
+`scripts/fern-names.mjs` gives every operation a group and a method name: the v3 name
+(`fern/v3-api.md`) or an entry in `EXTRA`, then the 4.1 rename in `scripts/fern-renames.mjs`.
+It writes method names in kebab case. Fern gives the SDK the camel-case form (`discardDraft`)
+and the CLI the kebab-case form (`discard-draft`), so the two surfaces always match.
+
+The CLI takes the resource ID as a positional argument: `lorikeet concierges get cng_1`,
+`lorikeet concierges publish cng_1`. `fern/cli/main.patch` turns on Fern's OperationId naming
+mode, which makes the trailing path parameter positional and keeps our group and method names.
+`fern/cli/positional-ids.patch` also makes the only path parameter of an action route
+(`/v1/concierges/{conciergeId}/publish`) positional. The `--concierge-id` flag still works.
+
 ## Generate
 
 Docker must run.
 
 ```sh
 scripts/fern-spec-sync   # update fern/openapi.json from the URL
-yarn fern:sdk            # = scripts/fern-generate ts: SDK v4 + parity gate
+yarn fern:sdk            # = scripts/fern-generate ts: SDK + parity gate
 yarn fern:cli            # = scripts/fern-generate cli, then cargo build
 ```
 

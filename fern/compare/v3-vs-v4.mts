@@ -9,6 +9,7 @@ import { createHmac } from 'node:crypto';
 import { Lorikeet } from 'node-sdk-v3';
 import { Lorikeet as LorikeetV4 } from '../../src/index.ts';
 import { v3Methods } from '../../scripts/fern-v3-methods.mjs';
+import { v41Name } from '../../scripts/fern-renames.mjs';
 
 const SECRET = 'test-secret';
 const sign = (b: Buffer) =>
@@ -101,13 +102,15 @@ for (const m of v3Methods()) {
   const ids = m.positional.map((_: string, i: number) => `id_${i}`);
   const params = paramsFor(m.http, m.path);
   const call = async (client: any, label: string) => {
+    // v4 has the 4.1 names (scripts/fern-renames.mjs).
+    const [group, method] = label === 'v3' ? [m.group, m.method] : v41Name(m.group, m.method);
     seen = [];
     let value: unknown;
     let error: string | undefined;
     try {
-      const fn = pick(client, m.group)?.[m.method];
+      const fn = pick(client, group)?.[method];
       if (!fn) throw new Error('method missing');
-      value = await fn.call(pick(client, m.group), ...ids, ...(Object.keys(params).length ? [params] : []));
+      value = await fn.call(pick(client, group), ...ids, ...(Object.keys(params).length ? [params] : []));
     } catch (e: any) {
       error = `${label}: ${e?.message ?? e}`.slice(0, 160);
     }

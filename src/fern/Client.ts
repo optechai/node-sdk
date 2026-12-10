@@ -6,11 +6,11 @@ import { AuthConfigsClient } from "./api/resources/authConfigs/client/Client.js"
 import { BrandsClient } from "./api/resources/brands/client/Client.js";
 import { ChannelsClient } from "./api/resources/channels/client/Client.js";
 import { ConciergesClient } from "./api/resources/concierges/client/Client.js";
-import { ConversationClient } from "./api/resources/conversation/client/Client.js";
-import { CustomerClient } from "./api/resources/customer/client/Client.js";
+import { ConversationsClient } from "./api/resources/conversations/client/Client.js";
 import { CustomerEventsClient } from "./api/resources/customerEvents/client/Client.js";
 import { CustomerGoalsClient } from "./api/resources/customerGoals/client/Client.js";
 import { CustomerSegmentsClient } from "./api/resources/customerSegments/client/Client.js";
+import { CustomersClient } from "./api/resources/customers/client/Client.js";
 import { GuardrailsClient } from "./api/resources/guardrails/client/Client.js";
 import { IngestClient } from "./api/resources/ingest/client/Client.js";
 import { OutcomesClient } from "./api/resources/outcomes/client/Client.js";
@@ -44,11 +44,11 @@ export class LorikeetClient {
     protected _simulationBatches: SimulationBatchesClient | undefined;
     protected _skills: SkillsClient | undefined;
     protected _tools: ToolsClient | undefined;
-    protected _customer: CustomerClient | undefined;
+    protected _customers: CustomersClient | undefined;
     protected _customerEvents: CustomerEventsClient | undefined;
     protected _customerGoals: CustomerGoalsClient | undefined;
     protected _customerSegments: CustomerSegmentsClient | undefined;
-    protected _conversation: ConversationClient | undefined;
+    protected _conversations: ConversationsClient | undefined;
     protected _tickets: TicketsClient | undefined;
 
     constructor(options: LorikeetClient.Options) {
@@ -107,8 +107,8 @@ export class LorikeetClient {
         return (this._tools ??= new ToolsClient(this._options));
     }
 
-    public get customer(): CustomerClient {
-        return (this._customer ??= new CustomerClient(this._options));
+    public get customers(): CustomersClient {
+        return (this._customers ??= new CustomersClient(this._options));
     }
 
     public get customerEvents(): CustomerEventsClient {
@@ -123,8 +123,8 @@ export class LorikeetClient {
         return (this._customerSegments ??= new CustomerSegmentsClient(this._options));
     }
 
-    public get conversation(): ConversationClient {
-        return (this._conversation ??= new ConversationClient(this._options));
+    public get conversations(): ConversationsClient {
+        return (this._conversations ??= new ConversationsClient(this._options));
     }
 
     public get tickets(): TicketsClient {

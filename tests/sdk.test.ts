@@ -117,7 +117,7 @@ describe('Lorikeet', () => {
         'id: 2-0\nevent: conversation.updated\ndata: {"type":"conversation.updated","conversationId":"c1"}\n\n',
     });
     const types: string[] = [];
-    for await (const evt of await client().conversation.streamEvents('c1')) {
+    for await (const evt of await client().conversations.streamEvents('c1')) {
       types.push(evt.type);
       if (types.length === 2) break; // the stream reconnects until the caller stops reading
     }
@@ -134,7 +134,7 @@ describe('Lorikeet', () => {
         : 'retry: 1\nid: 1-0\nevent: message.delta\ndata: {"type":"message.delta","conversationId":"c1"}\n\n',
     });
     const types: string[] = [];
-    for await (const evt of await client().conversation.streamEvents('c1')) {
+    for await (const evt of await client().conversations.streamEvents('c1')) {
       types.push(evt.type);
       if (evt.type === 'conversation.closed') break;
     }
@@ -153,7 +153,7 @@ describe('Lorikeet', () => {
       };
     };
     jest.useFakeTimers({ doNotFake: ['setImmediate', 'nextTick', 'queueMicrotask'] });
-    const done = client().conversation.chat.message({ conversationId: 'c1', message: 'hi' });
+    const done = client().conversations.chat.message({ conversationId: 'c1', message: 'hi' });
     await jest.advanceTimersByTimeAsync(2_500);
     jest.useRealTimers();
     await expect(done).resolves.toMatchObject({ latestMessageType: 'BOT_RESPONSE' });

@@ -71,21 +71,21 @@ for (const c of summaries.filter((c) => c.mode === 'CHAT')) {
 if (!chat) {
   console.log('SKIP chat: no chat channel with a publicKey in this workspace');
 } else {
-  const customer = await client.customer.create({ displayName: `SDK v4 live test ${stamp}` });
+  const customer = await client.customers.create({ displayName: `SDK v4 live test ${stamp}` });
 
   await check('chat: start, streamEvents, generate, agent reply on the stream', async () => {
-    const { conversationId } = await client.conversation.chat.start({
+    const { conversationId } = await client.conversations.chat.start({
       customerId: customer.id,
       publicKey: chat.publicKey!,
     });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 120_000);
-    const stream = await client.conversation.streamEvents(
+    const stream = await client.conversations.streamEvents(
       conversationId,
       { types: 'message,conversation' },
       { abortSignal: controller.signal },
     );
-    await client.conversation.chat.generate({ conversationId, message: 'What can you help me with?' });
+    await client.conversations.chat.send({ conversationId, message: 'What can you help me with?' });
     const seen: string[] = [];
     let reply = '';
     try {
@@ -108,11 +108,11 @@ if (!chat) {
   });
 
   await check('chat: message (generate + poll)', async () => {
-    const { conversationId } = await client.conversation.chat.start({
+    const { conversationId } = await client.conversations.chat.start({
       customerId: customer.id,
       publicKey: chat.publicKey!,
     });
-    const r = await client.conversation.chat.message(
+    const r = await client.conversations.chat.message(
       { conversationId, message: 'Hello' },
       { timeout: 120_000 },
     );
