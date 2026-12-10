@@ -8139,10 +8139,9 @@
                             "nullable": true,
                             "type": "string",
                             "enum": [
-                              "new",
+                              "rollout",
                               "live",
-                              "switched-to-live",
-                              "not-in-rollout"
+                              "switched-to-live"
                             ]
                           },
                           "rolloutUnit": {
@@ -14566,7 +14565,7 @@
           "updatedAt": {
             "type": "string",
             "nullable": true,
-            "description": "The timestamp of the when the customer profile was updated",
+            "description": "When the customer profile last changed: the later of its latest snapshot and its latest change to a MEMORY value.",
             "format": "date-time"
           },
           "fields": {
@@ -14712,7 +14711,7 @@
           "updatedAt": {
             "type": "string",
             "nullable": true,
-            "description": "When the snapshot written by this request was persisted. Null when the request changed nothing and the customer has no profile snapshot yet.",
+            "description": "When the customer profile last changed after this request: the later of its latest snapshot and its latest change to a MEMORY value. Null when the customer has neither.",
             "format": "date-time"
           },
           "rejectedKeys": {
