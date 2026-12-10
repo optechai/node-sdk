@@ -90,6 +90,13 @@ EU users set `LORIKEET_BASE_URL` before they sign in. An API key pair in `LORIKE
 `LORIKEET_CLIENT_SECRET` wins over a login. A login token is sent unsigned; the API refuses a
 signature with it. The smoke test drives the flow with `fern/smoke/fake-browser.sh`.
 
+Tokens go only to the OS keyring. Fern falls back to a file when there is no keyring;
+`oauth::use_os_keyring_only()` removes that fallback. Without a keyring, `lorikeet auth login`
+stops before it opens the browser and tells the user to set the API key env vars. The Linux
+release builds are musl, and Fern has no OS keyring on musl, so on Linux the CLI uses env vars
+only. The smoke test runs in a private gnome-keyring (`fern/smoke/with-keyring.sh`) and checks
+that a run with no keyring refuses and writes no file.
+
 ## Signing: what Fern does not do
 
 | #   | Need                                            | Fern                                                                                | Our fix                                                                                                                                                     | Upstream ask to Fern                                                     |

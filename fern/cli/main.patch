@@ -1,6 +1,6 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -3,29 +3,24 @@
+@@ -3,29 +3,25 @@
  
  mod custom;
 +mod oauth;
@@ -14,6 +14,7 @@
 +
  
  fn main() {
++    oauth::use_os_keyring_only();
 +    let login = oauth::login_flow();
 +    let login_provider = oauth::login_provider(&login);
      let app = CliApp::new("lorikeet")

@@ -3,12 +3,12 @@
 //! Fern runs the flow, stores the tokens in the OS keyring and refreshes them.
 //! An API key pair in LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET still wins,
 //! so CI and agents keep signing requests with HMAC.
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use fern_cli_sdk::auth::login::LoginFlow;
 use fern_cli_sdk::auth::{
-    AuthCredentialSource, AuthProvider, BearerAuthProvider, DynAuthProvider,
-    EndpointAuthMetadata, PkceLoginFlow,
+    set_active_store, AuthCredentialSource, AuthProvider, BearerAuthProvider, DynAuthProvider,
+    EndpointAuthMetadata, KeyringStore, PkceLoginFlow,
 };
 use fern_cli_sdk::error::CliError;
 
@@ -32,6 +32,77 @@ fn web_url(base: &str) -> &'static str {
         "https://app-staging.lorikeetcx.ai"
     } else {
         "https://app.lorikeetcx.ai"
+    }
+}
+
+const NO_KEYRING: &str = "No OS keyring is available on this machine, so `lorikeet auth login` \
+cannot store a token. Set LORIKEET_CLIENT_ID and LORIKEET_CLIENT_SECRET to an API key pair.";
+
+/// Tokens go only to the OS keyring (macOS Keychain, Windows Credential
+/// Manager, Linux Secret Service). Fern falls back to a file when there is no
+/// keyring; we refuse instead. Call before `CliApp::run`. `auth login` stops
+/// before it opens the browser when there is no keyring.
+pub fn use_os_keyring_only() {
+    let store = OsKeyringOnly::default();
+    let args: Vec<String> = std::env::args().skip(1).filter(|a| !a.starts_with('-')).collect();
+    if args.len() >= 2 && args[0] == "auth" && args[1] == "login" && store.os().is_none() {
+        eprintln!("error: {NO_KEYRING}");
+        std::process::exit(CliError::EXIT_CODE_AUTH);
+    }
+    set_active_store(Arc::new(store));
+}
+
+/// Probes the OS keyring on first use, so commands that run on env
+/// credentials never touch the keyring.
+#[derive(Debug, Default)]
+struct OsKeyringOnly {
+    os: OnceLock<Option<Arc<dyn KeyringStore>>>,
+}
+
+impl OsKeyringOnly {
+    fn os(&self) -> Option<&Arc<dyn KeyringStore>> {
+        self.os.get_or_init(os_keyring).as_ref()
+    }
+}
+
+#[cfg(not(target_env = "musl"))]
+fn os_keyring() -> Option<Arc<dyn KeyringStore>> {
+    use fern_cli_sdk::auth::keyring_store::{
+        CachingKeyringStore, ChunkedKeyringStore, OsKeyringStore,
+    };
+    OsKeyringStore::probe().ok()?;
+    Some(Arc::new(CachingKeyringStore::new(ChunkedKeyringStore::for_platform(OsKeyringStore))))
+}
+
+#[cfg(target_env = "musl")]
+fn os_keyring() -> Option<Arc<dyn KeyringStore>> {
+    None
+}
+
+impl KeyringStore for OsKeyringOnly {
+    fn get(&self, service: &str, account: &str) -> Result<Option<String>, CliError> {
+        match self.os() {
+            Some(os) => os.get(service, account),
+            None => Ok(None),
+        }
+    }
+    fn set(&self, service: &str, account: &str, value: &str) -> Result<(), CliError> {
+        match self.os() {
+            Some(os) => os.set(service, account, value),
+            None => Err(CliError::Auth(NO_KEYRING.to_string())),
+        }
+    }
+    fn delete(&self, service: &str, account: &str) -> Result<(), CliError> {
+        match self.os() {
+            Some(os) => os.delete(service, account),
+            None => Ok(()),
+        }
+    }
+    fn backend_label(&self) -> String {
+        match self.os() {
+            Some(os) => os.backend_label(),
+            None => "none (no OS keyring; use LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET)".to_string(),
+        }
     }
 }
 
