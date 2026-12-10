@@ -26,11 +26,6 @@ export interface VoiceConversationInitDto {
 
 export namespace VoiceConversationInitDto {
     export namespace State {
-        export type Value = 
-            | string
-            | boolean
-            | number
-            | Record<string, unknown>
-            | unknown[];
+        export type Value = string | boolean | number | Record<string, unknown> | unknown[];
     }
 }

@@ -8,7 +8,7 @@ export interface ConsumerSubscriptionCancelResponseDto {
 
 export namespace ConsumerSubscriptionCancelResponseDto {
     export const Status = {
-            Cancelled: "cancelled"
-        } as const;
-    export type Status = typeof Status[keyof typeof Status];
+        Cancelled: "cancelled",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

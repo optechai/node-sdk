@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetConversationRequest {
-}
+export type GetConversationRequest = {};

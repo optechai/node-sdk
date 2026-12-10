@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetApisRequest {
-}
+export type GetApisRequest = {};

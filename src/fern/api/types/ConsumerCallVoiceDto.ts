@@ -10,15 +10,15 @@ export interface ConsumerCallVoiceDto {
 export namespace ConsumerCallVoiceDto {
     /** Speaking voice gender, using the recommended UI voice catalog. */
     export const Gender = {
-            Feminine: "feminine",
-            Masculine: "masculine"
-        } as const;
-    export type Gender = typeof Gender[keyof typeof Gender];
+        Feminine: "feminine",
+        Masculine: "masculine",
+    } as const;
+    export type Gender = (typeof Gender)[keyof typeof Gender];
     /** Speaking voice accent. This selects a voice; it does not change the conversation or speech-recognition language. */
     export const Accent = {
-            American: "american",
-            Australian: "australian",
-            Mexican: "mexican"
-        } as const;
-    export type Accent = typeof Accent[keyof typeof Accent];
+        American: "american",
+        Australian: "australian",
+        Mexican: "mexican",
+    } as const;
+    export type Accent = (typeof Accent)[keyof typeof Accent];
 }

@@ -8,8 +8,8 @@ export interface MessageOriginDto {
 export namespace MessageOriginDto {
     /** `typed` for a message the customer wrote, or `conversation_starter` for a suggested prompt they tapped. */
     export const Type = {
-            Typed: "typed",
-            ConversationStarter: "conversation_starter"
-        } as const;
-    export type Type = typeof Type[keyof typeof Type];
+        Typed: "typed",
+        ConversationStarter: "conversation_starter",
+    } as const;
+    export type Type = (typeof Type)[keyof typeof Type];
 }

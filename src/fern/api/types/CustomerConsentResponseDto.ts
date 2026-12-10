@@ -22,18 +22,18 @@ export interface CustomerConsentResponseDto {
 export namespace CustomerConsentResponseDto {
     /** The outbound channel whose consent state is being updated. */
     export const ChannelType = {
-            Voice: "VOICE",
-            Sms: "SMS",
-            Whatsapp: "WHATSAPP",
-            Email: "EMAIL",
-            Chat: "CHAT"
-        } as const;
-    export type ChannelType = typeof ChannelType[keyof typeof ChannelType];
+        Voice: "VOICE",
+        Sms: "SMS",
+        Whatsapp: "WHATSAPP",
+        Email: "EMAIL",
+        Chat: "CHAT",
+    } as const;
+    export type ChannelType = (typeof ChannelType)[keyof typeof ChannelType];
     /** The resulting consent state. */
     export const ConsentStatus = {
-            OptedIn: "OPTED_IN",
-            OptedOut: "OPTED_OUT",
-            Unknown: "UNKNOWN"
-        } as const;
-    export type ConsentStatus = typeof ConsentStatus[keyof typeof ConsentStatus];
+        OptedIn: "OPTED_IN",
+        OptedOut: "OPTED_OUT",
+        Unknown: "UNKNOWN",
+    } as const;
+    export type ConsentStatus = (typeof ConsentStatus)[keyof typeof ConsentStatus];
 }

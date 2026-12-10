@@ -16,10 +16,10 @@ export interface ConsumerFeedbackRequestDto {
 export namespace ConsumerFeedbackRequestDto {
     /** What kind of feedback this is. */
     export const Category = {
-            Friction: "friction",
-            Bug: "bug",
-            FeatureRequest: "feature_request",
-            Other: "other"
-        } as const;
-    export type Category = typeof Category[keyof typeof Category];
+        Friction: "friction",
+        Bug: "bug",
+        FeatureRequest: "feature_request",
+        Other: "other",
+    } as const;
+    export type Category = (typeof Category)[keyof typeof Category];
 }

@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface DeleteGuardrailsRequest {
-}
+export type DeleteGuardrailsRequest = {};

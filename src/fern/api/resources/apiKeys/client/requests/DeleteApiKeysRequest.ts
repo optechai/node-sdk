@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface DeleteApiKeysRequest {
-}
+export type DeleteApiKeysRequest = {};

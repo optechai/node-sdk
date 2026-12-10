@@ -36,9 +36,9 @@ export interface RequestOutboundCallRequestDto {
 export namespace RequestOutboundCallRequestDto {
     /** What the call is for, which decides the consent and contact rules it needs: MARKETING for telemarketing, SERVICE for an informational call about an existing account, order or service, or COLLECTIONS for a debt. Lorikeet is rolling out its use and will then require it on every call. Until it reaches your account, every call is treated as SERVICE. */
     export const Purpose = {
-            Marketing: "MARKETING",
-            Service: "SERVICE",
-            Collections: "COLLECTIONS"
-        } as const;
-    export type Purpose = typeof Purpose[keyof typeof Purpose];
+        Marketing: "MARKETING",
+        Service: "SERVICE",
+        Collections: "COLLECTIONS",
+    } as const;
+    export type Purpose = (typeof Purpose)[keyof typeof Purpose];
 }

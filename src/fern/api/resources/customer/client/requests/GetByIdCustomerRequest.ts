@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetByIdCustomerRequest {
-}
+export type GetByIdCustomerRequest = {};

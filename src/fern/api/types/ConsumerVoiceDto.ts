@@ -17,16 +17,16 @@ export interface ConsumerVoiceDto {
 
 export namespace ConsumerVoiceDto {
     export const Gender = {
-            Feminine: "feminine",
-            Masculine: "masculine",
-            Neutral: "neutral"
-        } as const;
-    export type Gender = typeof Gender[keyof typeof Gender];
+        Feminine: "feminine",
+        Masculine: "masculine",
+        Neutral: "neutral",
+    } as const;
+    export type Gender = (typeof Gender)[keyof typeof Gender];
     /** Catalog voices are always ready. A cloned voice is pending until cloning finishes, usually within a minute. */
     export const Status = {
-            Pending: "pending",
-            Ready: "ready",
-            Failed: "failed"
-        } as const;
-    export type Status = typeof Status[keyof typeof Status];
+        Pending: "pending",
+        Ready: "ready",
+        Failed: "failed",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

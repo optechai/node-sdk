@@ -31,32 +31,27 @@ export interface ProfileFieldCreateRequestDto {
 export namespace ProfileFieldCreateRequestDto {
     /** The data type stored for this field. */
     export const ValueType = {
-            Any: "Any",
-            StringLiteral: "StringLiteral",
-            NumberLiteral: "NumberLiteral",
-            BooleanLiteral: "BooleanLiteral",
-            DateLiteral: "DateLiteral",
-            Array: "Array",
-            Union: "Union",
-            FileLiteral: "FileLiteral",
-            Object: "Object",
-            ImageLiteral: "ImageLiteral"
-        } as const;
-    export type ValueType = typeof ValueType[keyof typeof ValueType];
+        Any: "Any",
+        StringLiteral: "StringLiteral",
+        NumberLiteral: "NumberLiteral",
+        BooleanLiteral: "BooleanLiteral",
+        DateLiteral: "DateLiteral",
+        Array: "Array",
+        Union: "Union",
+        FileLiteral: "FileLiteral",
+        Object: "Object",
+        ImageLiteral: "ImageLiteral",
+    } as const;
+    export type ValueType = (typeof ValueType)[keyof typeof ValueType];
     /** How long the value lives for: CUSTOMER (every ticket), MEMORY (extracted from the conversation, otherwise like CUSTOMER), or TICKET (a single ticket). */
     export const Scope = {
-            Customer: "CUSTOMER",
-            Ticket: "TICKET",
-            Memory: "MEMORY"
-        } as const;
-    export type Scope = typeof Scope[keyof typeof Scope];
+        Customer: "CUSTOMER",
+        Ticket: "TICKET",
+        Memory: "MEMORY",
+    } as const;
+    export type Scope = (typeof Scope)[keyof typeof Scope];
     /**
      * The value used when the field is unset. Any non-null JSON value.
      */
-    export type DefaultValue = 
-        | string
-        | boolean
-        | number
-        | Record<string, unknown>
-        | unknown[];
+    export type DefaultValue = string | boolean | number | Record<string, unknown> | unknown[];
 }

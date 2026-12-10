@@ -18,14 +18,14 @@ export interface ConsumerVoiceCreateRequestDto {
 export namespace ConsumerVoiceCreateRequestDto {
     /** The speaker gender presentation. */
     export const Gender = {
-            Feminine: "feminine",
-            Masculine: "masculine",
-            Neutral: "neutral"
-        } as const;
-    export type Gender = typeof Gender[keyof typeof Gender];
+        Feminine: "feminine",
+        Masculine: "masculine",
+        Neutral: "neutral",
+    } as const;
+    export type Gender = (typeof Gender)[keyof typeof Gender];
     /** Confirms the account holder has permission to clone and use this voice for calls. The account signup email is recorded as the person giving consent. */
     export const Consent = {
-            True: "true"
-        } as const;
-    export type Consent = typeof Consent[keyof typeof Consent];
+        True: "true",
+    } as const;
+    export type Consent = (typeof Consent)[keyof typeof Consent];
 }

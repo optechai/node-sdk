@@ -9,8 +9,8 @@ export interface ToolOutput {
 
 export namespace ToolOutput {
     export const ExpectedResultType = {
-            Single: "Single",
-            Multiple: "Multiple"
-        } as const;
-    export type ExpectedResultType = typeof ExpectedResultType[keyof typeof ExpectedResultType];
+        Single: "Single",
+        Multiple: "Multiple",
+    } as const;
+    export type ExpectedResultType = (typeof ExpectedResultType)[keyof typeof ExpectedResultType];
 }

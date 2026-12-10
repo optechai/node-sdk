@@ -14,14 +14,14 @@ export interface TicketEvent {
 export namespace TicketEvent {
     /** The type of the event */
     export const Type = {
-            Assigned: "ASSIGNED",
-            Closed: "CLOSED",
-            Escalated: "ESCALATED",
-            EscalationRequest: "ESCALATION_REQUEST",
-            ProcessingCancelled: "PROCESSING_CANCELLED",
-            HostileMessage: "HOSTILE_MESSAGE",
-            NewTicket: "NEW_TICKET",
-            CallEnded: "CALL_ENDED"
-        } as const;
-    export type Type = typeof Type[keyof typeof Type];
+        Assigned: "ASSIGNED",
+        Closed: "CLOSED",
+        Escalated: "ESCALATED",
+        EscalationRequest: "ESCALATION_REQUEST",
+        ProcessingCancelled: "PROCESSING_CANCELLED",
+        HostileMessage: "HOSTILE_MESSAGE",
+        NewTicket: "NEW_TICKET",
+        CallEnded: "CALL_ENDED",
+    } as const;
+    export type Type = (typeof Type)[keyof typeof Type];
 }

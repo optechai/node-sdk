@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface ListVersionsChannelsRequest {
-}
+export type ListVersionsChannelsRequest = {};

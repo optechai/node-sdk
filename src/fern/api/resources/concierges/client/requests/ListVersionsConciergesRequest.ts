@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface ListVersionsConciergesRequest {
-}
+export type ListVersionsConciergesRequest = {};

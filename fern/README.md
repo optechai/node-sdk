@@ -2,7 +2,9 @@
 
 Fern generates the TypeScript SDK v4 and the Rust `lorikeet` CLI from the public OpenAPI spec.
 The SDK is committed in `src/fern` (`scripts/fern-generate ts`); CI fails when it differs from the
-generator output. The CLI is not committed yet. CI: `.github/workflows/fern.yml`.
+generator output. The CLI is not committed yet.
+The generator formats its output only when its container has network access. When the check
+fails, the CI log prints the patch to apply. CI: `.github/workflows/fern.yml`.
 
 ## Spec source
 

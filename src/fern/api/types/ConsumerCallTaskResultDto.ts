@@ -10,10 +10,10 @@ export interface ConsumerCallTaskResultDto {
 
 export namespace ConsumerCallTaskResultDto {
     export const Outcome = {
-            Achieved: "achieved",
-            Partial: "partial",
-            NotAchieved: "not_achieved",
-            Unknown: "unknown"
-        } as const;
-    export type Outcome = typeof Outcome[keyof typeof Outcome];
+        Achieved: "achieved",
+        Partial: "partial",
+        NotAchieved: "not_achieved",
+        Unknown: "unknown",
+    } as const;
+    export type Outcome = (typeof Outcome)[keyof typeof Outcome];
 }

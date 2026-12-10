@@ -18,12 +18,12 @@ export interface ConsumerAccountProvisionResponseDto {
 
 export namespace ConsumerAccountProvisionResponseDto {
     export const Lifecycle = {
-            ConsumerCaller: "CONSUMER_CALLER"
-        } as const;
-    export type Lifecycle = typeof Lifecycle[keyof typeof Lifecycle];
+        ConsumerCaller: "CONSUMER_CALLER",
+    } as const;
+    export type Lifecycle = (typeof Lifecycle)[keyof typeof Lifecycle];
     /** The account is provisioned and billing is active. Only this response includes client credentials. */
     export const Status = {
-            Ready: "ready"
-        } as const;
-    export type Status = typeof Status[keyof typeof Status];
+        Ready: "ready",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

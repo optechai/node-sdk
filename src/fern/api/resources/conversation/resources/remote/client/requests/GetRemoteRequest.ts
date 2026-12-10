@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetRemoteRequest {
-}
+export type GetRemoteRequest = {};

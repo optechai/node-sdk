@@ -13,9 +13,9 @@ export interface ConversationStarterDto {
 export namespace ConversationStarterDto {
     /** Why this starter was generated: grounded in a memory field, grounded in a recent conversation, or 'general' when the customer has neither and the starter draws on business context only. */
     export const Basis = {
-            Memory: "memory",
-            RecentConversation: "recent_conversation",
-            General: "general"
-        } as const;
-    export type Basis = typeof Basis[keyof typeof Basis];
+        Memory: "memory",
+        RecentConversation: "recent_conversation",
+        General: "general",
+    } as const;
+    export type Basis = (typeof Basis)[keyof typeof Basis];
 }

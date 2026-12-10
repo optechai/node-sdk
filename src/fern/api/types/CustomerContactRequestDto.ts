@@ -16,19 +16,19 @@ export interface CustomerContactRequestDto {
 export namespace CustomerContactRequestDto {
     /** never: no contact in these weekly hours. The API records only never requests. */
     export const Kind = {
-            Never: "never"
-        } as const;
-    export type Kind = typeof Kind[keyof typeof Kind];
+        Never: "never",
+    } as const;
+    export type Kind = (typeof Kind)[keyof typeof Kind];
     export type Channels = Channels.Item[];
 
     export namespace Channels {
         export const Item = {
-                Voice: "VOICE",
-                Sms: "SMS",
-                Whatsapp: "WHATSAPP",
-                Email: "EMAIL",
-                Chat: "CHAT"
-            } as const;
-        export type Item = typeof Item[keyof typeof Item];
+            Voice: "VOICE",
+            Sms: "SMS",
+            Whatsapp: "WHATSAPP",
+            Email: "EMAIL",
+            Chat: "CHAT",
+        } as const;
+        export type Item = (typeof Item)[keyof typeof Item];
     }
 }

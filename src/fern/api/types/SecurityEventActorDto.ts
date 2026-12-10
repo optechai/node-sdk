@@ -14,11 +14,11 @@ export interface SecurityEventActorDto {
 
 export namespace SecurityEventActorDto {
     export const Type = {
-            User: "user",
-            ApiKey: "api_key",
-            LorikeetStaff: "lorikeet_staff",
-            IdentityProvider: "identity_provider",
-            System: "system"
-        } as const;
-    export type Type = typeof Type[keyof typeof Type];
+        User: "user",
+        ApiKey: "api_key",
+        LorikeetStaff: "lorikeet_staff",
+        IdentityProvider: "identity_provider",
+        System: "system",
+    } as const;
+    export type Type = (typeof Type)[keyof typeof Type];
 }

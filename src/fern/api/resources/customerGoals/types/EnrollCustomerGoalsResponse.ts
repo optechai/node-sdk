@@ -8,12 +8,6 @@ export interface EnrollCustomerGoalsResponse {
 }
 
 export namespace EnrollCustomerGoalsResponse {
-    export type Status = 
-        | ("enrolled")
-        | ("holdout")
-        | ("already-enrolled")
-        | ("queued");
-    export type ExperimentGroup = 
-        | ("HOLDOUT")
-        | ("TREATMENT");
+    export type Status = "enrolled" | "holdout" | "already-enrolled" | "queued";
+    export type ExperimentGroup = "HOLDOUT" | "TREATMENT";
 }

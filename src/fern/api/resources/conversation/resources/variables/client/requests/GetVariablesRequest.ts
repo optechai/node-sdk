@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetVariablesRequest {
-}
+export type GetVariablesRequest = {};

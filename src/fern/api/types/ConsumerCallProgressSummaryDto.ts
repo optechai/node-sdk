@@ -14,9 +14,9 @@ export interface ConsumerCallProgressSummaryDto {
 export namespace ConsumerCallProgressSummaryDto {
     /** available: text describes the transcript so far. not_started: no conversation turns yet. unavailable: a summary could not be produced this poll; try again. */
     export const State = {
-            Available: "available",
-            NotStarted: "not_started",
-            Unavailable: "unavailable"
-        } as const;
-    export type State = typeof State[keyof typeof State];
+        Available: "available",
+        NotStarted: "not_started",
+        Unavailable: "unavailable",
+    } as const;
+    export type State = (typeof State)[keyof typeof State];
 }

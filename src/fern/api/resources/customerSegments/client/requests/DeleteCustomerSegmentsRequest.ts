@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface DeleteCustomerSegmentsRequest {
-}
+export type DeleteCustomerSegmentsRequest = {};

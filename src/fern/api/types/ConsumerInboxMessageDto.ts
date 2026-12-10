@@ -14,10 +14,10 @@ export interface ConsumerInboxMessageDto {
 
 export namespace ConsumerInboxMessageDto {
     export const Mode = {
-            Voice: "voice",
-            Sms: "sms"
-        } as const;
-    export type Mode = typeof Mode[keyof typeof Mode];
+        Voice: "voice",
+        Sms: "sms",
+    } as const;
+    export type Mode = (typeof Mode)[keyof typeof Mode];
     export type Transcript = Transcript.Item[];
 
     export namespace Transcript {
@@ -29,10 +29,10 @@ export namespace ConsumerInboxMessageDto {
 
         export namespace Item {
             export const Role = {
-                    Caller: "caller",
-                    Assistant: "assistant"
-                } as const;
-            export type Role = typeof Role[keyof typeof Role];
+                Caller: "caller",
+                Assistant: "assistant",
+            } as const;
+            export type Role = (typeof Role)[keyof typeof Role];
         }
     }
 }

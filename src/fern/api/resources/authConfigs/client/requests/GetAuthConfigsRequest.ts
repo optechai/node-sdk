@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetAuthConfigsRequest {
-}
+export type GetAuthConfigsRequest = {};

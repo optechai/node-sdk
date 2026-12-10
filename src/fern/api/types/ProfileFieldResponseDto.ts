@@ -32,38 +32,33 @@ export interface ProfileFieldResponseDto {
 export namespace ProfileFieldResponseDto {
     /** Whether this is a subscriber-defined variable or a read-only tool-backed field. */
     export const Kind = {
-            Variable: "variable",
-            Tool: "tool"
-        } as const;
-    export type Kind = typeof Kind[keyof typeof Kind];
+        Variable: "variable",
+        Tool: "tool",
+    } as const;
+    export type Kind = (typeof Kind)[keyof typeof Kind];
     /** The data type stored for this field. Not set for kind: tool. */
     export const ValueType = {
-            Any: "Any",
-            StringLiteral: "StringLiteral",
-            NumberLiteral: "NumberLiteral",
-            BooleanLiteral: "BooleanLiteral",
-            DateLiteral: "DateLiteral",
-            Array: "Array",
-            Union: "Union",
-            FileLiteral: "FileLiteral",
-            Object: "Object",
-            ImageLiteral: "ImageLiteral"
-        } as const;
-    export type ValueType = typeof ValueType[keyof typeof ValueType];
+        Any: "Any",
+        StringLiteral: "StringLiteral",
+        NumberLiteral: "NumberLiteral",
+        BooleanLiteral: "BooleanLiteral",
+        DateLiteral: "DateLiteral",
+        Array: "Array",
+        Union: "Union",
+        FileLiteral: "FileLiteral",
+        Object: "Object",
+        ImageLiteral: "ImageLiteral",
+    } as const;
+    export type ValueType = (typeof ValueType)[keyof typeof ValueType];
     /** The scope this variable is stored at. Only set for kind: variable. */
     export const Scope = {
-            Customer: "CUSTOMER",
-            Ticket: "TICKET",
-            Memory: "MEMORY"
-        } as const;
-    export type Scope = typeof Scope[keyof typeof Scope];
+        Customer: "CUSTOMER",
+        Ticket: "TICKET",
+        Memory: "MEMORY",
+    } as const;
+    export type Scope = (typeof Scope)[keyof typeof Scope];
     /**
      * The value used when the field is unset. Only set for kind: variable.
      */
-    export type DefaultValue = 
-        | string
-        | boolean
-        | number
-        | Record<string, unknown>
-        | unknown[];
+    export type DefaultValue = string | boolean | number | Record<string, unknown> | unknown[];
 }

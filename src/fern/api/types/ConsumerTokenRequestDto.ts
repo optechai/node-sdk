@@ -12,7 +12,7 @@ export interface ConsumerTokenRequestDto {
 
 export namespace ConsumerTokenRequestDto {
     export const GrantType = {
-            ClientCredentials: "client_credentials"
-        } as const;
-    export type GrantType = typeof GrantType[keyof typeof GrantType];
+        ClientCredentials: "client_credentials",
+    } as const;
+    export type GrantType = (typeof GrantType)[keyof typeof GrantType];
 }

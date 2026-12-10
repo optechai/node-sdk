@@ -20,10 +20,10 @@ export interface ConversationUpdateResponseDto {
 export namespace ConversationUpdateResponseDto {
     /** How the CSAT was collected */
     export const CsatCollectionMethod = {
-            Workflow: "workflow",
-            WidgetInactivity: "widget_inactivity",
-            WidgetClose: "widget_close",
-            Api: "api"
-        } as const;
-    export type CsatCollectionMethod = typeof CsatCollectionMethod[keyof typeof CsatCollectionMethod];
+        Workflow: "workflow",
+        WidgetInactivity: "widget_inactivity",
+        WidgetClose: "widget_close",
+        Api: "api",
+    } as const;
+    export type CsatCollectionMethod = (typeof CsatCollectionMethod)[keyof typeof CsatCollectionMethod];
 }

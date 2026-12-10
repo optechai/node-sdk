@@ -7,7 +7,7 @@ export interface GuardrailAddAction {
 
 export namespace GuardrailAddAction {
     export const Type = {
-            Escalate: "ESCALATE"
-        } as const;
-    export type Type = typeof Type[keyof typeof Type];
+        Escalate: "ESCALATE",
+    } as const;
+    export type Type = (typeof Type)[keyof typeof Type];
 }

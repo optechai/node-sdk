@@ -12,8 +12,8 @@ export interface ConsumerCallHandoffDto {
 export namespace ConsumerCallHandoffDto {
     /** What happens if the consumer does not answer the handoff. continue: the assistant tells the representative the consumer could not be reached and continues the goal alone. end: the assistant ends the call with a partial result. */
     export const OnFailure = {
-            Continue: "continue",
-            End: "end"
-        } as const;
-    export type OnFailure = typeof OnFailure[keyof typeof OnFailure];
+        Continue: "continue",
+        End: "end",
+    } as const;
+    export type OnFailure = (typeof OnFailure)[keyof typeof OnFailure];
 }

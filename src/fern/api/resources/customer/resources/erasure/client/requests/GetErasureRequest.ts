@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetErasureRequest {
-}
+export type GetErasureRequest = {};

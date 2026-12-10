@@ -8,7 +8,7 @@ export interface ConsumerAccountPaymentRequiredResponseDto {
 
 export namespace ConsumerAccountPaymentRequiredResponseDto {
     export const Status = {
-            PaymentRequired: "payment_required"
-        } as const;
-    export type Status = typeof Status[keyof typeof Status];
+        PaymentRequired: "payment_required",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

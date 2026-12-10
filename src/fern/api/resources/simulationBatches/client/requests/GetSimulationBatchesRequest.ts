@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface GetSimulationBatchesRequest {
-}
+export type GetSimulationBatchesRequest = {};

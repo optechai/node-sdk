@@ -10,7 +10,7 @@ export interface ConsumerFeedbackReceiptDto {
 
 export namespace ConsumerFeedbackReceiptDto {
     export const Status = {
-            Received: "received"
-        } as const;
-    export type Status = typeof Status[keyof typeof Status];
+        Received: "received",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

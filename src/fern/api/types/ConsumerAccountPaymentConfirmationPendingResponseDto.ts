@@ -8,7 +8,7 @@ export interface ConsumerAccountPaymentConfirmationPendingResponseDto {
 export namespace ConsumerAccountPaymentConfirmationPendingResponseDto {
     /** Stripe Checkout completed, but its signed confirmation is still being recorded. Retry the identical request after the HTTP Retry-After interval. */
     export const Status = {
-            PaymentConfirmationPending: "payment_confirmation_pending"
-        } as const;
-    export type Status = typeof Status[keyof typeof Status];
+        PaymentConfirmationPending: "payment_confirmation_pending",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

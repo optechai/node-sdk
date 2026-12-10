@@ -8,7 +8,7 @@ export interface ConsumerInboxEmptyDto {
 
 export namespace ConsumerInboxEmptyDto {
     export const Reason = {
-            NoMessage: "no_message"
-        } as const;
-    export type Reason = typeof Reason[keyof typeof Reason];
+        NoMessage: "no_message",
+    } as const;
+    export type Reason = (typeof Reason)[keyof typeof Reason];
 }

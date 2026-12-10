@@ -4,5 +4,4 @@
  * @example
  *     {}
  */
-export interface DeleteChannelsRequest {
-}
+export type DeleteChannelsRequest = {};

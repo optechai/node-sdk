@@ -12,10 +12,10 @@ export interface ConsumerCallHandoffResultDto {
 export namespace ConsumerCallHandoffResultDto {
     /** pending while the call has not ended. connected once the client joined the call. not_connected when handoff_to_consumer was invoked but the client never joined. not_attempted when the handoff condition was never reached. */
     export const State = {
-            Pending: "pending",
-            Connected: "connected",
-            NotConnected: "not_connected",
-            NotAttempted: "not_attempted"
-        } as const;
-    export type State = typeof State[keyof typeof State];
+        Pending: "pending",
+        Connected: "connected",
+        NotConnected: "not_connected",
+        NotAttempted: "not_attempted",
+    } as const;
+    export type State = (typeof State)[keyof typeof State];
 }

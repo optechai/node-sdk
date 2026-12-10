@@ -16,12 +16,12 @@ export interface WrittenConsentEvidenceDto {
 export namespace WrittenConsentEvidenceDto {
     /** How the consent was captured. */
     export const CaptureMethod = {
-            WebForm: "WEB_FORM",
-            ESignature: "E_SIGNATURE",
-            PaperForm: "PAPER_FORM",
-            TextMessage: "TEXT_MESSAGE",
-            RecordedCall: "RECORDED_CALL",
-            Other: "OTHER"
-        } as const;
-    export type CaptureMethod = typeof CaptureMethod[keyof typeof CaptureMethod];
+        WebForm: "WEB_FORM",
+        ESignature: "E_SIGNATURE",
+        PaperForm: "PAPER_FORM",
+        TextMessage: "TEXT_MESSAGE",
+        RecordedCall: "RECORDED_CALL",
+        Other: "OTHER",
+    } as const;
+    export type CaptureMethod = (typeof CaptureMethod)[keyof typeof CaptureMethod];
 }

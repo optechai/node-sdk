@@ -6,10 +6,10 @@ export interface SetPriorityAction {
 
 export namespace SetPriorityAction {
     export const Priority = {
-            Low: "low",
-            Normal: "normal",
-            High: "high",
-            Urgent: "urgent"
-        } as const;
-    export type Priority = typeof Priority[keyof typeof Priority];
+        Low: "low",
+        Normal: "normal",
+        High: "high",
+        Urgent: "urgent",
+    } as const;
+    export type Priority = (typeof Priority)[keyof typeof Priority];
 }

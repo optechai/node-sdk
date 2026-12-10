@@ -30,16 +30,16 @@ export interface ProfileFieldUpdateRequestDto {
 export namespace ProfileFieldUpdateRequestDto {
     /** The data type stored for this field. */
     export const ValueType = {
-            Any: "Any",
-            StringLiteral: "StringLiteral",
-            NumberLiteral: "NumberLiteral",
-            BooleanLiteral: "BooleanLiteral",
-            DateLiteral: "DateLiteral",
-            Array: "Array",
-            Union: "Union",
-            FileLiteral: "FileLiteral",
-            Object: "Object",
-            ImageLiteral: "ImageLiteral"
-        } as const;
-    export type ValueType = typeof ValueType[keyof typeof ValueType];
+        Any: "Any",
+        StringLiteral: "StringLiteral",
+        NumberLiteral: "NumberLiteral",
+        BooleanLiteral: "BooleanLiteral",
+        DateLiteral: "DateLiteral",
+        Array: "Array",
+        Union: "Union",
+        FileLiteral: "FileLiteral",
+        Object: "Object",
+        ImageLiteral: "ImageLiteral",
+    } as const;
+    export type ValueType = (typeof ValueType)[keyof typeof ValueType];
 }
