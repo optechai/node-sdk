@@ -81,6 +81,28 @@ describe('Lorikeet', () => {
     expect(keys[1]).toBe(keys[0]);
   });
 
+  it('keeps one Idempotency-Key when a request sets its own maxRetries', async () => {
+    reply = () =>
+      seen.length === 1 ?
+        { status: 503, headers: { 'retry-after-ms': '1' }, body: '{"error":"busy"}' }
+      : { body: '{"id":"sk_1"}' };
+    await client({ maxRetries: 0 }).skills.create(
+      { name: 'Refunds', description: 'Refund requests', instructions: 'x' },
+      { maxRetries: 1 },
+    );
+    const keys = seen.map((s) => s.headers['idempotency-key']);
+    expect(keys).toHaveLength(2);
+    expect(keys[1]).toBe(keys[0]);
+  });
+
+  it('lets a request turn retries off', async () => {
+    reply = () => ({ status: 503, body: '{"error":"busy"}' });
+    await expect(client().concierges.get('cng_1', {}, { maxRetries: 0 })).rejects.toBeInstanceOf(
+      LorikeetError,
+    );
+    expect(seen).toHaveLength(1);
+  });
+
   it('does not retry when maxRetries is 0, and throws a LorikeetError', async () => {
     reply = () => ({ status: 503, body: '{"error":"busy"}' });
     await expect(client({ maxRetries: 0 }).concierges.get('cng_1')).rejects.toBeInstanceOf(LorikeetError);
@@ -95,9 +117,30 @@ describe('Lorikeet', () => {
         'id: 2-0\nevent: conversation.updated\ndata: {"type":"conversation.updated","conversationId":"c1"}\n\n',
     });
     const types: string[] = [];
-    for await (const evt of await client().conversation.streamEvents('c1')) types.push(evt.type);
+    for await (const evt of await client().conversation.streamEvents('c1')) {
+      types.push(evt.type);
+      if (types.length === 2) break; // the stream reconnects until the caller stops reading
+    }
     expect(types).toEqual(['message.delta', 'conversation.updated']);
     expect(seen[0]!.url).toBe('/v1/conversation/c1/events');
+  });
+
+  it('reconnects a closed event stream with Last-Event-ID', async () => {
+    reply = (req) => ({
+      headers: { 'content-type': 'text/event-stream' },
+      body:
+        req.headers['last-event-id'] === '1-0' ?
+          'id: 2-0\nevent: conversation.closed\ndata: {"type":"conversation.closed","conversationId":"c1"}\n\n'
+        : 'retry: 1\nid: 1-0\nevent: message.delta\ndata: {"type":"message.delta","conversationId":"c1"}\n\n',
+    });
+    const types: string[] = [];
+    for await (const evt of await client().conversation.streamEvents('c1')) {
+      types.push(evt.type);
+      if (evt.type === 'conversation.closed') break;
+    }
+    expect(types).toEqual(['message.delta', 'conversation.closed']);
+    expect(seen[1]!.headers['last-event-id']).toBe('1-0');
+    expect(seen[1]!.headers['x-lorikeet-signature']).toBe(generateSignature('', 'test-secret'));
   });
 
   it('polls a chat until the agent replies', async () => {

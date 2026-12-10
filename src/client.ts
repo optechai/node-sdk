@@ -2,6 +2,7 @@
 // signing, and the v3 helpers that the spec cannot describe (polling, message, signatures).
 // src/fern is generated (scripts/fern-generate ts); this file is ours.
 import { LorikeetClient } from './fern/index.js';
+import { fetcher } from './fern/core/index.js';
 import type * as Api from './fern/api/index.js';
 import { ChatClient } from './fern/api/resources/conversation/resources/chat/client/Client.js';
 import { EmailClient } from './fern/api/resources/conversation/resources/email/client/Client.js';
@@ -93,14 +94,20 @@ export class Lorikeet extends LorikeetClient {
     const clientID = opts.clientID ?? process.env['LORIKEET_CLIENT_ID'];
     const clientSecret = opts.clientSecret ?? process.env['LORIKEET_CLIENT_SECRET'];
     if (!clientID || !clientSecret) throw new Error('Lorikeet: set clientID and clientSecret');
+    const maxRetries = opts.maxRetries ?? 2;
+    const signed = signingFetch(clientSecret, opts.fetch);
     super({
       baseUrl: opts.baseURL ?? process.env['LORIKEET_BASE_URL'] ?? 'https://api.lorikeetcx.ai',
       token: clientID,
       lorikeetSignature: '',
-      // Retries run in retryingFetch, which keeps one Idempotency-Key per call (as v3 does).
-      maxRetries: 0,
+      maxRetries,
       timeoutInSeconds: opts.timeout ? opts.timeout / 1000 : undefined,
-      fetch: retryingFetch(opts.maxRetries ?? 2, signingFetch(clientSecret, opts.fetch)),
+      // One retry layer: retryingFetch keeps one Idempotency-Key for all attempts of a call
+      // (as v3 does). Fern's own retry loop would call fetch again with a new key, so it is
+      // turned off, and the client or per-request maxRetries goes to retryingFetch.
+      fetch: signed, // client.fetch() passthrough requests
+      fetcher: (args) =>
+        fetcher({ ...args, maxRetries: 0, fetchFn: retryingFetch(args.maxRetries ?? maxRetries, signed) }),
     });
   }
 }

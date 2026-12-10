@@ -153,7 +153,16 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
     const body = BODY[`${k} ${p}`] ?? inlinedBody(item[k]);
     if (body) out.push(`      requestBody: ${JSON.stringify(body)}`);
     if (item[k].responses?.['200']?.content?.['text/event-stream']) {
-      out.push('      x-fern-streaming:', '        format: sse');
+      // The API closes event streams at any time (a proxy rollover) and sends no end marker.
+      // Fern reconnects only on a stream that has a terminator, so give it one that the API
+      // never sends: like EventSource, the SDK reconnects with Last-Event-ID until the
+      // caller stops reading or aborts.
+      out.push(
+        '      x-fern-streaming:',
+        '        format: sse',
+        '        resumable: true',
+        '        terminator: "[LORIKEET_STREAM_END]"',
+      );
     }
     const params = renamedParameters(item[k]);
     if (params) out.push(`      parameters: ${JSON.stringify(params)}`);

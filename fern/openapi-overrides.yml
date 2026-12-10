@@ -212,6 +212,8 @@ paths:
       x-fern-sdk-method-name: streamEvents
       x-fern-streaming:
         format: sse
+        resumable: true
+        terminator: "[LORIKEET_STREAM_END]"
       parameters: [{"name":"Last-Event-ID","in":"header","description":"Resume after this event ID. Browsers send it on reconnect. Takes precedence over the lastEventId query parameter.","required":false,"schema":{"type":"string"},"x-fern-parameter-name":"lastEventIdHeader"},{"name":"lastEventId","required":false,"in":"query","description":"Resume after this event ID. Same as the Last-Event-ID header, for clients that cannot set headers.","schema":{"type":"string"}},{"name":"types","required":false,"in":"query","description":"Comma-separated event categories to receive: message, conversation, agent, wait_time. Defaults to all. stream.reset is always sent.","schema":{"type":"string"}},{"name":"conversationId","required":true,"in":"path","description":"The Lorikeet conversation ID","schema":{"format":"uuid"}}]
   "/v1/conversation/{conversationId}/variables":
     get:
