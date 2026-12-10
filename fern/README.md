@@ -1,6 +1,6 @@
 # Fern: SDK and the `lorikeet` CLI
 
-Fern generates the TypeScript SDK (v5) and the Rust `lorikeet` CLI from the public OpenAPI spec.
+Fern generates the TypeScript SDK (v4) and the Rust `lorikeet` CLI from the public OpenAPI spec.
 The SDK is committed in `src/fern` (`scripts/fern-generate ts`); CI fails when it differs from the
 generator output. The CLI is not committed yet.
 The generator formats its output only when its container has network access. When the check
@@ -35,7 +35,7 @@ routes that need other credentials (security events).
 ## Names
 
 `scripts/fern-names.mjs` gives every operation a group and a method name: the v3 name
-(`fern/v3-api.md`) or an entry in `EXTRA`, then the v5 rename in `scripts/fern-renames.mjs`.
+(`fern/v3-api.md`) or an entry in `EXTRA`, then the 4.1 rename in `scripts/fern-renames.mjs`.
 It writes method names in kebab case. Fern gives the SDK the camel-case form (`discardDraft`)
 and the CLI the kebab-case form (`discard-draft`), so the two surfaces always match.
 

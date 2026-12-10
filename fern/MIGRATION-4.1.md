@@ -1,6 +1,6 @@
-# Upgrade from v4 to v5
+# Upgrade from 4.0 to 4.1
 
-v5 changes names only. Requests, responses, signing and retries do not change.
+4.1 changes names only. Requests, responses, signing and retries do not change.
 The `lorikeet` CLI uses the same names in kebab case (`client.skills.discardDraft` is `lorikeet skills discard-draft`).
 `scripts/fern-renames.mjs` holds the list below.
 
@@ -14,7 +14,7 @@ The `lorikeet` CLI uses the same names in kebab case (`client.skills.discardDraf
 
 ## Renamed
 
-| v4                               | v5                                     |
+| 4.0                              | 4.1                                    |
 | -------------------------------- | -------------------------------------- |
 | `client.conversation.*`          | `client.conversations.*`               |
 | `client.customer.*`              | `client.customers.*`                   |

@@ -1,10 +1,10 @@
 # Changelog
 
-## 5.0.0
+## 4.1.0
 
-Major release. Method and group names follow one rule set, so the SDK and the `lorikeet` CLI use the same names. See [fern/MIGRATION-v5.md](fern/MIGRATION-v5.md).
+Names follow one rule set, so the SDK and the `lorikeet` CLI use the same names. 4.0.0 had no users, so this release renames methods in place, and 4.0.0 is deprecated. See [fern/MIGRATION-4.1.md](fern/MIGRATION-4.1.md).
 
-### ⚠ BREAKING CHANGES
+### Renamed
 
 * **groups:** `client.conversation` is now `client.conversations`, and `client.customer` is now `client.customers`. Type namespaces change the same way (`Lorikeet.conversations`, `Lorikeet.customers`).
 * **chat, email:** `generate` is now `send`.

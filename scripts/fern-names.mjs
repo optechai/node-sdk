@@ -2,7 +2,7 @@
 // Writes fern/openapi-overrides.yml: the SDK and CLI name of every public operation.
 //
 // v3 names come from fern/v3-api.md and other v4 names from EXTRA. scripts/fern-renames.mjs
-// then gives the v5 name. Method names are written in kebab case: Fern gives the SDK the
+// then gives the 4.1 name. Method names are written in kebab case: Fern gives the SDK the
 // camel-case form (discardDraft) and the CLI the kebab-case form (discard-draft).
 // Fails when an operation in the spec has no name.
 //
@@ -10,7 +10,7 @@
 
 import fs from 'node:fs';
 import { v3Methods } from './fern-v3-methods.mjs';
-import { kebab, v5Name } from './fern-renames.mjs';
+import { kebab, v41Name } from './fern-renames.mjs';
 
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const HTTP = ['get', 'post', 'put', 'patch', 'delete'];
@@ -149,7 +149,7 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
       missing.push(`${k} ${p}`);
       continue;
     }
-    const name = v5Name(...v4);
+    const name = v41Name(...v4);
     out.push(`    ${k}:`);
     out.push(`      x-fern-sdk-group-name: [${name[0].join(', ')}]`);
     out.push(`      x-fern-sdk-method-name: ${kebab(name[1])}`);
