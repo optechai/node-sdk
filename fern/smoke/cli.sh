@@ -22,3 +22,16 @@ keyring() {
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
 }
 check 'keyring login signed' 'keyring'
+# Browser login: OAuth code + PKCE on the loopback listener, then a bearer token
+# (no signature) that refreshes once it expires.
+browser_login() {
+  local home; home="$(mktemp -d)"
+  ( unset LORIKEET_CLIENT_ID LORIKEET_CLIENT_SECRET
+    export HOME="$home" XDG_CONFIG_HOME="$home/.config"
+    export LORIKEET_BASE_URL=http://localhost:4010 BROWSER="$(cd "$(dirname "$0")" && pwd)/fake-browser.sh"
+    timeout 30 "$B" auth login </dev/null >/dev/null 2>&1
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
+    sleep 2
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
+}
+check 'browser login (OAuth PKCE) + refresh' 'browser_login'

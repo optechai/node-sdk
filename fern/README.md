@@ -81,6 +81,15 @@ The generated CLI runtime calls the auth provider before it attaches the request
 with the `LorikeetSignature` provider, and reads `LORIKEET_CLIENT_ID` and `LORIKEET_CLIENT_SECRET`.
 Remove the patch when Fern runs auth after the body.
 
+## Browser sign-in
+
+`main.patch` also adds Fern's `PkceLoginFlow` (`fern/cli/oauth.rs`), so `lorikeet auth login`
+opens the browser, the user approves at `/cli/authorize`, and the CLI keeps the tokens in the OS
+keyring and refreshes them. The token URL is `${LORIKEET_BASE_URL}/v1/oauth/cli/token`, so AU and
+EU users set `LORIKEET_BASE_URL` before they sign in. An API key pair in `LORIKEET_CLIENT_ID` and
+`LORIKEET_CLIENT_SECRET` wins over a login. A login token is sent unsigned; the API refuses a
+signature with it. The smoke test drives the flow with `fern/smoke/fake-browser.sh`.
+
 ## Signing: what Fern does not do
 
 | #   | Need                                            | Fern                                                                                | Our fix                                                                                                                                                     | Upstream ask to Fern                                                     |

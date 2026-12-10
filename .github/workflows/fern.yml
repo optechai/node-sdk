@@ -52,7 +52,7 @@ jobs:
         run: scripts/fern-generate cli
       - name: Build
         run: cd .fern-out/cli && cargo build --locked
-      - name: Smoke test (signing, SSE)
+      - name: Smoke test (signing, SSE, browser login)
         run: |
           node fern/smoke/mock-server.mjs &
           sleep 1
