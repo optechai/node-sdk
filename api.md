@@ -4985,8 +4985,8 @@ await client.tools.listVersions("toolId");
 </dl>
 </details>
 
-## Customer
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">get</a>({ ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+## Customers
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">getByQuery</a>({ ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -4999,7 +4999,7 @@ await client.tools.listVersions("toolId");
 <dd>
 
 ```typescript
-await client.customer.get();
+await client.customers.getByQuery();
 
 ```
 </dd>
@@ -5015,7 +5015,7 @@ await client.customer.get();
 <dl>
 <dd>
 
-**request:** `Lorikeet.GetCustomerRequest` 
+**request:** `Lorikeet.GetByQueryCustomersRequest` 
     
 </dd>
 </dl>
@@ -5023,7 +5023,7 @@ await client.customer.get();
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5035,7 +5035,7 @@ await client.customer.get();
 </dl>
 </details>
 
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -5048,7 +5048,7 @@ await client.customer.get();
 <dd>
 
 ```typescript
-await client.customer.create();
+await client.customers.create();
 
 ```
 </dd>
@@ -5064,7 +5064,7 @@ await client.customer.create();
 <dl>
 <dd>
 
-**request:** `Lorikeet.CreateCustomerRequest` 
+**request:** `Lorikeet.CreateCustomersRequest` 
     
 </dd>
 </dl>
@@ -5072,7 +5072,7 @@ await client.customer.create();
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5084,7 +5084,7 @@ await client.customer.create();
 </dl>
 </details>
 
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">updateByQuery</a>({ ...params }) -> Lorikeet.CustomerResponseDto[]</code></summary>
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">updateByQuery</a>({ ...params }) -> Lorikeet.CustomerResponseDto[]</code></summary>
 <dl>
 <dd>
 
@@ -5111,7 +5111,7 @@ Finds all customers matching the given subscriberCustomerId for the authenticate
 <dd>
 
 ```typescript
-await client.customer.updateByQuery();
+await client.customers.updateByQuery();
 
 ```
 </dd>
@@ -5127,7 +5127,7 @@ await client.customer.updateByQuery();
 <dl>
 <dd>
 
-**request:** `Lorikeet.UpdateByQueryCustomerRequest` 
+**request:** `Lorikeet.UpdateByQueryCustomersRequest` 
     
 </dd>
 </dl>
@@ -5135,7 +5135,7 @@ await client.customer.updateByQuery();
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5147,7 +5147,7 @@ await client.customer.updateByQuery();
 </dl>
 </details>
 
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">updateConsent</a>({ ...params }) -> Lorikeet.CustomerConsentResponseDto</code></summary>
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">updateConsent</a>({ ...params }) -> Lorikeet.CustomerConsentResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -5174,7 +5174,7 @@ Applies the update immediately. For VOICE, SMS, and WHATSAPP, an unexpired OPTED
 <dd>
 
 ```typescript
-await client.customer.updateConsent({
+await client.customers.updateConsent({
     customerId: "11111111-1111-4111-8111-111111111111",
     channelType: "VOICE",
     consentStatus: "OPTED_OUT",
@@ -5204,7 +5204,7 @@ await client.customer.updateConsent({
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5216,7 +5216,7 @@ await client.customer.updateConsent({
 </dl>
 </details>
 
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">getById</a>(id, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">get</a>(id, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -5229,7 +5229,7 @@ await client.customer.updateConsent({
 <dd>
 
 ```typescript
-await client.customer.getById("id");
+await client.customers.get("id");
 
 ```
 </dd>
@@ -5253,7 +5253,7 @@ await client.customer.getById("id");
 <dl>
 <dd>
 
-**request:** `Lorikeet.GetByIdCustomerRequest` 
+**request:** `Lorikeet.GetCustomersRequest` 
     
 </dd>
 </dl>
@@ -5261,7 +5261,7 @@ await client.customer.getById("id");
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5273,7 +5273,7 @@ await client.customer.getById("id");
 </dl>
 </details>
 
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">update</a>(id, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">update</a>(id, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -5286,7 +5286,7 @@ await client.customer.getById("id");
 <dd>
 
 ```typescript
-await client.customer.update("id");
+await client.customers.update("id");
 
 ```
 </dd>
@@ -5310,7 +5310,7 @@ await client.customer.update("id");
 <dl>
 <dd>
 
-**request:** `Lorikeet.UpdateCustomerRequest` 
+**request:** `Lorikeet.UpdateCustomersRequest` 
     
 </dd>
 </dl>
@@ -5318,7 +5318,7 @@ await client.customer.update("id");
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5330,7 +5330,7 @@ await client.customer.update("id");
 </dl>
 </details>
 
-<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">token</a>({ ...params }) -> string</code></summary>
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">createToken</a>({ ...params }) -> string</code></summary>
 <dl>
 <dd>
 
@@ -5343,7 +5343,7 @@ await client.customer.update("id");
 <dd>
 
 ```typescript
-await client.customer.token();
+await client.customers.createToken();
 
 ```
 </dd>
@@ -5367,7 +5367,7 @@ await client.customer.token();
 <dl>
 <dd>
 
-**requestOptions:** `CustomerClient.RequestOptions` 
+**requestOptions:** `CustomersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5846,8 +5846,8 @@ await client.customerSegments.update("customerSegmentId");
 </dl>
 </details>
 
-## Conversation
-<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ConversationListResponseDto</code></summary>
+## Conversations
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ConversationListResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -5874,7 +5874,7 @@ Retrieve a paginated list of conversations for the authenticated subscriber
 <dd>
 
 ```typescript
-await client.conversation.list();
+await client.conversations.list();
 
 ```
 </dd>
@@ -5890,7 +5890,7 @@ await client.conversation.list();
 <dl>
 <dd>
 
-**request:** `Lorikeet.ListConversationRequest` 
+**request:** `Lorikeet.ListConversationsRequest` 
     
 </dd>
 </dl>
@@ -5898,7 +5898,7 @@ await client.conversation.list();
 <dl>
 <dd>
 
-**requestOptions:** `ConversationClient.RequestOptions` 
+**requestOptions:** `ConversationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5910,7 +5910,7 @@ await client.conversation.list();
 </dl>
 </details>
 
-<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">get</a>(conversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">get</a>(conversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -5937,7 +5937,7 @@ Retrieve detailed information about a conversation, including transcript, call r
 <dd>
 
 ```typescript
-await client.conversation.get("conversationId");
+await client.conversations.get("conversationId");
 
 ```
 </dd>
@@ -5961,7 +5961,7 @@ await client.conversation.get("conversationId");
 <dl>
 <dd>
 
-**request:** `Lorikeet.GetConversationRequest` 
+**request:** `Lorikeet.GetConversationsRequest` 
     
 </dd>
 </dl>
@@ -5969,7 +5969,7 @@ await client.conversation.get("conversationId");
 <dl>
 <dd>
 
-**requestOptions:** `ConversationClient.RequestOptions` 
+**requestOptions:** `ConversationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5981,7 +5981,7 @@ await client.conversation.get("conversationId");
 </dl>
 </details>
 
-<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">update</a>(conversationId, { ...params }) -> Lorikeet.ConversationUpdateResponseDto</code></summary>
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">update</a>(conversationId, { ...params }) -> Lorikeet.ConversationUpdateResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6008,7 +6008,7 @@ Update fields on a conversation, such as a CSAT score collected in your own UI. 
 <dd>
 
 ```typescript
-await client.conversation.update("conversationId");
+await client.conversations.update("conversationId");
 
 ```
 </dd>
@@ -6040,7 +6040,7 @@ await client.conversation.update("conversationId");
 <dl>
 <dd>
 
-**requestOptions:** `ConversationClient.RequestOptions` 
+**requestOptions:** `ConversationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -6052,7 +6052,7 @@ await client.conversation.update("conversationId");
 </dl>
 </details>
 
-<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">streamEvents</a>(conversationId, { ...params }) -> core.Stream&lt;Lorikeet.StreamEventsConversationResponse&gt;</code></summary>
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">streamEvents</a>(conversationId, { ...params }) -> core.Stream&lt;Lorikeet.StreamEventsConversationsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -6079,7 +6079,7 @@ Server-sent events for one conversation: messages as they stream, escalation, cl
 <dd>
 
 ```typescript
-const response = await client.conversation.streamEvents("conversationId");
+const response = await client.conversations.streamEvents("conversationId");
 for await (const item of response) {
     console.log(item);
 }
@@ -6106,7 +6106,7 @@ for await (const item of response) {
 <dl>
 <dd>
 
-**request:** `Lorikeet.StreamEventsConversationRequest` 
+**request:** `Lorikeet.StreamEventsConversationsRequest` 
     
 </dd>
 </dl>
@@ -6114,7 +6114,7 @@ for await (const item of response) {
 <dl>
 <dd>
 
-**requestOptions:** `ConversationClient.RequestOptions` 
+**requestOptions:** `ConversationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -6197,8 +6197,8 @@ await client.tickets.export({
 </dl>
 </details>
 
-## Conversation Remote
-<details><summary><code>client.conversation.remote.<a href="/src/api/resources/conversation/resources/remote/client/Client.ts">get</a>(remoteConversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
+## Conversations Remote
+<details><summary><code>client.conversations.remote.<a href="/src/api/resources/conversations/resources/remote/client/Client.ts">get</a>(remoteConversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6225,7 +6225,7 @@ Retrieve detailed information about a conversation using the external remote con
 <dd>
 
 ```typescript
-await client.conversation.remote.get("remoteConversationId");
+await client.conversations.remote.get("remoteConversationId");
 
 ```
 </dd>
@@ -6249,7 +6249,7 @@ await client.conversation.remote.get("remoteConversationId");
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.GetRemoteRequest` 
+**request:** `Lorikeet.conversations.GetRemoteRequest` 
     
 </dd>
 </dl>
@@ -6269,8 +6269,8 @@ await client.conversation.remote.get("remoteConversationId");
 </dl>
 </details>
 
-## Conversation Variables
-<details><summary><code>client.conversation.variables.<a href="/src/api/resources/conversation/resources/variables/client/Client.ts">get</a>(conversationId, { ...params }) -> Lorikeet.VariableValuesResponseDto</code></summary>
+## Conversations Variables
+<details><summary><code>client.conversations.variables.<a href="/src/api/resources/conversations/resources/variables/client/Client.ts">get</a>(conversationId, { ...params }) -> Lorikeet.VariableValuesResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6297,7 +6297,7 @@ Retrieve the variables set on a conversation.
 <dd>
 
 ```typescript
-await client.conversation.variables.get("conversationId");
+await client.conversations.variables.get("conversationId");
 
 ```
 </dd>
@@ -6321,7 +6321,7 @@ await client.conversation.variables.get("conversationId");
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.GetVariablesRequest` 
+**request:** `Lorikeet.conversations.GetVariablesRequest` 
     
 </dd>
 </dl>
@@ -6341,7 +6341,7 @@ await client.conversation.variables.get("conversationId");
 </dl>
 </details>
 
-<details><summary><code>client.conversation.variables.<a href="/src/api/resources/conversation/resources/variables/client/Client.ts">update</a>(conversationId, { ...params }) -> Lorikeet.VariableValuesResponseDto</code></summary>
+<details><summary><code>client.conversations.variables.<a href="/src/api/resources/conversations/resources/variables/client/Client.ts">update</a>(conversationId, { ...params }) -> Lorikeet.VariableValuesResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6368,7 +6368,7 @@ Merge variables on a conversation. Names must be declared.
 <dd>
 
 ```typescript
-await client.conversation.variables.update("conversationId", {
+await client.conversations.variables.update("conversationId", {
     variables: {
         "transferId": "T-99",
         "priorityTier": "gold"
@@ -6397,7 +6397,7 @@ await client.conversation.variables.update("conversationId", {
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.VariableValuesUpdateDto` 
+**request:** `Lorikeet.conversations.VariableValuesUpdateDto` 
     
 </dd>
 </dl>
@@ -6417,8 +6417,8 @@ await client.conversation.variables.update("conversationId", {
 </dl>
 </details>
 
-## Conversation Chat
-<details><summary><code>client.conversation.chat.<a href="/src/api/resources/conversation/resources/chat/client/Client.ts">start</a>({ ...params }) -> Lorikeet.ConversationInitResponseDto</code></summary>
+## Conversations Chat
+<details><summary><code>client.conversations.chat.<a href="/src/api/resources/conversations/resources/chat/client/Client.ts">start</a>({ ...params }) -> Lorikeet.ConversationInitResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6431,7 +6431,7 @@ await client.conversation.variables.update("conversationId", {
 <dd>
 
 ```typescript
-await client.conversation.chat.start({
+await client.conversations.chat.start({
     customerId: "customerId",
     publicKey: "publicKey"
 });
@@ -6450,7 +6450,7 @@ await client.conversation.chat.start({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.ChatConversationInitDto` 
+**request:** `Lorikeet.conversations.ChatConversationInitDto` 
     
 </dd>
 </dl>
@@ -6470,7 +6470,7 @@ await client.conversation.chat.start({
 </dl>
 </details>
 
-<details><summary><code>client.conversation.chat.<a href="/src/api/resources/conversation/resources/chat/client/Client.ts">get</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto | undefined</code></summary>
+<details><summary><code>client.conversations.chat.<a href="/src/api/resources/conversations/resources/chat/client/Client.ts">get</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto | undefined</code></summary>
 <dl>
 <dd>
 
@@ -6483,7 +6483,7 @@ await client.conversation.chat.start({
 <dd>
 
 ```typescript
-await client.conversation.chat.get({
+await client.conversations.chat.get({
     conversationId: "conversationId"
 });
 
@@ -6501,7 +6501,7 @@ await client.conversation.chat.get({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.GetChatRequest` 
+**request:** `Lorikeet.conversations.GetChatRequest` 
     
 </dd>
 </dl>
@@ -6521,7 +6521,7 @@ await client.conversation.chat.get({
 </dl>
 </details>
 
-<details><summary><code>client.conversation.chat.<a href="/src/api/resources/conversation/resources/chat/client/Client.ts">generate</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto</code></summary>
+<details><summary><code>client.conversations.chat.<a href="/src/api/resources/conversations/resources/chat/client/Client.ts">send</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6534,7 +6534,7 @@ await client.conversation.chat.get({
 <dd>
 
 ```typescript
-await client.conversation.chat.generate({
+await client.conversations.chat.send({
     conversationId: "conversationId",
     message: "message"
 });
@@ -6553,7 +6553,7 @@ await client.conversation.chat.generate({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.ConversationMessageDto` 
+**request:** `Lorikeet.conversations.ConversationMessageDto` 
     
 </dd>
 </dl>
@@ -6573,8 +6573,8 @@ await client.conversation.chat.generate({
 </dl>
 </details>
 
-## Conversation Email
-<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">start</a>({ ...params }) -> Lorikeet.ConversationInitResponseDto</code></summary>
+## Conversations Email
+<details><summary><code>client.conversations.email.<a href="/src/api/resources/conversations/resources/email/client/Client.ts">start</a>({ ...params }) -> Lorikeet.ConversationInitResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6587,7 +6587,7 @@ await client.conversation.chat.generate({
 <dd>
 
 ```typescript
-await client.conversation.email.start({
+await client.conversations.email.start({
     customerId: "customerId",
     publicKey: "publicKey"
 });
@@ -6606,7 +6606,7 @@ await client.conversation.email.start({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.EmailConversationInitDto` 
+**request:** `Lorikeet.conversations.EmailConversationInitDto` 
     
 </dd>
 </dl>
@@ -6626,7 +6626,7 @@ await client.conversation.email.start({
 </dl>
 </details>
 
-<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">get</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto | undefined</code></summary>
+<details><summary><code>client.conversations.email.<a href="/src/api/resources/conversations/resources/email/client/Client.ts">get</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto | undefined</code></summary>
 <dl>
 <dd>
 
@@ -6639,7 +6639,7 @@ await client.conversation.email.start({
 <dd>
 
 ```typescript
-await client.conversation.email.get({
+await client.conversations.email.get({
     conversationId: "conversationId"
 });
 
@@ -6657,7 +6657,7 @@ await client.conversation.email.get({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.GetEmailRequest` 
+**request:** `Lorikeet.conversations.GetEmailRequest` 
     
 </dd>
 </dl>
@@ -6677,7 +6677,7 @@ await client.conversation.email.get({
 </dl>
 </details>
 
-<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">generate</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto</code></summary>
+<details><summary><code>client.conversations.email.<a href="/src/api/resources/conversations/resources/email/client/Client.ts">send</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6690,7 +6690,7 @@ await client.conversation.email.get({
 <dd>
 
 ```typescript
-await client.conversation.email.generate({
+await client.conversations.email.send({
     conversationId: "conversationId",
     message: "message"
 });
@@ -6709,7 +6709,7 @@ await client.conversation.email.generate({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.EmailConversationMessageDto` 
+**request:** `Lorikeet.conversations.EmailConversationMessageDto` 
     
 </dd>
 </dl>
@@ -6729,7 +6729,7 @@ await client.conversation.email.generate({
 </dl>
 </details>
 
-<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundEmailResponseDto</code></summary>
+<details><summary><code>client.conversations.email.<a href="/src/api/resources/conversations/resources/email/client/Client.ts">startOutbound</a>({ ...params }) -> Lorikeet.RequestOutboundEmailResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6742,7 +6742,7 @@ await client.conversation.email.generate({
 <dd>
 
 ```typescript
-await client.conversation.email.outbound({
+await client.conversations.email.startOutbound({
     email: "jane@example.com",
     channelConfigId: "channelConfigId",
     idempotencyKey: "order-A-4471-delay"
@@ -6762,7 +6762,7 @@ await client.conversation.email.outbound({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.RequestOutboundEmailRequestDto` 
+**request:** `Lorikeet.conversations.RequestOutboundEmailRequestDto` 
     
 </dd>
 </dl>
@@ -6782,8 +6782,8 @@ await client.conversation.email.outbound({
 </dl>
 </details>
 
-## Conversation Voice
-<details><summary><code>client.conversation.voice.<a href="/src/api/resources/conversation/resources/voice/client/Client.ts">create</a>({ ...params }) -> Lorikeet.VoiceConversationInitResponseDto</code></summary>
+## Conversations Voice
+<details><summary><code>client.conversations.voice.<a href="/src/api/resources/conversations/resources/voice/client/Client.ts">start</a>({ ...params }) -> Lorikeet.VoiceConversationInitResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6810,7 +6810,7 @@ Create a conversation for an inbound voice call. This is used by telephony integ
 <dd>
 
 ```typescript
-await client.conversation.voice.create({
+await client.conversations.voice.start({
     phoneNumber: "+1234567890",
     publicKey: "publicKey"
 });
@@ -6829,7 +6829,7 @@ await client.conversation.voice.create({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.VoiceConversationInitDto` 
+**request:** `Lorikeet.conversations.VoiceConversationInitDto` 
     
 </dd>
 </dl>
@@ -6849,7 +6849,7 @@ await client.conversation.voice.create({
 </dl>
 </details>
 
-<details><summary><code>client.conversation.voice.<a href="/src/api/resources/conversation/resources/voice/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundCallResponseDto</code></summary>
+<details><summary><code>client.conversations.voice.<a href="/src/api/resources/conversations/resources/voice/client/Client.ts">startOutbound</a>({ ...params }) -> Lorikeet.RequestOutboundCallResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6876,7 +6876,7 @@ Request an outbound call. The returned conversation ID identifies an accepted re
 <dd>
 
 ```typescript
-await client.conversation.voice.outbound({
+await client.conversations.voice.startOutbound({
     phoneNumber: "+61400000000"
 });
 
@@ -6894,7 +6894,7 @@ await client.conversation.voice.outbound({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.RequestOutboundCallRequestDto` 
+**request:** `Lorikeet.conversations.RequestOutboundCallRequestDto` 
     
 </dd>
 </dl>
@@ -6914,8 +6914,8 @@ await client.conversation.voice.outbound({
 </dl>
 </details>
 
-## Conversation Sms
-<details><summary><code>client.conversation.sms.<a href="/src/api/resources/conversation/resources/sms/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundSmsResponseDto</code></summary>
+## Conversations Sms
+<details><summary><code>client.conversations.sms.<a href="/src/api/resources/conversations/resources/sms/client/Client.ts">startOutbound</a>({ ...params }) -> Lorikeet.RequestOutboundSmsResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -6942,7 +6942,7 @@ Send an outbound SMS to a customer. Choose who runs the conversation with `agent
 <dd>
 
 ```typescript
-await client.conversation.sms.outbound({
+await client.conversations.sms.startOutbound({
     phoneNumber: "+61400000000"
 });
 
@@ -6960,7 +6960,7 @@ await client.conversation.sms.outbound({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.RequestOutboundSmsRequestDto` 
+**request:** `Lorikeet.conversations.RequestOutboundSmsRequestDto` 
     
 </dd>
 </dl>
@@ -6980,8 +6980,8 @@ await client.conversation.sms.outbound({
 </dl>
 </details>
 
-## Conversation Whatsapp
-<details><summary><code>client.conversation.whatsapp.<a href="/src/api/resources/conversation/resources/whatsapp/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundWhatsappResponseDto</code></summary>
+## Conversations Whatsapp
+<details><summary><code>client.conversations.whatsapp.<a href="/src/api/resources/conversations/resources/whatsapp/client/Client.ts">startOutbound</a>({ ...params }) -> Lorikeet.RequestOutboundWhatsappResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -7008,7 +7008,7 @@ Send an outbound WhatsApp message to a customer. WhatsApp requires a Twilio Cont
 <dd>
 
 ```typescript
-await client.conversation.whatsapp.outbound({
+await client.conversations.whatsapp.startOutbound({
     phoneNumber: "+61400000000"
 });
 
@@ -7026,7 +7026,7 @@ await client.conversation.whatsapp.outbound({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.RequestOutboundWhatsappRequestDto` 
+**request:** `Lorikeet.conversations.RequestOutboundWhatsappRequestDto` 
     
 </dd>
 </dl>
@@ -7046,8 +7046,8 @@ await client.conversation.whatsapp.outbound({
 </dl>
 </details>
 
-## Conversation Campaign
-<details><summary><code>client.conversation.campaign.<a href="/src/api/resources/conversation/resources/campaign/client/Client.ts">touch</a>({ ...params }) -> Lorikeet.TriggerCampaignTouchResponseDto</code></summary>
+## Conversations Campaign
+<details><summary><code>client.conversations.campaign.<a href="/src/api/resources/conversations/resources/campaign/client/Client.ts">touch</a>({ ...params }) -> Lorikeet.TriggerCampaignTouchResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -7074,7 +7074,7 @@ Sends one outbound touch (voice or WhatsApp) under an EXTERNAL campaign and retu
 <dd>
 
 ```typescript
-await client.conversation.campaign.touch({
+await client.conversations.campaign.touch({
     campaignId: {
         "key": "value"
     },
@@ -7097,7 +7097,7 @@ await client.conversation.campaign.touch({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.TriggerCampaignTouchRequestDto` 
+**request:** `Lorikeet.conversations.TriggerCampaignTouchRequestDto` 
     
 </dd>
 </dl>
@@ -7117,8 +7117,8 @@ await client.conversation.campaign.touch({
 </dl>
 </details>
 
-## Conversation Voice Web
-<details><summary><code>client.conversation.voice.web.<a href="/src/api/resources/conversation/resources/voice/resources/web/client/Client.ts">create</a>({ ...params }) -> Lorikeet.VoiceWebCallCreateResponseDto</code></summary>
+## Conversations Voice Web
+<details><summary><code>client.conversations.voice.web.<a href="/src/api/resources/conversations/resources/voice/resources/web/client/Client.ts">start</a>({ ...params }) -> Lorikeet.VoiceWebCallCreateResponseDto</code></summary>
 <dl>
 <dd>
 
@@ -7145,7 +7145,7 @@ Start a voice call for an existing customer on a Voice Widget channel, to hold i
 <dd>
 
 ```typescript
-await client.conversation.voice.web.create({
+await client.conversations.voice.web.start({
     customerId: "customerId",
     publicKey: "publicKey"
 });
@@ -7164,7 +7164,7 @@ await client.conversation.voice.web.create({
 <dl>
 <dd>
 
-**request:** `Lorikeet.conversation.voice.VoiceWebCallCreateDto` 
+**request:** `Lorikeet.conversations.voice.VoiceWebCallCreateDto` 
     
 </dd>
 </dl>
@@ -7173,838 +7173,6 @@ await client.conversation.voice.web.create({
 <dd>
 
 **requestOptions:** `WebClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Customer Profile
-<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">listHistory</a>(id, { ...params }) -> Lorikeet.CustomerProfileHistoryResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns past values of one profile key, newest first, collapsing consecutive snapshots where the key did not change.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profile.listHistory("id", {
-    key: "key"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — The id of the customer in our system
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.ListHistoryProfileRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">get</a>(id, { ...params }) -> Lorikeet.GetProfileResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profile.get("123e4567-e89b-12d3-a456-426614174000");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — The id of the customer in our system
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.GetProfileRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">sync</a>(id, { ...params }) -> Record&lt;string, unknown&gt;</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Replaces the whole profile state from the caller-held `data`. Because this reads as a full replace rather than a merge, callers that only want to change a subset of keys, or need to know which keys were rejected, should use PATCH profile/:id instead. With `observedAt`, a key is only replaced or deleted when its stored value was not observed later than `observedAt`; otherwise the stored value is kept.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profile.sync("123e4567-e89b-12d3-a456-426614174000", {
-    data: {
-        "key": "value"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — The id of the customer in our system
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.CustomerProfileUpdateDto` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">update</a>(id, { ...params }) -> Lorikeet.CustomerProfilePatchResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Applies an RFC 7396 JSON Merge Patch to the profile: a key set to null is removed, an object value merges recursively with the existing value, any other value replaces it, and keys not present in `data` are left untouched. Prefer this over PUT profile/:id, which replaces the whole state and can race a concurrent writer. With `observedAt`, a key whose stored value was observed later is rejected and reported in `rejectedKeys`, whether the patch sets it or removes it with null, so a delayed or retried request cannot undo a newer write. MEMORY-scoped keys are guarded this way even without `observedAt`.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profile.update("123e4567-e89b-12d3-a456-426614174000", {
-    data: {
-        "key": "value"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — The id of the customer in our system
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.CustomerProfilePatchDto` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Customer ConversationStarters
-<details><summary><code>client.customer.conversationStarters.<a href="/src/api/resources/customer/resources/conversationStarters/client/Client.ts">list</a>(id, { ...params }) -> Lorikeet.ConversationStartersResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Generates short, tappable conversation-starter suggestions for this customer, written in their voice. Grounded in customer memory and recent conversations where available, falling back to general starters from business context.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.conversationStarters.list("123e4567-e89b-12d3-a456-426614174000", {
-    conciergeId: "conciergeId"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `string` — The id of the customer in our system
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.ListConversationStartersRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ConversationStartersClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Customer Remote
-<details><summary><code>client.customer.remote.<a href="/src/api/resources/customer/resources/remote/client/Client.ts">get</a>(remoteId, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.remote.get("remoteId");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**remoteId:** `string` — The remote id of the customer
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.GetRemoteRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RemoteClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.remote.<a href="/src/api/resources/customer/resources/remote/client/Client.ts">update</a>(remoteIdPathParam, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.remote.update("remoteId");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**remoteIdPathParam:** `string` — The remote id of the customer
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.UpdateRemoteRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RemoteClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Customer Erasure
-<details><summary><code>client.customer.erasure.<a href="/src/api/resources/customer/resources/erasure/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerErasureResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.erasure.create({
-    confirm: true
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.CustomerErasureRequestDto` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ErasureClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.erasure.<a href="/src/api/resources/customer/resources/erasure/client/Client.ts">get</a>(requestId, { ...params }) -> Lorikeet.CustomerErasureStatusDto</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.erasure.get("requestId");
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestId:** `string` — The id of the erasure request returned by POST /customer/erasure
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.GetErasureRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ErasureClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Customer ProfileFields
-<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">list</a>() -> Lorikeet.ProfileFieldListResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Lists the field definitions available on the customer profile: subscriber-defined variables and read-only tool-backed fields. Requires the subscriber-server API client_id + HMAC principal.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profileFields.list();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileFieldsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">create</a>({ ...params }) -> Lorikeet.ProfileFieldResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Creates a subscriber-defined variable field on the customer profile. Rejects unknown fields (e.g. a captured update body). Requires the subscriber-server API client_id + HMAC principal.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profileFields.create({
-    name: "favorite_color",
-    valueType: "Any"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.ProfileFieldCreateRequestDto` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileFieldsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Deletes a subscriber-defined variable field. This cannot be undone. Tool-backed fields are read-only and cannot be deleted here. Requires confirm: true, since the subscriber API signature covers only the request body and a captured update body (which also carries fieldId) would otherwise be a validly signed delete request. Requires the subscriber-server API client_id + HMAC principal.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profileFields.delete({
-    fieldId: "e63d04d0-cfd4-46ad-9186-20ee31a8563b",
-    confirm: true
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.ProfileFieldDeleteRequestDto` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileFieldsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">update</a>({ ...params }) -> Lorikeet.ProfileFieldResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Partially updates a subscriber-defined variable field. Tool-backed fields are read-only and cannot be updated here. Requires the subscriber-server API client_id + HMAC principal.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.profileFields.update({
-    fieldId: "e63d04d0-cfd4-46ad-9186-20ee31a8563b"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.customer.ProfileFieldUpdateRequestDto` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ProfileFieldsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8229,6 +7397,838 @@ await client.customerSegments.members.delete("customerSegmentId", "customerId");
 <dd>
 
 **requestOptions:** `MembersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customers Profile
+<details><summary><code>client.customers.profile.<a href="/src/api/resources/customers/resources/profile/client/Client.ts">listHistory</a>(id, { ...params }) -> Lorikeet.CustomerProfileHistoryResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns past values of one profile key, newest first, collapsing consecutive snapshots where the key did not change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profile.listHistory("id", {
+    key: "key"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.ListHistoryProfileRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.profile.<a href="/src/api/resources/customers/resources/profile/client/Client.ts">get</a>(id, { ...params }) -> Lorikeet.GetProfileResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profile.get("123e4567-e89b-12d3-a456-426614174000");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.GetProfileRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.profile.<a href="/src/api/resources/customers/resources/profile/client/Client.ts">sync</a>(id, { ...params }) -> Record&lt;string, unknown&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the whole profile state from the caller-held `data`. Because this reads as a full replace rather than a merge, callers that only want to change a subset of keys, or need to know which keys were rejected, should use PATCH profile/:id instead. With `observedAt`, a key is only replaced or deleted when its stored value was not observed later than `observedAt`; otherwise the stored value is kept.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profile.sync("123e4567-e89b-12d3-a456-426614174000", {
+    data: {
+        "key": "value"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.CustomerProfileUpdateDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.profile.<a href="/src/api/resources/customers/resources/profile/client/Client.ts">update</a>(id, { ...params }) -> Lorikeet.CustomerProfilePatchResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies an RFC 7396 JSON Merge Patch to the profile: a key set to null is removed, an object value merges recursively with the existing value, any other value replaces it, and keys not present in `data` are left untouched. Prefer this over PUT profile/:id, which replaces the whole state and can race a concurrent writer. With `observedAt`, a key whose stored value was observed later is rejected and reported in `rejectedKeys`, whether the patch sets it or removes it with null, so a delayed or retried request cannot undo a newer write. MEMORY-scoped keys are guarded this way even without `observedAt`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profile.update("123e4567-e89b-12d3-a456-426614174000", {
+    data: {
+        "key": "value"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.CustomerProfilePatchDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customers ConversationStarters
+<details><summary><code>client.customers.conversationStarters.<a href="/src/api/resources/customers/resources/conversationStarters/client/Client.ts">list</a>(id, { ...params }) -> Lorikeet.ConversationStartersResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generates short, tappable conversation-starter suggestions for this customer, written in their voice. Grounded in customer memory and recent conversations where available, falling back to general starters from business context.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.conversationStarters.list("123e4567-e89b-12d3-a456-426614174000", {
+    conciergeId: "conciergeId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.ListConversationStartersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationStartersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customers Remote
+<details><summary><code>client.customers.remote.<a href="/src/api/resources/customers/resources/remote/client/Client.ts">get</a>(remoteId, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.remote.get("remoteId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**remoteId:** `string` — The remote id of the customer
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.GetRemoteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RemoteClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.remote.<a href="/src/api/resources/customers/resources/remote/client/Client.ts">update</a>(remoteIdPathParam, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.remote.update("remoteId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**remoteIdPathParam:** `string` — The remote id of the customer
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.UpdateRemoteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RemoteClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customers Erasure
+<details><summary><code>client.customers.erasure.<a href="/src/api/resources/customers/resources/erasure/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerErasureResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.erasure.create({
+    confirm: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.CustomerErasureRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ErasureClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.erasure.<a href="/src/api/resources/customers/resources/erasure/client/Client.ts">get</a>(requestId, { ...params }) -> Lorikeet.CustomerErasureStatusDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.erasure.get("requestId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestId:** `string` — The id of the erasure request returned by POST /customer/erasure
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.GetErasureRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ErasureClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customers ProfileFields
+<details><summary><code>client.customers.profileFields.<a href="/src/api/resources/customers/resources/profileFields/client/Client.ts">list</a>() -> Lorikeet.ProfileFieldListResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the field definitions available on the customer profile: subscriber-defined variables and read-only tool-backed fields. Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profileFields.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.profileFields.<a href="/src/api/resources/customers/resources/profileFields/client/Client.ts">create</a>({ ...params }) -> Lorikeet.ProfileFieldResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a subscriber-defined variable field on the customer profile. Rejects unknown fields (e.g. a captured update body). Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profileFields.create({
+    name: "favorite_color",
+    valueType: "Any"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.ProfileFieldCreateRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.profileFields.<a href="/src/api/resources/customers/resources/profileFields/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a subscriber-defined variable field. This cannot be undone. Tool-backed fields are read-only and cannot be deleted here. Requires confirm: true, since the subscriber API signature covers only the request body and a captured update body (which also carries fieldId) would otherwise be a validly signed delete request. Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profileFields.delete({
+    fieldId: "e63d04d0-cfd4-46ad-9186-20ee31a8563b",
+    confirm: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.ProfileFieldDeleteRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customers.profileFields.<a href="/src/api/resources/customers/resources/profileFields/client/Client.ts">update</a>({ ...params }) -> Lorikeet.ProfileFieldResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially updates a subscriber-defined variable field. Tool-backed fields are read-only and cannot be updated here. Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customers.profileFields.update({
+    fieldId: "e63d04d0-cfd4-46ad-9186-20ee31a8563b"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customers.ProfileFieldUpdateRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
     
 </dd>
 </dl>

@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Writes fern/openapi-overrides.yml: the SDK and CLI name of every public operation.
 //
-// v3 names come from api.md, so v4 keeps every v3 method name. Operations that v3
-// does not have get a name from EXTRA, using the verbs get/list/create/update/delete.
+// v3 names come from fern/v3-api.md and other v4 names from EXTRA. scripts/fern-renames.mjs
+// then gives the v5 name. Method names are written in kebab case: Fern gives the SDK the
+// camel-case form (discardDraft) and the CLI the kebab-case form (discard-draft).
 // Fails when an operation in the spec has no name.
 //
 // Usage: node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
 
 import fs from 'node:fs';
 import { v3Methods } from './fern-v3-methods.mjs';
+import { kebab, v5Name } from './fern-renames.mjs';
 
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const HTTP = ['get', 'post', 'put', 'patch', 'delete'];
@@ -142,14 +144,15 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
       out.push(`    ${k}:`, '      x-fern-ignore: true');
       continue;
     }
-    const name = names.get(`${k} ${p}`);
-    if (!name) {
+    const v4 = names.get(`${k} ${p}`);
+    if (!v4) {
       missing.push(`${k} ${p}`);
       continue;
     }
+    const name = v5Name(...v4);
     out.push(`    ${k}:`);
     out.push(`      x-fern-sdk-group-name: [${name[0].join(', ')}]`);
-    out.push(`      x-fern-sdk-method-name: ${name[1]}`);
+    out.push(`      x-fern-sdk-method-name: ${kebab(name[1])}`);
     const body = BODY[`${k} ${p}`] ?? inlinedBody(item[k]);
     if (body) out.push(`      requestBody: ${JSON.stringify(body)}`);
     if (item[k].responses?.['200']?.content?.['text/event-stream']) {

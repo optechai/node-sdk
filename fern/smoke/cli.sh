@@ -9,4 +9,4 @@ check 'POST signed' 'run concierges create --name Support --description Billing 
 check 'PATCH signed' 'run concierges update --concierge-id cng_1 --name S2 | grep -q S2'
 check 'GET signed' 'run concierges get --concierge-id cng_1 | grep -q cng_1'
 check 'DELETE signed' 'run concierges delete --concierge-id cng_1 >/dev/null'
-check 'SSE streamEvents' '[ "$("$B" --base-url http://localhost:4010 --format jsonl conversation streamEvents --conversation-id c1 | wc -l)" = 2 ]'
+check 'SSE streamEvents' '[ "$("$B" --base-url http://localhost:4010 --format jsonl conversations stream-events --conversation-id c1 | wc -l)" = 2 ]'

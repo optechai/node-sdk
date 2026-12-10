@@ -4,8 +4,8 @@
 import { LorikeetClient } from './fern/index.js';
 import { fetcher } from './fern/core/index.js';
 import type * as Api from './fern/api/index.js';
-import { ChatClient } from './fern/api/resources/conversation/resources/chat/client/Client.js';
-import { EmailClient } from './fern/api/resources/conversation/resources/email/client/Client.js';
+import { ChatClient } from './fern/api/resources/conversations/resources/chat/client/Client.js';
+import { EmailClient } from './fern/api/resources/conversations/resources/email/client/Client.js';
 import { SimulationBatchesClient } from './fern/api/resources/simulationBatches/client/Client.js';
 import { signingFetch } from './signing-fetch.js';
 import { retryingFetch } from './retrying-fetch.js';
@@ -46,18 +46,18 @@ const replied = (c: Message) =>
   c?.latestMessageType === 'PENDING_RESPONSE';
 
 // v3 helpers that the spec cannot describe, added to the generated clients.
-declare module './fern/api/resources/conversation/resources/chat/client/Client.js' {
+declare module './fern/api/resources/conversations/resources/chat/client/Client.js' {
   interface ChatClient {
     /** Gets the conversation until the agent replies, escalates or fails. Polls every 2 s. */
     poll(request: { conversationId: string }, options?: { timeout?: number }): Promise<Message>;
     /** Sends a message, then polls until the agent replies. */
     message(
-      request: Api.conversation.ConversationMessageDto,
+      request: Api.conversations.ConversationMessageDto,
       options?: { timeout?: number },
     ): Promise<Message>;
   }
 }
-declare module './fern/api/resources/conversation/resources/email/client/Client.js' {
+declare module './fern/api/resources/conversations/resources/email/client/Client.js' {
   interface EmailClient {
     /** Gets the conversation until the agent replies, escalates or fails. Polls every 2 s. */
     poll(request: { conversationId: string }, options?: { timeout?: number }): Promise<Message>;
@@ -74,7 +74,7 @@ ChatClient.prototype.poll = function (q, o) {
   return pollUntil(() => this.get(q), replied, 2_000, o?.timeout ?? 180_000);
 };
 ChatClient.prototype.message = async function (body, o) {
-  const sent = await this.generate(body);
+  const sent = await this.send(body);
   return this.poll({ conversationId: sent.conversationId }, o);
 };
 EmailClient.prototype.poll = function (q, o) {
