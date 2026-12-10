@@ -24,7 +24,16 @@ jobs:
       - name: Generate the SDK and check v3 parity
         run: scripts/fern-generate ts
       - name: Committed src/fern matches the generator output
-        run: git diff --exit-code -- src/fern api.md
+        run: |
+          git add -N src/fern api.md
+          if ! git diff --quiet -- src/fern api.md; then
+            git diff --stat -- src/fern api.md
+            echo "::error::src/fern differs from the generator output. Run scripts/fern-generate ts, or apply the patch below:"
+            echo "echo '<text>' | base64 -d | gunzip | git apply"
+            git diff -- src/fern api.md | gzip -9 | base64 -w0
+            echo
+            exit 1
+          fi
       - name: Compare v3 and v4 requests
         run: |
           yarn install --frozen-lockfile
