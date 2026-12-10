@@ -31,9 +31,13 @@ against one recording mock server, and the requests and return values are compar
 | 8   | A void method (`delete`) returns `null`                                        | Returns `undefined`                                                   | Usually no change                                                                      |
 | 9   | Unknown query fields are sent                                                  | Only fields in the spec are sent                                      | Remove unknown fields                                                                  |
 | 10  | Options `defaultHeaders`, `defaultQuery`, `fetchOptions`, `logLevel`, `logger` | Not mapped by the wrapper                                             | Pass `headers` per request, or ask for a mapping                                       |
+| 11  | `streamEvents(id, { types: ['message', 'conversation'] })`                     | `streamEvents(id, { types: 'message,conversation' })`                 | Send a comma-separated string                                                          |
+| 12  | `stream.close()`                                                               | Abort the `abortSignal` request option, or `break` the loop           | `streamEvents(id, query, { abortSignal })`                                             |
+| 13  | `event.id`, `stream.lastEventId`, `ConversationEventStreamError`               | Not available. The stream reconnects with `Last-Event-ID` itself      | Remove your own resume code. Errors are `LorikeetError`                                |
+| 14  | Request option `{ idempotencyKey }`                                            | `{ headers: { 'Idempotency-Key': '...' } }`                           | Set the header                                                                         |
 
 ## Steps
 
 1. `npm i @lorikeetai/node-sdk@4`.
-2. Apply rows 1 to 7 where your code uses them. TypeScript reports each one at compile time.
+2. Apply the rows above where your code uses them. TypeScript reports each one at compile time.
 3. Run your tests.
