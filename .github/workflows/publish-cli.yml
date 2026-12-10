@@ -1,0 +1,55 @@
+# Publishes @lorikeetai/cli to npm.
+# Today it publishes the placeholder in cli-placeholder/ to reserve the name.
+# Later the Fern Rust CLI release uses this same file, because the npm trusted
+# publisher is bound to this workflow file name.
+#
+# Auth order:
+# 1. NPM_CLI_BOOTSTRAP_TOKEN secret (one-time first publish, before the package exists).
+# 2. OIDC trusted publishing (after the trusted publisher is configured on npm).
+name: Publish CLI
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: cli-placeholder
+
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Node
+        uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Update npm (trusted publishing needs npm >= 11.5.1)
+        run: npm install -g npm@^11.15.0
+
+      - name: Publish to npm
+        env:
+          BOOTSTRAP_TOKEN: ${{ secrets.NPM_CLI_BOOTSTRAP_TOKEN }}
+        run: |
+          set -euo pipefail
+          NAME="$(jq -r .name package.json)"
+          VERSION="$(jq -r .version package.json)"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "$NAME@$VERSION is already on npm. Nothing to publish."
+            exit 0
+          fi
+          if [[ -n "${BOOTSTRAP_TOKEN:-}" ]]; then
+            echo "Publishing with the bootstrap token."
+            export NODE_AUTH_TOKEN="$BOOTSTRAP_TOKEN"
+          else
+            echo "Publishing with OIDC trusted publishing."
+            unset NODE_AUTH_TOKEN
+          fi
+          npm publish --access public
+          npm view "$NAME" version

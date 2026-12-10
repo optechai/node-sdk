@@ -1,0 +1,16 @@
+{
+  "name": "@lorikeetai/cli",
+  "version": "0.0.0",
+  "description": "Lorikeet Platform CLI. Placeholder: the CLI is not released yet.",
+  "author": "Lorikeet <support@lorikeetcx.ai>",
+  "license": "Apache-2.0",
+  "homepage": "https://docs.lorikeetcx.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/optechai/node-sdk.git"
+  },
+  "files": ["README.md"],
+  "publishConfig": {
+    "access": "public"
+  }
+}
