@@ -12,6 +12,7 @@ const root = process.argv[2] ?? '.fern-out/ts';
 /** Known gaps, with the reason. Remove an entry when it is fixed. */
 const ALLOWED = {
   'ingest.submit': 'v3 takes only workflowId; the route has 4 path parameters',
+  'ingest.test': 'POST /ingest/test/{toolId} is not served by the API, so v4 removes it',
 };
 
 let pass = 0;

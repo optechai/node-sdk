@@ -13,11 +13,25 @@ import { v3Methods } from './fern-v3-methods.mjs';
 const spec = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const HTTP = ['get', 'post', 'put', 'patch', 'delete'];
 
+/**
+ * "method path" -> request body to use in place of the spec's. The CSAT body is an
+ * anyOf that encodes field rules the server checks; Fern turns an anyOf body into
+ * `{ body }`, so the SDK sends the plain object.
+ */
+const BODY = {
+  'patch /v1/conversation/{conversationId}': {
+    required: true,
+    content: { 'application/json': { schema: { $ref: '#/components/schemas/ConversationUpdateDTO' } } },
+  },
+};
+
 /** "method path" -> [group path, method name] for operations that v3 does not have. */
 const EXTRA = {
   'get /v1/conversation': [['conversation'], 'list'],
   'get /v1/conversation/remote/{remoteConversationId}': [['conversation', 'remote'], 'get'],
   'post /v1/conversation/sms/outbound': [['conversation', 'sms'], 'outbound'],
+  'post /v1/conversation/email/outbound': [['conversation', 'email'], 'outbound'],
+  'post /v1/conversation/campaign/touch': [['conversation', 'campaign'], 'touch'],
   'post /v1/conversation/voice/create': [['conversation', 'voice'], 'create'],
   'post /v1/conversation/whatsapp/outbound': [['conversation', 'whatsapp'], 'outbound'],
   'get /v1/conversation/{conversationId}': [['conversation'], 'get'],
@@ -78,6 +92,13 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
   if (!ops.length) continue;
   out.push(`  ${JSON.stringify(p)}:`);
   for (const k of ops) {
+    // The consumer calling API (its own spec at /v1/consumer/openapi.json) and routes
+    // that need other credentials (security events) are not in the subscriber SDK.
+    const security = item[k].security;
+    if (p.startsWith('/v1/consumer/') || (security && !security.some((s) => 'lorikeetClientId' in s))) {
+      out.push(`    ${k}:`, '      x-fern-ignore: true');
+      continue;
+    }
     const name = names.get(`${k} ${p}`);
     if (!name) {
       missing.push(`${k} ${p}`);
@@ -86,7 +107,7 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
     out.push(`    ${k}:`);
     out.push(`      x-fern-sdk-group-name: [${name[0].join(', ')}]`);
     out.push(`      x-fern-sdk-method-name: ${name[1]}`);
-    const body = inlinedBody(item[k]);
+    const body = BODY[`${k} ${p}`] ?? inlinedBody(item[k]);
     if (body) out.push(`      requestBody: ${JSON.stringify(body)}`);
     if (item[k].responses?.['200']?.content?.['text/event-stream']) {
       out.push('      x-fern-streaming:', '        format: sse');

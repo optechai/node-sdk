@@ -1,24 +1,42 @@
 # Fern: SDK v4 and the `lorikeet` CLI
 
-Fern generates the TypeScript SDK v4 and the Rust `lorikeet` CLI from the public OpenAPI spec
-(`optechai/docs`, `api-reference/openapi.json`; snapshot in `fern/openapi.json`). The generated code is not committed yet. CI: `.github/workflows/fern.yml`.
+Fern generates the TypeScript SDK v4 and the Rust `lorikeet` CLI from the public OpenAPI spec.
+The generated code is not committed yet. CI: `.github/workflows/fern.yml`.
 
+## Spec source
+
+There is one spec. `optechai/support` generates it from the api-contract zod schemas and the
+controllers, commits it as `apps/server/src/openapi/public.json` (a test fails on drift), and the
+API serves it at https://api.lorikeetcx.ai/openapi.json. The docs read the same URL.
+
+`fern/openapi.json` is that spec at one point in time, so each release pins one spec.
+`fern/openapi.source.json` records its URL and sha256. Nobody edits these files by hand.
+`.github/workflows/fern-spec-sync.yml` fetches the URL on a schedule (or by hand), and when the spec
+changed it runs the gates and opens a PR. GitHub does not start other workflows on a PR that
+`GITHUB_TOKEN` opens, so the sync job runs the gates itself. The repository setting "Allow GitHub
+Actions to create and approve pull requests" must be on.
+
+```mermaid
+flowchart LR
+  S["support: public.json"] -- deploy --> U["api.lorikeetcx.ai/openapi.json"]
+  U -- "fern-spec-sync.yml" --> F["fern/openapi.json + openapi.source.json"]
+  F --> N["scripts/fern-names.mjs: openapi-overrides.yml"]
+  N --> G["fern generate --local (Docker)"]
+  G --> T[".fern-out/ts: parity gate"]
+  G --> C[".fern-out/cli: patch + signing.rs, cargo build"]
 ```
-spec (docs repo) ─► scripts/fern-names.mjs ─► fern/openapi-overrides.yml
-                         │                         (group + method name per operation; v3 names from api.md)
-                         ▼
-          fern generate --local (Docker) ─► .fern-out/ts  ─► scripts/fern-parity.mjs (v3 gate)
-                                         └► .fern-out/cli ─► patch + signing.rs ─► cargo build
-```
+
+`scripts/fern-names.mjs` leaves out the consumer calling API (`/v1/consumer/*`, its own spec) and
+routes that need other credentials (security events).
 
 ## Generate
 
 Docker must run.
 
 ```sh
-yarn fern:sdk    # = scripts/fern-generate ts: SDK v4 + parity gate (spec: fern/openapi.json)
-yarn fern:cli    # = scripts/fern-generate cli, then cargo build
-scripts/fern-generate ts ../docs/api-reference/openapi.json   # refresh the spec snapshot first
+scripts/fern-spec-sync   # update fern/openapi.json from the URL
+yarn fern:sdk            # = scripts/fern-generate ts: SDK v4 + parity gate
+yarn fern:cli            # = scripts/fern-generate cli, then cargo build
 ```
 
 ## Account, network and telemetry
@@ -59,7 +77,8 @@ Remove the patch when Fern runs auth after the body.
 
 ## Known gaps
 
-- Spec source: `fern/openapi.json` is the docs spec (optechai/docs `api-reference/openapi.json`). The server spec (`/api-json`) leaves out request bodies and query parameters for the config API routes, so it cannot replace the docs spec yet. `scripts/fern-spec.mjs <server-openapi.json>` adds the routes in its `ADD` list from the server spec. Today that is `PATCH /v1/conversation/{conversationId}` (CSAT).
+- Until optechai/support#48397 deploys, the URL serves the old spec. `fern/openapi.json` is a copy of that PR's `public.json`.
+- A git worktree needs `yarn install --ignore-scripts`: the `prepare` script swaps the checkout.
 - `ingest.submit`: v3 takes `workflowId` only. The route has 4 path parameters.
 - Generator images are not pinned (`version: latest`). Tested digests:
   `fern-typescript-sdk@sha256:d64042c9…a4aa`, `fern-cli-generator@sha256:99ca9cfa…217b`.

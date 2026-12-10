@@ -23,16 +23,17 @@ against one recording mock server, and the requests and return values are compar
 | --- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | 1   | `client.authConfigs.update(id, { method, token })`                             | `client.authConfigs.update(id, { body: { method, token } })`          | Wrap the params in `body`. Fern wraps a union body                                     |
 | 2   | `client.ingest.submit(workflowId, { toolId, ticketId, inputHash, ... })`       | `client.ingest.submit(toolId, ticketId, inputHash, workflowId, body)` | Pass the 4 path values in order                                                        |
-| 3   | `client.conversation.chat.streamUpdates(...)`                                  | Removed                                                               | Use `client.conversation.streamEvents(conversationId, { types })` (exists in v3.1 too) |
-| 4   | Errors: `err.status`, `err.error`, base class `APIError`                       | `err.statusCode`, `err.body`, base class `LorikeetError`              | Rename the fields you read                                                             |
-| 5   | `.withResponse()`, `.asResponse()`                                             | `.withRawResponse()`                                                  | Rename                                                                                 |
-| 6   | Types: `ConciergeListParams`, `ChatGetResponse` …                              | `Lorikeet.ListConciergesRequest`, `Lorikeet.ChatGetResponseDto` …     | Import from the `Lorikeet` namespace                                                   |
-| 7   | A void method (`delete`) returns `null`                                        | Returns `undefined`                                                   | Usually no change                                                                      |
-| 8   | Unknown query fields are sent                                                  | Only fields in the spec are sent                                      | Remove unknown fields                                                                  |
-| 9   | Options `defaultHeaders`, `defaultQuery`, `fetchOptions`, `logLevel`, `logger` | Not mapped by the wrapper                                             | Pass `headers` per request, or ask for a mapping                                       |
+| 3   | `client.ingest.test(toolId, ...)`                                              | Removed                                                               | The API no longer serves `POST /ingest/test/{toolId}`                                  |
+| 4   | `client.conversation.chat.streamUpdates(...)`                                  | Removed                                                               | Use `client.conversation.streamEvents(conversationId, { types })` (exists in v3.1 too) |
+| 5   | Errors: `err.status`, `err.error`, base class `APIError`                       | `err.statusCode`, `err.body`, base class `LorikeetError`              | Rename the fields you read                                                             |
+| 6   | `.withResponse()`, `.asResponse()`                                             | `.withRawResponse()`                                                  | Rename                                                                                 |
+| 7   | Types: `ConciergeListParams`, `ChatGetResponse` …                              | `Lorikeet.ListConciergesRequest`, `Lorikeet.ChatGetResponseDto` …     | Import from the `Lorikeet` namespace                                                   |
+| 8   | A void method (`delete`) returns `null`                                        | Returns `undefined`                                                   | Usually no change                                                                      |
+| 9   | Unknown query fields are sent                                                  | Only fields in the spec are sent                                      | Remove unknown fields                                                                  |
+| 10  | Options `defaultHeaders`, `defaultQuery`, `fetchOptions`, `logLevel`, `logger` | Not mapped by the wrapper                                             | Pass `headers` per request, or ask for a mapping                                       |
 
 ## Steps
 
 1. `npm i @lorikeetai/node-sdk@4`.
-2. Apply rows 1 to 6 where your code uses them. TypeScript reports each one at compile time.
+2. Apply rows 1 to 7 where your code uses them. TypeScript reports each one at compile time.
 3. Run your tests.

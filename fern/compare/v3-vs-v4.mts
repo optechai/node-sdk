@@ -35,6 +35,7 @@ function sample(schema: any, depth = 0, all = false): any {
   if (s.example !== undefined) return s.example;
   if (s.enum) return s.enum[0];
   if (s.oneOf || s.anyOf) return sample((s.oneOf ?? s.anyOf)[0], depth + 1, all);
+  if (s.allOf?.length === 1) return sample(s.allOf[0], depth + 1, all);
   if (s.allOf) return Object.assign({}, ...s.allOf.map((x: any) => sample(x, depth + 1)));
   if (s.type === 'object' || s.properties) {
     const out: any = {};
@@ -142,6 +143,6 @@ for (const r of rows.filter((r) => !r.same)) console.log(`DIFF ${r.key} (${r.rou
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(rows, null, 2));
 
 // Known differences, listed in fern/MIGRATION-v4.md. Any other difference fails the run.
-const KNOWN = ['ingest.submit', 'authConfigs.update'];
+const KNOWN = ['ingest.submit', 'authConfigs.update', 'ingest.test'];
 const unexpected = rows.filter((r) => !r.same && !KNOWN.includes(r.key));
 if (unexpected.length) process.exit(1);
