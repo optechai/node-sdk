@@ -1,8 +1,8 @@
 // Live, read-only: run the same list and get calls through v3 and v4 against a real
 // workspace and compare the parsed results. Sends GET requests only.
 // Usage: LORIKEET_CLIENT_ID=... LORIKEET_CLIENT_SECRET=... npx tsx fern/compare/live-readonly.mts
-import { Lorikeet as V3 } from '../../src/client.ts';
-import { Lorikeet as V4 } from '../ts/Lorikeet.ts';
+import { Lorikeet as V3 } from 'node-sdk-v3';
+import { Lorikeet as V4 } from '../../src/index.ts';
 
 const opts = { maxRetries: 1 };
 const v3: any = new V3(opts);

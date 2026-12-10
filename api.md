@@ -1,264 +1,8242 @@
-# Conversation
+# Reference
+## ApiKeys
+<details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">list</a>() -> Lorikeet.ApiKeyListResponseDto</code></summary>
+<dl>
+<dd>
 
-Types:
+#### 📝 Description
 
-- <code><a href="./src/resources/conversation/conversation.ts">AttachmentDto</a></code>
-- <code><a href="./src/resources/conversation/conversation.ts">TicketEvent</a></code>
-- <code><a href="./src/resources/conversation/conversation.ts">TicketMessageDto</a></code>
-- <code><a href="./src/resources/conversation/conversation.ts">ConversationUpdateResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="patch /v1/conversation/{conversationId}">client.conversation.<a href="./src/resources/conversation/conversation.ts">update</a>(conversationID, { ...params }) -> ConversationUpdateResponse</code>
+List all API keys for the authenticated subscriber. Secrets are masked.
+</dd>
+</dl>
+</dd>
+</dl>
 
-## Email
+#### 🔌 Usage
 
-Types:
+<dl>
+<dd>
 
-- <code><a href="./src/resources/conversation/email.ts">EmailGenerateResponse</a></code>
-- <code><a href="./src/resources/conversation/email.ts">EmailGetResponse</a></code>
-- <code><a href="./src/resources/conversation/email.ts">EmailStartResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+```typescript
+await client.apiKeys.list();
 
-- <code title="post /v1/conversation/email/message">client.conversation.email.<a href="./src/resources/conversation/email.ts">generate</a>({ ...params }) -> EmailGenerateResponse</code>
-- <code title="get /v1/conversation/email/message">client.conversation.email.<a href="./src/resources/conversation/email.ts">get</a>({ ...params }) -> EmailGetResponse</code>
-- <code title="post /v1/conversation/email/create">client.conversation.email.<a href="./src/resources/conversation/email.ts">start</a>({ ...params }) -> EmailStartResponse</code>
+```
+</dd>
+</dl>
+</dd>
+</dl>
 
-## Chat
+#### ⚙️ Parameters
 
-Types:
+<dl>
+<dd>
 
-- <code><a href="./src/resources/conversation/chat.ts">ChatGenerateResponse</a></code>
-- <code><a href="./src/resources/conversation/chat.ts">ChatGetResponse</a></code>
-- <code><a href="./src/resources/conversation/chat.ts">ChatStartResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+**requestOptions:** `ApiKeysClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
 
-- <code title="post /v1/conversation/chat/message">client.conversation.chat.<a href="./src/resources/conversation/chat.ts">generate</a>({ ...params }) -> ChatGenerateResponse</code>
-- <code title="get /v1/conversation/chat/message">client.conversation.chat.<a href="./src/resources/conversation/chat.ts">get</a>({ ...params }) -> ChatGetResponse</code>
-- <code title="post /v1/conversation/chat/create">client.conversation.chat.<a href="./src/resources/conversation/chat.ts">start</a>({ ...params }) -> ChatStartResponse</code>
 
-## Voice
+</dd>
+</dl>
+</details>
 
-Types:
+<details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">create</a>({ ...params }) -> Lorikeet.ApiKeyCreateResponseDto</code></summary>
+<dl>
+<dd>
 
-- <code><a href="./src/resources/conversation/voice.ts">VoiceOutboundResponse</a></code>
+#### 📝 Description
 
-Methods:
+<dl>
+<dd>
 
-- <code title="post /v1/conversation/voice/outbound">client.conversation.voice.<a href="./src/resources/conversation/voice.ts">outbound</a>({ ...params }) -> VoiceOutboundResponse</code>
+<dl>
+<dd>
 
-### Web
+Generate a new API key pair (clientId + clientSecret) for the authenticated subscriber. The clientSecret is only returned once on creation.
+</dd>
+</dl>
+</dd>
+</dl>
 
-Types:
+#### 🔌 Usage
 
-- <code><a href="./src/resources/conversation/voice/web.ts">WebCreateResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="post /v1/conversation/voice/web/create">client.conversation.voice.web.<a href="./src/resources/conversation/voice/web.ts">create</a>({ ...params }) -> WebCreateResponse</code>
+```typescript
+await client.apiKeys.create();
 
-# Customer
+```
+</dd>
+</dl>
+</dd>
+</dl>
 
-Types:
+#### ⚙️ Parameters
 
-- <code><a href="./src/resources/customer/customer.ts">CustomerCreateResponse</a></code>
-- <code><a href="./src/resources/customer/customer.ts">CustomerUpdateResponse</a></code>
-- <code><a href="./src/resources/customer/customer.ts">CustomerGetResponse</a></code>
-- <code><a href="./src/resources/customer/customer.ts">CustomerTokenResponse</a></code>
-- <code><a href="./src/resources/customer/customer.ts">CustomerUpdateConsentResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="post /v1/customer">client.customer.<a href="./src/resources/customer/customer.ts">create</a>({ ...params }) -> CustomerCreateResponse</code>
-- <code title="put /v1/customer/{id}">client.customer.<a href="./src/resources/customer/customer.ts">update</a>(id, { ...params }) -> CustomerUpdateResponse</code>
-- <code title="get /v1/customer">client.customer.<a href="./src/resources/customer/customer.ts">get</a>({ ...params }) -> CustomerGetResponse</code>
-- <code title="post /v1/customer/token">client.customer.<a href="./src/resources/customer/customer.ts">token</a>({ ...params }) -> string</code>
-- <code title="put /v1/customer/consent">client.customer.<a href="./src/resources/customer/customer.ts">updateConsent</a>({ ...params }) -> CustomerUpdateConsentResponse</code>
+**request:** `Lorikeet.ApiKeyCreateRequestDto` 
+    
+</dd>
+</dl>
 
-## Remote
+<dl>
+<dd>
 
-Types:
+**requestOptions:** `ApiKeysClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
 
-- <code><a href="./src/resources/customer/remote.ts">RemoteUpdateResponse</a></code>
-- <code><a href="./src/resources/customer/remote.ts">RemoteGetResponse</a></code>
 
-Methods:
+</dd>
+</dl>
+</details>
 
-- <code title="patch /v1/customer/remote/{remoteId}">client.customer.remote.<a href="./src/resources/customer/remote.ts">update</a>(remoteID, { ...params }) -> RemoteUpdateResponse</code>
-- <code title="get /v1/customer/remote/{remoteId}">client.customer.remote.<a href="./src/resources/customer/remote.ts">get</a>(remoteID) -> RemoteGetResponse</code>
+<details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">get</a>(id, { ...params }) -> Lorikeet.ApiKeyResponseDto</code></summary>
+<dl>
+<dd>
 
-## Profile
+#### 📝 Description
 
-Types:
+<dl>
+<dd>
 
-- <code><a href="./src/resources/customer/profile.ts">ProfileSyncResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+Get details of a specific API key. Secret is masked.
+</dd>
+</dl>
+</dd>
+</dl>
 
-- <code title="put /v1/customer/profile/{id}">client.customer.profile.<a href="./src/resources/customer/profile.ts">sync</a>(id, { ...params }) -> ProfileSyncResponse</code>
+#### 🔌 Usage
 
-# Ingest
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="post /ingest/{toolId}/{ticketId}/{inputHash}/{workflowId}">client.ingest.<a href="./src/resources/ingest.ts">submit</a>(workflowID, { ...params }) -> void</code>
-- <code title="post /ingest/test/{toolId}">client.ingest.<a href="./src/resources/ingest.ts">test</a>(toolID, { ...params }) -> void</code>
-- <code title="post /ingest/validate">client.ingest.<a href="./src/resources/ingest.ts">validate</a>() -> void</code>
+```typescript
+await client.apiKeys.get("id");
 
-# CustomerEvents
+```
+</dd>
+</dl>
+</dd>
+</dl>
 
-Types:
+#### ⚙️ Parameters
 
-- <code><a href="./src/resources/customer-events.ts">CustomerEventIngestResponse</a></code>
-- <code><a href="./src/resources/customer-events.ts">CustomerEventCustomer</a></code>
-- <code><a href="./src/resources/customer-events.ts">CustomerEventPaymentFailedData</a></code>
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="post /v1/customer-events">client.customerEvents.<a href="./src/resources/customer-events.ts">ingest</a>({ ...params }) -> CustomerEventIngestResponse</code>
+**id:** `string` — The API key ID (UUID)
+    
+</dd>
+</dl>
 
-# APIKeys
+<dl>
+<dd>
 
-Types:
+**request:** `Lorikeet.GetApiKeysRequest` 
+    
+</dd>
+</dl>
 
-- <code><a href="./src/resources/api-keys.ts">APIKeyCreateResponse</a></code>
-- <code><a href="./src/resources/api-keys.ts">APIKeyListResponse</a></code>
-- <code><a href="./src/resources/api-keys.ts">APIKeyGetResponse</a></code>
+<dl>
+<dd>
 
-Methods:
+**requestOptions:** `ApiKeysClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
 
-- <code title="post /v1/api-keys">client.apiKeys.<a href="./src/resources/api-keys.ts">create</a>({ ...params }) -> APIKeyCreateResponse</code>
-- <code title="get /v1/api-keys">client.apiKeys.<a href="./src/resources/api-keys.ts">list</a>() -> APIKeyListResponse</code>
-- <code title="delete /v1/api-keys/{id}">client.apiKeys.<a href="./src/resources/api-keys.ts">delete</a>(id) -> void</code>
-- <code title="get /v1/api-keys/{id}">client.apiKeys.<a href="./src/resources/api-keys.ts">get</a>(id) -> APIKeyGetResponse</code>
 
-<!-- config-api:start -->
+</dd>
+</dl>
+</details>
 
-# Concierges
+<details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">delete</a>(id, { ...params }) -> void</code></summary>
+<dl>
+<dd>
 
-Methods:
+#### 📝 Description
 
-- <code title="get /v1/concierges">client.concierges.<a href="./src/resources/concierges.ts">list</a>({ ...params }) -> ConciergeListResponse</code>
-- <code title="post /v1/concierges">client.concierges.<a href="./src/resources/concierges.ts">create</a>({ ...params }) -> Concierge</code>
-- <code title="get /v1/concierges/{conciergeId}">client.concierges.<a href="./src/resources/concierges.ts">get</a>(conciergeId, { ...params }) -> Concierge</code>
-- <code title="patch /v1/concierges/{conciergeId}">client.concierges.<a href="./src/resources/concierges.ts">update</a>(conciergeId, { ...params }) -> Concierge</code>
-- <code title="delete /v1/concierges/{conciergeId}">client.concierges.<a href="./src/resources/concierges.ts">delete</a>(conciergeId) -> void</code>
-- <code title="post /v1/concierges/{conciergeId}/publish">client.concierges.<a href="./src/resources/concierges.ts">publish</a>(conciergeId, { ...params }) -> Concierge</code>
-- <code title="post /v1/concierges/{conciergeId}/discard-draft">client.concierges.<a href="./src/resources/concierges.ts">discardDraft</a>(conciergeId) -> Concierge</code>
-- <code title="get /v1/concierges/{conciergeId}/versions">client.concierges.<a href="./src/resources/concierges.ts">listVersions</a>(conciergeId) -> ConciergeVersionListResponse</code>
-- <code title="post /v1/concierges/{conciergeId}/restore">client.concierges.<a href="./src/resources/concierges.ts">restore</a>(conciergeId, { ...params }) -> Concierge</code>
+<dl>
+<dd>
 
-# Outcomes
+<dl>
+<dd>
 
-Methods:
+Permanently delete an API key. This action cannot be undone.
+</dd>
+</dl>
+</dd>
+</dl>
 
-- <code title="get /v1/outcomes">client.outcomes.<a href="./src/resources/outcomes.ts">list</a>({ ...params }) -> OutcomeListResponse</code>
-- <code title="post /v1/outcomes">client.outcomes.<a href="./src/resources/outcomes.ts">create</a>({ ...params }) -> Outcome</code>
-- <code title="get /v1/outcomes/{outcomeId}">client.outcomes.<a href="./src/resources/outcomes.ts">get</a>(outcomeId, { ...params }) -> Outcome</code>
-- <code title="patch /v1/outcomes/{outcomeId}">client.outcomes.<a href="./src/resources/outcomes.ts">update</a>(outcomeId, { ...params }) -> Outcome</code>
-- <code title="delete /v1/outcomes/{outcomeId}">client.outcomes.<a href="./src/resources/outcomes.ts">delete</a>(outcomeId) -> void</code>
+#### 🔌 Usage
 
-# APIs
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="get /v1/apis">client.apis.<a href="./src/resources/apis.ts">list</a>({ ...params }) -> ApiListResponse</code>
-- <code title="post /v1/apis">client.apis.<a href="./src/resources/apis.ts">create</a>({ ...params }) -> Api</code>
-- <code title="get /v1/apis/{apiId}">client.apis.<a href="./src/resources/apis.ts">get</a>(apiId) -> Api</code>
-- <code title="patch /v1/apis/{apiId}">client.apis.<a href="./src/resources/apis.ts">update</a>(apiId, { ...params }) -> Api</code>
-- <code title="delete /v1/apis/{apiId}">client.apis.<a href="./src/resources/apis.ts">delete</a>(apiId) -> void</code>
+```typescript
+await client.apiKeys.delete("id");
 
-# AuthConfigs
+```
+</dd>
+</dl>
+</dd>
+</dl>
 
-Methods:
+#### ⚙️ Parameters
 
-- <code title="get /v1/auth-configs">client.authConfigs.<a href="./src/resources/auth-configs.ts">list</a>({ ...params }) -> AuthConfigListResponse</code>
-- <code title="post /v1/auth-configs">client.authConfigs.<a href="./src/resources/auth-configs.ts">create</a>({ ...params }) -> AuthConfig</code>
-- <code title="get /v1/auth-configs/{authConfigId}">client.authConfigs.<a href="./src/resources/auth-configs.ts">get</a>(authConfigId) -> AuthConfig</code>
-- <code title="patch /v1/auth-configs/{authConfigId}">client.authConfigs.<a href="./src/resources/auth-configs.ts">update</a>(authConfigId, { ...params }) -> AuthConfig</code>
-- <code title="delete /v1/auth-configs/{authConfigId}">client.authConfigs.<a href="./src/resources/auth-configs.ts">delete</a>(authConfigId) -> void</code>
+<dl>
+<dd>
 
-# Tools
+<dl>
+<dd>
 
-Methods:
+**id:** `string` — The API key ID (UUID)
+    
+</dd>
+</dl>
 
-- <code title="get /v1/tools">client.tools.<a href="./src/resources/tools.ts">list</a>({ ...params }) -> ToolListResponse</code>
-- <code title="post /v1/tools">client.tools.<a href="./src/resources/tools.ts">create</a>({ ...params }) -> Tool</code>
-- <code title="get /v1/tools/{toolId}">client.tools.<a href="./src/resources/tools.ts">get</a>(toolId, { ...params }) -> Tool</code>
-- <code title="patch /v1/tools/{toolId}">client.tools.<a href="./src/resources/tools.ts">update</a>(toolId, { ...params }) -> Tool</code>
-- <code title="delete /v1/tools/{toolId}">client.tools.<a href="./src/resources/tools.ts">delete</a>(toolId) -> void</code>
-- <code title="post /v1/tools/{toolId}/publish">client.tools.<a href="./src/resources/tools.ts">publish</a>(toolId, { ...params }) -> Tool</code>
-- <code title="get /v1/tools/{toolId}/versions">client.tools.<a href="./src/resources/tools.ts">listVersions</a>(toolId) -> ToolVersionListResponse</code>
+<dl>
+<dd>
 
-# Guardrails
+**request:** `Lorikeet.DeleteApiKeysRequest` 
+    
+</dd>
+</dl>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="get /v1/guardrails">client.guardrails.<a href="./src/resources/guardrails.ts">list</a>({ ...params }) -> GuardrailListResponse</code>
-- <code title="post /v1/guardrails">client.guardrails.<a href="./src/resources/guardrails.ts">create</a>({ ...params }) -> Guardrail</code>
-- <code title="get /v1/guardrails/{guardrailId}">client.guardrails.<a href="./src/resources/guardrails.ts">get</a>(guardrailId, { ...params }) -> Guardrail</code>
-- <code title="patch /v1/guardrails/{guardrailId}">client.guardrails.<a href="./src/resources/guardrails.ts">update</a>(guardrailId, { ...params }) -> Guardrail</code>
-- <code title="delete /v1/guardrails/{guardrailId}">client.guardrails.<a href="./src/resources/guardrails.ts">delete</a>(guardrailId) -> void</code>
-- <code title="post /v1/guardrails/{guardrailId}/publish">client.guardrails.<a href="./src/resources/guardrails.ts">publish</a>(guardrailId, { ...params }) -> Guardrail</code>
-- <code title="post /v1/guardrails/{guardrailId}/discard-draft">client.guardrails.<a href="./src/resources/guardrails.ts">discardDraft</a>(guardrailId) -> Guardrail</code>
-- <code title="get /v1/guardrails/{guardrailId}/versions">client.guardrails.<a href="./src/resources/guardrails.ts">listVersions</a>(guardrailId) -> GuardrailVersionListResponse</code>
+**requestOptions:** `ApiKeysClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
 
-# Channels
 
-Methods:
+</dd>
+</dl>
+</details>
 
-- <code title="get /v1/channels">client.channels.<a href="./src/resources/channels.ts">list</a>({ ...params }) -> ChannelListResponse</code>
-- <code title="post /v1/channels">client.channels.<a href="./src/resources/channels.ts">create</a>({ ...params }) -> ChatChannel & { publicKey: string }</code>
-- <code title="get /v1/channels/{channelId}">client.channels.<a href="./src/resources/channels.ts">get</a>(channelId, { ...params }) -> Channel</code>
-- <code title="patch /v1/channels/{channelId}">client.channels.<a href="./src/resources/channels.ts">update</a>(channelId, { ...params }) -> Channel</code>
-- <code title="delete /v1/channels/{channelId}">client.channels.<a href="./src/resources/channels.ts">delete</a>(channelId) -> void</code>
-- <code title="post /v1/channels/{channelId}/publish">client.channels.<a href="./src/resources/channels.ts">publish</a>(channelId, { ...params }) -> Channel</code>
-- <code title="post /v1/channels/{channelId}/discard-draft">client.channels.<a href="./src/resources/channels.ts">discardDraft</a>(channelId) -> Channel</code>
-- <code title="get /v1/channels/{channelId}/versions">client.channels.<a href="./src/resources/channels.ts">listVersions</a>(channelId) -> ChannelVersionListResponse</code>
+## Ingest
+<details><summary><code>client.ingest.<a href="/src/api/resources/ingest/client/Client.ts">validate</a>() -> void</code></summary>
+<dl>
+<dd>
 
-# Brands
+#### 🔌 Usage
 
-Methods:
+<dl>
+<dd>
 
-- <code title="get /v1/brands">client.brands.<a href="./src/resources/brands.ts">list</a>({ ...params }) -> BrandListResponse</code>
-- <code title="get /v1/brands/{brandId}">client.brands.<a href="./src/resources/brands.ts">get</a>(brandId) -> Brand</code>
+<dl>
+<dd>
 
-# Skills
+```typescript
+await client.ingest.validate();
 
-Methods:
+```
+</dd>
+</dl>
+</dd>
+</dl>
 
-- <code title="get /v1/skills">client.skills.<a href="./src/resources/skills.ts">list</a>({ ...params }) -> SkillListResponse</code>
-- <code title="post /v1/skills">client.skills.<a href="./src/resources/skills.ts">create</a>({ ...params }) -> Skill</code>
-- <code title="get /v1/skills/{skillId}">client.skills.<a href="./src/resources/skills.ts">get</a>(skillId, { ...params }) -> Skill</code>
-- <code title="patch /v1/skills/{skillId}">client.skills.<a href="./src/resources/skills.ts">update</a>(skillId, { ...params }) -> Skill</code>
-- <code title="delete /v1/skills/{skillId}">client.skills.<a href="./src/resources/skills.ts">delete</a>(skillId) -> void</code>
-- <code title="post /v1/skills/{skillId}/publish">client.skills.<a href="./src/resources/skills.ts">publish</a>(skillId, { ...params }) -> Skill</code>
-- <code title="post /v1/skills/{skillId}/discard-draft">client.skills.<a href="./src/resources/skills.ts">discardDraft</a>(skillId) -> Skill</code>
-- <code title="get /v1/skills/{skillId}/versions">client.skills.<a href="./src/resources/skills.ts">listVersions</a>(skillId) -> SkillVersionList</code>
-- <code title="post /v1/skills/{skillId}/restore">client.skills.<a href="./src/resources/skills.ts">restore</a>(skillId, { ...params }) -> Skill</code>
+#### ⚙️ Parameters
 
-# Simulations
+<dl>
+<dd>
 
-Methods:
+<dl>
+<dd>
 
-- <code title="get /v1/simulations">client.simulations.<a href="./src/resources/simulations.ts">list</a>({ ...params }) -> SimulationListResponse</code>
-- <code title="post /v1/simulations">client.simulations.<a href="./src/resources/simulations.ts">create</a>({ ...params }) -> Simulation</code>
-- <code title="get /v1/simulations/{simulationId}">client.simulations.<a href="./src/resources/simulations.ts">get</a>(simulationId) -> Simulation</code>
-- <code title="patch /v1/simulations/{simulationId}">client.simulations.<a href="./src/resources/simulations.ts">update</a>(simulationId, { ...params }) -> Simulation</code>
-- <code title="delete /v1/simulations/{simulationId}">client.simulations.<a href="./src/resources/simulations.ts">delete</a>(simulationId) -> void</code>
+**requestOptions:** `IngestClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
 
-# SimulationBatches
 
-Methods:
+</dd>
+</dl>
+</details>
 
-- <code title="post /v1/simulation-batches">client.simulationBatches.<a href="./src/resources/simulation-batches.ts">create</a>({ ...params }) -> SimulationBatch</code>
-- <code title="get /v1/simulation-batches/{batchId}">client.simulationBatches.<a href="./src/resources/simulation-batches.ts">get</a>(batchId) -> SimulationBatch</code>
-- <code title="post /v1/simulation-batches/{batchId}/cancel">client.simulationBatches.<a href="./src/resources/simulation-batches.ts">cancel</a>(batchId) -> SimulationBatch</code>
+<details><summary><code>client.ingest.<a href="/src/api/resources/ingest/client/Client.ts">submit</a>(toolId, ticketId, inputHash, workflowId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
 
-- <code>client.simulationBatches.<a href="./src/resources/simulation-batches.ts">poll</a>(batchId) -> SimulationBatch</code>
+#### 🔌 Usage
 
-Types: <a href="./src/resources/config-types.ts">src/resources/config-types.ts</a>
+<dl>
+<dd>
 
-<!-- config-api:end -->
+<dl>
+<dd>
+
+```typescript
+await client.ingest.submit("toolId", "ticketId", "inputHash", "workflowId", {
+    data: {
+        "key": "value"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**ticketId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**inputHash:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**workflowId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.IngestRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IngestClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Apis
+<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListApisResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the APIs of your workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.apis.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListApisRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ApisClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Api</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an API that tools can call.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.apis.create({
+    type: "REST",
+    baseUrl: "baseUrl",
+    endpoint: "endpoint",
+    method: "GET"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateApiRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ApisClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">get</a>(apiId, { ...params }) -> Lorikeet.Api</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets an API. Header values are redacted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.apis.get("apiId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetApisRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ApisClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">delete</a>(apiId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an API that no tool uses.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.apis.delete("apiId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteApisRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ApisClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">update</a>(apiId, { ...params }) -> Lorikeet.Api</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an API. While a tool uses it, only `baseUrl` can change, and only to a URL with the same path and query.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.apis.update("apiId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateApiRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ApisClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## AuthConfigs
+<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListAuthConfigsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the auth configs of your workspace, with no secrets.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.authConfigs.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListAuthConfigsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthConfigsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">create</a>({ ...params }) -> Lorikeet.AuthConfig</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an auth config. The response holds no secrets.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.authConfigs.create({
+    method: "BEARER",
+    token: "token"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateAuthConfigRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthConfigsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">get</a>(authConfigId, { ...params }) -> Lorikeet.AuthConfig</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets an auth config, with no secrets.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.authConfigs.get("authConfigId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**authConfigId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetAuthConfigsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthConfigsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">delete</a>(authConfigId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an auth config that nothing uses.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.authConfigs.delete("authConfigId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**authConfigId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteAuthConfigsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthConfigsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">update</a>(authConfigId, { ...params }) -> Lorikeet.AuthConfig</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an auth config. An omitted secret keeps the stored secret.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.authConfigs.update("authConfigId", {
+    body: {
+        method: "BEARER"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**authConfigId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateAuthConfigsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthConfigsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Brands
+<details><summary><code>client.brands.<a href="/src/api/resources/brands/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListBrandsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the brands in your workspace. A Concierge belongs to one brand.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.brands.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListBrandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.brands.<a href="/src/api/resources/brands/client/Client.ts">get</a>(brandId, { ...params }) -> Lorikeet.PublicBrand</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets one brand.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.brands.get("brandId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**brandId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetBrandsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BrandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Channels
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListChannelsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the channels of your workspace, live versions, with no versions or key.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListChannelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Channel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a `CHAT` channel on the Concierge's brand, with its own chat widget key. It is live at once.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.create({
+    mode: "CHAT",
+    conciergeId: "conciergeId",
+    displayName: "displayName"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateChannelRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">get</a>(channelId, { ...params }) -> Lorikeet.Channel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a channel: its draft when there is one, else its live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.get("channelId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channelId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetChannelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">delete</a>(channelId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a channel. Its conversations stop at once.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.delete("channelId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channelId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteChannelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">update</a>(channelId, { ...params }) -> Lorikeet.Channel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`displayName` changes at once. `conciergeId` changes the draft, which goes live when you publish it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.update("channelId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channelId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateChannelRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">publish</a>(channelId, { ...params }) -> Lorikeet.Channel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the channel's draft live.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.publish("channelId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channelId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishChannelRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">discardDraft</a>(channelId, { ...params }) -> Lorikeet.Channel</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the channel's draft. The live version does not change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.discardDraft("channelId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channelId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DiscardDraftChannelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">listVersions</a>(channelId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the channel's versions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.channels.listVersions("channelId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**channelId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsChannelsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChannelsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Concierges
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListConciergesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the Concierges in your workspace, without their instructions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListConciergesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Concierge</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a Concierge with a draft. Nothing is live until you publish.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.create({
+    name: "name",
+    description: "description"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateConciergeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">get</a>(conciergeId, { ...params }) -> Lorikeet.Concierge</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a Concierge. With no `version`, you get the draft when there is one, else the live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.get("conciergeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetConciergesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">delete</a>(conciergeId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a Concierge. A Concierge that a channel or an outbound flow uses cannot be deleted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.delete("conciergeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteConciergesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">update</a>(conciergeId, { ...params }) -> Lorikeet.Concierge</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates a Concierge. `name` and `description` change at once. `instructions` and `guardrailIds` change the draft, which goes live when you publish.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.update("conciergeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateConciergeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">publish</a>(conciergeId, { ...params }) -> Lorikeet.Concierge</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the draft live.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.publish("conciergeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishConciergeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">discardDraft</a>(conciergeId, { ...params }) -> Lorikeet.Concierge</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the draft. The live version does not change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.discardDraft("conciergeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DiscardDraftConciergesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">listVersions</a>(conciergeId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the Concierge's versions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.listVersions("conciergeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsConciergesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">restore</a>(conciergeId, { ...params }) -> Lorikeet.Concierge</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes an earlier version live again, as a new version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.concierges.restore("conciergeId", {
+    version: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conciergeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.RestoreConciergeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConciergesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Guardrails
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListGuardrailsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the guardrails of your workspace, live versions, with no detection or action content.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListGuardrailsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Guardrail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a guardrail. It is live at once, and `INACTIVE` unless you set `status`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.create({
+    name: "name",
+    detection: {
+        type: "LLM_PROMPT",
+        prompt: "prompt"
+    },
+    action: {
+        type: "ALERT"
+    },
+    conciergeIds: ["conciergeIds"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateGuardrailRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">get</a>(guardrailId, { ...params }) -> Lorikeet.Guardrail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a guardrail: its draft when there is one, else its live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.get("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetGuardrailsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">delete</a>(guardrailId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a guardrail.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.delete("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteGuardrailsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">update</a>(guardrailId, { ...params }) -> Lorikeet.Guardrail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`status` and `priority` change at once. Other fields change the draft, which goes live when you publish it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.update("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateGuardrailRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">publish</a>(guardrailId, { ...params }) -> Lorikeet.Guardrail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the guardrail's draft live.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.publish("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishGuardrailRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">discardDraft</a>(guardrailId, { ...params }) -> Lorikeet.Guardrail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the guardrail's draft. The live version does not change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.discardDraft("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DiscardDraftGuardrailsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">listVersions</a>(guardrailId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the guardrail's versions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.listVersions("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsGuardrailsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `GuardrailsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Outcomes
+<details><summary><code>client.outcomes.<a href="/src/api/resources/outcomes/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListOutcomesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the outcomes of one version of a Concierge.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.outcomes.list({
+    conciergeId: "conciergeId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListOutcomesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OutcomesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.outcomes.<a href="/src/api/resources/outcomes/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Outcome</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an outcome on the Concierge's draft. It goes live when you publish the Concierge.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.outcomes.create({
+    conciergeId: "conciergeId",
+    name: "name",
+    description: "description",
+    actions: [{
+            type: "ReplyToCustomer",
+            content: "content"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateOutcomeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OutcomesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.outcomes.<a href="/src/api/resources/outcomes/client/Client.ts">get</a>(outcomeId, { ...params }) -> Lorikeet.Outcome</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets an outcome from one version of its Concierge.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.outcomes.get("outcomeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**outcomeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetOutcomesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OutcomesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.outcomes.<a href="/src/api/resources/outcomes/client/Client.ts">delete</a>(outcomeId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an outcome from the Concierge's draft.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.outcomes.delete("outcomeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**outcomeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteOutcomesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OutcomesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.outcomes.<a href="/src/api/resources/outcomes/client/Client.ts">update</a>(outcomeId, { ...params }) -> Lorikeet.Outcome</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an outcome on the Concierge's draft. `actions` replaces the whole list.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.outcomes.update("outcomeId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**outcomeId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateOutcomeRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OutcomesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Simulations
+<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListSimulationsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the simulations of a Concierge.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulations.list({
+    conciergeId: "conciergeId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListSimulationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">create</a>({ ...params }) -> Lorikeet.PublicSimulation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a simulation: a scripted test customer and what you expect the agent to do. Names are unique in a workspace.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulations.create({
+    conciergeId: "conciergeId",
+    name: "name",
+    instructions: "instructions"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateSimulationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">get</a>(simulationId, { ...params }) -> Lorikeet.PublicSimulation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets one simulation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulations.get("simulationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**simulationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetSimulationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">delete</a>(simulationId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a simulation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulations.delete("simulationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**simulationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteSimulationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">update</a>(simulationId, { ...params }) -> Lorikeet.PublicSimulation</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`expectations` replaces the whole list. `initialMessage: null` clears it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulations.update("simulationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**simulationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateSimulationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## SimulationBatches
+<details><summary><code>client.simulationBatches.<a href="/src/api/resources/simulationBatches/client/Client.ts">create</a>({ ...params }) -> Lorikeet.SimulationBatch</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Runs the simulations of a Concierge on one version, `draft` by default. Read the batch with GET until `status` is `completed`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulationBatches.create({
+    conciergeId: "conciergeId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateSimulationBatchRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationBatchesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.simulationBatches.<a href="/src/api/resources/simulationBatches/client/Client.ts">get</a>(batchId, { ...params }) -> Lorikeet.SimulationBatch</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a batch with the state of each run.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulationBatches.get("batchId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**batchId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetSimulationBatchesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationBatchesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.simulationBatches.<a href="/src/api/resources/simulationBatches/client/Client.ts">cancel</a>(batchId, { ...params }) -> Lorikeet.SimulationBatch</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancels the runs that have not ended.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.simulationBatches.cancel("batchId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**batchId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CancelSimulationBatchesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SimulationBatchesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Skills
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListSkillsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the skills in your workspace, without their instructions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListSkillsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">create</a>({ ...params }) -> Lorikeet.PublicSkill</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a skill with a draft. Nothing is live until you publish. Attach it to a Concierge with `skillIds`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.create({
+    name: "name",
+    description: "description"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateSkillRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">get</a>(skillId, { ...params }) -> Lorikeet.PublicSkill</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a skill. With no `version`, you get the draft if there is one, else the live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.get("skillId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetSkillsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">delete</a>(skillId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a skill. A skill that a Concierge's live version uses cannot be deleted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.delete("skillId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteSkillsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">update</a>(skillId, { ...params }) -> Lorikeet.PublicSkill</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`name`, `description` and `archived` change at once. `instructions` go to the draft.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.update("skillId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateSkillRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">publish</a>(skillId, { ...params }) -> Lorikeet.PublicSkill</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the draft live in every Concierge that uses the skill.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.publish("skillId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishSkillRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">discardDraft</a>(skillId, { ...params }) -> Lorikeet.PublicSkill</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the draft. Returns the live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.discardDraft("skillId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DiscardDraftSkillsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">listVersions</a>(skillId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the skill's versions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.listVersions("skillId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsSkillsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">restore</a>(skillId, { ...params }) -> Lorikeet.PublicSkill</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes a copy of an earlier version the new live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.skills.restore("skillId", {
+    version: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**skillId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.RestoreSkillRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tools
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListToolsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the tools that a Concierge in your workspace can use.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Tool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an API tool.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.create({
+    type: "API",
+    name: "name",
+    description: "description",
+    apiId: "apiId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateToolRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">get</a>(toolId, { ...params }) -> Lorikeet.Tool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a tool. Without `version`, the response shows the draft when there is one, else the live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.get("toolId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">delete</a>(toolId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a tool.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.delete("toolId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">update</a>(toolId, { ...params }) -> Lorikeet.Tool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Writes changes to the tool's draft. Publish the tool to make the draft live.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.update("toolId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateToolRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">publish</a>(toolId, { ...params }) -> Lorikeet.Tool</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the tool's draft live.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.publish("toolId", {
+    note: "note"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishToolRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">listVersions</a>(toolId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the tool's versions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.listVersions("toolId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsToolsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ToolsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">get</a>({ ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.create();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">updateByQuery</a>({ ...params }) -> Lorikeet.CustomerResponseDto[]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Finds all customers matching the given subscriberCustomerId for the authenticated subscriber and updates them with the provided fields.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.updateByQuery();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateByQueryCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">updateConsent</a>({ ...params }) -> Lorikeet.CustomerConsentResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies the update immediately. For VOICE, SMS, and WHATSAPP, an unexpired OPTED_OUT update also cancels active outbound follow-up jobs for the Customer on that channel.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.updateConsent({
+    customerId: "11111111-1111-4111-8111-111111111111",
+    channelType: "VOICE",
+    consentStatus: "OPTED_OUT",
+    source: "crm_sync",
+    effectiveAt: "2026-08-17T10:00:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CustomerConsentUpdateDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">getById</a>(id, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.getById("id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetByIdCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">update</a>(id, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.update("id");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">token</a>({ ...params }) -> string</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.token();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CustomerTokenRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerEvents
+<details><summary><code>client.customerEvents.<a href="/src/api/resources/customerEvents/client/Client.ts">ingest</a>({ ...params }) -> Lorikeet.IngestCustomerEventsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerEvents.ingest({
+    source: "source",
+    sourceEventId: "sourceEventId",
+    eventType: "eventType",
+    customer: {},
+    data: {}
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.IngestCustomerEventsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerEventsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerGoals
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">enroll</a>({ ...params }) -> Lorikeet.EnrollCustomerGoalsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds one customer to a launched goal. Lorikeet finds the customer by phone number, or creates them. On a list segment it adds them to the list. On a rule segment they must match its conditions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.enroll({
+    customerGoalId: "customerGoalId",
+    customer: {
+        phoneNumber: "phoneNumber"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.EnrollCustomerGoalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerSegments
+<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListCustomerSegmentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists your customer segments, newest first. Use `nextCursor` from the response to get the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListCustomerSegmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerSegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerSegment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a rule segment when you send `conditions`, or a list segment when you leave them out.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.create({
+    name: "name"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateCustomerSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerSegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">get</a>(customerSegmentId, { ...params }) -> Lorikeet.CustomerSegment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets one customer segment by its ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.get("customerSegmentId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerSegmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetCustomerSegmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerSegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">delete</a>(customerSegmentId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a customer segment. A segment that a customer goal uses cannot be deleted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.delete("customerSegmentId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerSegmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteCustomerSegmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerSegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">update</a>(customerSegmentId, { ...params }) -> Lorikeet.CustomerSegment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields you send. `conditions` replaces every condition. A change to `conditions` or `match` checks the segment's launched goals again in the background: customers who no longer match leave them, and an active goal enrolls customers who now match and have never been in it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.update("customerSegmentId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerSegmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateCustomerSegmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerSegmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation
+<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ConversationListResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a paginated list of conversations for the authenticated subscriber
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListConversationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">get</a>(conversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve detailed information about a conversation, including transcript, call recording, summary, and custom attributes
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.get("conversationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetConversationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">update</a>(conversationId, { ...params }) -> Lorikeet.ConversationUpdateResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update fields on a conversation, such as a CSAT score collected in your own UI. Requires server-to-server API credentials.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.update("conversationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `string` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ConversationUpdateDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.<a href="/src/api/resources/conversation/client/Client.ts">streamEvents</a>(conversationId, { ...params }) -> core.Stream&lt;Lorikeet.StreamEventsConversationResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Server-sent events for one conversation: messages as they stream, escalation, close, and agent activity. Each frame has an `id`. To resume after a disconnect, send it back as the `Last-Event-ID` header or the `lastEventId` query parameter.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const response = await client.conversation.streamEvents("conversationId");
+for await (const item of response) {
+    console.log(item);
+}
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `unknown` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.StreamEventsConversationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tickets
+<details><summary><code>client.tickets.<a href="/src/api/resources/tickets/client/Client.ts">export</a>({ ...params }) -> Lorikeet.ExportTicketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a page of processed tickets with their messages, CSAT, quality score, and outcome classification, for analytics and data-pipeline use. Paginate by passing the previous response's `nextCursor` back as `cursor` until `hasMore` is `false`. Authenticated with your client ID and an HMAC-SHA256 request signature.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tickets.export({
+    startDate: {
+        "key": "value"
+    },
+    endDate: {
+        "key": "value"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ExportConversationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TicketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Remote
+<details><summary><code>client.conversation.remote.<a href="/src/api/resources/conversation/resources/remote/client/Client.ts">get</a>(remoteConversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve detailed information about a conversation using the external remote conversation ID
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.remote.get("remoteConversationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**remoteConversationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.GetRemoteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RemoteClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Variables
+<details><summary><code>client.conversation.variables.<a href="/src/api/resources/conversation/resources/variables/client/Client.ts">get</a>(conversationId, { ...params }) -> Lorikeet.VariableValuesResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve the variables set on a conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.variables.get("conversationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.GetVariablesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `VariablesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.variables.<a href="/src/api/resources/conversation/resources/variables/client/Client.ts">update</a>(conversationId, { ...params }) -> Lorikeet.VariableValuesResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Merge variables on a conversation. Names must be declared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.variables.update("conversationId", {
+    variables: {
+        "transferId": "T-99",
+        "priorityTier": "gold"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.VariableValuesUpdateDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `VariablesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Chat
+<details><summary><code>client.conversation.chat.<a href="/src/api/resources/conversation/resources/chat/client/Client.ts">start</a>({ ...params }) -> Lorikeet.ConversationInitResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.chat.start({
+    customerId: "customerId",
+    publicKey: "publicKey"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.ChatConversationInitDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.chat.<a href="/src/api/resources/conversation/resources/chat/client/Client.ts">get</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto | undefined</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.chat.get({
+    conversationId: "conversationId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.GetChatRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.chat.<a href="/src/api/resources/conversation/resources/chat/client/Client.ts">generate</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.chat.generate({
+    conversationId: "conversationId",
+    message: "message"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.ConversationMessageDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Email
+<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">start</a>({ ...params }) -> Lorikeet.ConversationInitResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.email.start({
+    customerId: "customerId",
+    publicKey: "publicKey"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.EmailConversationInitDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EmailClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">get</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto | undefined</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.email.get({
+    conversationId: "conversationId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.GetEmailRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EmailClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">generate</a>({ ...params }) -> Lorikeet.ConversationMessageResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.email.generate({
+    conversationId: "conversationId",
+    message: "message"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.EmailConversationMessageDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EmailClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.email.<a href="/src/api/resources/conversation/resources/email/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundEmailResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.email.outbound({
+    email: "jane@example.com",
+    channelConfigId: "channelConfigId",
+    idempotencyKey: "order-A-4471-delay"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.RequestOutboundEmailRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EmailClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Voice
+<details><summary><code>client.conversation.voice.<a href="/src/api/resources/conversation/resources/voice/client/Client.ts">create</a>({ ...params }) -> Lorikeet.VoiceConversationInitResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a conversation for an inbound voice call. This is used by telephony integrations (for example, custom SIP or SDK bridges) to register a call with Lorikeet before audio begins streaming, so that customer lookup, state, and workflow selection are primed when the call connects.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.voice.create({
+    phoneNumber: "+1234567890",
+    publicKey: "publicKey"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.VoiceConversationInitDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `VoiceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversation.voice.<a href="/src/api/resources/conversation/resources/voice/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundCallResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Request an outbound call. The returned conversation ID identifies an accepted request, including calls that wait for the contact policy or phone limits. A consent or do-not-contact rejection returns an error, and that call will not be placed later.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.voice.outbound({
+    phoneNumber: "+61400000000"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.RequestOutboundCallRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `VoiceClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Sms
+<details><summary><code>client.conversation.sms.<a href="/src/api/resources/conversation/resources/sms/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundSmsResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send an outbound SMS to a customer. Choose who runs the conversation with `agentId` or `workflowId`, and optionally supply the literal `initialMessage` to send. A conversation is always created and its ID returned, regardless of whether the customer replies.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.sms.outbound({
+    phoneNumber: "+61400000000"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.RequestOutboundSmsRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SmsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Whatsapp
+<details><summary><code>client.conversation.whatsapp.<a href="/src/api/resources/conversation/resources/whatsapp/client/Client.ts">outbound</a>({ ...params }) -> Lorikeet.RequestOutboundWhatsappResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send an outbound WhatsApp message to a customer. WhatsApp requires a Twilio Content Template SID (`contentSid`) to initiate conversations outside the 24-hour customer-care session window. Inside the session window, `initialMessage` or `workflowId` may be used instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.whatsapp.outbound({
+    phoneNumber: "+61400000000"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.RequestOutboundWhatsappRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WhatsappClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Campaign
+<details><summary><code>client.conversation.campaign.<a href="/src/api/resources/conversation/resources/campaign/client/Client.ts">touch</a>({ ...params }) -> Lorikeet.TriggerCampaignTouchResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends one outbound touch (voice or WhatsApp) under an EXTERNAL campaign and returns the conversationId to mirror the conversation off. Lorikeet runs no timers or sequencing: subscribe to the outcome webhooks to drive the next touch. Consent and do-not-contact are re-checked on every touch.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.campaign.touch({
+    campaignId: {
+        "key": "value"
+    },
+    customer: {
+        phoneNumber: "+61400000000"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.TriggerCampaignTouchRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CampaignClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversation Voice Web
+<details><summary><code>client.conversation.voice.web.<a href="/src/api/resources/conversation/resources/voice/resources/web/client/Client.ts">create</a>({ ...params }) -> Lorikeet.VoiceWebCallCreateResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Start a voice call for an existing customer on a Voice Widget channel, to hold in your own app. Connect a LiveKit client to `wsUrl` with `token` to join the call. Requires server-to-server API credentials.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversation.voice.web.create({
+    customerId: "customerId",
+    publicKey: "publicKey"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversation.voice.VoiceWebCallCreateDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `WebClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer Profile
+<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">listHistory</a>(id, { ...params }) -> Lorikeet.CustomerProfileHistoryResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns past values of one profile key, newest first, collapsing consecutive snapshots where the key did not change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profile.listHistory("id", {
+    key: "key"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.ListHistoryProfileRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">get</a>(id, { ...params }) -> Lorikeet.GetProfileResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profile.get("123e4567-e89b-12d3-a456-426614174000");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.GetProfileRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">sync</a>(id, { ...params }) -> Record&lt;string, unknown&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the whole profile state from the caller-held `data`. Because this reads as a full replace rather than a merge, callers that only want to change a subset of keys, or need to know which keys were rejected, should use PATCH profile/:id instead. With `observedAt`, a key is only replaced or deleted when its stored value was not observed later than `observedAt`; otherwise the stored value is kept.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profile.sync("123e4567-e89b-12d3-a456-426614174000", {
+    data: {
+        "key": "value"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.CustomerProfileUpdateDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.profile.<a href="/src/api/resources/customer/resources/profile/client/Client.ts">update</a>(id, { ...params }) -> Lorikeet.CustomerProfilePatchResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies an RFC 7396 JSON Merge Patch to the profile: a key set to null is removed, an object value merges recursively with the existing value, any other value replaces it, and keys not present in `data` are left untouched. Prefer this over PUT profile/:id, which replaces the whole state and can race a concurrent writer. With `observedAt`, a key whose stored value was observed later is rejected and reported in `rejectedKeys`, whether the patch sets it or removes it with null, so a delayed or retried request cannot undo a newer write. MEMORY-scoped keys are guarded this way even without `observedAt`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profile.update("123e4567-e89b-12d3-a456-426614174000", {
+    data: {
+        "key": "value"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.CustomerProfilePatchDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer ConversationStarters
+<details><summary><code>client.customer.conversationStarters.<a href="/src/api/resources/customer/resources/conversationStarters/client/Client.ts">list</a>(id, { ...params }) -> Lorikeet.ConversationStartersResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Generates short, tappable conversation-starter suggestions for this customer, written in their voice. Grounded in customer memory and recent conversations where available, falling back to general starters from business context.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.conversationStarters.list("123e4567-e89b-12d3-a456-426614174000", {
+    conciergeId: "conciergeId"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `string` — The id of the customer in our system
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.ListConversationStartersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ConversationStartersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer Remote
+<details><summary><code>client.customer.remote.<a href="/src/api/resources/customer/resources/remote/client/Client.ts">get</a>(remoteId, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.remote.get("remoteId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**remoteId:** `string` — The remote id of the customer
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.GetRemoteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RemoteClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.remote.<a href="/src/api/resources/customer/resources/remote/client/Client.ts">update</a>(remoteIdPathParam, { ...params }) -> Lorikeet.CustomerResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.remote.update("remoteId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**remoteIdPathParam:** `string` — The remote id of the customer
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.UpdateRemoteRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RemoteClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer Erasure
+<details><summary><code>client.customer.erasure.<a href="/src/api/resources/customer/resources/erasure/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerErasureResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.erasure.create({
+    confirm: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.CustomerErasureRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ErasureClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.erasure.<a href="/src/api/resources/customer/resources/erasure/client/Client.ts">get</a>(requestId, { ...params }) -> Lorikeet.CustomerErasureStatusDto</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.erasure.get("requestId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestId:** `string` — The id of the erasure request returned by POST /customer/erasure
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.GetErasureRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ErasureClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer ProfileFields
+<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">list</a>() -> Lorikeet.ProfileFieldListResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the field definitions available on the customer profile: subscriber-defined variables and read-only tool-backed fields. Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profileFields.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">create</a>({ ...params }) -> Lorikeet.ProfileFieldResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a subscriber-defined variable field on the customer profile. Rejects unknown fields (e.g. a captured update body). Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profileFields.create({
+    name: "favorite_color",
+    valueType: "Any"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.ProfileFieldCreateRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a subscriber-defined variable field. This cannot be undone. Tool-backed fields are read-only and cannot be deleted here. Requires confirm: true, since the subscriber API signature covers only the request body and a captured update body (which also carries fieldId) would otherwise be a validly signed delete request. Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profileFields.delete({
+    fieldId: "e63d04d0-cfd4-46ad-9186-20ee31a8563b",
+    confirm: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.ProfileFieldDeleteRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.profileFields.<a href="/src/api/resources/customer/resources/profileFields/client/Client.ts">update</a>({ ...params }) -> Lorikeet.ProfileFieldResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Partially updates a subscriber-defined variable field. Tool-backed fields are read-only and cannot be updated here. Requires the subscriber-server API client_id + HMAC principal.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.profileFields.update({
+    fieldId: "e63d04d0-cfd4-46ad-9186-20ee31a8563b"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customer.ProfileFieldUpdateRequestDto` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## CustomerSegments Members
+<details><summary><code>client.customerSegments.members.<a href="/src/api/resources/customerSegments/resources/members/client/Client.ts">list</a>(customerSegmentId, { ...params }) -> Lorikeet.ListCustomerSegmentMembersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the customers in a segment. A rule segment is evaluated against current profiles and events.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.members.list("customerSegmentId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerSegmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerSegments.ListMembersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MembersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerSegments.members.<a href="/src/api/resources/customerSegments/resources/members/client/Client.ts">create</a>(customerSegmentId, { ...params }) -> Lorikeet.AddCustomerSegmentMembersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds up to 100 customers to a list segment. Its launched, active goals enroll them in the background, except a customer whose enrollment in the goal has ended.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.members.create("customerSegmentId", {
+    customerIds: ["customerIds"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerSegmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerSegments.AddCustomerSegmentMembersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MembersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerSegments.members.<a href="/src/api/resources/customerSegments/resources/members/client/Client.ts">delete</a>(customerSegmentId, customerId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Removes one customer from a list segment. They leave the segment's launched goals in the background.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerSegments.members.delete("customerSegmentId", "customerId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerSegmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**customerId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerSegments.DeleteMembersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MembersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+

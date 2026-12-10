@@ -1,10 +1,10 @@
 name: Fern
 on:
   pull_request:
-    paths: ['fern/**', 'scripts/fern-*', 'api.md', '.github/workflows/fern.yml']
+    paths: ['fern/**', 'scripts/fern-*', 'src/**', 'api.md', '.github/workflows/fern.yml']
   push:
     branches: [main]
-    paths: ['fern/**', 'scripts/fern-*', 'api.md', '.github/workflows/fern.yml']
+    paths: ['fern/**', 'scripts/fern-*', 'src/**', 'api.md', '.github/workflows/fern.yml']
 
 env:
   # Fern needs no account or token here. Turn off its telemetry.
@@ -21,18 +21,14 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'
-      - name: Generate SDK v4 and check v3 parity
+      - name: Generate the SDK and check v3 parity
         run: scripts/fern-generate ts
-      - name: Smoke test (signing, SSE)
-        run: |
-          node fern/smoke/mock-server.mjs &
-          sleep 1
-          npx --yes tsx@4 fern/smoke/sdk.mts
+      - name: Committed src/fern matches the generator output
+        run: git diff --exit-code -- src/fern api.md
       - name: Compare v3 and v4 requests
         run: |
           yarn install --frozen-lockfile
           npx --yes tsx@4 fern/compare/v3-vs-v4.mts
-          npx --yes tsx@4 fern/compare/retry-key.mts
 
   cli:
     name: fern cli

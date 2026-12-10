@@ -4,7 +4,7 @@ import unusedImports from 'eslint-plugin-unused-imports';
 
 export default tseslint.config(
   // Fern output is generated; scripts/fern-parity.mjs gates it.
-  { ignores: ['.fern-out/'] },
+  { ignores: ['.fern-out/', 'dist/', 'src/fern/'] },
   {
     languageOptions: {
       parser: tseslint.parser,

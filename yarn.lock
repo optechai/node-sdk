@@ -2709,6 +2709,13 @@ node-releases@^2.0.27:
   resolved "https://registry.yarnpkg.com/node-releases/-/node-releases-2.0.27.tgz#eedca519205cf20f650f61d56b070db111231e4e"
   integrity sha512-nmh3lCkYZ3grZvqcCH+fjmQ7X+H0OeZgP40OierEaAptX4XofMh5kwNbWh7lBduUzCcV/8kZ+NDLCwm2iorIlA==
 
+"node-sdk-v3@npm:@lorikeetai/node-sdk@3.1.0":
+  version "3.1.0"
+  resolved "https://registry.yarnpkg.com/@lorikeetai/node-sdk/-/node-sdk-3.1.0.tgz#b157b4a0568d1bed9e166eeef3fb267647a48918"
+  integrity sha512-3CcUmT7YP+gPiAdw81km3weTsrKm5V+f2xAFahKaf2iv4EvZeqtOwBMgewgyD5aZmz7RbTOYW28BMNPo+e6nuQ==
+  dependencies:
+    eventsource "^4.0.0"
+
 normalize-path@^3.0.0:
   version "3.0.0"
   resolved "https://registry.yarnpkg.com/normalize-path/-/normalize-path-3.0.0.tgz#0dcd69ff23a1c9b11fd0978316644a0388216a65"

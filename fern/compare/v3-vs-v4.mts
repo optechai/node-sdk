@@ -1,13 +1,13 @@
 // Differential test: call every v3 method (api.md) through SDK v3 (src/) and the
-// Fern-generated v4 (.fern-out/ts) against one recording mock server, then compare
+// v4 (src/) against one recording mock server, then compare
 // the HTTP request each one sends (method, path, query, JSON body, valid signature)
 // and the value each one returns.
 // Usage: npx tsx fern/compare/v3-vs-v4.mts [report.json]
 import http from 'node:http';
 import fs from 'node:fs';
 import { createHmac } from 'node:crypto';
-import { Lorikeet } from '../../src/client.ts';
-import { Lorikeet as LorikeetV4 } from '../ts/Lorikeet.ts';
+import { Lorikeet } from 'node-sdk-v3';
+import { Lorikeet as LorikeetV4 } from '../../src/index.ts';
 import { v3Methods } from '../../scripts/fern-v3-methods.mjs';
 
 const SECRET = 'test-secret';

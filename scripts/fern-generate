@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Generates SDK v4 (.fern-out/ts) and the CLI (.fern-out/cli) with Fern, then runs the v3 parity gate.
-# Needs Docker. Usage: scripts/fern-generate [ts|cli] [path to optechai/docs api-reference/openapi.json]
-# Without a spec path it uses the committed snapshot fern/openapi.json.
+# Generates the SDK with Fern into src/fern (and api.md), or the CLI into .fern-out/cli.
+# The ts group also runs the v3 parity gate. Needs Docker.
+# Usage: scripts/fern-generate [ts|cli] [path to an OpenAPI spec]
+# Without a spec path it uses the pinned copy fern/openapi.json.
 set -euo pipefail
 # No Fern account or token is needed. Turn off Fern telemetry (PostHog) in the CLI and the generator containers.
 export FERN_TELEMETRY_DISABLED=1 FERN_DISABLE_TELEMETRY=true
@@ -17,6 +18,11 @@ npx --yes "fern-api@$FERN_VERSION" generate --local --group "$GROUP"
 
 if [ "$GROUP" = ts ]; then
   node scripts/fern-parity.mjs .fern-out/ts
+  # src/fern is generated code. The hand-written code is src/*.ts outside it.
+  rm -rf src/fern
+  mkdir -p src/fern
+  (cd .fern-out/ts && tar cf - --exclude README.md --exclude CONTRIBUTING.md --exclude reference.md .) | (cd src/fern && tar xf -)
+  cp .fern-out/ts/reference.md api.md
 else
   # The generated runtime authenticates before it attaches the body. Sign after the body.
   (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch)
