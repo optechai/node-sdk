@@ -8,6 +8,11 @@ paths:
     post:
       x-fern-sdk-group-name: [ingest]
       x-fern-sdk-method-name: validate
+  "/v1/agent-signup":
+    get:
+      x-fern-ignore: true
+    post:
+      x-fern-ignore: true
   "/v1/api-keys":
     get:
       x-fern-sdk-group-name: [apiKeys]
@@ -126,6 +131,12 @@ paths:
     get:
       x-fern-sdk-group-name: [concierges]
       x-fern-sdk-method-name: listVersions
+  "/v1/consumer/about":
+    get:
+      x-fern-ignore: true
+  "/v1/consumer/accounts":
+    post:
+      x-fern-ignore: true
   "/v1/consumer/calls":
     post:
       x-fern-ignore: true
@@ -138,10 +149,16 @@ paths:
   "/v1/consumer/calls/{callId}/progress":
     get:
       x-fern-ignore: true
+  "/v1/consumer/changelog":
+    get:
+      x-fern-ignore: true
   "/v1/consumer/credentials":
     get:
       x-fern-ignore: true
   "/v1/consumer/credentials/{clientId}/revoke":
+    post:
+      x-fern-ignore: true
+  "/v1/consumer/credentials/recover":
     post:
       x-fern-ignore: true
   "/v1/consumer/credentials/rotate":
@@ -159,6 +176,9 @@ paths:
     patch:
       x-fern-ignore: true
   "/v1/consumer/subscription/cancel":
+    post:
+      x-fern-ignore: true
+  "/v1/consumer/token":
     post:
       x-fern-ignore: true
   "/v1/consumer/voices":
@@ -414,6 +434,12 @@ paths:
       x-fern-sdk-group-name: [outcomes]
       x-fern-sdk-method-name: delete
   "/v1/security-events":
+    get:
+      x-fern-ignore: true
+  "/v1/showcases":
+    post:
+      x-fern-ignore: true
+  "/v1/showcases/{code}":
     get:
       x-fern-ignore: true
   "/v1/simulation-batches":

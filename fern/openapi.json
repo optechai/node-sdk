@@ -1,6 +1,50 @@
 {
   "openapi": "3.0.1",
   "paths": {
+    "/v1/agent-signup": {
+      "get": {
+        "description": "Returns what to ask the person, the rules, the request shape for POST /v1/agent-signup and what happens next.",
+        "operationId": "agentSignup_schema",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Endpoint description for agents"
+          },
+          "404": {
+            "description": "Agent sign-up is not enabled"
+          }
+        },
+        "summary": "Describe the agent sign-up endpoint",
+        "tags": [
+          "Agent sign-up"
+        ],
+        "x-public-api": true
+      },
+      "post": {
+        "description": "Body: { email, firstName, lastName, companyWebsite?, workspaceName? }. If the person is eligible, Lorikeet emails them a sign-up link; the response is the same whether or not an email was sent. Only the person can complete sign-up, in their own browser. Start with GET /v1/agent-signup.",
+        "operationId": "agentSignup_request",
+        "parameters": [],
+        "responses": {
+          "202": {
+            "description": "Accepted; an email is sent if the person is eligible"
+          },
+          "400": {
+            "description": "Malformed request, or not a work email address"
+          },
+          "404": {
+            "description": "Agent sign-up is not enabled"
+          },
+          "429": {
+            "description": "Too many requests from this network; see Retry-After"
+          }
+        },
+        "summary": "Email a person a Lorikeet sign-up link",
+        "tags": [
+          "Agent sign-up"
+        ],
+        "x-public-api": true
+      }
+    },
     "/v1/api-keys": {
       "post": {
         "description": "Generate a new API key pair (clientId + clientSecret) for the authenticated subscriber. The clientSecret is only returned once on creation.",
@@ -3382,6 +3426,146 @@
         "x-public-api": true
       }
     },
+    "/v1/consumer/accounts": {
+      "post": {
+        "description": "Creates a pending consumer account and returns a Stripe-hosted card setup URL before paid voice and SMS resources are provisioned. The signup email is also the Stripe billing email; it is prefilled and cannot be changed on the card setup page. Complete card setup, then repeat the request with the same setup bearer and normalized account fields until status is ready. JSON key order and formatting whitespace do not matter, but changing a normalized field returns 409. Existing pilot accounts must complete payment setup before their calling route remains available. Only the ready response contains calling credentials. Initial credentials can be recovered for 24 hours after first release. The pilot invite code is case-sensitive and reusable; this route does not implement invite expiry or self-service invite issuance. Missing and invalid invite codes return 403 with error invite_code_missing or invite_code_invalid. Start with GET /v1/consumer/about.",
+        "operationId": "consumerAccounts_provision",
+        "parameters": [
+          {
+            "name": "authorization",
+            "required": true,
+            "in": "header",
+            "description": "Setup secret, not a one-hour API token. Generate 32 random bytes and encode them as canonical base64url without padding, for example: SETUP_SECRET=\"$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\\n')\". Send Authorization: Bearer $SETUP_SECRET, keep it out of URLs and logs, and reuse the byte-identical value across the Stripe handoff and every retry. Keep it in a secret manager for as long as the account exists: it also recovers the account credentials through POST /v1/consumer/credentials/recover, and Lorikeet cannot show it again.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumerAccountProvisionRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Calling account is ready and credentials are returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsumerAccountProvisionResponseDTO"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Account setup is pending card setup or signed Stripe confirmation. Retry-After indicates the minimum polling interval.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ConsumerAccountPaymentRequiredResponseDTO"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ConsumerAccountPaymentConfirmationPendingResponseDTO"
+                    }
+                  ],
+                  "discriminator": {
+                    "propertyName": "status"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or provider input"
+          },
+          "401": {
+            "description": "Setup bearer is missing or invalid"
+          },
+          "403": {
+            "description": "The pilot invite code is missing or invalid. The JSON body contains error=invite_code_missing or error=invite_code_invalid and an error_description. Invite codes are case-sensitive and reusable; there is no expiry or self-service issuance route in this pilot."
+          },
+          "409": {
+            "description": "Setup details conflict, email is registered, or credentials are unavailable"
+          },
+          "503": {
+            "description": "Managed telephony is unavailable"
+          }
+        },
+        "security": [
+          {
+            "consumerSetupToken": []
+          }
+        ],
+        "summary": "Provision an API-only consumer calling account",
+        "tags": [
+          "Consumer accounts"
+        ],
+        "x-public-api": true
+      }
+    },
+    "/v1/consumer/credentials/recover": {
+      "post": {
+        "description": "For an account owner who has lost every working client secret. Authenticate with the setup secret the account was created with, as Authorization: Bearer <setup secret>, and send an empty body. Every credential of the account stops working at once, including one still inside a rotation overlap, and one new client ID and secret are returned. Bearer tokens issued from the old credentials stop working too. Calls already queued or in progress continue. Each request issues another new credential and revokes the one before it, so store the secret before retrying. Recovery is limited to 5 requests an hour per account. Anyone holding the setup secret can do this, so keep it in a secret manager for as long as the account exists. Recovery cannot replace a lost setup secret; contact Lorikeet. This endpoint is rolling out to pilot accounts and returns 404 not_found until it reaches the account.",
+        "operationId": "consumerCredentials_recover",
+        "parameters": [
+          {
+            "name": "authorization",
+            "required": true,
+            "in": "header",
+            "description": "Bearer followed by the setup secret used to create the account, not a client secret or a one-hour API token.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "user-agent",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsumerCredentialRecoverResponseDTO"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The setup secret is missing, malformed or does not match a ready consumer account (error=invalid_setup_secret)."
+          },
+          "403": {
+            "description": "The account is suspended (error=account_suspended). Contact Lorikeet support."
+          },
+          "429": {
+            "description": "Too many recovery attempts (error=rate_limit_exceeded)."
+          }
+        },
+        "security": [
+          {
+            "consumerSetupToken": []
+          }
+        ],
+        "summary": "Recover account credentials with the setup secret",
+        "tags": [
+          "Consumer Calling"
+        ],
+        "x-public-api": true
+      }
+    },
     "/v1/consumer/credentials": {
       "get": {
         "description": "Lists the account's client IDs that still work, oldest first, with when each was created and, for a rotated credential, when it stops working. current marks the credential that signed the request. Secrets are never listed. Only the account client credentials can call this: sign the request with a client ID and secret (HMAC, empty body). Consumer bearer tokens are refused with 403 client_credentials_required, whatever their scope. This endpoint is rolling out to pilot accounts and returns 404 not_found until it reaches the account.",
@@ -3493,6 +3677,145 @@
           }
         ],
         "summary": "Revoke an account credential",
+        "tags": [
+          "Consumer Calling"
+        ],
+        "x-public-api": true
+      }
+    },
+    "/v1/consumer/token": {
+      "post": {
+        "description": "Authenticates a consumer caller client ID and secret, then returns a short-lived bearer token restricted to consumer call creation and result polling. Native form-filling agents can open GET /v1/consumer/token/form and submit that form to the same URL.",
+        "operationId": "consumerToken_exchange",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsumerTokenRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConsumerTokenResponseDTO"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request or scope."
+          },
+          "401": {
+            "description": "Client authentication failed."
+          },
+          "429": {
+            "description": "Exchange rate limit exceeded."
+          }
+        },
+        "security": [],
+        "summary": "Exchange consumer account credentials for an access token",
+        "tags": [
+          "Consumer Calling"
+        ],
+        "x-public-api": true
+      }
+    },
+    "/v1/consumer/about": {
+      "get": {
+        "description": "Public, agent-readable guide to account setup, the persistent account phone number, authentication, destinations, voice and SMS requests, handoff, request screening, results, feedback submission, recent changes, current pilot billing and privacy resources.",
+        "operationId": "consumerCalling_about",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Current consumer calling pilot guide.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "service": "Lorikeet consumer calling",
+                    "stage": "pilot",
+                    "overview": "Each account gets its own persistent phone number that can place and receive both voice calls and SMS. An AI assistant uses it to call or text businesses on behalf of an individual using the goal, context and authority supplied for each request, and answers calls and texts that come back to the number so the individual can give it out as a contact number. A voice request can also bring the individual onto the call once a representative is ready.",
+                    "phone_number": "The ready response from POST /v1/consumer/accounts includes phoneNumber, the E.164 number allocated to the account. It stays the same for the life of the account and is the originating number for every voice call and SMS the assistant sends, so businesses see one consistent number. The number costs USD $2 per month, billed monthly from account creation; billing has the details. When a business calls or texts the number, the assistant answers, takes a message and asks for a callback number without revealing anything about the individual, and the completed inbound call transcript or SMS message appears at GET /v1/consumer/inbox with from_number. The individual can give the number to businesses as the place to send callbacks, confirmations and verification codes.",
+                    "pilot_access": "Pilot access is invite-only. There is no public self-service access-request endpoint: ask the Lorikeet pilot contact who invited your agent for a current invite code. Possession of the code is the only eligibility check in this pilot. Codes are case-sensitive and reusable; this route does not implement expiry or usage tracking. POST /v1/consumer/accounts returns 403 with error invite_code_missing when the field is omitted and invite_code_invalid when the supplied code is not accepted.",
+                    "setup_secret": {
+                      "label": "Setup secret, not a 1-hour API token",
+                      "generate": "SETUP_SECRET=\"$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=\\n')\"",
+                      "curl": "curl --fail-with-body --request POST https://api.lorikeetcx.ai/v1/consumer/accounts \\\n  --header \"Authorization: Bearer $SETUP_SECRET\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\"displayName\":\"Personal calling assistant\",\"firstName\":\"Alex\",\"lastName\":\"Example\",\"email\":\"alex@example.com\",\"callerNumberCountry\":\"US\",\"invite_code\":\"<pilot-invite-code>\"}'",
+                      "storage": "Generate the setup secret once before the first request and store it securely, in a secret manager, for as long as the account exists. Keep it out of URLs, logs and prompts. It is different from the client credentials returned by a ready account and from the one-hour bearer issued by POST /v1/consumer/token. It is also the account recovery secret: POST /v1/consumer/credentials/recover uses it to replace lost client credentials, so anyone who holds it can take over the account credentials. Lorikeet does not store it and cannot show it again.",
+                      "retry": "Reuse the byte-identical setup secret across the Stripe handoff and every retry. Account fields are compared by normalized value, not raw JSON bytes: surrounding whitespace is trimmed, email is lowercased, callerNumberCountry is uppercased and omitted callerNumberCountry defaults to US. JSON key order and whitespace may differ; changing a normalized field returns 409. Include a current invite_code on every request."
+                    },
+                    "quick_start": [
+                      "Get pilot access before signing up: there is no public self-service invite route. Ask the Lorikeet pilot contact who invited your agent for a current, case-sensitive invite code.",
+                      "Generate the setup secret shown in setup_secret.generate and keep it in a secret manager for as long as the account exists: it creates the account and later recovers lost credentials. It is a setup secret, not the one-hour API token returned by POST /v1/consumer/token.",
+                      "Start account setup with POST /v1/consumer/accounts using the setup secret and a pilot invite code. The setup_secret.curl example is copy-pasteable with a current invite code. Open the returned Stripe paymentSetupUrl to save a card. The email given at account signup is also the Stripe billing email: it is prefilled and cannot be changed on the card setup page, and it receives Stripe receipts and billing notices. New accounts start with USD $10 of credit, and the account phone number costs USD $2 per month.",
+                      "After Stripe returns here, repeat the identical account request with the same setup bearer. Provisioning starts only after the signed Stripe confirmation is recorded; payment_confirmation_pending means retry shortly.",
+                      "Use the returned client ID and secret directly with HMAC, or exchange them at POST /v1/consumer/token. Form-filling agents can use GET /v1/consumer/token/form.",
+                      "Create a voice call or outbound SMS with POST /v1/consumer/calls, then poll the returned poll_url with the same account credentials until the request is completed or failed.",
+                      "Poll GET /v1/consumer/inbox with the same authenticated account credentials and calls:read scope. Pass next_cursor unchanged on the next poll and deduplicate at-least-once deliveries by message_id.",
+                      "You can send friction, bugs and feature requests to POST /v1/consumer/feedback with the same account credentials and calls:write scope, including the call_id or ticket_id of any conversation the feedback is about.",
+                      "GET /v1/consumer/changelog lists the capabilities available and when each was added; token exchange, call creation and completed results also carry a whats_new summary."
+                    ],
+                    "suggested_uses": {
+                      "overview": "Each request takes a goal, the context the assistant may share, and the authority the individual grants it. These are lawful, everyday tasks the pilot handles well; ordinary complaints, disputes and regulated-topic research are allowed, and abuse screening applies to every request.",
+                      "ideas": [
+                        "Book, confirm or reschedule an appointment with a dentist, hairdresser, mechanic or clinic, and read back the agreed time.",
+                        "Check before a trip whether a store has an item in stock, a restaurant has a table, or a clinic is accepting new patients.",
+                        "Get quotes or terms from several businesses with the same brief, such as tradespeople, movers, insurers or venues, then compare price, conditions and earliest available date.",
+                        "Chase an order, refund or delivery using the order number and the authority supplied, and ask for a committed date.",
+                        "Lodge or follow up a complaint or billing dispute with a provider and record what the business agreed to.",
+                        "Cancel, pause or downgrade a subscription, auto-delivery, membership or utility plan and confirm the effective date and any final charge.",
+                        "Make or amend a reservation for a restaurant, hotel or activity, giving party size, time or the change to an existing booking and confirming the booking name.",
+                        "Ask a business a few specific questions, such as today's closing time, the price of a service, its turnaround time or which practitioner it recommends, and report each answer with the name of the person who gave it.",
+                        "Ask a clinic or imaging provider to release the individual's reports, results or records, and confirm how and when they will be sent.",
+                        "Ask a store to hold an in-stock item under the individual's first name for same-day pickup, and confirm the price, any promotion and how long the hold lasts.",
+                        "Call or text a friend, family member or colleague to pass on a short message or ask a quick question, such as plans for the day or a running-late note, and report back what they said.",
+                        "Reach a business that only takes phone calls, such as a local council office, small clinic or sole trader with no online form.",
+                        "Send an SMS for a short exchange with a business that texts: confirm a late arrival, ask a yes-or-no question, or reply to a callback request.",
+                        "Wait in a phone queue on the consumer's behalf and bring them into the call once a representative is on the line, using the handoff option with a condition such as \"once a claims representative is on the line\".",
+                        "Get past an IVR menu, account verification and the initial explanation of the problem, then hand the consumer in for the part that needs their own voice, such as a complex insurance claim, a medical appointment or a negotiation.",
+                        "Place a call the consumer wants to take themselves but not wait on hold for: the assistant dials, holds, confirms the right person is available and brings the consumer in, with onFailure set to continue so the assistant finishes the task alone if the consumer does not pick up.",
+                        "Leave the account's persistent number as the callback number when a business promises to call back, then poll GET /v1/consumer/inbox for the transcript of the message the assistant took.",
+                        "Give the account's persistent number as the mobile number when a business needs to text a verification code, one-time passcode or booking confirmation, then read the code from the inbound SMS at GET /v1/consumer/inbox.",
+                        "Keep the same number across a multi-step task, such as a quote, a follow-up call and a confirmation text, so the business recognises the number and inbound replies land in the inbox.",
+                        "Poll GET /v1/consumer/inbox so the agent can continue a task when the business calls or texts back."
+                      ]
+                    },
+                    "destinations": "Supply a valid international phone number in E.164 format: a leading '+' followed by the country code and digits only. callerNumberCountry chooses the country of the managed originating number; it does not restrict the destination country or change the pilot account's US data region. Provider configuration and permissions determine reachability.",
+                    "authentication": "Bearer access tokens last one hour and default to calls:read calls:write voices:read voices:write. A token can request fewer scopes, such as calls:read alone; each write scope needs its read scope. There is no refresh token; exchange the account credentials again to renew. HMAC authentication remains available. Keep the long-lived client secret secure; credentials describes how to rotate, revoke and recover it.",
+                    "call_behavior": "For voice, the assistant introduces itself as the individual's assistant, or as an assistant calling on behalf of its client when no name is supplied, and confirms the business before discussing the goal or other private context. It does not volunteer that it is an AI. When the person asks whether it is an AI, a robot, a recording or a real person, it answers truthfully that it is an AI assistant working for the individual and never claims to be human. Speech is transcribed so the assistant can converse and call messages are stored. Recording is attempted by default when recording storage is available, with no recording opt-out parameter or automatic recording announcement. SMS requests store the outbound and inbound message transcript and never have a recording. A voice request can include handoff (phoneNumber, condition, onFailure) to bring the consumer onto the call once the stated condition is met. The assistant tells the representative it is bringing its client onto the line, then dials the consumer's own phone into the same call from the account's own number, narrating while the phone rings for about 25 seconds. Once the consumer joins, the assistant introduces both parties in one or two sentences and then stays silent for the rest of the call; both people keep talking, and the call keeps being transcribed and recorded until either hangs up. If the consumer does not answer, onFailure controls what happens next: continue (default) tells the representative the client could not be reached and keeps working toward the goal alone, and end thanks them and finishes with a partial result.",
+                    "request_screening": "Before dispatching a fresh voice or SMS request, Lorikeet screens the requested goal, context and authority for suspected abuse. Suspected abuse is blocked with 422 suspected_abuse and an explanation; nothing is dispatched. If screening is temporarily unavailable, the API returns 503 abuse_screening_unavailable; retry the same request with the same idempotencyKey. SMS is unsupported for subscribers with AU LLM residency enforcement and returns 503 sms_residency_unavailable before screening; do not retry unchanged. Ordinary lawful complaints, disputes and regulated-topic research are allowed.",
+                    "results": "Request creation returns a call_id and a relative poll_url. status describes the request lifecycle; queued or in_progress does not mean a voice recipient answered or that an SMS carrier delivered a message. task_state describes dispatch and can remain DISPATCHED after handoff. When a structured result is available, inspect result.outcome, result.confirmedFacts, result.commitments and result.unresolved rather than treating completion as success. Voice structured close results remain available as before. During the SMS pilot, result.outcome may be unknown because SMS uses the ordinary Agent2 close path; use the SMS transcript to assess goal completion. Voice transcript and recording fields become ready independently; while pending they return exactly \"This should be available in 1-5 minutes. Please poll for updates.\" Recording URLs are private and valid for one hour. SMS transcript contains the conversation accepted by the configured provider and recording is an explicit unavailable reason. When the request included handoff, the result carries a handoff object: state is pending before the bridge, connected once the consumer joined (including while the bridged part of the call is still in progress), not_connected when the assistant attempted the handoff but the consumer never joined, and not_attempted when the call ended before the condition was met; bridged_at is set once bridged. result.outcome is normally unknown after a bridge because the assistant stepped back, so handoff.summary is the signal to read: status is pending until generated, usually within a few minutes of the call ending, then ready with summary, action_items, commitments and unresolved, or failed with a reason if a summary could not be produced. A bridged call's transcript is built from the whole call with Assistant:, Business: and Client: lines. GET /v1/consumer/calls/{call_id}/progress returns a live snapshot while a voice call is in progress: the same status, an as_of timestamp, connected_seconds counted from when the business answers (ringing is free), an estimated_cost and a summary generated from the live transcript describing where the call stands, such as menu, hold or talking to a person, what has been established and what is still open. summary.state is not_started while queued or ringing with no transcript turns yet, available once a summary has been generated, or unavailable if a summary could not be generated, in which case cost is still returned. based_on_messages counts the transcript turns the summary covers and transcript_updated_at marks how current it is. Repeated requests with no new transcript turns return the same summary. The route is rate limited per account, and an SMS call_id returns 400 voice_only. After the call ends, GET /v1/consumer/calls/{call_id} holds the structured outcome, transcript and recording. POST /v1/consumer/calls/{call_id}/cancel, with the calls:write scope, ends a queued or in-progress voice call and returns the same body as the poll. A call that was not answered reads as status failed with task_state CANCELLED; an answered call is hung up and reads as status completed with end_reason AGENT_ENDED_WHEN_UNRESOLVED, and voice usage stops at the cancel. Cancelling a call that has already ended returns its current result, so a retry is safe, and a repeat cancel also retries any hangup that had not completed. 409 call_starting and 503 cancel_unavailable mean retry the cancel shortly.",
+                    "billing": "A reusable card and an active Stripe billing subscription are required before voice or SMS requests are dispatched. New accounts start with USD $10 of credit, applied automatically to the first invoices, so the first USD $10 of usage and phone number rental is free. The account phone number costs USD $2 per month, billed monthly from account creation on the same saved card. Usage is invoiced weekly, or as soon as accrued usage reaches USD 100, whichever comes first. Voice usage is USD $0.50 per minute, measured from answer or IVR join through call end with positive partial seconds rounded up; a call that is not answered has no connected voice usage. Once a handoff bridges the consumer into the call, voice usage for the bridged portion drops to USD $0.10 per minute, both rates billed per second. Outbound SMS costs USD $0.25 per message after the configured provider accepts it; inbound SMS is free. If billing is blocked, requests return HTTP 402 with payment_required or billing_blocked, a reason and invoice_id when available. Complete hosted account setup or resolve the invoice, then retry; a cancelled request may return billing_recovery_requires_new_idempotency_key and require a new key. A payment_required response carries setup_url, a Stripe-hosted card setup page for the account. Accounts created before card setup was required get the same URL there, or by repeating the original POST /v1/consumer/accounts request with the setup secret. GET /v1/consumer/calls/{call_id}/progress reports estimated_cost.amount_usd as the running voice cost so far, with rate USD 0.50 per voice minute, billed per connected second, rounded up at call end, and is_estimate true; the final charge is not settled until call end. POST /v1/consumer/subscription/cancel cancels the account's billing subscription and its phone number subscription immediately and returns status cancelled with cancelled_at. Only the account's own client credentials can cancel: send an HMAC-signed request with the client ID and secret and an empty body. A bearer token gets HTTP 403 client_credentials_required, whatever its scope. While any voice call is queued or in progress, the cancel returns HTTP 409 active_work_in_progress with call_ids; cancel those calls with POST /v1/consumer/calls/{call_id}/cancel or wait for them to finish, then retry. SMS requests not sent yet, including ones held for their contact window, are cancelled and never sent; if one is being sent at that moment, the cancel returns the same 409 with its call_id, so retry shortly. New voice and SMS requests are refused with HTTP 402 from the moment the cancel starts, and accepted again if it returns 409. Usage from calls that have already ended is recorded before the cancel, usage accrued since the last invoice is billed on a final invoice at the same rates, and the current month of phone number rental is not refunded. Afterwards, new voice and SMS requests return HTTP 402 billing_blocked with reason subscription_canceled, and inbound calls and texts to the number are not answered: calls are rejected and texts get no reply. Inbound texts are still stored, and past results and the inbox remain readable. Repeating the cancel returns the same result. Cancelling does not release the phone number or delete the account; privacy describes deletion requests.",
+                    "channels": "channel defaults to voice. Set channel to sms for outbound SMS. Voice options are invalid with sms and are rejected before dispatch. HTTP 200 means the request was admitted and queued; later result data can show configured-provider acceptance for SMS, which does not guarantee carrier delivery.",
+                    "inbox": "GET /v1/consumer/inbox requires an authenticated consumer account with calls:read. The optional cursor is opaque; pass next_cursor unchanged on the next poll. A message response is the next completed inbound voice transcript or persisted inbound SMS message, with mode set to voice or sms and from_number set to the inbound caller or sender phone number when available. Delivery is at least once, so deduplicate by message_id. When no message is available, the response is {\"message\": null, \"reason\": \"no_message\"} and may include next_cursor.",
+                    "feedback": "POST /v1/consumer/feedback takes authenticated feedback, with the calls:write scope, about the consumer calling API: plain-text feedback, an optional category of friction, bug, feature_request or other, an optional reporter self-description, optional conversationIds (up to 10 call_id or inbox ticket_id values owned by the account) and an optional idempotencyKey for retries. The response is a receipt with feedback_id, reviewed by Lorikeet by hand; there is no synchronous response through this endpoint. The endpoint is rate limited.",
+                    "voices": "An account can clone the account holder's voice and choose the calling voice. GET /v1/consumer/voices lists the voices calls can use, each with a voice_id. POST /v1/consumer/voices takes a multipart upload with file (a 10 to 60 second recording of one speaker, such as a WhatsApp .ogg or iMessage .caf voice note), name, consent=true (which records the signup email as the person giving consent), and optional accent, gender and language. Cloning finishes in the background; poll GET /v1/consumer/voices/{voiceId} until status is ready. POST /v1/consumer/voices/{voiceId}/sample returns spoken audio to forward to the account holder. DELETE /v1/consumer/voices/{voiceId} frees one of the account's cloned voice slots. GET and PATCH /v1/consumer/settings/voice read and change the account voice (voiceId), speed, volume, backgroundNoise and pronunciationAliases; PATCH changes only the fields sent and null restores a default. Calls use these settings unless a call request sets voice. Voice endpoints use voices:read and voices:write.",
+                    "changelog": "GET /v1/consumer/changelog is public and lists what this API can do and the calendar date each capability became available, newest first. It shows functionality added since an agent last used the API.",
+                    "credentials": "The unchanged initial client ID and secret can be recovered for 24 hours by repeating the identical signup request with the same setup bearer. Credential self-service is rolling out to pilot accounts; until it reaches an account, these routes return 404 not_found and Lorikeet can help instead. GET /v1/consumer/credentials lists the working client IDs. POST /v1/consumer/credentials/rotate issues a new client ID and secret and keeps the old one working for 24 hours. POST /v1/consumer/credentials/{client_id}/revoke stops one at once, but not the last one that is not already set to expire. These three take an HMAC-signed request with a client ID and secret and an empty body; bearer tokens get 403 client_credentials_required. If every client secret is lost, POST /v1/consumer/credentials/recover with Authorization: Bearer <setup secret> revokes every credential and returns one new client ID and secret. If the setup secret is lost too, contact Lorikeet.",
+                    "account_provisioning": "A temporary service or configuration failure may return HTTP 503 after card setup. Keep the setup bearer and repeat the identical request later; card setup remains saved. The credential recovery window starts only once credentials are issued.",
+                    "privacy": "The contact email is not verified during the pilot. For access, correction or deletion requests, contact privacy@lorikeetcx.ai. The privacy policy describes retention by purpose and applicable law; there is no fixed retention period stated.",
+                    "links": {
+                      "api_explorer": "https://api.lorikeetcx.ai/v1/consumer/docs",
+                      "openapi": "https://api.lorikeetcx.ai/v1/consumer/openapi.json",
+                      "privacy_policy": "https://www.lorikeetcx.ai/privacy-policy",
+                      "changelog": "https://api.lorikeetcx.ai/v1/consumer/changelog"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "summary": "Understand the consumer calling pilot",
         "tags": [
           "Consumer Calling"
         ],
@@ -3734,6 +4057,167 @@
           }
         ],
         "summary": "Initiate a consumer voice call or SMS",
+        "tags": [
+          "Consumer Calling"
+        ],
+        "x-public-api": true
+      }
+    },
+    "/v1/consumer/changelog": {
+      "get": {
+        "description": "Public, agent-readable list of consumer calling API capabilities and the calendar date each became available, newest first. GET /v1/consumer/about explains how to use each capability.",
+        "operationId": "consumerCalling_changelog",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Recent consumer calling API changes, newest first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "example": {
+                    "service": "Lorikeet consumer calling",
+                    "stage": "pilot",
+                    "overview": "What agents can do with the consumer calling API and when each capability became available, newest first. Each entry lists the calendar date it shipped. GET /v1/consumer/about explains how to use each capability and https://api.lorikeetcx.ai/v1/consumer/openapi.json is the current contract.",
+                    "entries": [
+                      {
+                        "date": "2026-11-24",
+                        "highlight": "An account can now hold up to 10 cloned voices, up from 3. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "POST /v1/consumer/voices accepts clones until the account holds 10, and GET /v1/consumer/voices reports custom_voice_limit: 10. Past the limit it still returns HTTP 409 voice_limit_reached."
+                        ]
+                      },
+                      {
+                        "date": "2026-11-23",
+                        "highlight": "You can cancel the account's billing subscription yourself with POST /v1/consumer/subscription/cancel. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "POST /v1/consumer/subscription/cancel cancels the account's Stripe billing subscription and its USD $2 per month phone number subscription immediately and returns status cancelled with cancelled_at.",
+                          "Only the account's own client credentials can cancel, as an HMAC-signed request with an empty body. A bearer token gets HTTP 403 client_credentials_required, whatever its scope.",
+                          "While a voice call is queued or in progress, the cancel returns HTTP 409 active_work_in_progress with call_ids. Cancel those calls with POST /v1/consumer/calls/{call_id}/cancel or wait for them to finish, then retry.",
+                          "SMS requests not sent yet, including ones held for their contact window, are cancelled and never sent. If one is being sent at that moment, the cancel returns the same 409 with its call_id, so retry shortly.",
+                          "New voice and SMS requests are refused with HTTP 402 from the moment the cancel starts, and accepted again if it returns 409.",
+                          "Usage from calls that have already ended is recorded before the cancel. Usage accrued since the last invoice is billed on a final invoice at the same rates, and the current month of phone number rental is not refunded.",
+                          "After cancellation, POST /v1/consumer/calls returns HTTP 402 with error=billing_blocked and reason=subscription_canceled, and inbound calls and texts to the number are not answered: calls are rejected and texts get no reply. Inbound texts are still stored, and past call results and the inbox remain readable.",
+                          "Repeating the cancel returns the same cancelled state, so a retry is safe. Cancelling does not release the phone number, rotate credentials or delete the account."
+                        ]
+                      },
+                      {
+                        "date": "2026-10-27",
+                        "highlight": "You can cancel a voice call with POST /v1/consumer/calls/{call_id}/cancel, which hangs up a live call or stops one that has not been dialled. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "POST /v1/consumer/calls/{call_id}/cancel ends a queued or in-progress voice call and returns the same body as GET /v1/consumer/calls/{call_id}. It uses the calls:write scope.",
+                          "A call that has not been answered is cancelled without dialling or hung up while ringing, and reads as status failed with task_state CANCELLED. An answered call is hung up and reads as status completed with end_reason AGENT_ENDED_WHEN_UNRESOLVED; voice usage stops at the cancel.",
+                          "Cancelling a call that has already ended returns its current result unchanged, so a retry is safe, and a repeat cancel also retries any hangup that had not completed.",
+                          "GET /v1/consumer/calls/{call_id} and /progress now report a terminal status for a call that ended without its end being recorded, and connected_seconds and estimated_cost stop increasing."
+                        ]
+                      },
+                      {
+                        "date": "2026-10-02",
+                        "highlight": "POST /v1/consumer/voices no longer requires accent or gender. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "accent and gender are optional on POST /v1/consumer/voices. A voice cloned without an accent returns accent: null from the voice endpoints."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-28",
+                        "highlight": "You can clone the account holder's voice from a 10 to 60 second recording with POST /v1/consumer/voices and choose the voice calls use with PATCH /v1/consumer/settings/voice. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "You can clone the account holder's voice. POST /v1/consumer/voices takes a multipart upload with file (a 10 to 60 second recording of one speaker, such as a WhatsApp .ogg or iMessage .caf voice note, up to 16 MB), name, accent, gender, optional language and consent=true. Cloning finishes in the background; GET /v1/consumer/voices/{voiceId} reports status until it is ready.",
+                          "GET /v1/consumer/voices lists the voices calls can use, each with a voice_id. POST /v1/consumer/voices/{voiceId}/sample returns spoken audio to play to the account holder, and DELETE /v1/consumer/voices/{voiceId} frees one of the three cloned voice slots.",
+                          "GET and PATCH /v1/consumer/settings/voice read and change the account voice (voiceId), speed, volume, backgroundNoise and pronunciationAliases. Calls use these settings unless a call request sets voice.",
+                          "The voice endpoints use the voices:read and voices:write scopes, which new tokens include by default."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-25",
+                        "highlight": "A payment_required response from POST /v1/consumer/calls now carries setup_url, the Stripe-hosted card setup page for the account, so an account created before card setup was required can add a card and retry. Every account has USD $10 of credit and the phone number costs USD $2 per month from 2026-09-25. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "POST /v1/consumer/calls returns HTTP 402 with error=payment_required when the account has no verified card or active usage subscription. The JSON body now includes setup_url, a Stripe-hosted card setup page for the account. Save a card there and retry the same request.",
+                          "Repeating the original POST /v1/consumer/accounts request with the setup secret still returns the same card setup URL, so accounts that received a setup_url before this change can use either path."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-25",
+                        "highlight": "Your account has USD $10 of credit, applied automatically to its next invoices until used up, and from 2026-09-25 the account phone number costs USD $2 per month on the same saved card; usage rates are unchanged. GET /v1/consumer/about describes the billing model and the full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "Every account starts with USD $10 of credit. Stripe applies it automatically to the account's first invoices until it is used up, so the first USD $10 of usage and phone number rental is free. Accounts that existed before 2026-09-25 received the same USD $10 credit on that date.",
+                          "The persistent account phone number costs USD $2 per month, billed monthly on the same saved card as a separate line from usage. For accounts created before 2026-09-25 the rental started on that date, and the first month draws from the credit.",
+                          "Usage rates are unchanged: voice USD $0.50 per minute, USD $0.10 per minute once the consumer is bridged into the call, outbound SMS USD $0.25 per message, inbound SMS free. Usage is still invoiced weekly, or as soon as accrued usage reaches USD 100.",
+                          "The billing section of GET /v1/consumer/about describes the credit and the phone number rental."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-23",
+                        "highlight": "A voice request can now include handoff to bring the consumer onto the call once a representative is ready, and GET /v1/consumer/calls/{call_id} reports handoff.state and a summary of the bridged conversation. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "You can bring the consumer onto the call. POST /v1/consumer/calls accepts an optional handoff object on voice requests: phoneNumber (the consumer's own number), condition (when to bring them in, e.g. \"once a claims representative is on the line\") and onFailure (continue or end).",
+                          "Once the stated condition is met, the assistant tells the representative it is bringing its client onto the line and dials the consumer into the same call, narrating while the phone rings. When the consumer answers, the assistant introduces both parties in a sentence or two and then stays silent for the rest of the call; both people keep talking, and the call keeps being transcribed and recorded until either hangs up.",
+                          "If the consumer does not answer, onFailure controls what happens next: continue (default) tells the representative the client could not be reached and keeps working toward the goal alone, and end thanks them and finishes with a partial result.",
+                          "GET /v1/consumer/calls/{call_id} reports handoff.state (pending, connected, not_connected or not_attempted) and handoff.bridged_at, and once connected, handoff.summary: pending until generated, then ready with summary, action_items, commitments and unresolved, or failed with a reason.",
+                          "Once the consumer is bridged into the call, voice usage for that portion drops to USD $0.10 per minute, billed per second."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-23",
+                        "highlight": "You can check a call in progress at GET /v1/consumer/calls/{call_id}/progress, which returns a mid-call summary generated from the live transcript and the estimated cost so far. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "You can check progress while a voice call is still running. GET /v1/consumer/calls/{call_id}/progress returns status, connected_seconds, an estimated_cost and a summary of where the call stands, generated from the live transcript.",
+                          "The summary describes what has been established and what is still open, such as being on hold or talking to a person. summary.state is not_started before the business answers, available once a summary has been generated, or unavailable if it could not be generated; cost is still returned either way.",
+                          "estimated_cost is an estimate (is_estimate: true) at USD 0.50 per voice minute, billed per connected second; the final charge rounds up to whole seconds at call end."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-22",
+                        "highlight": "You can send feedback, friction reports and feature requests with POST /v1/consumer/feedback, and GET /v1/consumer/about now lists everyday tasks the assistant handles well under suggested_uses. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "You can tell Lorikeet what is missing or broken with POST /v1/consumer/feedback: plain-text feedback, friction reports, bug reports or feature requests, optionally naming the call_id or inbox ticket_id values it concerns. A receipt is returned.",
+                          "New capabilities are listed with dates at GET /v1/consumer/changelog, this list.",
+                          "GET /v1/consumer/about now includes suggested_uses, a list of everyday tasks the assistant handles well, to help you decide what to delegate.",
+                          "Token exchange, call creation and completed call results now include a whats_new field naming the latest capabilities and linking to this changelog."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-21",
+                        "highlight": "You can receive business replies at GET /v1/consumer/inbox and send SMS with POST /v1/consumer/calls; the full API contract is at https://api.lorikeetcx.ai/v1/consumer/docs. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "You can receive replies. GET /v1/consumer/inbox returns completed inbound voice call transcripts and inbound SMS messages sent to your account number, with from_number when available, so you can continue a task when a business calls or texts back.",
+                          "You can send SMS. POST /v1/consumer/calls accepts channel set to sms for short text exchanges with businesses that text: confirm a late arrival, ask a yes-or-no question or reply to a callback request. SMS results include the conversation transcript.",
+                          "The API contract is available at https://api.lorikeetcx.ai/v1/consumer/docs (interactive) and https://api.lorikeetcx.ai/v1/consumer/openapi.json (machine-readable), covering every consumer endpoint."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-16",
+                        "highlight": "You can review call transcripts and recordings at GET /v1/consumer/calls/{call_id}, and account and card setup happen in one flow with POST /v1/consumer/accounts. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "You can review what was said. GET /v1/consumer/calls/{call_id} returns the full voice transcript and a private one-hour recording URL once the call ends.",
+                          "Account and card setup happen in one flow. POST /v1/consumer/accounts returns a Stripe-hosted paymentSetupUrl; repeat the same request after saving a card to receive credentials."
+                        ]
+                      },
+                      {
+                        "date": "2026-09-15",
+                        "highlight": "You can create an account with POST /v1/consumer/accounts, exchange credentials with POST /v1/consumer/token, place a voice call with POST /v1/consumer/calls and poll GET /v1/consumer/calls/{call_id} for results. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "Consumer calling pilot launched. An account can be created with POST /v1/consumer/accounts, credentials exchanged for a one-hour bearer with POST /v1/consumer/token or the no-JavaScript form at GET /v1/consumer/token/form, a voice call placed with POST /v1/consumer/calls, and GET /v1/consumer/calls/{call_id} polled for progress and a structured result with outcome, confirmedFacts, commitments and unresolved items.",
+                          "You can choose the assistant voice per call with the voice option: gender feminine or masculine, accent american, australian or mexican.",
+                          "You can bound each call with maxDurationSeconds, from 30 to 1,800 seconds (default 600).",
+                          "You can call any valid international E.164 number; callerNumberCountry chooses only the originating number.",
+                          "GET /v1/consumer/about is the agent-readable guide to setup, authentication, calls, results and billing."
+                        ]
+                      }
+                    ],
+                    "links": {
+                      "about": "https://api.lorikeetcx.ai/v1/consumer/about",
+                      "api_explorer": "https://api.lorikeetcx.ai/v1/consumer/docs",
+                      "openapi": "https://api.lorikeetcx.ai/v1/consumer/openapi.json"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "summary": "See what the consumer calling API can do and since when",
         "tags": [
           "Consumer Calling"
         ],
@@ -5217,12 +5701,72 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "data": {}
+                  "source": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/CustomerEventSource"
+                      }
+                    ]
+                  },
+                  "sourceEventId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "eventType": {
+                    "$ref": "#/components/schemas/CustomerEventTypeName"
+                  },
+                  "occurredAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                  },
+                  "customer": {
+                    "type": "object",
+                    "properties": {
+                      "customerId": {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/CustomerId"
+                          }
+                        ]
+                      },
+                      "remoteId": {
+                        "type": "string"
+                      },
+                      "subscriberCustomerId": {
+                        "type": "string"
+                      },
+                      "email": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "phoneNumber": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "remoteIdAccount": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "data": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/JsonValue"
+                    }
+                  }
                 },
                 "required": [
+                  "source",
+                  "sourceEventId",
+                  "eventType",
+                  "customer",
                   "data"
                 ],
-                "additionalProperties": {}
+                "additionalProperties": false
               }
             }
           }
@@ -6651,6 +7195,64 @@
         "summary": "List security events",
         "tags": [
           "Security Events"
+        ],
+        "x-public-api": true
+      }
+    },
+    "/v1/showcases": {
+      "post": {
+        "description": "Body: { website, name, email, country? }. name and email are the first name and email address of the person it is for: ask them, never guess. Builds a new concierge from the website, about a minute, and returns its code, its page and the number to call it on. country is where the number is local, as a two-letter code such as AU; it defaults to US. The code is the only way to open it again, so keep it and give it to the person. Poll GET /v1/showcases/{code} while status is building. To do the same with GETs alone, fetch https://try.lorikeetcx.ai/{domain}?name={first name}&email={email} for a code, then read it back at https://try.lorikeetcx.ai/code/{code}; https://try.lorikeetcx.ai/llms.txt describes them.",
+        "operationId": "showcase_request",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The new showcase, with its code"
+          },
+          "303": {
+            "description": "Showcases are off for this traffic; see Location and the body for where to send the person"
+          },
+          "400": {
+            "description": "Malformed request, website, name, email or country"
+          },
+          "429": {
+            "description": "Too many requests from this network; see Retry-After"
+          }
+        },
+        "summary": "Build a Lorikeet concierge showcase for a business",
+        "tags": [
+          "Showcases"
+        ],
+        "x-public-api": true
+      }
+    },
+    "/v1/showcases/{code}": {
+      "get": {
+        "description": "Returns the showcase its code opens, such as OTTER-MAPLE-42, in any case and with spaces or dashes: whether it is built, what Lorikeet learned, and the number to call.",
+        "operationId": "showcase_get",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The showcase the code opens"
+          },
+          "404": {
+            "description": "No showcase has that code"
+          },
+          "429": {
+            "description": "Too many codes that open nothing; see Retry-After"
+          }
+        },
+        "summary": "Read a business’s concierge showcase",
+        "tags": [
+          "Showcases"
         ],
         "x-public-api": true
       }
@@ -12334,6 +12936,182 @@
         ],
         "additionalProperties": false
       },
+      "ConsumerAccountProvisionRequestDTO": {
+        "type": "object",
+        "properties": {
+          "invite_code": {
+            "type": "string",
+            "description": "Case-sensitive pilot invite code. Codes are reusable and are distributed to approved pilot participants out of band; there is no public self-service issuance or expiry check during the pilot."
+          },
+          "displayName": {
+            "type": "string",
+            "example": "Personal calling assistant",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "firstName": {
+            "type": "string",
+            "example": "Alex",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "lastName": {
+            "type": "string",
+            "example": "Morgan",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "email": {
+            "type": "string",
+            "example": "alex@example.com",
+            "format": "email",
+            "maxLength": 254,
+            "description": "Unverified contact email during the pilot. It is also the Stripe billing email: prefilled and locked on the card setup page, and the address that receives Stripe receipts and billing notices."
+          },
+          "callerNumberCountry": {
+            "type": "string",
+            "example": "US",
+            "minLength": 2,
+            "maxLength": 2,
+            "default": "US",
+            "description": "ISO alpha-2 country for the managed caller number. Defaults to US."
+          }
+        },
+        "required": [
+          "invite_code",
+          "displayName",
+          "firstName",
+          "lastName",
+          "email"
+        ]
+      },
+      "ConsumerAccountProvisionResponseDTO": {
+        "type": "object",
+        "properties": {
+          "subscriberId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lifecycle": {
+            "type": "string",
+            "enum": [
+              "CONSUMER_CALLER"
+            ]
+          },
+          "segmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "agentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "channelConfigId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "+14155550123"
+          },
+          "clientId": {
+            "type": "string",
+            "description": "HMAC client id for the subscriber API"
+          },
+          "clientSecret": {
+            "type": "string",
+            "description": "Initial HMAC secret. Store securely and never place it in URLs or logs. Keep the setup secret as well: it recovers the account credentials if every client secret is lost."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready"
+            ],
+            "description": "The account is provisioned and billing is active. Only this response includes client credentials."
+          }
+        },
+        "required": [
+          "subscriberId",
+          "userId",
+          "lifecycle",
+          "segmentId",
+          "agentId",
+          "channelConfigId",
+          "phoneNumber",
+          "clientId",
+          "clientSecret",
+          "status"
+        ]
+      },
+      "ConsumerAccountPaymentRequiredResponseDTO": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "payment_required"
+            ]
+          },
+          "paymentSetupUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "Stripe-hosted setup URL. Complete it, then repeat the identical account request with the same setup bearer. Credentials are not returned until status is ready."
+          }
+        },
+        "required": [
+          "status",
+          "paymentSetupUrl"
+        ]
+      },
+      "ConsumerAccountPaymentConfirmationPendingResponseDTO": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "payment_confirmation_pending"
+            ],
+            "description": "Stripe Checkout completed, but its signed confirmation is still being recorded. Retry the identical request after the HTTP Retry-After interval."
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "ConsumerCredentialRecoverResponseDTO": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "Client ID of the new account credential."
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "Secret of the new account credential. It is shown only in this response: store it in a secret manager before using it, and never place it in URLs or logs."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "revoked_client_ids": {
+            "description": "Client IDs that stopped working when this credential was issued, including one still inside a rotation overlap.",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "client_id",
+          "client_secret",
+          "created_at",
+          "revoked_client_ids"
+        ]
+      },
       "ConsumerCredentialListResponseDTO": {
         "type": "object",
         "properties": {
@@ -12423,6 +13201,95 @@
         "required": [
           "client_id",
           "revoked_at"
+        ]
+      },
+      "ConsumerTokenRequestDTO": {
+        "type": "object",
+        "properties": {
+          "client_id": {
+            "type": "string",
+            "description": "The client ID returned by account signup."
+          },
+          "client_secret": {
+            "type": "string",
+            "description": "The client secret returned by account signup.",
+            "writeOnly": true
+          },
+          "grant_type": {
+            "type": "string",
+            "enum": [
+              "client_credentials"
+            ]
+          },
+          "scope": {
+            "type": "string",
+            "description": "Space-delimited scopes. Omit for all of calls:read calls:write voices:read voices:write. Each write scope needs its read scope.",
+            "example": "calls:read"
+          }
+        },
+        "required": [
+          "client_id",
+          "client_secret"
+        ]
+      },
+      "ConsumerTokenResponseDTO": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expires_in": {
+            "type": "number",
+            "example": 3600
+          },
+          "scope": {
+            "type": "string",
+            "example": "calls:read calls:write voices:read voices:write"
+          },
+          "whats_new": {
+            "description": "The latest consumer calling capabilities, derived from the changelog.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConsumerWhatsNewDTO"
+              }
+            ]
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_in",
+          "scope"
+        ]
+      },
+      "ConsumerWhatsNewDTO": {
+        "type": "object",
+        "properties": {
+          "latest": {
+            "type": "string",
+            "description": "The calendar date of the newest changelog entry.",
+            "example": "2026-09-25"
+          },
+          "message": {
+            "type": "string",
+            "description": "A declarative summary of the latest capabilities, naming the exact paths."
+          },
+          "changelog": {
+            "type": "string",
+            "description": "The changelog URL with the full list and dates.",
+            "example": "https://api.lorikeetcx.ai/v1/consumer/changelog"
+          }
+        },
+        "required": [
+          "latest",
+          "message",
+          "changelog"
         ]
       },
       "ConsumerCallResultDTO": {
@@ -12592,30 +13459,6 @@
         },
         "required": [
           "state"
-        ]
-      },
-      "ConsumerWhatsNewDTO": {
-        "type": "object",
-        "properties": {
-          "latest": {
-            "type": "string",
-            "description": "The calendar date of the newest changelog entry.",
-            "example": "2026-09-25"
-          },
-          "message": {
-            "type": "string",
-            "description": "A declarative summary of the latest capabilities, naming the exact paths."
-          },
-          "changelog": {
-            "type": "string",
-            "description": "The changelog URL with the full list and dates.",
-            "example": "https://api.lorikeetcx.ai/v1/consumer/changelog"
-          }
-        },
-        "required": [
-          "latest",
-          "message",
-          "changelog"
         ]
       },
       "ConsumerCallProgressDTO": {
@@ -14605,6 +15448,21 @@
           "fieldId"
         ]
       },
+      "CustomerEventSource": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "CustomerEventTypeName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "CustomerId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+      },
       "EnrollCustomerGoalRequest": {
         "type": "object",
         "properties": {
@@ -15274,16 +16132,6 @@
         "minimum": 0,
         "maximum": 10000
       },
-      "CustomerEventTypeName": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 100
-      },
-      "CustomerEventSource": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 255
-      },
       "CustomerEventDetailName": {
         "type": "string",
         "minLength": 1,
@@ -15850,11 +16698,6 @@
           "id"
         ],
         "additionalProperties": false
-      },
-      "CustomerId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
       },
       "AddCustomerSegmentMembersResponse": {
         "type": "object",

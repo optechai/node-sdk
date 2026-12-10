@@ -66,6 +66,13 @@ const EXTRA = {
   'post /v1/tickets/export': [['tickets'], 'export'],
 };
 
+/**
+ * Path prefixes that are not in the subscriber SDK: the consumer calling API (its own
+ * spec at /v1/consumer/openapi.json), and sign-up and showcase routes that run before
+ * a workspace has credentials.
+ */
+const OUTSIDE_SDK = ['/v1/consumer/', '/v1/agent-signup', '/v1/showcases'];
+
 const names = new Map(Object.entries(EXTRA));
 for (const m of v3Methods()) names.set(`${m.http} ${m.path}`, [m.group, m.method]);
 
@@ -92,10 +99,12 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
   if (!ops.length) continue;
   out.push(`  ${JSON.stringify(p)}:`);
   for (const k of ops) {
-    // The consumer calling API (its own spec at /v1/consumer/openapi.json) and routes
-    // that need other credentials (security events) are not in the subscriber SDK.
+    // Routes that need other credentials (security events) are not in the SDK either.
     const security = item[k].security;
-    if (p.startsWith('/v1/consumer/') || (security && !security.some((s) => 'lorikeetClientId' in s))) {
+    if (
+      OUTSIDE_SDK.some((prefix) => p.startsWith(prefix)) ||
+      (security && !security.some((s) => 'lorikeetClientId' in s))
+    ) {
       out.push(`    ${k}:`, '      x-fern-ignore: true');
       continue;
     }

@@ -26,7 +26,7 @@ flowchart LR
   G --> C[".fern-out/cli: patch + signing.rs, cargo build"]
 ```
 
-`scripts/fern-names.mjs` leaves out the consumer calling API (`/v1/consumer/*`, its own spec) and
+`scripts/fern-names.mjs` leaves out the consumer calling API (`/v1/consumer/*`, its own spec), sign-up and showcase routes, and
 routes that need other credentials (security events).
 
 ## Generate
