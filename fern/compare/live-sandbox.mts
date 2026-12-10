@@ -56,9 +56,17 @@ await check('errors: missing Concierge throws NotFoundError 404', async () => {
   throw new Error('no error');
 });
 
+// list() returns summaries without publicKey, so get each chat channel.
 const channels = (await client.channels.list()) as any;
-const list: Channel[] = Array.isArray(channels) ? channels : channels.channels ?? channels.data ?? [];
-const chat = list.find((c): c is Channel.Chat => c.mode === 'CHAT' && !!(c as Channel.Chat).publicKey);
+const summaries: any[] = Array.isArray(channels) ? channels : channels.channels ?? channels.data ?? [];
+let chat: Channel.Chat | undefined;
+for (const c of summaries.filter((c) => c.mode === 'CHAT')) {
+  const full = (await client.channels.get(c.id)) as Channel;
+  if (full.mode === 'CHAT' && full.publicKey) {
+    chat = full;
+    break;
+  }
+}
 
 if (!chat) {
   console.log('SKIP chat: no chat channel with a publicKey in this workspace');
