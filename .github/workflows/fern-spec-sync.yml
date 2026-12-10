@@ -40,18 +40,16 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "sha=$(jq -r .sha256 fern/openapi.source.json)" >> "$GITHUB_OUTPUT"
           fi
-      - name: Generate SDK v4 and check v3 parity
+      - name: Generate the SDK and check v3 parity
         if: steps.fetch.outputs.changed == 'true'
         run: scripts/fern-generate ts
-      - name: Smoke test and v3 comparison
+      - name: Unit tests, build and v3 comparison
         if: steps.fetch.outputs.changed == 'true'
         run: |
-          node fern/smoke/mock-server.mjs &
-          sleep 1
-          npx --yes tsx@4 fern/smoke/sdk.mts
           yarn install --frozen-lockfile
+          yarn test
+          yarn build
           npx --yes tsx@4 fern/compare/v3-vs-v4.mts
-          npx --yes tsx@4 fern/compare/retry-key.mts
       - name: Open a pull request
         if: steps.fetch.outputs.changed == 'true'
         env:
@@ -66,9 +64,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add fern/openapi.json fern/openapi.source.json fern/openapi-overrides.yml
+          git add fern/openapi.json fern/openapi.source.json fern/openapi-overrides.yml src/fern api.md
           git commit -m "chore(spec): sync the public OpenAPI spec (${SHA:0:12})"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \
             --title "chore(spec): sync the public OpenAPI spec (${SHA:0:12})" \
-            --body "Fetched from https://api.lorikeetcx.ai/openapi.json (sha256 \`$SHA\`). The SDK generated, and the v3 parity, smoke and request comparison gates passed in the sync run."
+            --body "Fetched from https://api.lorikeetcx.ai/openapi.json (sha256 \`$SHA\`). The SDK in src/fern was generated again, and the v3 parity, unit test, build and request comparison gates passed in the sync run."

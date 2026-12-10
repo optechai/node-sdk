@@ -1,0 +1,16 @@
+export * from "./campaign/client/requests/index.js";
+export * as campaign from "./campaign/index.js";
+export * from "./chat/client/requests/index.js";
+export * as chat from "./chat/index.js";
+export * from "./email/client/requests/index.js";
+export * as email from "./email/index.js";
+export * from "./remote/client/requests/index.js";
+export * as remote from "./remote/index.js";
+export * from "./sms/client/requests/index.js";
+export * as sms from "./sms/index.js";
+export * from "./variables/client/requests/index.js";
+export * as variables from "./variables/index.js";
+export * from "./voice/client/requests/index.js";
+export * as voice from "./voice/index.js";
+export * from "./whatsapp/client/requests/index.js";
+export * as whatsapp from "./whatsapp/index.js";

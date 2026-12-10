@@ -201,6 +201,30 @@
         "operationId": "APIPushController_ingest",
         "parameters": [
           {
+            "name": "toolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "workflowId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "inputHash",
             "required": true,
             "in": "path",
@@ -6352,7 +6376,16 @@
       "get": {
         "description": "Retrieve detailed information about a conversation using the external remote conversation ID",
         "operationId": "ConversationsController_getConversationByRemoteId",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "remoteConversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Conversation details retrieved successfully",
@@ -6382,7 +6415,16 @@
       "get": {
         "description": "Retrieve detailed information about a conversation, including transcript, call recording, summary, and custom attributes",
         "operationId": "ConversationsController_getConversationById",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Conversation details retrieved successfully",
@@ -6544,7 +6586,16 @@
       "get": {
         "description": "Retrieve the variables set on a conversation.",
         "operationId": "ConversationsController_getConversationVariables",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -6569,7 +6620,16 @@
       "patch": {
         "description": "Merge variables on a conversation. Names must be declared.",
         "operationId": "ConversationsController_updateConversationVariables",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "conversationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -6754,7 +6814,7 @@
     },
     "/v1/conversation/email/message": {
       "post": {
-        "operationId": "ConversationsController_chat",
+        "operationId": "ConversationsController_emailMessage",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -6782,7 +6842,6 @@
             "description": "The message is being processed"
           }
         },
-        "summary": "",
         "tags": [
           "Conversation"
         ],

@@ -1,8 +1,8 @@
-// Reads the v3 method list from api.md: HTTP method, path, client group, method name, positional args.
+// Reads the v3 method list from fern/v3-api.md: HTTP method, path, client group, method name, positional args.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const API_MD = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'api.md');
+const API_MD = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'fern', 'v3-api.md');
 
 export function v3Methods() {
   const md = fs.readFileSync(API_MD, 'utf8');

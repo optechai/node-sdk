@@ -1,5 +1,5 @@
 # Fern workspace for @lorikeetai/node-sdk v4 and the `lorikeet` CLI.
-# Run scripts/fern-generate <path to optechai/docs api-reference/openapi.json>.
+# Run scripts/fern-generate [ts|cli]. Generator versions are pinned so a release is reproducible.
 api:
   specs:
     - openapi: openapi.json
@@ -11,7 +11,7 @@ groups:
   ts:
     generators:
       - name: fernapi/fern-typescript-sdk
-        version: latest
+        version: 3.110.0
         output:
           location: local-file-system
           path: ../.fern-out/ts
@@ -23,7 +23,7 @@ groups:
   cli:
     generators:
       - name: fernapi/fern-cli-generator
-        version: latest
+        version: 0.67.1
         output:
           location: local-file-system
           path: ../.fern-out/cli

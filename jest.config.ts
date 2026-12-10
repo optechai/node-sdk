@@ -9,6 +9,8 @@ const config: JestConfigWithTsJest = {
   moduleNameMapper: {
     '^@lorikeetai/node-sdk$': '<rootDir>/src/index.ts',
     '^@lorikeetai/node-sdk/(.*)$': '<rootDir>/src/$1',
+    // Sources import './x.js' (ESM style); jest resolves the .ts file.
+    '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   modulePathIgnorePatterns: [
     '<rootDir>/ecosystem-tests/',

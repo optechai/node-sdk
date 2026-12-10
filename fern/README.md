@@ -1,7 +1,10 @@
 # Fern: SDK v4 and the `lorikeet` CLI
 
 Fern generates the TypeScript SDK v4 and the Rust `lorikeet` CLI from the public OpenAPI spec.
-The generated code is not committed yet. CI: `.github/workflows/fern.yml`.
+The SDK is committed in `src/fern` (`scripts/fern-generate ts`); CI fails when it differs from the
+generator output. The CLI is not committed yet.
+The generator formats its output only when its container has network access. When the check
+fails, the CI log prints the patch to apply. CI: `.github/workflows/fern.yml`.
 
 ## Spec source
 
@@ -22,7 +25,7 @@ flowchart LR
   U -- "fern-spec-sync.yml" --> F["fern/openapi.json + openapi.source.json"]
   F --> N["scripts/fern-names.mjs: openapi-overrides.yml"]
   N --> G["fern generate --local (Docker)"]
-  G --> T[".fern-out/ts: parity gate"]
+  G --> T["src/fern: parity gate"]
   G --> C[".fern-out/cli: patch + signing.rs, cargo build"]
 ```
 
@@ -48,14 +51,14 @@ yarn fern:cli            # = scripts/fern-generate cli, then cargo build
 
 ## Gates
 
-| Gate                            | Check                                                | Result (8 Dec 2026)                          |
-| ------------------------------- | ---------------------------------------------------- | -------------------------------------------- |
-| v3 parity                       | `scripts/fern-parity.mjs`                            | 89 of 91 pass. 2 known gaps are in `ALLOWED` |
-| HMAC signing, SDK               | `fern/smoke/sdk.mts` with `fern/ts/signing-fetch.ts` | PASS                                         |
-| HMAC signing, CLI               | `fern/smoke/cli.sh` with `fern/cli/signing.rs`       | PASS, with `fern/cli/auth-after-body.patch`  |
-| SSE `conversation.streamEvents` | both smoke tests                                     | PASS                                         |
+| Gate                            | Check                                           | Result                                       |
+| ------------------------------- | ----------------------------------------------- | -------------------------------------------- |
+| v3 parity                       | `scripts/fern-parity.mjs`                       | 89 of 91 pass. 2 known gaps are in `ALLOWED` |
+| HMAC signing, SDK               | `tests/sdk.test.ts` with `src/signing-fetch.ts` | PASS                                         |
+| HMAC signing, CLI               | `fern/smoke/cli.sh` with `fern/cli/signing.rs`  | PASS, with `fern/cli/auth-after-body.patch`  |
+| SSE `conversation.streamEvents` | `tests/sdk.test.ts` and `fern/smoke/cli.sh`     | PASS                                         |
 
-Run the smoke tests against the mock server: `node fern/smoke/mock-server.mjs &`.
+Run the CLI smoke test against the mock server: `node fern/smoke/mock-server.mjs &`.
 
 ## Why the CLI has a patch
 
@@ -67,17 +70,17 @@ Remove the patch when Fern runs auth after the body.
 
 ## Signing: what Fern does not do
 
-| #   | Need                                            | Fern                                                                                | Our fix                                                                   | Upstream ask to Fern                                                     |
-| --- | ----------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 1   | SDK signs the raw body (`x-lorikeet-signature`) | No signing hook. The spec scheme becomes a static header option                     | `fern/ts/signing-fetch.ts` through the `fetch` option. Retries sign again | A before-request hook that gets the serialized body                      |
-| 2   | CLI signs the raw body                          | `auth_provider` hook exists, but the executor runs auth before it attaches the body | `fern/cli/auth-after-body.patch` + `signing.rs`                           | Run auth after the body, or pass the body bytes to `AuthProvider::apply` |
-| 3   | CLI stores the client secret                    | `lorikeet auth login` keyring does not know our custom scheme                       | `LORIKEET_CLIENT_SECRET` env var only                                     | Keyring support for custom auth providers                                |
-| 4   | Customers verify webhooks that Lorikeet signs   | The spec has no `webhooks`, so Fern generates no verify helper                      | Keep `generateSignature` as custom code in v4                             | None                                                                     |
-| 5   | Non-JSON bodies (upload, stream)                | Not in the public spec today                                                        | The signer throws on FormData, Blob and streams                           | None                                                                     |
+| #   | Need                                            | Fern                                                                                | Our fix                                                               | Upstream ask to Fern                                                     |
+| --- | ----------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1   | SDK signs the raw body (`x-lorikeet-signature`) | No signing hook. The spec scheme becomes a static header option                     | `src/signing-fetch.ts` through the `fetch` option. Retries sign again | A before-request hook that gets the serialized body                      |
+| 2   | CLI signs the raw body                          | `auth_provider` hook exists, but the executor runs auth before it attaches the body | `fern/cli/auth-after-body.patch` + `signing.rs`                       | Run auth after the body, or pass the body bytes to `AuthProvider::apply` |
+| 3   | CLI stores the client secret                    | `lorikeet auth login` keyring does not know our custom scheme                       | `LORIKEET_CLIENT_SECRET` env var only                                 | Keyring support for custom auth providers                                |
+| 4   | Customers verify webhooks that Lorikeet signs   | The spec has no `webhooks`, so Fern generates no verify helper                      | Keep `generateSignature` as custom code in v4                         | None                                                                     |
+| 5   | Non-JSON bodies (upload, stream)                | Not in the public spec today                                                        | The signer throws on FormData, Blob and streams                       | None                                                                     |
 
 ## Known gaps
 
-- Until optechai/support#48397 deploys, the URL serves the old spec. `fern/openapi.json` is a copy of that PR's `public.json`.
+- `customer.updateByQuery` (`PUT /v1/customer`) cannot set `subscriberCustomerId`: it is also the query parameter that finds the customers, and Fern puts query parameters and body fields in one object. Use `customer.update(id, ...)` to change it. `scripts/fern-names.mjs` leaves such body fields out.
 - A git worktree needs `yarn install --ignore-scripts`: the `prepare` script swaps the checkout.
 - `ingest.submit`: v3 takes `workflowId` only. The route has 4 path parameters.
 - Generator images are not pinned (`version: latest`). Tested digests:

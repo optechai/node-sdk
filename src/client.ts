@@ -1,962 +1,113 @@
-// File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
+// v4 entry point: the Fern-generated client with the v3 constructor options, request
+// signing, and the v3 helpers that the spec cannot describe (polling, message, signatures).
+// src/fern is generated (scripts/fern-generate ts); this file is ours.
+import { LorikeetClient } from './fern/index.js';
+import { fetcher } from './fern/core/index.js';
+import type * as Api from './fern/api/index.js';
+import { ChatClient } from './fern/api/resources/conversation/resources/chat/client/Client.js';
+import { EmailClient } from './fern/api/resources/conversation/resources/email/client/Client.js';
+import { SimulationBatchesClient } from './fern/api/resources/simulationBatches/client/Client.js';
+import { signingFetch } from './signing-fetch.js';
+import { retryingFetch } from './retrying-fetch.js';
 
-import { generateSignature } from './lib/generate-signature';
-import type { RequestInit, RequestInfo, BodyInit } from './internal/builtin-types';
-import type { HTTPMethod, PromiseOrValue, MergedRequestInit, FinalizedRequestInit } from './internal/types';
-import { uuid4 } from './internal/utils/uuid';
-import { validatePositiveInteger, isAbsoluteURL, safeJSON } from './internal/utils/values';
-import { sleep } from './internal/utils/sleep';
-export type { Logger, LogLevel } from './internal/utils/log';
-import { castToError, isAbortError } from './internal/errors';
-import type { APIResponseProps } from './internal/parse';
-import { getPlatformHeaders } from './internal/detect-platform';
-import * as Shims from './internal/shims';
-import * as Opts from './internal/request-options';
-import { stringifyQuery } from './internal/utils/query';
-import { VERSION } from './version';
-import * as Errors from './core/error';
-import * as Uploads from './core/uploads';
-import * as API from './resources/index';
-import { APIPromise } from './core/api-promise';
-import {
-  APIKeyCreateParams,
-  APIKeyCreateResponse,
-  APIKeyGetResponse,
-  APIKeyListResponse,
-  APIKeys,
-} from './resources/api-keys';
-import { Ingest, IngestSubmitParams, IngestTestParams } from './resources/ingest';
-import {
-  CustomerEvents,
-  CustomerEventIngestResponse,
-  CustomerEventCustomer,
-  CustomerEventPaymentFailedData,
-  CustomerEventIngestParams,
-} from './resources/customer-events';
-import {
-  AttachmentDto,
-  Conversation,
-  ConversationUpdateParams,
-  ConversationUpdateResponse,
-  TicketEvent,
-  TicketMessageDto,
-} from './resources/conversation/conversation';
-import {
-  Customer,
-  CustomerCreateParams,
-  CustomerCreateResponse,
-  CustomerGetParams,
-  CustomerGetResponse,
-  CustomerTokenParams,
-  CustomerTokenResponse,
-  CustomerUpdateConsentParams,
-  CustomerUpdateConsentResponse,
-  CustomerUpdateParams,
-  CustomerUpdateResponse,
-} from './resources/customer/customer';
-import { Concierges } from './resources/concierges';
-import { Outcomes } from './resources/outcomes';
-import { APIs } from './resources/apis';
-import { AuthConfigs } from './resources/auth-configs';
-import { Tools } from './resources/tools';
-import { Guardrails } from './resources/guardrails';
-import { Channels } from './resources/channels';
-import { Brands } from './resources/brands';
-import { Skills } from './resources/skills';
-import { Simulations } from './resources/simulations';
-import { SimulationBatches } from './resources/simulation-batches';
-import { type Fetch } from './internal/builtin-types';
-import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
-import { FinalRequestOptions, RequestOptions } from './internal/request-options';
-import { readEnv } from './internal/utils/env';
-import {
-  type LogLevel,
-  type Logger,
-  formatRequestDetails,
-  loggerFor,
-  parseLogLevel,
-} from './internal/utils/log';
-import { isEmptyObj } from './internal/utils/values';
-
-export interface ClientOptions {
-  /**
-   * client identifier authentication associated with the account.
-   */
-  clientID?: string | undefined;
-
-  /**
-   * Secret key pulled from the Lorikeet App
-   */
-  clientSecret?: string | undefined;
-
-  /**
-   * Override the default base URL for the API, e.g., "https://api.example.com/v2/"
-   *
-   * Defaults to process.env['LORIKEET_BASE_URL'].
-   */
-  baseURL?: string | null | undefined;
-
-  /**
-   * The maximum amount of time (in milliseconds) that the client should wait for a response
-   * from the server before timing out a single request.
-   *
-   * Note that request timeouts are retried by default, so in a worst-case scenario you may wait
-   * much longer than this timeout before the promise succeeds or fails.
-   *
-   * @unit milliseconds
-   */
-  timeout?: number | undefined;
-  /**
-   * Additional `RequestInit` options to be passed to `fetch` calls.
-   * Properties will be overridden by per-request `fetchOptions`.
-   */
-  fetchOptions?: MergedRequestInit | undefined;
-
-  /**
-   * Specify a custom `fetch` function implementation.
-   *
-   * If not provided, we expect that `fetch` is defined globally.
-   */
-  fetch?: Fetch | undefined;
-
-  /**
-   * The maximum number of times that the client will retry a request in case of a
-   * temporary failure, like a network error or a 5XX error from the server.
-   *
-   * @default 2
-   */
-  maxRetries?: number | undefined;
-
-  /**
-   * Default headers to include with every request to the API.
-   *
-   * These can be removed in individual requests by explicitly setting the
-   * header to `null` in request options.
-   */
-  defaultHeaders?: HeadersLike | undefined;
-
-  /**
-   * Default query parameters to include with every request to the API.
-   *
-   * These can be removed in individual requests by explicitly setting the
-   * param to `undefined` in request options.
-   */
-  defaultQuery?: Record<string, string | undefined> | undefined;
-
-  /**
-   * Set the log level.
-   *
-   * Defaults to process.env['LORIKEET_LOG'] or 'warn' if it isn't set.
-   */
-  logLevel?: LogLevel | undefined;
-
-  /**
-   * Set the logger.
-   *
-   * Defaults to globalThis.console.
-   */
-  logger?: Logger | undefined;
+export interface LorikeetOptions {
+  /** Defaults to process.env.LORIKEET_CLIENT_ID. */
+  clientID?: string;
+  /** Defaults to process.env.LORIKEET_CLIENT_SECRET. */
+  clientSecret?: string;
+  /** Defaults to process.env.LORIKEET_BASE_URL, then https://api.lorikeetcx.ai. */
+  baseURL?: string;
+  maxRetries?: number;
+  /** Request timeout in ms (v3 unit). */
+  timeout?: number;
+  fetch?: typeof fetch;
 }
 
-/**
- * API Client for interfacing with the Lorikeet API.
- */
-export class Lorikeet {
-  clientID: string;
-  clientSecret: string;
-
-  baseURL: string;
-  maxRetries: number;
-  timeout: number;
-  logger: Logger;
-  logLevel: LogLevel | undefined;
-  fetchOptions: MergedRequestInit | undefined;
-
-  private fetch: Fetch;
-  #encoder: Opts.RequestEncoder;
-  protected idempotencyHeader?: string;
-  private _options: ClientOptions;
-
-  /**
-   * API Client for interfacing with the Lorikeet API.
-   *
-   * @param {string | undefined} [opts.clientID=process.env['LORIKEET_CLIENT_ID'] ?? undefined]
-   * @param {string | undefined} [opts.clientSecret=process.env['LORIKEET_CLIENT_SECRET'] ?? undefined]
-   * @param {string} [opts.baseURL=process.env['LORIKEET_BASE_URL'] ?? https://api.lorikeetcx.ai] - Override the default base URL for the API.
-   * @param {number} [opts.timeout=1 minute] - The maximum amount of time (in milliseconds) the client will wait for a response before timing out.
-   * @param {MergedRequestInit} [opts.fetchOptions] - Additional `RequestInit` options to be passed to `fetch` calls.
-   * @param {Fetch} [opts.fetch] - Specify a custom `fetch` function implementation.
-   * @param {number} [opts.maxRetries=2] - The maximum number of times the client will retry a request.
-   * @param {HeadersLike} opts.defaultHeaders - Default headers to include with every request to the API.
-   * @param {Record<string, string | undefined>} opts.defaultQuery - Default query parameters to include with every request to the API.
-   */
-  constructor({
-    baseURL = readEnv('LORIKEET_BASE_URL'),
-    clientID = readEnv('LORIKEET_CLIENT_ID'),
-    clientSecret = readEnv('LORIKEET_CLIENT_SECRET'),
-    ...opts
-  }: ClientOptions = {}) {
-    if (clientID === undefined) {
-      throw new Errors.LorikeetError(
-        "The LORIKEET_CLIENT_ID environment variable is missing or empty; either provide it, or instantiate the Lorikeet client with an clientID option, like new Lorikeet({ clientID: 'My Client ID' }).",
-      );
-    }
-    if (clientSecret === undefined) {
-      throw new Errors.LorikeetError(
-        "The LORIKEET_CLIENT_SECRET environment variable is missing or empty; either provide it, or instantiate the Lorikeet client with an clientSecret option, like new Lorikeet({ clientSecret: 'My Client Secret' }).",
-      );
-    }
-
-    const options: ClientOptions = {
-      clientID,
-      clientSecret,
-      ...opts,
-      baseURL: baseURL || `https://api.lorikeetcx.ai`,
-    };
-
-    this.baseURL = options.baseURL!;
-    this.timeout = options.timeout ?? Lorikeet.DEFAULT_TIMEOUT /* 1 minute */;
-    this.logger = options.logger ?? console;
-    const defaultLogLevel = 'warn';
-    // Set default logLevel early so that we can log a warning in parseLogLevel.
-    this.logLevel = defaultLogLevel;
-    this.logLevel =
-      parseLogLevel(options.logLevel, 'ClientOptions.logLevel', this) ??
-      parseLogLevel(readEnv('LORIKEET_LOG'), "process.env['LORIKEET_LOG']", this) ??
-      defaultLogLevel;
-    this.fetchOptions = options.fetchOptions;
-    this.maxRetries = options.maxRetries ?? 2;
-    this.fetch = options.fetch ?? Shims.getDefaultFetch();
-    this.#encoder = Opts.FallbackEncoder;
-
-    const customHeadersEnv = readEnv('LORIKEET_CUSTOM_HEADERS');
-    if (customHeadersEnv) {
-      const parsed: Record<string, string> = {};
-      for (const line of customHeadersEnv.split('\n')) {
-        const colon = line.indexOf(':');
-        if (colon >= 0) {
-          parsed[line.substring(0, colon).trim()] = line.substring(colon + 1).trim();
-        }
-      }
-      options.defaultHeaders = { ...parsed, ...options.defaultHeaders };
-    }
-
-    this._options = options;
-
-    this.clientID = clientID;
-    this.clientSecret = clientSecret;
-    // The configuration API replays the first response for a repeated key, so a
-    // retried POST does not create a second object.
-    this.idempotencyHeader = 'Idempotency-Key';
+async function pollUntil<T>(
+  fn: () => Promise<T>,
+  done: (r: T) => boolean,
+  interval: number,
+  timeout: number,
+) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const r = await fn();
+    if (done(r)) return r;
+    await new Promise((res) => setTimeout(res, interval));
   }
-
-  /**
-   * Create a new client instance re-using the same options given to the current client with optional overriding.
-   */
-  withOptions(options: Partial<ClientOptions>): this {
-    const client = new (this.constructor as any as new (props: ClientOptions) => typeof this)({
-      ...this._options,
-      baseURL: this.baseURL,
-      maxRetries: this.maxRetries,
-      timeout: this.timeout,
-      logger: this.logger,
-      logLevel: this.logLevel,
-      fetch: this.fetch,
-      fetchOptions: this.fetchOptions,
-      clientID: this.clientID,
-      clientSecret: this.clientSecret,
-      ...options,
-    });
-    return client;
-  }
-
-  /**
-   * Check whether the base URL is set to its default.
-   */
-  #baseURLOverridden(): boolean {
-    return this.baseURL !== 'https://api.lorikeetcx.ai';
-  }
-
-  protected defaultQuery(): Record<string, string | undefined> | undefined {
-    return this._options.defaultQuery;
-  }
-
-  protected validateHeaders({ values, nulls }: NullableHeaders) {
-    return;
-  }
-
-  protected async authHeaders(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
-    // x-lorikeet-signature is computed in prepareRequest where the serialized body is available
-    return buildHeaders([await this.lorikeetClientIDAuth(opts)]);
-  }
-
-  protected async lorikeetClientIDAuth(opts: FinalRequestOptions): Promise<NullableHeaders | undefined> {
-    return buildHeaders([{ Authorization: `Bearer ${this.clientID}` }]);
-  }
-
-  /**
-   * Basic re-implementation of `qs.stringify` for primitive types.
-   */
-  protected stringifyQuery(query: object | Record<string, unknown>): string {
-    return stringifyQuery(query);
-  }
-
-  private getUserAgent(): string {
-    return `${this.constructor.name}/JS ${VERSION}`;
-  }
-
-  protected defaultIdempotencyKey(): string {
-    return `lorikeet-node-${uuid4()}`;
-  }
-
-  protected makeStatusError(
-    status: number,
-    error: Object,
-    message: string | undefined,
-    headers: Headers,
-  ): Errors.APIError {
-    return Errors.APIError.generate(status, error, message, headers);
-  }
-
-  buildURL(
-    path: string,
-    query: Record<string, unknown> | null | undefined,
-    defaultBaseURL?: string | undefined,
-  ): string {
-    const baseURL = (!this.#baseURLOverridden() && defaultBaseURL) || this.baseURL;
-    const url =
-      isAbsoluteURL(path) ?
-        new URL(path)
-      : new URL(baseURL + (baseURL.endsWith('/') && path.startsWith('/') ? path.slice(1) : path));
-
-    const defaultQuery = this.defaultQuery();
-    const pathQuery = Object.fromEntries(url.searchParams);
-    if (!isEmptyObj(defaultQuery) || !isEmptyObj(pathQuery)) {
-      query = { ...pathQuery, ...defaultQuery, ...query };
-    }
-
-    if (typeof query === 'object' && query && !Array.isArray(query)) {
-      url.search = this.stringifyQuery(query);
-    }
-
-    return url.toString();
-  }
-
-  /**
-   * Used as a callback for mutating the given `FinalRequestOptions` object.
-   */
-  protected async prepareOptions(options: FinalRequestOptions): Promise<void> {}
-
-  /**
-   * Used as a callback for mutating the given `RequestInit` object.
-   *
-   * This is useful for cases where you want to add certain headers based off of
-   * the request properties, e.g. `method` or `url`.
-   */
-  protected async prepareRequest(
-    request: RequestInit,
-    { url, options }: { url: string; options: FinalRequestOptions },
-  ): Promise<void> {
-    const body = request.body;
-    const payload =
-      typeof body === 'string' ? body
-      : Buffer.isBuffer(body) || body instanceof Uint8Array ? body
-      : undefined;
-    const signature = generateSignature(payload, this.clientSecret);
-
-    if (request.headers instanceof Headers) {
-      request.headers.set('x-lorikeet-signature', signature);
-    }
-  }
-
-  get<Rsp>(path: string, opts?: PromiseOrValue<RequestOptions>): APIPromise<Rsp> {
-    return this.methodRequest('get', path, opts);
-  }
-
-  post<Rsp>(path: string, opts?: PromiseOrValue<RequestOptions>): APIPromise<Rsp> {
-    return this.methodRequest('post', path, opts);
-  }
-
-  patch<Rsp>(path: string, opts?: PromiseOrValue<RequestOptions>): APIPromise<Rsp> {
-    return this.methodRequest('patch', path, opts);
-  }
-
-  put<Rsp>(path: string, opts?: PromiseOrValue<RequestOptions>): APIPromise<Rsp> {
-    return this.methodRequest('put', path, opts);
-  }
-
-  delete<Rsp>(path: string, opts?: PromiseOrValue<RequestOptions>): APIPromise<Rsp> {
-    return this.methodRequest('delete', path, opts);
-  }
-
-  private methodRequest<Rsp>(
-    method: HTTPMethod,
-    path: string,
-    opts?: PromiseOrValue<RequestOptions>,
-  ): APIPromise<Rsp> {
-    return this.request(
-      Promise.resolve(opts).then((opts) => {
-        return { method, path, ...opts };
-      }),
-    );
-  }
-
-  request<Rsp>(
-    options: PromiseOrValue<FinalRequestOptions>,
-    remainingRetries: number | null = null,
-  ): APIPromise<Rsp> {
-    return new APIPromise(this, this.makeRequest(options, remainingRetries, undefined));
-  }
-
-  private async makeRequest(
-    optionsInput: PromiseOrValue<FinalRequestOptions>,
-    retriesRemaining: number | null,
-    retryOfRequestLogID: string | undefined,
-  ): Promise<APIResponseProps> {
-    const options = await optionsInput;
-    const maxRetries = options.maxRetries ?? this.maxRetries;
-    if (retriesRemaining == null) {
-      retriesRemaining = maxRetries;
-    }
-
-    await this.prepareOptions(options);
-
-    const { req, url, timeout } = await this.buildRequest(options, {
-      retryCount: maxRetries - retriesRemaining,
-    });
-
-    await this.prepareRequest(req, { url, options });
-
-    /** Not an API request ID, just for correlating local log entries. */
-    const requestLogID = 'log_' + ((Math.random() * (1 << 24)) | 0).toString(16).padStart(6, '0');
-    const retryLogStr = retryOfRequestLogID === undefined ? '' : `, retryOf: ${retryOfRequestLogID}`;
-    const startTime = Date.now();
-
-    loggerFor(this).debug(
-      `[${requestLogID}] sending request`,
-      formatRequestDetails({
-        retryOfRequestLogID,
-        method: options.method,
-        url,
-        options,
-        headers: req.headers,
-      }),
-    );
-
-    if (options.signal?.aborted) {
-      throw new Errors.APIUserAbortError();
-    }
-
-    const controller = new AbortController();
-    const response = await this.fetchWithTimeout(url, req, timeout, controller).catch(castToError);
-    const headersTime = Date.now();
-
-    if (response instanceof globalThis.Error) {
-      const retryMessage = `retrying, ${retriesRemaining} attempts remaining`;
-      if (options.signal?.aborted) {
-        throw new Errors.APIUserAbortError();
-      }
-      // detect native connection timeout errors
-      // deno throws "TypeError: error sending request for url (https://example/): client error (Connect): tcp connect error: Operation timed out (os error 60): Operation timed out (os error 60)"
-      // undici throws "TypeError: fetch failed" with cause "ConnectTimeoutError: Connect Timeout Error (attempted address: example:443, timeout: 1ms)"
-      // others do not provide enough information to distinguish timeouts from other connection errors
-      const isTimeout =
-        isAbortError(response) ||
-        /timed? ?out/i.test(String(response) + ('cause' in response ? String(response.cause) : ''));
-      if (retriesRemaining) {
-        loggerFor(this).info(
-          `[${requestLogID}] connection ${isTimeout ? 'timed out' : 'failed'} - ${retryMessage}`,
-        );
-        loggerFor(this).debug(
-          `[${requestLogID}] connection ${isTimeout ? 'timed out' : 'failed'} (${retryMessage})`,
-          formatRequestDetails({
-            retryOfRequestLogID,
-            url,
-            durationMs: headersTime - startTime,
-            message: response.message,
-          }),
-        );
-        return this.retryRequest(options, retriesRemaining, retryOfRequestLogID ?? requestLogID);
-      }
-      loggerFor(this).info(
-        `[${requestLogID}] connection ${isTimeout ? 'timed out' : 'failed'} - error; no more retries left`,
-      );
-      loggerFor(this).debug(
-        `[${requestLogID}] connection ${isTimeout ? 'timed out' : 'failed'} (error; no more retries left)`,
-        formatRequestDetails({
-          retryOfRequestLogID,
-          url,
-          durationMs: headersTime - startTime,
-          message: response.message,
-        }),
-      );
-      if (isTimeout) {
-        throw new Errors.APIConnectionTimeoutError();
-      }
-      throw new Errors.APIConnectionError({ cause: response });
-    }
-
-    const responseInfo = `[${requestLogID}${retryLogStr}] ${req.method} ${url} ${
-      response.ok ? 'succeeded' : 'failed'
-    } with status ${response.status} in ${headersTime - startTime}ms`;
-
-    if (!response.ok) {
-      const shouldRetry = await this.shouldRetry(response);
-      if (retriesRemaining && shouldRetry) {
-        const retryMessage = `retrying, ${retriesRemaining} attempts remaining`;
-
-        // We don't need the body of this response.
-        await Shims.CancelReadableStream(response.body);
-        loggerFor(this).info(`${responseInfo} - ${retryMessage}`);
-        loggerFor(this).debug(
-          `[${requestLogID}] response error (${retryMessage})`,
-          formatRequestDetails({
-            retryOfRequestLogID,
-            url: response.url,
-            status: response.status,
-            headers: response.headers,
-            durationMs: headersTime - startTime,
-          }),
-        );
-        return this.retryRequest(
-          options,
-          retriesRemaining,
-          retryOfRequestLogID ?? requestLogID,
-          response.headers,
-        );
-      }
-
-      const retryMessage = shouldRetry ? `error; no more retries left` : `error; not retryable`;
-
-      loggerFor(this).info(`${responseInfo} - ${retryMessage}`);
-
-      const errText = await response.text().catch((err: any) => castToError(err).message);
-      const errJSON = safeJSON(errText) as any;
-      const errMessage = errJSON ? undefined : errText;
-
-      loggerFor(this).debug(
-        `[${requestLogID}] response error (${retryMessage})`,
-        formatRequestDetails({
-          retryOfRequestLogID,
-          url: response.url,
-          status: response.status,
-          headers: response.headers,
-          message: errMessage,
-          durationMs: Date.now() - startTime,
-        }),
-      );
-
-      const err = this.makeStatusError(response.status, errJSON, errMessage, response.headers);
-      throw err;
-    }
-
-    loggerFor(this).info(responseInfo);
-    loggerFor(this).debug(
-      `[${requestLogID}] response start`,
-      formatRequestDetails({
-        retryOfRequestLogID,
-        url: response.url,
-        status: response.status,
-        headers: response.headers,
-        durationMs: headersTime - startTime,
-      }),
-    );
-
-    return { response, options, controller, requestLogID, retryOfRequestLogID, startTime };
-  }
-
-  async fetchWithTimeout(
-    url: RequestInfo,
-    init: RequestInit | undefined,
-    ms: number,
-    controller: AbortController,
-  ): Promise<Response> {
-    const { signal, method, ...options } = init || {};
-    const abort = this._makeAbort(controller);
-    if (signal) signal.addEventListener('abort', abort, { once: true });
-
-    const timeout = setTimeout(abort, ms);
-
-    const isReadableBody =
-      ((globalThis as any).ReadableStream && options.body instanceof (globalThis as any).ReadableStream) ||
-      (typeof options.body === 'object' && options.body !== null && Symbol.asyncIterator in options.body);
-
-    const fetchOptions: RequestInit = {
-      signal: controller.signal as any,
-      ...(isReadableBody ? { duplex: 'half' } : {}),
-      method: 'GET',
-      ...options,
-    };
-    if (method) {
-      // Custom methods like 'patch' need to be uppercased
-      // See https://github.com/nodejs/undici/issues/2294
-      fetchOptions.method = method.toUpperCase();
-    }
-
-    try {
-      // use undefined this binding; fetch errors if bound to something else in browser/cloudflare
-      return await this.fetch.call(undefined, url, fetchOptions);
-    } finally {
-      clearTimeout(timeout);
-    }
-  }
-
-  private async shouldRetry(response: Response): Promise<boolean> {
-    // Note this is not a standard header.
-    const shouldRetryHeader = response.headers.get('x-should-retry');
-
-    // If the server explicitly says whether or not to retry, obey.
-    if (shouldRetryHeader === 'true') return true;
-    if (shouldRetryHeader === 'false') return false;
-
-    // Retry on request timeouts.
-    if (response.status === 408) return true;
-
-    // Retry on lock timeouts.
-    if (response.status === 409) return true;
-
-    // Retry on rate limits.
-    if (response.status === 429) return true;
-
-    // Retry internal errors.
-    if (response.status >= 500) return true;
-
-    return false;
-  }
-
-  private async retryRequest(
-    options: FinalRequestOptions,
-    retriesRemaining: number,
-    requestLogID: string,
-    responseHeaders?: Headers | undefined,
-  ): Promise<APIResponseProps> {
-    let timeoutMillis: number | undefined;
-
-    // Note the `retry-after-ms` header may not be standard, but is a good idea and we'd like proactive support for it.
-    const retryAfterMillisHeader = responseHeaders?.get('retry-after-ms');
-    if (retryAfterMillisHeader) {
-      const timeoutMs = parseFloat(retryAfterMillisHeader);
-      if (!Number.isNaN(timeoutMs)) {
-        timeoutMillis = timeoutMs;
-      }
-    }
-
-    // About the Retry-After header: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After
-    const retryAfterHeader = responseHeaders?.get('retry-after');
-    if (retryAfterHeader && !timeoutMillis) {
-      const timeoutSeconds = parseFloat(retryAfterHeader);
-      if (!Number.isNaN(timeoutSeconds)) {
-        timeoutMillis = timeoutSeconds * 1000;
-      } else {
-        timeoutMillis = Date.parse(retryAfterHeader) - Date.now();
-      }
-    }
-
-    // If the API asks us to wait a certain amount of time, just do what it
-    // says, but otherwise calculate a default
-    if (timeoutMillis === undefined) {
-      const maxRetries = options.maxRetries ?? this.maxRetries;
-      timeoutMillis = this.calculateDefaultRetryTimeoutMillis(retriesRemaining, maxRetries);
-    }
-    await sleep(timeoutMillis);
-
-    return this.makeRequest(options, retriesRemaining - 1, requestLogID);
-  }
-
-  private calculateDefaultRetryTimeoutMillis(retriesRemaining: number, maxRetries: number): number {
-    const initialRetryDelay = 0.5;
-    const maxRetryDelay = 8.0;
-
-    const numRetries = maxRetries - retriesRemaining;
-
-    // Apply exponential backoff, but not more than the max.
-    const sleepSeconds = Math.min(initialRetryDelay * Math.pow(2, numRetries), maxRetryDelay);
-
-    // Apply some jitter, take up to at most 25 percent of the retry time.
-    const jitter = 1 - Math.random() * 0.25;
-
-    return sleepSeconds * jitter * 1000;
-  }
-
-  async buildRequest(
-    inputOptions: FinalRequestOptions,
-    { retryCount = 0 }: { retryCount?: number } = {},
-  ): Promise<{ req: FinalizedRequestInit; url: string; timeout: number }> {
-    const options = { ...inputOptions };
-    const { method, path, query, defaultBaseURL } = options;
-
-    const url = this.buildURL(path!, query as Record<string, unknown>, defaultBaseURL);
-    if ('timeout' in options) validatePositiveInteger('timeout', options.timeout);
-    options.timeout = options.timeout ?? this.timeout;
-    const { bodyHeaders, body } = this.buildBody({ options });
-    const reqHeaders = await this.buildHeaders({ options: inputOptions, method, bodyHeaders, retryCount });
-
-    const req: FinalizedRequestInit = {
-      method,
-      headers: reqHeaders,
-      ...(options.signal && { signal: options.signal }),
-      ...((globalThis as any).ReadableStream &&
-        body instanceof (globalThis as any).ReadableStream && { duplex: 'half' }),
-      ...(body && { body }),
-      ...((this.fetchOptions as any) ?? {}),
-      ...((options.fetchOptions as any) ?? {}),
-    };
-
-    return { req, url, timeout: options.timeout };
-  }
-
-  private async buildHeaders({
-    options,
-    method,
-    bodyHeaders,
-    retryCount,
-  }: {
-    options: FinalRequestOptions;
-    method: HTTPMethod;
-    bodyHeaders: HeadersLike;
-    retryCount: number;
-  }): Promise<Headers> {
-    let idempotencyHeaders: HeadersLike = {};
-    if (this.idempotencyHeader && method !== 'get') {
-      if (!options.idempotencyKey) options.idempotencyKey = this.defaultIdempotencyKey();
-      idempotencyHeaders[this.idempotencyHeader] = options.idempotencyKey;
-    }
-
-    const headers = buildHeaders([
-      idempotencyHeaders,
-      {
-        Accept: 'application/json',
-        'User-Agent': this.getUserAgent(),
-        'X-Stainless-Retry-Count': String(retryCount),
-        ...(options.timeout ? { 'X-Stainless-Timeout': String(Math.trunc(options.timeout / 1000)) } : {}),
-        ...getPlatformHeaders(),
-      },
-      await this.authHeaders(options),
-      this._options.defaultHeaders,
-      bodyHeaders,
-      options.headers,
-    ]);
-
-    this.validateHeaders(headers);
-
-    return headers.values;
-  }
-
-  private _makeAbort(controller: AbortController) {
-    // note: we can't just inline this method inside `fetchWithTimeout()` because then the closure
-    //       would capture all request options, and cause a memory leak.
-    return () => controller.abort();
-  }
-
-  private buildBody({ options }: { options: FinalRequestOptions }): {
-    bodyHeaders: HeadersLike;
-    body: BodyInit | undefined;
-  } {
-    const { body, headers: rawHeaders } = options;
-    if (!body) {
-      // A resource method always passes a `body` key when its operation defines a
-      // request body, even if the caller omitted an optional body param. Keep the
-      // content-type for those, and only elide it for operations with no body at
-      // all (e.g. GET/DELETE).
-      if (body == null && 'body' in options) {
-        return this.#encoder({ body, headers: buildHeaders([rawHeaders]) });
-      }
-      return { bodyHeaders: undefined, body: undefined };
-    }
-    const headers = buildHeaders([rawHeaders]);
-    if (
-      // Pass raw type verbatim
-      ArrayBuffer.isView(body) ||
-      body instanceof ArrayBuffer ||
-      body instanceof DataView ||
-      (typeof body === 'string' &&
-        // Preserve legacy string encoding behavior for now
-        headers.values.has('content-type')) ||
-      // `Blob` is superset of `File`
-      ((globalThis as any).Blob && body instanceof (globalThis as any).Blob) ||
-      // `FormData` -> `multipart/form-data`
-      body instanceof FormData ||
-      // `URLSearchParams` -> `application/x-www-form-urlencoded`
-      body instanceof URLSearchParams ||
-      // Send chunked stream (each chunk has own `length`)
-      ((globalThis as any).ReadableStream && body instanceof (globalThis as any).ReadableStream)
-    ) {
-      return { bodyHeaders: undefined, body: body as BodyInit };
-    } else if (
-      typeof body === 'object' &&
-      (Symbol.asyncIterator in body ||
-        (Symbol.iterator in body && 'next' in body && typeof body.next === 'function'))
-    ) {
-      return { bodyHeaders: undefined, body: Shims.ReadableStreamFrom(body as AsyncIterable<Uint8Array>) };
-    } else if (
-      typeof body === 'object' &&
-      headers.values.get('content-type') === 'application/x-www-form-urlencoded'
-    ) {
-      return {
-        bodyHeaders: { 'content-type': 'application/x-www-form-urlencoded' },
-        body: this.stringifyQuery(body),
-      };
-    } else {
-      return this.#encoder({ body, headers });
-    }
-  }
-
-  static Lorikeet = this;
-  static DEFAULT_TIMEOUT = 60000; // 1 minute
-
-  static LorikeetError = Errors.LorikeetError;
-  static APIError = Errors.APIError;
-  static APIConnectionError = Errors.APIConnectionError;
-  static APIConnectionTimeoutError = Errors.APIConnectionTimeoutError;
-  static APIUserAbortError = Errors.APIUserAbortError;
-  static NotFoundError = Errors.NotFoundError;
-  static ConflictError = Errors.ConflictError;
-  static RateLimitError = Errors.RateLimitError;
-  static BadRequestError = Errors.BadRequestError;
-  static AuthenticationError = Errors.AuthenticationError;
-  static InternalServerError = Errors.InternalServerError;
-  static PermissionDeniedError = Errors.PermissionDeniedError;
-  static UnprocessableEntityError = Errors.UnprocessableEntityError;
-
-  static toFile = Uploads.toFile;
-
-  /**
-   * Endpoints for managing conversations
-   */
-  conversation: API.Conversation = new API.Conversation(this);
-  /**
-   * Endpoints related to customer data
-   */
-  customer: API.Customer = new API.Customer(this);
-  /**
-   * Endpoints for ingesting subscriber data
-   */
-  ingest: API.Ingest = new API.Ingest(this);
-  /**
-   * Endpoints for ingesting Customer Events
-   */
-  customerEvents: API.CustomerEvents = new API.CustomerEvents(this);
-  apiKeys: API.APIKeys = new API.APIKeys(this);
-  /**
-   * Concierges: the agents that talk to your customers.
-   */
-  concierges: API.Concierges = new API.Concierges(this);
-  /**
-   * Outcomes: how a Concierge ends a conversation.
-   */
-  outcomes: API.Outcomes = new API.Outcomes(this);
-  /**
-   * APIs: the requests that tools send to your systems.
-   */
-  apis: API.APIs = new API.APIs(this);
-  /**
-   * Auth configs: the credentials that APIs use.
-   */
-  authConfigs: API.AuthConfigs = new API.AuthConfigs(this);
-  /**
-   * Tools: what a Concierge can call.
-   */
-  tools: API.Tools = new API.Tools(this);
-  /**
-   * Guardrails: checks on customer and agent messages.
-   */
-  guardrails: API.Guardrails = new API.Guardrails(this);
-  /**
-   * Channels: where customers reach a Concierge.
-   */
-  channels: API.Channels = new API.Channels(this);
-  /**
-   * Brands in the workspace.
-   */
-  brands: API.Brands = new API.Brands(this);
-  /**
-   * Skills: reusable procedures that a Concierge follows.
-   */
-  skills: API.Skills = new API.Skills(this);
-  /**
-   * Simulations: scripted test customers.
-   */
-  simulations: API.Simulations = new API.Simulations(this);
-  /**
-   * Simulation batches: runs of simulations on a Concierge version.
-   */
-  simulationBatches: API.SimulationBatches = new API.SimulationBatches(this);
+  throw new Error('Polling timed out');
 }
 
-Lorikeet.Conversation = Conversation;
-Lorikeet.Customer = Customer;
-Lorikeet.Ingest = Ingest;
-Lorikeet.CustomerEvents = CustomerEvents;
-Lorikeet.APIKeys = APIKeys;
-Lorikeet.Concierges = Concierges;
-Lorikeet.Outcomes = Outcomes;
-Lorikeet.APIs = APIs;
-Lorikeet.AuthConfigs = AuthConfigs;
-Lorikeet.Tools = Tools;
-Lorikeet.Guardrails = Guardrails;
-Lorikeet.Channels = Channels;
-Lorikeet.Brands = Brands;
-Lorikeet.Skills = Skills;
-Lorikeet.Simulations = Simulations;
-Lorikeet.SimulationBatches = SimulationBatches;
+type Message = Api.ConversationMessageResponseDto | undefined;
+const replied = (c: Message) =>
+  c?.status === 'Escalated' ||
+  c?.status === 'Error' ||
+  c?.latestMessageType === 'BOT_RESPONSE' ||
+  c?.latestMessageType === 'PENDING_RESPONSE';
 
-export declare namespace Lorikeet {
-  export type RequestOptions = Opts.RequestOptions;
+// v3 helpers that the spec cannot describe, added to the generated clients.
+declare module './fern/api/resources/conversation/resources/chat/client/Client.js' {
+  interface ChatClient {
+    /** Gets the conversation until the agent replies, escalates or fails. Polls every 2 s. */
+    poll(request: { conversationId: string }, options?: { timeout?: number }): Promise<Message>;
+    /** Sends a message, then polls until the agent replies. */
+    message(
+      request: Api.conversation.ConversationMessageDto,
+      options?: { timeout?: number },
+    ): Promise<Message>;
+  }
+}
+declare module './fern/api/resources/conversation/resources/email/client/Client.js' {
+  interface EmailClient {
+    /** Gets the conversation until the agent replies, escalates or fails. Polls every 2 s. */
+    poll(request: { conversationId: string }, options?: { timeout?: number }): Promise<Message>;
+  }
+}
+declare module './fern/api/resources/simulationBatches/client/Client.js' {
+  interface SimulationBatchesClient {
+    /** Gets the batch until its status is `completed`. */
+    poll(batchId: string, options?: { interval?: number; timeout?: number }): Promise<Api.SimulationBatch>;
+  }
+}
 
-  export {
-    Conversation as Conversation,
-    type AttachmentDto as AttachmentDto,
-    type TicketEvent as TicketEvent,
-    type TicketMessageDto as TicketMessageDto,
-    type ConversationUpdateResponse as ConversationUpdateResponse,
-    type ConversationUpdateParams as ConversationUpdateParams,
-  };
+ChatClient.prototype.poll = function (q, o) {
+  return pollUntil(() => this.get(q), replied, 2_000, o?.timeout ?? 180_000);
+};
+ChatClient.prototype.message = async function (body, o) {
+  const sent = await this.generate(body);
+  return this.poll({ conversationId: sent.conversationId }, o);
+};
+EmailClient.prototype.poll = function (q, o) {
+  return pollUntil(() => this.get(q), replied, 2_000, o?.timeout ?? 180_000);
+};
+SimulationBatchesClient.prototype.poll = function (batchId, o) {
+  return pollUntil(
+    () => this.get(batchId),
+    (b) => b.status === 'completed',
+    o?.interval ?? 5_000,
+    o?.timeout ?? 600_000,
+  );
+};
 
-  export {
-    Customer as Customer,
-    type CustomerCreateResponse as CustomerCreateResponse,
-    type CustomerUpdateResponse as CustomerUpdateResponse,
-    type CustomerGetResponse as CustomerGetResponse,
-    type CustomerTokenResponse as CustomerTokenResponse,
-    type CustomerUpdateConsentResponse as CustomerUpdateConsentResponse,
-    type CustomerCreateParams as CustomerCreateParams,
-    type CustomerUpdateParams as CustomerUpdateParams,
-    type CustomerGetParams as CustomerGetParams,
-    type CustomerTokenParams as CustomerTokenParams,
-    type CustomerUpdateConsentParams as CustomerUpdateConsentParams,
-  };
-
-  export {
-    Ingest as Ingest,
-    type IngestSubmitParams as IngestSubmitParams,
-    type IngestTestParams as IngestTestParams,
-  };
-
-  export {
-    CustomerEvents as CustomerEvents,
-    type CustomerEventIngestResponse as CustomerEventIngestResponse,
-    type CustomerEventCustomer as CustomerEventCustomer,
-    type CustomerEventPaymentFailedData as CustomerEventPaymentFailedData,
-    type CustomerEventIngestParams as CustomerEventIngestParams,
-  };
-
-  export {
-    APIKeys as APIKeys,
-    type APIKeyCreateResponse as APIKeyCreateResponse,
-    type APIKeyListResponse as APIKeyListResponse,
-    type APIKeyGetResponse as APIKeyGetResponse,
-    type APIKeyCreateParams as APIKeyCreateParams,
-  };
-
-  export { Concierges as Concierges };
-  export { Outcomes as Outcomes };
-  export { APIs as APIs };
-  export { AuthConfigs as AuthConfigs };
-  export { Tools as Tools };
-  export { Guardrails as Guardrails };
-  export { Channels as Channels };
-  export { Brands as Brands };
-  export { Skills as Skills };
-  export { Simulations as Simulations };
-  export { SimulationBatches as SimulationBatches };
+export class Lorikeet extends LorikeetClient {
+  constructor(opts: LorikeetOptions = {}) {
+    const clientID = opts.clientID ?? process.env['LORIKEET_CLIENT_ID'];
+    const clientSecret = opts.clientSecret ?? process.env['LORIKEET_CLIENT_SECRET'];
+    if (!clientID || !clientSecret) throw new Error('Lorikeet: set clientID and clientSecret');
+    const maxRetries = opts.maxRetries ?? 2;
+    const signed = signingFetch(clientSecret, opts.fetch);
+    super({
+      baseUrl: opts.baseURL ?? process.env['LORIKEET_BASE_URL'] ?? 'https://api.lorikeetcx.ai',
+      token: clientID,
+      lorikeetSignature: '',
+      maxRetries,
+      timeoutInSeconds: opts.timeout ? opts.timeout / 1000 : undefined,
+      // One retry layer: retryingFetch keeps one Idempotency-Key for all attempts of a call
+      // (as v3 does). Fern's own retry loop would call fetch again with a new key, so it is
+      // turned off, and the client or per-request maxRetries goes to retryingFetch.
+      fetch: signed, // client.fetch() passthrough requests
+      fetcher: (args) =>
+        fetcher({ ...args, maxRetries: 0, fetchFn: retryingFetch(args.maxRetries ?? maxRetries, signed) }),
+    });
+  }
 }
