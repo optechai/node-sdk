@@ -1,0 +1,208 @@
+# Releases the lorikeet CLI (the Fern Rust CLI) to npm as @lorikeetai/cli.
+#
+# Trigger: publish a GitHub release with a tag cli-v<version>, for example cli-v0.1.0.
+# SDK releases (v<version>) go to publish-npm.yml instead.
+#
+# 1. generate: Fern generates the CLI from fern/openapi.json and sets the version.
+# 2. build: one static or native binary for each of 5 platforms.
+# 3. release-assets: adds the binaries to the GitHub release.
+# 4. publish: 5 platform packages (@lorikeetai/cli-<platform>), then @lorikeetai/cli,
+#    which installs only the one that matches the machine (optionalDependencies).
+#
+# npm auth: the NPM_CLI_BOOTSTRAP_TOKEN secret for the first publish of each package,
+# then OIDC trusted publishing. The trusted publisher of each package is this file.
+name: Publish CLI
+on:
+  release:
+    types: [published]
+  # A pull request that changes the release path runs everything as a dry run.
+  pull_request:
+    paths: ['.github/workflows/publish-cli.yml', 'cli-npm/**', 'scripts/cli-npm-pack.mjs']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, for example cli-v0.1.0'
+        required: true
+      dry_run:
+        description: 'Build and pack, but do not upload or publish'
+        type: boolean
+        default: true
+
+env:
+  FERN_TELEMETRY_DISABLED: '1'
+  FERN_DISABLE_TELEMETRY: 'true'
+  TAG: ${{ github.event.release.tag_name || inputs.tag || 'cli-v0.0.0-dev' }}
+  REF: ${{ github.event_name == 'pull_request' && github.sha || github.event.release.tag_name || inputs.tag }}
+  DRY_RUN: ${{ github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+
+jobs:
+  generate:
+    name: generate
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'cli-v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+      - name: Read the version from the tag
+        id: version
+        run: |
+          VERSION="${TAG#cli-v}"
+          if ! [[ "$TAG" == cli-v* && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::The tag must be cli-v<semver>, for example cli-v0.1.0. Got: $TAG"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Generate the CLI and apply the patches
+        run: scripts/fern-generate cli
+      - name: Set the CLI version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cd .fern-out/cli
+          # The fern-cli-sdk package holds the lorikeet binary. Fern generates it as 0.0.0.
+          perl -0pi -e 's/(\[package\]\nname = "fern-cli-sdk"\nversion = )"0\.0\.0"/$1"$ENV{VERSION}"/' Cargo.toml
+          perl -0pi -e 's/(name = "fern-cli-sdk"\nversion = )"0\.0\.0"/$1"$ENV{VERSION}"/' Cargo.lock
+          grep -A2 '^name = "fern-cli-sdk"' Cargo.toml Cargo.lock | grep -q "\"$VERSION\"" || { echo "::error::Version not set"; exit 1; }
+      - name: Smoke test (signing, SSE, positional IDs)
+        run: |
+          (cd .fern-out/cli && cargo build --locked)
+          node fern/smoke/mock-server.mjs &
+          sleep 1
+          fern/smoke/cli.sh
+          .fern-out/cli/target/debug/lorikeet --version | grep -qx "lorikeet ${{ steps.version.outputs.version }}"
+      - name: Pack the source
+        run: tar czf cli-src.tgz --exclude=target -C .fern-out cli
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cli-src
+          path: cli-src.tgz
+          retention-days: 7
+
+  build:
+    name: build ${{ matrix.key }}
+    needs: generate
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { key: linux-x64, os: ubuntu-latest, target: x86_64-unknown-linux-musl, zig: true, run: true }
+          - { key: linux-arm64, os: ubuntu-latest, target: aarch64-unknown-linux-musl, zig: true, run: false }
+          - { key: darwin-arm64, os: macos-latest, target: aarch64-apple-darwin, zig: false, run: true }
+          - { key: darwin-x64, os: macos-latest, target: x86_64-apple-darwin, zig: false, run: false }
+          - { key: win32-x64, os: windows-latest, target: x86_64-pc-windows-msvc, zig: false, run: true }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: cli-src
+      - name: Unpack the source
+        run: tar xzf cli-src.tgz
+      - name: Add the Rust target
+        run: rustup target add ${{ matrix.target }}
+      - name: Install zig (static Linux builds)
+        if: matrix.zig
+        run: |
+          pip install ziglang==0.17.1
+          cargo install cargo-zigbuild --locked --version 0.24.1
+      - name: Build
+        working-directory: cli
+        run: |
+          if [ "${{ matrix.zig }}" = "true" ]; then
+            cargo zigbuild --release --locked --target ${{ matrix.target }}
+          else
+            cargo build --release --locked --target ${{ matrix.target }}
+          fi
+      - name: Collect the binary
+        run: |
+          mkdir -p dist
+          EXT=""; [ "${{ matrix.key }}" = "win32-x64" ] && EXT=".exe"
+          cp "cli/target/${{ matrix.target }}/release/lorikeet$EXT" "dist/lorikeet-${{ matrix.key }}$EXT"
+          if [ "${{ matrix.run }}" = "true" ]; then
+            "dist/lorikeet-${{ matrix.key }}$EXT" --version | grep -qx "lorikeet ${{ needs.generate.outputs.version }}"
+          fi
+          ls -la dist
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: bin-${{ matrix.key }}
+          path: dist/*
+          retention-days: 7
+
+  release-assets:
+    name: release assets
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: bin-*
+          path: dist
+          merge-multiple: true
+      - name: Upload the binaries to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+
+  publish:
+    name: publish npm
+    needs: [generate, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ env.REF }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Update npm (trusted publishing needs npm >= 11.5.1)
+        run: npm install -g npm@^11.15.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: bin-*
+          path: bins
+          merge-multiple: true
+      - name: Make the npm packages
+        run: node scripts/cli-npm-pack.mjs "${{ needs.generate.outputs.version }}" bins npm-out > publish-order.txt
+      - name: Publish to npm
+        env:
+          BOOTSTRAP_TOKEN: ${{ secrets.NPM_CLI_BOOTSTRAP_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${BOOTSTRAP_TOKEN:-}" ]]; then
+            echo "Publishing with the bootstrap token."
+            export NODE_AUTH_TOKEN="$BOOTSTRAP_TOKEN"
+          else
+            echo "Publishing with OIDC trusted publishing."
+            unset NODE_AUTH_TOKEN
+          fi
+          # npm needs a dist-tag for a prerelease version, so it does not become latest.
+          DIST_TAG=latest
+          [[ "${{ needs.generate.outputs.version }}" == *-* ]] && DIST_TAG=next
+          while read -r dir; do
+            NAME="$(jq -r .name "npm-out/$dir/package.json")"
+            VERSION="$(jq -r .version "npm-out/$dir/package.json")"
+            if [[ "$DRY_RUN" == "true" ]]; then
+              (cd "npm-out/$dir" && npm publish --access public --tag "$DIST_TAG" --dry-run)
+            elif npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+              echo "$NAME@$VERSION is already on npm."
+            else
+              (cd "npm-out/$dir" && npm publish --access public --tag "$DIST_TAG")
+            fi
+          done < publish-order.txt

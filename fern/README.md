@@ -98,3 +98,20 @@ Remove the patch when Fern runs auth after the body.
 - `ingest.submit`: v3 takes `workflowId` only. The route has 4 path parameters.
 - Generator images are not pinned (`version: latest`). Tested digests:
   `fern-typescript-sdk@sha256:d64042c9…a4aa`, `fern-cli-generator@sha256:99ca9cfa…217b`.
+
+## Release the CLI
+
+Publish a GitHub release with a tag `cli-v<version>`, for example `cli-v0.1.0`.
+`.github/workflows/publish-cli.yml` then builds 5 binaries (Linux x64 and arm64 static, macOS
+arm64 and x64, Windows x64), adds them to the release, and publishes to npm:
+
+| Package                             | Holds                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@lorikeetai/cli`                   | `lorikeet` command (a small Node launcher). Depends on the 5 packages below as optional dependencies |
+| `@lorikeetai/cli-<platform>-<arch>` | The binary for one platform. npm installs only the one that matches                                  |
+
+SDK releases (`v<version>`) do not start this workflow. A pull request that changes the release
+path runs it as a dry run. `scripts/cli-npm-pack.mjs` makes the npm packages.
+
+npm auth: the `NPM_CLI_BOOTSTRAP_TOKEN` secret for the first publish of each of the 6 packages,
+then OIDC trusted publishing with `publish-cli.yml` as the trusted publisher of each package.
