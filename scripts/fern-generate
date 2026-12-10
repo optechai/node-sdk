@@ -27,4 +27,9 @@ else
   # The generated runtime authenticates before it attaches the body. Sign after the body.
   (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch && patch -p1 < ../../fern/cli/positional-ids.patch)
   cp fern/cli/signing.rs .fern-out/cli/cli/lorikeet/signing.rs
+  cp fern/cli/login.rs .fern-out/cli/cli/lorikeet/login.rs
+  # `lorikeet login` opens the sealed key pair with ring (X25519, HKDF, AES-GCM).
+  # ring is already in Cargo.lock through rustls, so the lock refresh needs no network.
+  sed -i.bak 's/^\[dependencies\]$/[dependencies]\nring = "0.17"/' .fern-out/cli/Cargo.toml && rm .fern-out/cli/Cargo.toml.bak
+  (cd .fern-out/cli && cargo update --workspace --offline --quiet)
 fi

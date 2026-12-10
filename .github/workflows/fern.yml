@@ -57,3 +57,9 @@ jobs:
           node fern/smoke/mock-server.mjs &
           sleep 1
           fern/smoke/cli.sh
+      - name: Smoke test (lorikeet login, logout)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q gnome-keyring dbus
+          node fern/smoke/login-mock.mjs &
+          sleep 1
+          dbus-run-session -- fern/smoke/login.sh

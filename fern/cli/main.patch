@@ -1,8 +1,10 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -3,29 +3,21 @@
+@@ -2,32 +2,26 @@
+ // Edit the SDK template / generator if you need to change the shape.
  
  mod custom;
++mod login;
  mod sdk;
 +mod signing;
  
@@ -34,4 +36,7 @@
 +                .auth_provider("lorikeetSignatureAuthV1", signing::LorikeetSignature)
          );
  
++    let app = login::register(app);
      let app = custom::register(app);
+ 
+     app.run()

@@ -47,12 +47,16 @@ impl AuthProvider for LorikeetSignature {
             .and_then(|b| b.build().ok())
             .and_then(|r| r.body().and_then(|b| b.as_bytes()).map(|b| b.to_vec()))
             .unwrap_or_default();
-        let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("any key length");
-        mac.update(&body);
-        let sig = base64::engine::general_purpose::STANDARD
-            .encode(mac.finalize().into_bytes())
-            .replace('+', "-")
-            .replace('/', "_");
-        Ok(request.header("x-lorikeet-signature", sig))
+        Ok(request.header("x-lorikeet-signature", sign(&secret, &body)))
     }
+}
+
+/// x-lorikeet-signature for `body`.
+pub fn sign(secret: &str, body: &[u8]) -> String {
+    let mut mac = Hmac::<Sha256>::new_from_slice(secret.as_bytes()).expect("any key length");
+    mac.update(body);
+    base64::engine::general_purpose::STANDARD
+        .encode(mac.finalize().into_bytes())
+        .replace('+', "-")
+        .replace('/', "_")
 }
