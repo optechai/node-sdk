@@ -11,6 +11,8 @@ on:
 jobs:
   publish:
     name: publish
+    # CLI releases (cli-v*) are published by publish-cli.yml.
+    if: ${{ !startsWith(github.event.release.tag_name, 'cli-v') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

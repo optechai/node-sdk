@@ -83,13 +83,13 @@ Remove the patch when Fern runs auth after the body.
 
 ## Signing: what Fern does not do
 
-| #   | Need                                            | Fern                                                                                | Our fix                                                               | Upstream ask to Fern                                                     |
-| --- | ----------------------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 1   | SDK signs the raw body (`x-lorikeet-signature`) | No signing hook. The spec scheme becomes a static header option                     | `src/signing-fetch.ts` through the `fetch` option. Retries sign again | A before-request hook that gets the serialized body                      |
-| 2   | CLI signs the raw body                          | `auth_provider` hook exists, but the executor runs auth before it attaches the body | `fern/cli/auth-after-body.patch` + `signing.rs`                       | Run auth after the body, or pass the body bytes to `AuthProvider::apply` |
-| 3   | CLI stores the client secret                    | `lorikeet auth login` keyring does not know our custom scheme                       | `LORIKEET_CLIENT_SECRET` env var only                                 | Keyring support for custom auth providers                                |
-| 4   | Customers verify webhooks that Lorikeet signs   | The spec has no `webhooks`, so Fern generates no verify helper                      | Keep `generateSignature` as custom code in v4                         | None                                                                     |
-| 5   | Non-JSON bodies (upload, stream)                | Not in the public spec today                                                        | The signer throws on FormData, Blob and streams                       | None                                                                     |
+| #   | Need                                            | Fern                                                                                | Our fix                                                                                                                                                     | Upstream ask to Fern                                                     |
+| --- | ----------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| 1   | SDK signs the raw body (`x-lorikeet-signature`) | No signing hook. The spec scheme becomes a static header option                     | `src/signing-fetch.ts` through the `fetch` option. Retries sign again                                                                                       | A before-request hook that gets the serialized body                      |
+| 2   | CLI signs the raw body                          | `auth_provider` hook exists, but the executor runs auth before it attaches the body | `fern/cli/auth-after-body.patch` + `signing.rs`                                                                                                             | Run auth after the body, or pass the body bytes to `AuthProvider::apply` |
+| 3   | CLI stores the client secret                    | `lorikeet auth login` keyring does not know our custom scheme                       | `fern/cli/signing.rs` reads `LORIKEET_CLIENT_SECRET`, else the keyring slot that `lorikeet auth login --with-token --scheme lorikeetSignatureAuthV1` writes | Keyring support for custom auth providers                                |
+| 4   | Customers verify webhooks that Lorikeet signs   | The spec has no `webhooks`, so Fern generates no verify helper                      | Keep `generateSignature` as custom code in v4                                                                                                               | None                                                                     |
+| 5   | Non-JSON bodies (upload, stream)                | Not in the public spec today                                                        | The signer throws on FormData, Blob and streams                                                                                                             | None                                                                     |
 
 ## Known gaps
 
@@ -98,3 +98,20 @@ Remove the patch when Fern runs auth after the body.
 - `ingest.submit`: v3 takes `workflowId` only. The route has 4 path parameters.
 - Generator images are not pinned (`version: latest`). Tested digests:
   `fern-typescript-sdk@sha256:d64042c9…a4aa`, `fern-cli-generator@sha256:99ca9cfa…217b`.
+
+## Release the CLI
+
+Publish a GitHub release with a tag `cli-v<version>`, for example `cli-v0.1.0`.
+`.github/workflows/publish-cli.yml` then builds 5 binaries (Linux x64 and arm64 static, macOS
+arm64 and x64, Windows x64), adds them to the release, and publishes to npm:
+
+| Package                             | Holds                                                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@lorikeetai/cli`                   | `lorikeet` command (a small Node launcher). Depends on the 5 packages below as optional dependencies |
+| `@lorikeetai/cli-<platform>-<arch>` | The binary for one platform. npm installs only the one that matches                                  |
+
+SDK releases (`v<version>`) do not start this workflow. A pull request that changes the release
+path runs it as a dry run. `scripts/cli-npm-pack.mjs` makes the npm packages.
+
+npm auth: the `NPM_CLI_BOOTSTRAP_TOKEN` secret for the first publish of each of the 6 packages,
+then OIDC trusted publishing with `publish-cli.yml` as the trusted publisher of each package.

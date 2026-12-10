@@ -9,14 +9,32 @@ use sha2::Sha256;
 #[derive(Debug)]
 pub struct LorikeetSignature;
 
+/// Keyring slot that `lorikeet auth login --scheme lorikeetSignatureAuthV1` writes.
+const SECRET_ACCOUNT: &str = "lorikeetSignatureAuthV1";
+
+fn stored_secret() -> Option<String> {
+    fern_cli_sdk::auth::keyring_store::active_store()
+        .get("lorikeet", SECRET_ACCOUNT)
+        .ok()
+        .flatten()
+        .filter(|s| !s.is_empty())
+}
+
+/// LORIKEET_CLIENT_SECRET wins over the keyring, as LORIKEET_CLIENT_ID does.
 fn secret() -> Option<String> {
-    std::env::var("LORIKEET_CLIENT_SECRET").ok().filter(|s| !s.is_empty())
+    std::env::var("LORIKEET_CLIENT_SECRET").ok().filter(|s| !s.is_empty()).or_else(stored_secret)
 }
 
 impl AuthProvider for LorikeetSignature {
     fn name(&self) -> &str { "lorikeetSignatureAuthV1" }
     fn has_credentials(&self) -> bool { secret().is_some() }
-    fn credential_hints(&self) -> Vec<String> { vec!["LORIKEET_CLIENT_SECRET".into()] }
+    fn has_stored_credentials(&self) -> bool { stored_secret().is_some() }
+    fn credential_hints(&self) -> Vec<String> {
+        vec![
+            "LORIKEET_CLIENT_SECRET".into(),
+            "or: lorikeet auth login --with-token --scheme lorikeetSignatureAuthV1".into(),
+        ]
+    }
     fn apply(
         &self,
         request: reqwest::RequestBuilder,
