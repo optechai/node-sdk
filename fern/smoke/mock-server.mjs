@@ -41,7 +41,13 @@ const issue = (res) => {
   accessTokens.add(access);
   refreshTokens.add(refresh);
   // Expires at once, so the next command refreshes.
-  json(res, 200, { access_token: access, token_type: 'Bearer', expires_in: 1, refresh_token: refresh, scope: 'api' });
+  json(res, 200, {
+    access_token: access,
+    token_type: 'Bearer',
+    expires_in: 1,
+    refresh_token: refresh,
+    scope: 'api',
+  });
 };
 const token = (raw, res) => {
   const f = new URLSearchParams(raw.toString());
@@ -49,7 +55,9 @@ const token = (raw, res) => {
   if (f.get('grant_type') === 'authorization_code') {
     const entry = codes.get(f.get('code'));
     codes.delete(f.get('code'));
-    const challenge = createHash('sha256').update(f.get('code_verifier') ?? '').digest('base64url');
+    const challenge = createHash('sha256')
+      .update(f.get('code_verifier') ?? '')
+      .digest('base64url');
     if (!entry || entry.challenge !== challenge || entry.redirectUri !== f.get('redirect_uri')) {
       return json(res, 400, { error: 'invalid_grant' });
     }
