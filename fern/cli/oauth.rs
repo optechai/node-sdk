@@ -137,10 +137,12 @@ impl SignatureOrLogin {
         Self { signature: crate::signing::LorikeetSignature, login }
     }
 
+    /// The same choice as `ClientIdOrLogin`: an API key pair in the
+    /// environment wins, else a stored login token, which goes unsigned even
+    /// when an older `--with-token` secret is still in the keyring.
     fn uses_login(&self) -> bool {
-        !self.signature.has_credentials()
-            && std::env::var("LORIKEET_CLIENT_ID").map_or(true, |v| v.is_empty())
-            && self.login.has_credentials()
+        let unset = |name| std::env::var(name).map_or(true, |v: String| v.is_empty());
+        unset("LORIKEET_CLIENT_ID") && unset("LORIKEET_CLIENT_SECRET") && self.login.has_credentials()
     }
 }
 

@@ -46,6 +46,9 @@ browser_login() {
     export LORIKEET_BASE_URL=http://localhost:4010 BROWSER="$(cd "$(dirname "$0")" && pwd)/fake-browser.sh"
     timeout 30 "$B" auth login </dev/null >/dev/null 2>&1
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
+    # An older --with-token secret in the keyring must not sign a login token.
+    echo stale-secret | "$B" auth login --with-token --scheme lorikeetSignatureAuthV1 >/dev/null 2>&1
+    "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
     sleep 2
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
 }
