@@ -49,7 +49,7 @@ jobs:
           ref: ${{ env.REF }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '24'
+          node-version: '26'
       - name: Read the version from the tag
         id: version
         run: |
@@ -70,12 +70,14 @@ jobs:
           perl -0pi -e 's/(\[package\]\nname = "fern-cli-sdk"\nversion = )"0\.0\.0"/$1"$ENV{VERSION}"/' Cargo.toml
           perl -0pi -e 's/(name = "fern-cli-sdk"\nversion = )"0\.0\.0"/$1"$ENV{VERSION}"/' Cargo.lock
           grep -A2 '^name = "fern-cli-sdk"' Cargo.toml Cargo.lock | grep -q "\"$VERSION\"" || { echo "::error::Version not set"; exit 1; }
-      - name: Smoke test (signing, SSE, positional IDs)
+      - name: Install an OS keyring (Secret Service) for the login checks
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dbus gnome-keyring
+      - name: Smoke test (signing, SSE, browser login, no-keyring refusal)
         run: |
           (cd .fern-out/cli && cargo build --locked)
           node fern/smoke/mock-server.mjs &
           sleep 1
-          fern/smoke/cli.sh
+          fern/smoke/with-keyring.sh fern/smoke/cli.sh
           .fern-out/cli/target/debug/lorikeet --version | grep -qx "lorikeet ${{ steps.version.outputs.version }}"
       - name: Pack the source
         run: tar czf cli-src.tgz --exclude=target -C .fern-out cli
@@ -169,7 +171,7 @@ jobs:
           ref: ${{ env.REF }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '24'
+          node-version: '26'
           registry-url: 'https://registry.npmjs.org'
       - name: Update npm (trusted publishing needs npm >= 11.5.1)
         run: npm install -g npm@^11.15.0
