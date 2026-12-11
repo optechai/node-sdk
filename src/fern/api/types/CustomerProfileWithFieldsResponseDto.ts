@@ -7,7 +7,7 @@ export interface CustomerProfileWithFieldsResponseDto {
     data: Record<string, unknown>;
     /** The id of the customer in our system */
     customerId: string;
-    /** The timestamp of the when the customer profile was updated */
+    /** When the customer profile last changed: the later of its latest snapshot and its latest change to a MEMORY value. */
     updatedAt: string | null;
     /** CUSTOMER and MEMORY variable fields declared for the account, whether or not their key is present in `data`. A list rather than a map keyed by storage key, since two declared variables can share a storage key. TICKET-scoped variables live on the ticket, not the customer profile, and are not included. */
     fields: Lorikeet.ProfileValueFieldMetadataDto[];

@@ -5,7 +5,7 @@ export interface CustomerProfilePatchResponseDto {
     data: Record<string, unknown>;
     /** The id of the customer in our system */
     customerId: string;
-    /** When the snapshot written by this request was persisted. Null when the request changed nothing and the customer has no profile snapshot yet. */
+    /** When the customer profile last changed after this request: the later of its latest snapshot and its latest change to a MEMORY value. Null when the customer has neither. */
     updatedAt: string | null;
     /** Keys from the request that were skipped because their stored value was observed later than the request: any key when the request sent `observedAt`, otherwise MEMORY-scoped keys only. */
     rejectedKeys: string[];
