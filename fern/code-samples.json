@@ -1,0 +1,863 @@
+{
+  "delete /v1/api-keys/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apiKeys.delete(\"id\");"
+    }
+  ],
+  "delete /v1/apis/{apiId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apis.delete(\"apiId\");"
+    }
+  ],
+  "delete /v1/auth-configs/{authConfigId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.authConfigs.delete(\"authConfigId\");"
+    }
+  ],
+  "delete /v1/channels/{channelId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.delete(\"channelId\");"
+    }
+  ],
+  "delete /v1/concierges/{conciergeId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.delete(\"conciergeId\");"
+    }
+  ],
+  "delete /v1/customer-segments/{customerSegmentId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerSegments.delete(\"customerSegmentId\");"
+    }
+  ],
+  "delete /v1/customer-segments/{customerSegmentId}/members/{customerId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerSegments.members.delete(\"customerSegmentId\", \"customerId\");"
+    }
+  ],
+  "delete /v1/guardrails/{guardrailId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.delete(\"guardrailId\");"
+    }
+  ],
+  "delete /v1/outcomes/{outcomeId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.delete(\"outcomeId\");"
+    }
+  ],
+  "delete /v1/simulations/{simulationId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulations.delete(\"simulationId\");"
+    }
+  ],
+  "delete /v1/skills/{skillId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.delete(\"skillId\");"
+    }
+  ],
+  "delete /v1/tools/{toolId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.delete(\"toolId\");"
+    }
+  ],
+  "get /v1/api-keys": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apiKeys.list();"
+    }
+  ],
+  "get /v1/api-keys/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apiKeys.get(\"id\");"
+    }
+  ],
+  "get /v1/apis": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.apis.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.apis.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/apis/{apiId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apis.get(\"apiId\");"
+    }
+  ],
+  "get /v1/auth-configs": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.authConfigs.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.authConfigs.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/auth-configs/{authConfigId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.authConfigs.get(\"authConfigId\");"
+    }
+  ],
+  "get /v1/brands": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.brands.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.brands.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/brands/{brandId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.brands.get(\"brandId\");"
+    }
+  ],
+  "get /v1/channels": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.channels.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.channels.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/channels/{channelId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.get(\"channelId\");"
+    }
+  ],
+  "get /v1/channels/{channelId}/versions": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.listVersions(\"channelId\");"
+    }
+  ],
+  "get /v1/concierges": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.concierges.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.concierges.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/concierges/{conciergeId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.get(\"conciergeId\");"
+    }
+  ],
+  "get /v1/concierges/{conciergeId}/versions": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.listVersions(\"conciergeId\");"
+    }
+  ],
+  "get /v1/conversation": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.list();"
+    }
+  ],
+  "get /v1/conversation/{conversationId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.get(\"conversationId\");"
+    }
+  ],
+  "get /v1/conversation/{conversationId}/events": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst response = await client.conversations.streamEvents(\"conversationId\");\nfor await (const item of response) {\n    console.log(item);\n}"
+    }
+  ],
+  "get /v1/conversation/{conversationId}/variables": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.variables.get(\"conversationId\");"
+    }
+  ],
+  "get /v1/conversation/chat/message": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.chat.get({\n    conversationId: \"conversationId\"\n});"
+    }
+  ],
+  "get /v1/conversation/email/message": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.email.get({\n    conversationId: \"conversationId\"\n});"
+    }
+  ],
+  "get /v1/conversation/remote/{remoteConversationId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.remote.get(\"remoteConversationId\");"
+    }
+  ],
+  "get /v1/customer": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.getByQuery();"
+    }
+  ],
+  "get /v1/customer-segments": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.customerSegments.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.customerSegments.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/customer-segments/{customerSegmentId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerSegments.get(\"customerSegmentId\");"
+    }
+  ],
+  "get /v1/customer-segments/{customerSegmentId}/members": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.customerSegments.members.list(\"customerSegmentId\");\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.customerSegments.members.list(\"customerSegmentId\");\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/customer/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.get(\"id\");"
+    }
+  ],
+  "get /v1/customer/{id}/conversation-starters": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.conversationStarters.list(\"123e4567-e89b-12d3-a456-426614174000\", {\n    conciergeId: \"conciergeId\"\n});"
+    }
+  ],
+  "get /v1/customer/erasure/{requestId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.erasure.get(\"requestId\");"
+    }
+  ],
+  "get /v1/customer/profile-fields": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profileFields.list();"
+    }
+  ],
+  "get /v1/customer/profile/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profile.get(\"123e4567-e89b-12d3-a456-426614174000\");"
+    }
+  ],
+  "get /v1/customer/profile/{id}/history": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.customers.profile.listHistory(\"id\", {\n    key: \"key\"\n});\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.customers.profile.listHistory(\"id\", {\n    key: \"key\"\n});\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/customer/remote/{remoteId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.remote.get(\"remoteId\");"
+    }
+  ],
+  "get /v1/guardrails": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.guardrails.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.guardrails.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/guardrails/{guardrailId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.get(\"guardrailId\");"
+    }
+  ],
+  "get /v1/guardrails/{guardrailId}/versions": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.listVersions(\"guardrailId\");"
+    }
+  ],
+  "get /v1/outcomes": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.list({\n    conciergeId: \"conciergeId\"\n});"
+    }
+  ],
+  "get /v1/outcomes/{outcomeId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.get(\"outcomeId\");"
+    }
+  ],
+  "get /v1/simulation-batches/{batchId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulationBatches.get(\"batchId\");"
+    }
+  ],
+  "get /v1/simulations": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.simulations.list({\n    conciergeId: \"conciergeId\"\n});\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.simulations.list({\n    conciergeId: \"conciergeId\"\n});\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/simulations/{simulationId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulations.get(\"simulationId\");"
+    }
+  ],
+  "get /v1/skills": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.skills.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.skills.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/skills/{skillId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.get(\"skillId\");"
+    }
+  ],
+  "get /v1/skills/{skillId}/versions": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.listVersions(\"skillId\");"
+    }
+  ],
+  "get /v1/tools": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.tools.list();\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.tools.list();\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/tools/{toolId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.get(\"toolId\");"
+    }
+  ],
+  "get /v1/tools/{toolId}/versions": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.listVersions(\"toolId\");"
+    }
+  ],
+  "patch /v1/apis/{apiId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apis.update(\"apiId\");"
+    }
+  ],
+  "patch /v1/auth-configs/{authConfigId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.authConfigs.update(\"authConfigId\", {\n    body: {\n        method: \"BEARER\"\n    }\n});"
+    }
+  ],
+  "patch /v1/channels/{channelId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.update(\"channelId\");"
+    }
+  ],
+  "patch /v1/concierges/{conciergeId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.update(\"conciergeId\");"
+    }
+  ],
+  "patch /v1/conversation/{conversationId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.update(\"conversationId\");"
+    }
+  ],
+  "patch /v1/conversation/{conversationId}/variables": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.variables.update(\"conversationId\", {\n    variables: {\n        \"transferId\": \"T-99\",\n        \"priorityTier\": \"gold\"\n    }\n});"
+    }
+  ],
+  "patch /v1/customer-segments/{customerSegmentId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerSegments.update(\"customerSegmentId\");"
+    }
+  ],
+  "patch /v1/customer/profile/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profile.update(\"123e4567-e89b-12d3-a456-426614174000\", {\n    data: {\n        \"key\": \"value\"\n    }\n});"
+    }
+  ],
+  "patch /v1/customer/remote/{remoteId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.remote.update(\"remoteId\");"
+    }
+  ],
+  "patch /v1/guardrails/{guardrailId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.update(\"guardrailId\");"
+    }
+  ],
+  "patch /v1/outcomes/{outcomeId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.update(\"outcomeId\");"
+    }
+  ],
+  "patch /v1/simulations/{simulationId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulations.update(\"simulationId\");"
+    }
+  ],
+  "patch /v1/skills/{skillId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.update(\"skillId\");"
+    }
+  ],
+  "patch /v1/tools/{toolId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.update(\"toolId\");"
+    }
+  ],
+  "post /ingest/{toolId}/{ticketId}/{inputHash}/{workflowId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.ingest.submit(\"toolId\", \"ticketId\", \"inputHash\", \"workflowId\", {\n    data: {\n        \"key\": \"value\"\n    }\n});"
+    }
+  ],
+  "post /ingest/validate": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.ingest.validate();"
+    }
+  ],
+  "post /v1/api-keys": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apiKeys.create();"
+    }
+  ],
+  "post /v1/apis": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.apis.create({\n    type: \"REST\",\n    baseUrl: \"baseUrl\",\n    endpoint: \"endpoint\",\n    method: \"GET\"\n});"
+    }
+  ],
+  "post /v1/auth-configs": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.authConfigs.create({\n    method: \"BEARER\",\n    token: \"token\"\n});"
+    }
+  ],
+  "post /v1/channels": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.create({\n    mode: \"CHAT\",\n    conciergeId: \"conciergeId\",\n    displayName: \"displayName\"\n});"
+    }
+  ],
+  "post /v1/channels/{channelId}/discard-draft": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.discardDraft(\"channelId\");"
+    }
+  ],
+  "post /v1/channels/{channelId}/publish": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.channels.publish(\"channelId\");"
+    }
+  ],
+  "post /v1/concierges": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.create({\n    name: \"name\",\n    description: \"description\"\n});"
+    }
+  ],
+  "post /v1/concierges/{conciergeId}/discard-draft": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.discardDraft(\"conciergeId\");"
+    }
+  ],
+  "post /v1/concierges/{conciergeId}/publish": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.publish(\"conciergeId\");"
+    }
+  ],
+  "post /v1/concierges/{conciergeId}/restore": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.restore(\"conciergeId\", {\n    version: 1\n});"
+    }
+  ],
+  "post /v1/conversation/campaign/touch": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.campaign.touch({\n    campaignId: {\n        \"key\": \"value\"\n    },\n    customer: {\n        phoneNumber: \"+61400000000\"\n    }\n});"
+    }
+  ],
+  "post /v1/conversation/chat/create": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.chat.start({\n    customerId: \"customerId\",\n    publicKey: \"publicKey\"\n});"
+    }
+  ],
+  "post /v1/conversation/chat/message": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.chat.send({\n    conversationId: \"conversationId\",\n    message: \"message\"\n});"
+    }
+  ],
+  "post /v1/conversation/email/create": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.email.start({\n    customerId: \"customerId\",\n    publicKey: \"publicKey\"\n});"
+    }
+  ],
+  "post /v1/conversation/email/message": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.email.send({\n    conversationId: \"conversationId\",\n    message: \"message\"\n});"
+    }
+  ],
+  "post /v1/conversation/email/outbound": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.email.startOutbound({\n    email: \"jane@example.com\",\n    channelConfigId: \"channelConfigId\",\n    idempotencyKey: \"order-A-4471-delay\"\n});"
+    }
+  ],
+  "post /v1/conversation/sms/outbound": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.sms.startOutbound({\n    phoneNumber: \"+61400000000\"\n});"
+    }
+  ],
+  "post /v1/conversation/voice/create": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.voice.start({\n    phoneNumber: \"+1234567890\",\n    publicKey: \"publicKey\"\n});"
+    }
+  ],
+  "post /v1/conversation/voice/outbound": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.voice.startOutbound({\n    phoneNumber: \"+61400000000\"\n});"
+    }
+  ],
+  "post /v1/conversation/voice/web/create": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.voice.web.start({\n    customerId: \"customerId\",\n    publicKey: \"publicKey\"\n});"
+    }
+  ],
+  "post /v1/conversation/whatsapp/outbound": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.whatsapp.startOutbound({\n    phoneNumber: \"+61400000000\"\n});"
+    }
+  ],
+  "post /v1/customer": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.create();"
+    }
+  ],
+  "post /v1/customer-events": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerEvents.ingest({\n    source: \"source\",\n    sourceEventId: \"sourceEventId\",\n    eventType: \"eventType\",\n    customer: {},\n    data: {}\n});"
+    }
+  ],
+  "post /v1/customer-goals/enroll": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerGoals.enroll({\n    customerGoalId: \"customerGoalId\",\n    customer: {\n        phoneNumber: \"phoneNumber\"\n    }\n});"
+    }
+  ],
+  "post /v1/customer-segments": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerSegments.create({\n    name: \"name\"\n});"
+    }
+  ],
+  "post /v1/customer-segments/{customerSegmentId}/members": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customerSegments.members.create(\"customerSegmentId\", {\n    customerIds: [\"customerIds\"]\n});"
+    }
+  ],
+  "post /v1/customer/erasure": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.erasure.create({\n    confirm: true\n});"
+    }
+  ],
+  "post /v1/customer/profile-fields": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profileFields.create({\n    name: \"favorite_color\",\n    valueType: \"Any\"\n});"
+    }
+  ],
+  "post /v1/customer/profile-fields/delete": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profileFields.delete({\n    fieldId: \"e63d04d0-cfd4-46ad-9186-20ee31a8563b\",\n    confirm: true\n});"
+    }
+  ],
+  "post /v1/customer/profile-fields/update": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profileFields.update({\n    fieldId: \"e63d04d0-cfd4-46ad-9186-20ee31a8563b\"\n});"
+    }
+  ],
+  "post /v1/customer/token": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.createToken();"
+    }
+  ],
+  "post /v1/guardrails": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.create({\n    name: \"name\",\n    detection: {\n        type: \"LLM_PROMPT\",\n        prompt: \"prompt\"\n    },\n    action: {\n        type: \"ALERT\"\n    },\n    conciergeIds: [\"conciergeIds\"]\n});"
+    }
+  ],
+  "post /v1/guardrails/{guardrailId}/discard-draft": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.discardDraft(\"guardrailId\");"
+    }
+  ],
+  "post /v1/guardrails/{guardrailId}/publish": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.publish(\"guardrailId\");"
+    }
+  ],
+  "post /v1/outcomes": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.create({\n    conciergeId: \"conciergeId\",\n    name: \"name\",\n    description: \"description\",\n    actions: [{\n            type: \"ReplyToCustomer\",\n            content: \"content\"\n        }]\n});"
+    }
+  ],
+  "post /v1/simulation-batches": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulationBatches.create({\n    conciergeId: \"conciergeId\"\n});"
+    }
+  ],
+  "post /v1/simulation-batches/{batchId}/cancel": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulationBatches.cancel(\"batchId\");"
+    }
+  ],
+  "post /v1/simulations": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.simulations.create({\n    conciergeId: \"conciergeId\",\n    name: \"name\",\n    instructions: \"instructions\"\n});"
+    }
+  ],
+  "post /v1/skills": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.create({\n    name: \"name\",\n    description: \"description\"\n});"
+    }
+  ],
+  "post /v1/skills/{skillId}/discard-draft": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.discardDraft(\"skillId\");"
+    }
+  ],
+  "post /v1/skills/{skillId}/publish": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.publish(\"skillId\");"
+    }
+  ],
+  "post /v1/skills/{skillId}/restore": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.restore(\"skillId\", {\n    version: 1\n});"
+    }
+  ],
+  "post /v1/tickets/export": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tickets.export({\n    startDate: {\n        \"key\": \"value\"\n    },\n    endDate: {\n        \"key\": \"value\"\n    }\n});"
+    }
+  ],
+  "post /v1/tools": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.create({\n    type: \"API\",\n    name: \"name\",\n    description: \"description\",\n    apiId: \"apiId\"\n});"
+    }
+  ],
+  "post /v1/tools/{toolId}/publish": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.publish(\"toolId\", {\n    note: \"note\"\n});"
+    }
+  ],
+  "put /v1/customer": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.updateByQuery();"
+    }
+  ],
+  "put /v1/customer/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.update(\"id\");"
+    }
+  ],
+  "put /v1/customer/consent": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.updateConsent({\n    customerId: \"11111111-1111-4111-8111-111111111111\",\n    channelType: \"VOICE\",\n    consentStatus: \"OPTED_OUT\",\n    source: \"crm_sync\",\n    effectiveAt: \"2026-08-17T10:00:00Z\"\n});"
+    }
+  ],
+  "put /v1/customer/profile/{id}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profile.sync(\"123e4567-e89b-12d3-a456-426614174000\", {\n    data: {\n        \"key\": \"value\"\n    }\n});"
+    }
+  ]
+}

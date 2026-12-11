@@ -24,7 +24,7 @@ for (const m of v3Methods()) {
   const [group, method] = v41Name(m.group, m.method);
   const file = path.join(root, 'api/resources', group.join('/resources/'), 'client/Client.ts');
   const src = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  const sig = src.match(new RegExp(`public ${method}\\(([^)]*)\\)`));
+  const sig = src.match(new RegExp(`public (?:async )?${method}\\(([^)]*)\\)`));
   const positional =
     sig?.[1]
       .split(',')

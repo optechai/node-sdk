@@ -111,6 +111,10 @@ for (const m of v3Methods()) {
       const fn = pick(client, group)?.[method];
       if (!fn) throw new Error('method missing');
       value = await fn.call(pick(client, group), ...ids, ...(Object.keys(params).length ? [params] : []));
+      // A v4 list method returns a page (x-fern-pagination). Its response is the v3 return value.
+      if (label === 'v4' && value && typeof value === 'object' && Symbol.asyncIterator in value) {
+        value = (value as { response: unknown }).response;
+      }
     } catch (e: any) {
       error = `${label}: ${e?.message ?? e}`.slice(0, 160);
     }

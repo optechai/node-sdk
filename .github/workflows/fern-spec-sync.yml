@@ -64,7 +64,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add fern/openapi.json fern/openapi.source.json fern/openapi-overrides.yml src/fern api.md
+          git add fern/openapi.json fern/openapi.source.json fern/openapi-overrides.yml fern/code-samples.json src/fern api.md
           git commit -m "chore(spec): sync the public OpenAPI spec (${SHA:0:12})"
           git push origin "$branch"
           gh pr create --base main --head "$branch" \

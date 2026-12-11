@@ -23,6 +23,7 @@ if [ "$GROUP" = ts ]; then
   mkdir -p src/fern
   (cd .fern-out/ts && tar cf - --exclude README.md --exclude CONTRIBUTING.md --exclude reference.md .) | (cd src/fern && tar xf -)
   cp .fern-out/ts/reference.md api.md
+  node scripts/fern-code-samples.mjs fern/openapi-overrides.yml api.md > fern/code-samples.json
 else
   # The generated runtime authenticates before it attaches the body. Sign after the body.
   (cd .fern-out/cli && patch -p1 < ../../fern/cli/auth-after-body.patch && patch -p1 < ../../fern/cli/main.patch && patch -p1 < ../../fern/cli/positional-ids.patch)
