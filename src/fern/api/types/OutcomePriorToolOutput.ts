@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface OutcomePriorToolOutput {
+    /** The tool that the Concierge called before it chose the outcome. The outcome reads the last result and does not call the tool again. */
     toolId: Lorikeet.ToolId;
+    /** The name of the output of the tool. */
     output: string;
 }

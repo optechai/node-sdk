@@ -4,7 +4,10 @@ import type * as Lorikeet from "../index.js";
 
 export interface PublicBrand {
     id: Lorikeet.SegmentId;
+    /** The name of the brand. */
     name: string;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }

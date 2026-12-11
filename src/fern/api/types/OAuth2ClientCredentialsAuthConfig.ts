@@ -4,11 +4,18 @@ import type * as Lorikeet from "../index.js";
 
 export interface OAuth2ClientCredentialsAuthConfig {
     id: Lorikeet.AuthConfigId;
+    /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. */
     allowedHosts: string[];
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
+    /** The token endpoint. */
     tokenUrl: string;
+    /** The client ID. The client secret is not returned. */
     clientId: string;
+    /** The scopes to ask for. */
     scopes: string[];
+    /** The audience to ask for, or null. */
     audience: string | null;
 }

@@ -4,10 +4,15 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+ *     }
  */
 export interface ListBrandsRequest {
+    /** Only the brand with exactly this name. */
     name?: string;
+    /** The most brands to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.SegmentId;
 }

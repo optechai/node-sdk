@@ -7,5 +7,6 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface GetOutcomesRequest {
+    /** The version of the Concierge: live, draft or a version number. Omitted: the draft when there is one, else the live version. */
     version?: Lorikeet.ChannelVersionSelector;
 }

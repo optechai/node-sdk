@@ -415,13 +415,17 @@ Lists the APIs of your workspace.
 <dd>
 
 ```typescript
-const pageableResponse = await client.apis.list();
+const pageableResponse = await client.apis.list({
+    cursor: "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.apis.list();
+let page = await client.apis.list({
+    cursor: "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -772,13 +776,17 @@ Lists the auth configs of your workspace, with no secrets.
 <dd>
 
 ```typescript
-const pageableResponse = await client.authConfigs.list();
+const pageableResponse = await client.authConfigs.list({
+    cursor: "77981183-5f4c-452d-adf2-3d293959c272"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.authConfigs.list();
+let page = await client.authConfigs.list({
+    cursor: "77981183-5f4c-452d-adf2-3d293959c272"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1131,13 +1139,17 @@ Lists the brands in your workspace. A Concierge belongs to one brand.
 <dd>
 
 ```typescript
-const pageableResponse = await client.brands.list();
+const pageableResponse = await client.brands.list({
+    cursor: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.brands.list();
+let page = await client.brands.list({
+    cursor: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1278,13 +1290,19 @@ Lists the channels of your workspace, live versions, with no versions or key.
 <dd>
 
 ```typescript
-const pageableResponse = await client.channels.list();
+const pageableResponse = await client.channels.list({
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.channels.list();
+let page = await client.channels.list({
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1355,7 +1373,7 @@ Creates a `CHAT` channel on the Concierge's brand, with its own chat widget key.
 ```typescript
 await client.channels.create({
     mode: "CHAT",
-    conciergeId: "conciergeId",
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
     displayName: "displayName"
 });
 
@@ -1847,13 +1865,19 @@ Lists the Concierges in your workspace, without their instructions.
 <dd>
 
 ```typescript
-const pageableResponse = await client.concierges.list();
+const pageableResponse = await client.concierges.list({
+    cursor: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    brandId: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.concierges.list();
+let page = await client.concierges.list({
+    cursor: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    brandId: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1923,8 +1947,11 @@ Creates a Concierge with a draft. Nothing is live until you publish.
 
 ```typescript
 await client.concierges.create({
-    name: "name",
-    description: "description"
+    name: "Support",
+    description: "Answers questions from customers of the Acme app.",
+    instructions: "Be brief and friendly. Escalate refund requests over $500.",
+    guardrailIds: ["a67324fb-e714-476c-a3dc-830979e987cf"],
+    skillIds: ["3f448558-14e6-45e5-8cd1-cab896547c41"]
 });
 
 ```
@@ -2488,13 +2515,17 @@ Lists the guardrails of your workspace, live versions, with no detection or acti
 <dd>
 
 ```typescript
-const pageableResponse = await client.guardrails.list();
+const pageableResponse = await client.guardrails.list({
+    cursor: "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.guardrails.list();
+let page = await client.guardrails.list({
+    cursor: "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -2564,15 +2595,17 @@ Creates a guardrail. It is live at once, and `INACTIVE` unless you set `status`.
 
 ```typescript
 await client.guardrails.create({
-    name: "name",
+    name: "No legal advice",
+    messageType: "BOT_RESPONSE",
     detection: {
         type: "LLM_PROMPT",
-        prompt: "prompt"
+        prompt: "The reply gives legal advice."
     },
     action: {
-        type: "ALERT"
+        type: "STEER",
+        steeringPrompt: "Do not give legal advice. Suggest that the customer speaks to a lawyer."
     },
-    conciergeIds: ["conciergeIds"]
+    conciergeIds: ["5f0ee9d2-11dc-46b1-939f-0cd4013923f8"]
 });
 
 ```
@@ -3064,7 +3097,7 @@ Lists the outcomes of one version of a Concierge.
 
 ```typescript
 await client.outcomes.list({
-    conciergeId: "conciergeId"
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587"
 });
 
 ```
@@ -3129,7 +3162,7 @@ Creates an outcome on the Concierge's draft. It goes live when you publish the C
 
 ```typescript
 await client.outcomes.create({
-    conciergeId: "conciergeId",
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
     name: "name",
     description: "description",
     actions: [{
@@ -3414,7 +3447,8 @@ Lists the simulations of a Concierge.
 
 ```typescript
 const pageableResponse = await client.simulations.list({
-    conciergeId: "conciergeId"
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -3422,7 +3456,8 @@ for await (const item of pageableResponse) {
 
 // Or you can manually iterate page-by-page
 let page = await client.simulations.list({
-    conciergeId: "conciergeId"
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
 });
 while (page.hasNextPage()) {
     page = await page.getNextPage();
@@ -3493,9 +3528,11 @@ Creates a simulation: a scripted test customer and what you expect the agent to 
 
 ```typescript
 await client.simulations.create({
-    conciergeId: "conciergeId",
-    name: "name",
-    instructions: "instructions"
+    conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+    name: "Late order",
+    instructions: "You are a customer whose order is 3 days late. You are polite but want a date.",
+    initialMessage: "Hi, where is my order?",
+    expectations: ["The Concierge asks for the order number.", "The Concierge gives a delivery date."]
 });
 
 ```
@@ -3774,7 +3811,9 @@ Runs the simulations of a Concierge on one version, `draft` by default. Read the
 
 ```typescript
 await client.simulationBatches.create({
-    conciergeId: "conciergeId"
+    conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+    version: "draft",
+    simulationIds: ["c45edfeb-8f05-4286-857a-1b293c8452e2"]
 });
 
 ```
@@ -3981,13 +4020,17 @@ Lists the skills in your workspace, without their instructions.
 <dd>
 
 ```typescript
-const pageableResponse = await client.skills.list();
+const pageableResponse = await client.skills.list({
+    cursor: "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.skills.list();
+let page = await client.skills.list({
+    cursor: "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -4057,8 +4100,9 @@ Creates a skill with a draft. Nothing is live until you publish. Attach it to a 
 
 ```typescript
 await client.skills.create({
-    name: "name",
-    description: "description"
+    name: "Track an order",
+    description: "Use when the customer asks where their order is.",
+    instructions: "Ask for the order number, then call @get_order_status and tell the customer the status."
 });
 
 ```
@@ -4622,13 +4666,17 @@ Lists the tools that a Concierge in your workspace can use.
 <dd>
 
 ```typescript
-const pageableResponse = await client.tools.list();
+const pageableResponse = await client.tools.list({
+    cursor: "579a757a-3046-4a2c-a167-9adaa82a8ad3"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.tools.list();
+let page = await client.tools.list({
+    cursor: "579a757a-3046-4a2c-a167-9adaa82a8ad3"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -4699,9 +4747,27 @@ Creates an API tool.
 ```typescript
 await client.tools.create({
     type: "API",
-    name: "name",
-    description: "description",
-    apiId: "apiId"
+    name: "get_order_status",
+    description: "Gets the status of an order. Call it when the customer asks where their order is.",
+    operation: "READ",
+    apiId: "f201ee62-404a-4274-80cf-cabacdd00c8b",
+    inputSchema: {
+        type: "object",
+        properties: {
+            "orderId": {
+                type: "string",
+                description: "The order number.",
+                inputLocation: "path",
+                pathParameter: "orderId"
+            }
+        },
+        required: ["orderId"]
+    },
+    outputs: [{
+            key: "status",
+            jsonPath: "$.order.status",
+            description: "The status of the order."
+        }]
 });
 
 ```
@@ -5574,7 +5640,7 @@ Adds one customer to a launched goal. Lorikeet finds the customer by phone numbe
 
 ```typescript
 await client.customerGoals.enroll({
-    customerGoalId: "customerGoalId",
+    customerGoalId: "31977c1c-59a7-412d-a4a8-93ca0819743f",
     customer: {
         phoneNumber: "phoneNumber"
     }
@@ -5642,13 +5708,17 @@ Lists your customer segments, newest first. Use `nextCursor` from the response t
 <dd>
 
 ```typescript
-const pageableResponse = await client.customerSegments.list();
+const pageableResponse = await client.customerSegments.list({
+    cursor: "89cc9e13-7c81-4151-abdc-da1eccd7203e"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.customerSegments.list();
+let page = await client.customerSegments.list({
+    cursor: "89cc9e13-7c81-4151-abdc-da1eccd7203e"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -5718,7 +5788,7 @@ Creates a rule segment when you send `conditions`, or a list segment when you le
 
 ```typescript
 await client.customerSegments.create({
-    name: "name"
+    name: "Beta testers"
 });
 
 ```
@@ -5969,7 +6039,7 @@ await client.customerSegments.update("customerSegmentId");
 </details>
 
 ## Conversations
-<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ConversationListResponseDto</code></summary>
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ConversationDetailsResponseDto, Lorikeet.ConversationListResponseDto&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5996,7 +6066,19 @@ Retrieve a paginated list of conversations for the authenticated subscriber
 <dd>
 
 ```typescript
-await client.conversations.list();
+const pageableResponse = await client.conversations.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.conversations.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -7418,7 +7500,7 @@ Adds up to 100 customers to a list segment. Its launched, active goals enroll th
 
 ```typescript
 await client.customerSegments.members.create("customerSegmentId", {
-    customerIds: ["customerIds"]
+    customerIds: ["4cdd4f17-e076-4633-aaf7-902a4909ef93"]
 });
 
 ```

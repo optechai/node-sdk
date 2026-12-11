@@ -218,6 +218,10 @@ paths:
     get:
       x-fern-sdk-group-name: [conversations]
       x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.conversations
   "/v1/conversation/{conversationId}":
     get:
       x-fern-sdk-group-name: [conversations]
