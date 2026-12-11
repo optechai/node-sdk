@@ -47,6 +47,8 @@ async function compare(label: string, a: () => Promise<any>, b: () => Promise<an
   }
   try {
     rb = await b();
+    // A v4 list method returns a page. Its response is the v3 return value.
+    if (rb && typeof rb === 'object' && Symbol.asyncIterator in rb) rb = rb.response;
   } catch (e: any) {
     eb = `${e?.status ?? e?.statusCode} ${e?.message}`.slice(0, 120);
   }

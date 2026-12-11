@@ -38,74 +38,81 @@ export class SkillsClient {
      * @example
      *     await client.skills.list()
      */
-    public list(
+    public async list(
         request: Lorikeet.ListSkillsRequest = {},
         requestOptions?: SkillsClient.RequestOptions,
-    ): core.HttpResponsePromise<Lorikeet.ListSkillsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
-    }
-
-    private async __list(
-        request: Lorikeet.ListSkillsRequest = {},
-        requestOptions?: SkillsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Lorikeet.ListSkillsResponse>> {
-        const { query, name, archived, limit, cursor } = request;
-        const _queryParams: Record<string, unknown> = {
-            query,
-            name,
-            archived: archived != null ? archived : undefined,
-            limit,
-            cursor,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<Lorikeet.PublicSkillSummary, Lorikeet.ListSkillsResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (request: Lorikeet.ListSkillsRequest): Promise<core.WithRawResponse<Lorikeet.ListSkillsResponse>> => {
+                const { query, name, archived, limit, cursor } = request;
+                const _queryParams: Record<string, unknown> = {
+                    query,
+                    name,
+                    archived: archived != null ? archived : undefined,
+                    limit,
+                    cursor,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await (this._options.fetcher ?? core.fetcher)({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.LorikeetEnvironment.Production,
+                        "v1/skills",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return { data: _response.body as Lorikeet.ListSkillsResponse, rawResponse: _response.rawResponse };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                        case 403:
+                            throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        default:
+                            throw new errors.LorikeetError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/skills");
+            },
         );
-        const _response = await (this._options.fetcher ?? core.fetcher)({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
-                "v1/skills",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Lorikeet.PublicSkillSummary, Lorikeet.ListSkillsResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.skills ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as Lorikeet.ListSkillsResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.LorikeetError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/skills");
     }
 
     /**

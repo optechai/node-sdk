@@ -39,83 +39,100 @@ export class MembersClient {
      * @example
      *     await client.customerSegments.members.list("customerSegmentId")
      */
-    public list(
+    public async list(
         customerSegmentId: string,
         request: Lorikeet.customerSegments.ListMembersRequest = {},
         requestOptions?: MembersClient.RequestOptions,
-    ): core.HttpResponsePromise<Lorikeet.ListCustomerSegmentMembersResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(customerSegmentId, request, requestOptions));
-    }
-
-    private async __list(
-        customerSegmentId: string,
-        request: Lorikeet.customerSegments.ListMembersRequest = {},
-        requestOptions?: MembersClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Lorikeet.ListCustomerSegmentMembersResponse>> {
-        const { offset, limit } = request;
-        const _queryParams: Record<string, unknown> = {
-            offset,
-            limit,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
-            }),
-            requestOptions?.headers,
-        );
-        const _response = await (this._options.fetcher ?? core.fetcher)({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
-                `v1/customer-segments/${core.url.encodePathParam(customerSegmentId, errors.LorikeetError)}/members`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: _response.body as Lorikeet.ListCustomerSegmentMembersResponse,
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                case 404:
-                    throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.LorikeetError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
+    ): Promise<core.Page<Lorikeet.CustomerSegmentMember, Lorikeet.ListCustomerSegmentMembersResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Lorikeet.customerSegments.ListMembersRequest,
+            ): Promise<core.WithRawResponse<Lorikeet.ListCustomerSegmentMembersResponse>> => {
+                const { offset, limit } = request;
+                const _queryParams: Record<string, unknown> = {
+                    offset,
+                    limit,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await (this._options.fetcher ?? core.fetcher)({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.LorikeetEnvironment.Production,
+                        `v1/customer-segments/${core.url.encodePathParam(customerSegmentId, errors.LorikeetError)}/members`,
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as Lorikeet.ListCustomerSegmentMembersResponse,
                         rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/v1/customer-segments/{customerSegmentId}/members",
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                        case 403:
+                            throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        case 404:
+                            throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                        default:
+                            throw new errors.LorikeetError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(
+                    _response.error,
+                    _response.rawResponse,
+                    "GET",
+                    "/v1/customer-segments/{customerSegmentId}/members",
+                );
+            },
         );
+        let _offset = request?.offset != null ? request?.offset : 0;
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Lorikeet.CustomerSegmentMember, Lorikeet.ListCustomerSegmentMembersResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                (response?.customers ?? []).length > 0 &&
+                (request?.limit == null || (response?.customers ?? []).length >= request?.limit),
+            getItems: (response) => response?.customers ?? [],
+            loadPage: (response) => {
+                const _nextOffset = _offset + (response?.customers != null ? response.customers.length : 1);
+                return core.HttpResponsePromise.fromPromise(
+                    list(core.setObjectProperty(request, "offset", _nextOffset))
+                        .withRawResponse()
+                        .then((_pageResponse) => {
+                            _offset = _nextOffset;
+                            return _pageResponse;
+                        }),
+                );
+            },
+        });
     }
 
     /**

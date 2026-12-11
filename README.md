@@ -62,6 +62,19 @@ for await (const event of stream) {
 
 The stream reconnects with `Last-Event-ID` and continues after the last event it received.
 
+### List pages
+
+A list method returns a page. A `for await` loop reads every item and fetches the next page when it needs it.
+
+```ts
+for await (const concierge of await client.concierges.list()) {
+  console.log(concierge.id);
+}
+
+const page = await client.concierges.list({ limit: 10 });
+console.log(page.data, page.hasNextPage(), page.response.nextCursor);
+```
+
 ### Types
 
 Request and response types are exported by name:

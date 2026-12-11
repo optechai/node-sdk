@@ -388,7 +388,7 @@ await client.ingest.submit("toolId", "ticketId", "inputHash", "workflowId", {
 </details>
 
 ## Apis
-<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListApisResponse</code></summary>
+<details><summary><code>client.apis.<a href="/src/api/resources/apis/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.Api, Lorikeet.ListApisResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -415,7 +415,19 @@ Lists the APIs of your workspace.
 <dd>
 
 ```typescript
-await client.apis.list();
+const pageableResponse = await client.apis.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.apis.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -733,7 +745,7 @@ await client.apis.update("apiId");
 </details>
 
 ## AuthConfigs
-<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListAuthConfigsResponse</code></summary>
+<details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.AuthConfig, Lorikeet.ListAuthConfigsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -760,7 +772,19 @@ Lists the auth configs of your workspace, with no secrets.
 <dd>
 
 ```typescript
-await client.authConfigs.list();
+const pageableResponse = await client.authConfigs.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.authConfigs.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -1080,7 +1104,7 @@ await client.authConfigs.update("authConfigId", {
 </details>
 
 ## Brands
-<details><summary><code>client.brands.<a href="/src/api/resources/brands/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListBrandsResponse</code></summary>
+<details><summary><code>client.brands.<a href="/src/api/resources/brands/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.PublicBrand, Lorikeet.ListBrandsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1107,7 +1131,19 @@ Lists the brands in your workspace. A Concierge belongs to one brand.
 <dd>
 
 ```typescript
-await client.brands.list();
+const pageableResponse = await client.brands.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.brands.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -1215,7 +1251,7 @@ await client.brands.get("brandId");
 </details>
 
 ## Channels
-<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListChannelsResponse</code></summary>
+<details><summary><code>client.channels.<a href="/src/api/resources/channels/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ChannelSummary, Lorikeet.ListChannelsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1242,7 +1278,19 @@ Lists the channels of your workspace, live versions, with no versions or key.
 <dd>
 
 ```typescript
-await client.channels.list();
+const pageableResponse = await client.channels.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.channels.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -1772,7 +1820,7 @@ await client.channels.listVersions("channelId");
 </details>
 
 ## Concierges
-<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListConciergesResponse</code></summary>
+<details><summary><code>client.concierges.<a href="/src/api/resources/concierges/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ConciergeSummary, Lorikeet.ListConciergesResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -1799,7 +1847,19 @@ Lists the Concierges in your workspace, without their instructions.
 <dd>
 
 ```typescript
-await client.concierges.list();
+const pageableResponse = await client.concierges.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.concierges.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -2401,7 +2461,7 @@ await client.concierges.restore("conciergeId", {
 </details>
 
 ## Guardrails
-<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListGuardrailsResponse</code></summary>
+<details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.GuardrailSummary, Lorikeet.ListGuardrailsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -2428,7 +2488,19 @@ Lists the guardrails of your workspace, live versions, with no detection or acti
 <dd>
 
 ```typescript
-await client.guardrails.list();
+const pageableResponse = await client.guardrails.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.guardrails.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -3314,7 +3386,7 @@ await client.outcomes.update("outcomeId");
 </details>
 
 ## Simulations
-<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListSimulationsResponse</code></summary>
+<details><summary><code>client.simulations.<a href="/src/api/resources/simulations/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.PublicSimulation, Lorikeet.ListSimulationsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -3341,9 +3413,23 @@ Lists the simulations of a Concierge.
 <dd>
 
 ```typescript
-await client.simulations.list({
+const pageableResponse = await client.simulations.list({
     conciergeId: "conciergeId"
 });
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.simulations.list({
+    conciergeId: "conciergeId"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -3868,7 +3954,7 @@ await client.simulationBatches.cancel("batchId");
 </details>
 
 ## Skills
-<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListSkillsResponse</code></summary>
+<details><summary><code>client.skills.<a href="/src/api/resources/skills/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.PublicSkillSummary, Lorikeet.ListSkillsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -3895,7 +3981,19 @@ Lists the skills in your workspace, without their instructions.
 <dd>
 
 ```typescript
-await client.skills.list();
+const pageableResponse = await client.skills.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.skills.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -4497,7 +4595,7 @@ await client.skills.restore("skillId", {
 </details>
 
 ## Tools
-<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListToolsResponse</code></summary>
+<details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ToolSummary, Lorikeet.ListToolsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -4524,7 +4622,19 @@ Lists the tools that a Concierge in your workspace can use.
 <dd>
 
 ```typescript
-await client.tools.list();
+const pageableResponse = await client.tools.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.tools.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -5505,7 +5615,7 @@ await client.customerGoals.enroll({
 </details>
 
 ## CustomerSegments
-<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListCustomerSegmentsResponse</code></summary>
+<details><summary><code>client.customerSegments.<a href="/src/api/resources/customerSegments/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.CustomerSegment, Lorikeet.ListCustomerSegmentsResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5532,7 +5642,19 @@ Lists your customer segments, newest first. Use `nextCursor` from the response t
 <dd>
 
 ```typescript
-await client.customerSegments.list();
+const pageableResponse = await client.customerSegments.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.customerSegments.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -7185,7 +7307,7 @@ await client.conversations.voice.web.start({
 </details>
 
 ## CustomerSegments Members
-<details><summary><code>client.customerSegments.members.<a href="/src/api/resources/customerSegments/resources/members/client/Client.ts">list</a>(customerSegmentId, { ...params }) -> Lorikeet.ListCustomerSegmentMembersResponse</code></summary>
+<details><summary><code>client.customerSegments.members.<a href="/src/api/resources/customerSegments/resources/members/client/Client.ts">list</a>(customerSegmentId, { ...params }) -> core.Page&lt;Lorikeet.CustomerSegmentMember, Lorikeet.ListCustomerSegmentMembersResponse&gt;</code></summary>
 <dl>
 <dd>
 
@@ -7212,7 +7334,19 @@ Lists the customers in a segment. A rule segment is evaluated against current pr
 <dd>
 
 ```typescript
-await client.customerSegments.members.list("customerSegmentId");
+const pageableResponse = await client.customerSegments.members.list("customerSegmentId");
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.customerSegments.members.list("customerSegmentId");
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -7409,7 +7543,7 @@ await client.customerSegments.members.delete("customerSegmentId", "customerId");
 </details>
 
 ## Customers Profile
-<details><summary><code>client.customers.profile.<a href="/src/api/resources/customers/resources/profile/client/Client.ts">listHistory</a>(id, { ...params }) -> Lorikeet.CustomerProfileHistoryResponseDto</code></summary>
+<details><summary><code>client.customers.profile.<a href="/src/api/resources/customers/resources/profile/client/Client.ts">listHistory</a>(id, { ...params }) -> core.Page&lt;Lorikeet.CustomerProfileHistoryEntryDto, Lorikeet.CustomerProfileHistoryResponseDto&gt;</code></summary>
 <dl>
 <dd>
 
@@ -7436,9 +7570,23 @@ Returns past values of one profile key, newest first, collapsing consecutive sna
 <dd>
 
 ```typescript
-await client.customers.profile.listHistory("id", {
+const pageableResponse = await client.customers.profile.listHistory("id", {
     key: "key"
 });
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.customers.profile.listHistory("id", {
+    key: "key"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>

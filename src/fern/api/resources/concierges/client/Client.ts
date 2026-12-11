@@ -38,74 +38,86 @@ export class ConciergesClient {
      * @example
      *     await client.concierges.list()
      */
-    public list(
+    public async list(
         request: Lorikeet.ListConciergesRequest = {},
         requestOptions?: ConciergesClient.RequestOptions,
-    ): core.HttpResponsePromise<Lorikeet.ListConciergesResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
-    }
-
-    private async __list(
-        request: Lorikeet.ListConciergesRequest = {},
-        requestOptions?: ConciergesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Lorikeet.ListConciergesResponse>> {
-        const { query, name, limit, cursor, brandId } = request;
-        const _queryParams: Record<string, unknown> = {
-            query,
-            name,
-            limit,
-            cursor,
-            brandId,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
-            }),
-            requestOptions?.headers,
-        );
-        const _response = await (this._options.fetcher ?? core.fetcher)({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
-                "v1/concierges",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Lorikeet.ListConciergesResponse, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 400:
-                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.LorikeetError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
+    ): Promise<core.Page<Lorikeet.ConciergeSummary, Lorikeet.ListConciergesResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Lorikeet.ListConciergesRequest,
+            ): Promise<core.WithRawResponse<Lorikeet.ListConciergesResponse>> => {
+                const { query, name, limit, cursor, brandId } = request;
+                const _queryParams: Record<string, unknown> = {
+                    query,
+                    name,
+                    limit,
+                    cursor,
+                    brandId,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await (this._options.fetcher ?? core.fetcher)({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.LorikeetEnvironment.Production,
+                        "v1/concierges",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as Lorikeet.ListConciergesResponse,
                         rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/concierges");
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                        case 403:
+                            throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        default:
+                            throw new errors.LorikeetError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/concierges");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Lorikeet.ConciergeSummary, Lorikeet.ListConciergesResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.concierges ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+        });
     }
 
     /**
