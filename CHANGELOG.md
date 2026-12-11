@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.2.0
+
+### Changed
+
+* **lists:** a list method returns a page. A `for await` loop reads every item and fetches the next page. `page.data` holds the items of one page, and `page.response` holds the response as 4.1.0 returned it. See "List pages" in the README. `conversations.list` pages after the next spec sync.
+
+### Added
+
+* **docs:** `fern/code-samples.json` holds the SDK call of each operation. The API reference shows it next to each endpoint.
+
 ## 4.1.0
 
 Names follow one rule set, so the SDK and the `lorikeet` CLI use the same names. 4.0.0 had no users, so this release renames methods in place, and 4.0.0 is deprecated. See [fern/MIGRATION-4.1.md](fern/MIGRATION-4.1.md).
