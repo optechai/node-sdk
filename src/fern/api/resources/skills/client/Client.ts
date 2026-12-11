@@ -36,7 +36,9 @@ export class SkillsClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.skills.list()
+     *     await client.skills.list({
+     *         cursor: "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
+     *     })
      */
     public async list(
         request: Lorikeet.ListSkillsRequest = {},
@@ -65,7 +67,7 @@ export class SkillsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/skills",
                     ),
                     method: "GET",
@@ -128,8 +130,9 @@ export class SkillsClient {
      *
      * @example
      *     await client.skills.create({
-     *         name: "name",
-     *         description: "description"
+     *         name: "Track an order",
+     *         description: "Use when the customer asks where their order is.",
+     *         instructions: "Ask for the order number, then call @get_order_status and tell the customer the status."
      *     })
      */
     public create(
@@ -156,7 +159,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/skills",
             ),
             method: "POST",
@@ -244,7 +247,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -324,7 +327,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -403,7 +406,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}`,
             ),
             method: "PATCH",
@@ -487,7 +490,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}/publish`,
             ),
             method: "POST",
@@ -570,7 +573,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}/discard-draft`,
             ),
             method: "POST",
@@ -652,7 +655,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}/versions`,
             ),
             method: "GET",
@@ -730,7 +733,7 @@ export class SkillsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/skills/${core.url.encodePathParam(skillId, errors.LorikeetError)}/restore`,
             ),
             method: "POST",

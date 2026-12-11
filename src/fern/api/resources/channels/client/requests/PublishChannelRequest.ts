@@ -5,5 +5,6 @@
  *     {}
  */
 export interface PublishChannelRequest {
+    /** What changed and why, for the version history. */
     note?: string;
 }

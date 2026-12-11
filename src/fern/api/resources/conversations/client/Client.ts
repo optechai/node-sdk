@@ -83,68 +83,80 @@ export class ConversationsClient {
      * @example
      *     await client.conversations.list()
      */
-    public list(
+    public async list(
         request: Lorikeet.ListConversationsRequest = {},
         requestOptions?: ConversationsClient.RequestOptions,
-    ): core.HttpResponsePromise<Lorikeet.ConversationListResponseDto> {
-        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
-    }
-
-    private async __list(
-        request: Lorikeet.ListConversationsRequest = {},
-        requestOptions?: ConversationsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Lorikeet.ConversationListResponseDto>> {
-        const { limit, cursor, outcome, dateTo, dateFrom, customerId } = request;
-        const _queryParams: Record<string, unknown> = {
-            limit,
-            cursor,
-            outcome,
-            dateTo,
-            dateFrom,
-            customerId,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
-            }),
-            requestOptions?.headers,
+    ): Promise<core.Page<Lorikeet.ConversationDetailsResponseDto, Lorikeet.ConversationListResponseDto>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Lorikeet.ListConversationsRequest,
+            ): Promise<core.WithRawResponse<Lorikeet.ConversationListResponseDto>> => {
+                const { limit, cursor, outcome, dateTo, dateFrom, customerId } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    outcome,
+                    dateTo,
+                    dateFrom,
+                    customerId,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await (this._options.fetcher ?? core.fetcher)({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.LorikeetEnvironment.Default,
+                        "v1/conversation",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as Lorikeet.ConversationListResponseDto,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/conversation");
+            },
         );
-        const _response = await (this._options.fetcher ?? core.fetcher)({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
-                "v1/conversation",
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Lorikeet.ConversationDetailsResponseDto, Lorikeet.ConversationListResponseDto>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.conversations ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
         });
-        if (_response.ok) {
-            return { data: _response.body as Lorikeet.ConversationListResponseDto, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            throw new errors.LorikeetError({
-                statusCode: _response.error.statusCode,
-                body: _response.error.body,
-                rawResponse: _response.rawResponse,
-            });
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/conversation");
     }
 
     /**
@@ -188,7 +200,7 @@ export class ConversationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/conversation/${core.url.encodePathParam(conversationId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -272,7 +284,7 @@ export class ConversationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/conversation/${core.url.encodePathParam(conversationId, errors.LorikeetError)}`,
             ),
             method: "PATCH",
@@ -354,7 +366,7 @@ export class ConversationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/conversation/${core.url.encodePathParam(conversationId, errors.LorikeetError)}/events`,
             ),
             method: "GET",
@@ -376,7 +388,7 @@ export class ConversationsClient {
                 url: core.url.join(
                     (await core.Supplier.get(this._options.baseUrl)) ??
                         (await core.Supplier.get(this._options.environment)) ??
-                        environments.LorikeetEnvironment.Production,
+                        environments.LorikeetEnvironment.Default,
                     `v1/conversation/${core.url.encodePathParam(conversationId, errors.LorikeetError)}/events`,
                 ),
                 method: "GET",

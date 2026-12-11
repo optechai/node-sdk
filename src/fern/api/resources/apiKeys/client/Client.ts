@@ -57,7 +57,7 @@ export class ApiKeysClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/api-keys",
             ),
             method: "GET",
@@ -126,7 +126,7 @@ export class ApiKeysClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/api-keys",
             ),
             method: "POST",
@@ -201,7 +201,7 @@ export class ApiKeysClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/api-keys/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -275,7 +275,7 @@ export class ApiKeysClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/api-keys/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "DELETE",

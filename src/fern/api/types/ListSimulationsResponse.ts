@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListSimulationsResponse {
+    /** The simulations on this page. */
     simulations: Lorikeet.PublicSimulation[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

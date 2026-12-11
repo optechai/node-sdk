@@ -38,7 +38,7 @@ export class OutcomesClient {
      *
      * @example
      *     await client.outcomes.list({
-     *         conciergeId: "conciergeId"
+     *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587"
      *     })
      */
     public list(
@@ -76,7 +76,7 @@ export class OutcomesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/outcomes",
             ),
             method: "GET",
@@ -130,7 +130,7 @@ export class OutcomesClient {
      *
      * @example
      *     await client.outcomes.create({
-     *         conciergeId: "conciergeId",
+     *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
      *         name: "name",
      *         description: "description",
      *         actions: [{
@@ -163,7 +163,7 @@ export class OutcomesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/outcomes",
             ),
             method: "POST",
@@ -253,7 +253,7 @@ export class OutcomesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/outcomes/${core.url.encodePathParam(outcomeId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -333,7 +333,7 @@ export class OutcomesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/outcomes/${core.url.encodePathParam(outcomeId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -411,7 +411,7 @@ export class OutcomesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/outcomes/${core.url.encodePathParam(outcomeId, errors.LorikeetError)}`,
             ),
             method: "PATCH",

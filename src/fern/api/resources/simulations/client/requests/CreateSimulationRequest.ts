@@ -5,15 +5,22 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         conciergeId: "conciergeId",
- *         name: "name",
- *         instructions: "instructions"
+ *         conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+ *         name: "Late order",
+ *         instructions: "You are a customer whose order is 3 days late. You are polite but want a date.",
+ *         initialMessage: "Hi, where is my order?",
+ *         expectations: ["The Concierge asks for the order number.", "The Concierge gives a delivery date."]
  *     }
  */
 export interface CreateSimulationRequest {
+    /** The Concierge to test. */
     conciergeId: Lorikeet.AgentId;
+    /** The name of the simulation. Names are unique in a workspace. */
     name: string;
+    /** What the simulated customer wants and how they behave. */
     instructions: string;
+    /** The first message of the customer. Omitted: the simulated customer writes one. */
     initialMessage?: string;
+    /** What the Concierge must do, one statement each. */
     expectations?: string[];
 }

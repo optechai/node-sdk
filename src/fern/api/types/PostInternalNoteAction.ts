@@ -3,9 +3,14 @@
 import type * as Lorikeet from "../index.js";
 
 export interface PostInternalNoteAction {
+    /** A fixed note. Each {{name}} is filled from inputs. Set this or instructions, not both. */
     content?: string | undefined;
+    /** The values of the placeholders in content. A placeholder with no value is left blank. */
     inputs?: Lorikeet.OutcomeTemplateInput[] | undefined;
+    /** What an AI-written note tells the person who picks up the ticket. Not posted on voice tickets. Set this or content, not both. */
     instructions?: string | undefined;
+    /** The variables that an AI-written note is written from, each a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. Omitted: conversationHistory. */
     variables?: string[] | undefined;
+    /** Post the note in Lorikeet only, not also in the ticketing system. Omitted: both. */
     internalOnly?: boolean | undefined;
 }

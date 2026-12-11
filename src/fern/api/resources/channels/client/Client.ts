@@ -36,7 +36,10 @@ export class ChannelsClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.channels.list()
+     *     await client.channels.list({
+     *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+     *         cursor: "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
+     *     })
      */
     public async list(
         request: Lorikeet.ListChannelsRequest = {},
@@ -67,7 +70,7 @@ export class ChannelsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/channels",
                     ),
                     method: "GET",
@@ -137,7 +140,7 @@ export class ChannelsClient {
      * @example
      *     await client.channels.create({
      *         mode: "CHAT",
-     *         conciergeId: "conciergeId",
+     *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
      *         displayName: "displayName"
      *     })
      */
@@ -165,7 +168,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/channels",
             ),
             method: "POST",
@@ -259,7 +262,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/channels/${core.url.encodePathParam(channelId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -338,7 +341,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/channels/${core.url.encodePathParam(channelId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -414,7 +417,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/channels/${core.url.encodePathParam(channelId, errors.LorikeetError)}`,
             ),
             method: "PATCH",
@@ -496,7 +499,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/channels/${core.url.encodePathParam(channelId, errors.LorikeetError)}/publish`,
             ),
             method: "POST",
@@ -584,7 +587,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/channels/${core.url.encodePathParam(channelId, errors.LorikeetError)}/discard-draft`,
             ),
             method: "POST",
@@ -666,7 +669,7 @@ export class ChannelsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/channels/${core.url.encodePathParam(channelId, errors.LorikeetError)}/versions`,
             ),
             method: "GET",

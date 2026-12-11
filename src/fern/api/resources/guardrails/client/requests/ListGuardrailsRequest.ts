@@ -4,13 +4,21 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+ *     }
  */
 export interface ListGuardrailsRequest {
+    /** Text to find in the name. */
     query?: string;
+    /** Only the guardrails with exactly this name. */
     name?: string;
+    /** Only the guardrails with this status. */
     status?: Lorikeet.GuardrailStatus;
+    /** Only the guardrails that check this type of message. */
     messageType?: Lorikeet.GuardrailMessageType;
+    /** The most guardrails to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.GuardrailId;
 }

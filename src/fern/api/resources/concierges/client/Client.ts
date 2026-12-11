@@ -36,7 +36,10 @@ export class ConciergesClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.concierges.list()
+     *     await client.concierges.list({
+     *         cursor: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+     *         brandId: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+     *     })
      */
     public async list(
         request: Lorikeet.ListConciergesRequest = {},
@@ -67,7 +70,7 @@ export class ConciergesClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/concierges",
                     ),
                     method: "GET",
@@ -135,8 +138,11 @@ export class ConciergesClient {
      *
      * @example
      *     await client.concierges.create({
-     *         name: "name",
-     *         description: "description"
+     *         name: "Support",
+     *         description: "Answers questions from customers of the Acme app.",
+     *         instructions: "Be brief and friendly. Escalate refund requests over $500.",
+     *         guardrailIds: ["a67324fb-e714-476c-a3dc-830979e987cf"],
+     *         skillIds: ["3f448558-14e6-45e5-8cd1-cab896547c41"]
      *     })
      */
     public create(
@@ -163,7 +169,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/concierges",
             ),
             method: "POST",
@@ -255,7 +261,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -335,7 +341,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -418,7 +424,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}`,
             ),
             method: "PATCH",
@@ -505,7 +511,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}/publish`,
             ),
             method: "POST",
@@ -593,7 +599,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}/discard-draft`,
             ),
             method: "POST",
@@ -675,7 +681,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}/versions`,
             ),
             method: "GET",
@@ -759,7 +765,7 @@ export class ConciergesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/concierges/${core.url.encodePathParam(conciergeId, errors.LorikeetError)}/restore`,
             ),
             method: "POST",

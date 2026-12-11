@@ -71,7 +71,7 @@ export class ConversationStartersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/${core.url.encodePathParam(id, errors.LorikeetError)}/conversation-starters`,
             ),
             method: "GET",

@@ -7,6 +7,6 @@ export type OutcomeTemplateInput =
     | {
           name: string;
           variable?: string | undefined;
-          toolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
+          toolOutput?: Lorikeet.OutcomeToolOutput | undefined;
           priorToolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
       };

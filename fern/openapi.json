@@ -264,6 +264,7 @@
             "name": "query",
             "in": "query",
             "required": false,
+            "description": "Text to find in the URL or endpoint.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -274,6 +275,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most APIs to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -285,6 +287,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -494,6 +497,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most auth configs to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -505,6 +509,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -711,6 +716,7 @@
             "name": "name",
             "in": "query",
             "required": false,
+            "description": "Only the brand with exactly this name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -721,6 +727,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most brands to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -732,6 +739,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -814,6 +822,7 @@
             "name": "mode",
             "in": "query",
             "required": false,
+            "description": "Only the channels of this kind.",
             "schema": {
               "allOf": [
                 {
@@ -826,6 +835,7 @@
             "name": "displayName",
             "in": "query",
             "required": false,
+            "description": "Only the channels with exactly this display name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -836,6 +846,7 @@
             "name": "conciergeId",
             "in": "query",
             "required": false,
+            "description": "Only the channels that this Concierge answers on. Returns one page.",
             "schema": {
               "allOf": [
                 {
@@ -848,6 +859,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most channels to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -859,6 +871,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -957,6 +970,7 @@
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -1216,6 +1230,7 @@
             "name": "query",
             "in": "query",
             "required": false,
+            "description": "Text to find in the name or description.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -1226,6 +1241,7 @@
             "name": "name",
             "in": "query",
             "required": false,
+            "description": "Only the Concierges with exactly this name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -1236,6 +1252,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most Concierges to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -1247,6 +1264,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -1259,6 +1277,7 @@
             "name": "brandId",
             "in": "query",
             "required": false,
+            "description": "Only the Concierges of this brand.",
             "schema": {
               "allOf": [
                 {
@@ -1354,6 +1373,7 @@
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -1671,6 +1691,7 @@
             "name": "query",
             "in": "query",
             "required": false,
+            "description": "Text to find in the name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -1681,6 +1702,7 @@
             "name": "name",
             "in": "query",
             "required": false,
+            "description": "Only the guardrails with exactly this name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -1691,6 +1713,7 @@
             "name": "status",
             "in": "query",
             "required": false,
+            "description": "Only the guardrails with this status.",
             "schema": {
               "allOf": [
                 {
@@ -1703,6 +1726,7 @@
             "name": "messageType",
             "in": "query",
             "required": false,
+            "description": "Only the guardrails that check this type of message.",
             "schema": {
               "allOf": [
                 {
@@ -1715,6 +1739,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most guardrails to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -1726,6 +1751,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -1815,6 +1841,7 @@
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -2071,14 +2098,20 @@
             "name": "conciergeId",
             "in": "query",
             "required": true,
+            "description": "The Concierge whose outcomes to list.",
             "schema": {
-              "$ref": "#/components/schemas/AgentId"
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/AgentId"
+                }
+              ]
             }
           },
           {
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "The version of the Concierge: live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -2174,6 +2207,7 @@
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "The version of the Concierge: live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -2300,14 +2334,20 @@
             "name": "conciergeId",
             "in": "query",
             "required": true,
+            "description": "The Concierge whose simulations to list.",
             "schema": {
-              "$ref": "#/components/schemas/AgentId"
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/AgentId"
+                }
+              ]
             }
           },
           {
             "name": "name",
             "in": "query",
             "required": false,
+            "description": "Only the simulation with exactly this name. Names are unique.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -2318,6 +2358,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most simulations to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -2329,6 +2370,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -2668,6 +2710,7 @@
             "name": "query",
             "in": "query",
             "required": false,
+            "description": "Text to find in the name or description.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -2678,6 +2721,7 @@
             "name": "name",
             "in": "query",
             "required": false,
+            "description": "Only the skills with exactly this name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -2688,6 +2732,7 @@
             "name": "archived",
             "in": "query",
             "required": false,
+            "description": "true also lists archived skills.",
             "schema": {
               "type": "string",
               "enum": [
@@ -2700,6 +2745,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most skills to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -2711,6 +2757,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -2800,6 +2847,7 @@
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -3117,6 +3165,7 @@
             "name": "query",
             "in": "query",
             "required": false,
+            "description": "Text to find in the name or description.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -3127,6 +3176,7 @@
             "name": "name",
             "in": "query",
             "required": false,
+            "description": "Only the tool with exactly this name. Tool names are unique.",
             "schema": {
               "type": "string",
               "pattern": "^[a-zA-Z0-9_-]{1,64}$"
@@ -3136,6 +3186,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most tools to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -3147,6 +3198,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -3242,6 +3294,7 @@
             "name": "version",
             "in": "query",
             "required": false,
+            "description": "live, draft or a version number. Omitted: the draft when there is one, else the live version.",
             "schema": {
               "allOf": [
                 {
@@ -5921,6 +5974,7 @@
             "name": "query",
             "in": "query",
             "required": false,
+            "description": "Text to find in the name.",
             "schema": {
               "type": "string",
               "minLength": 1,
@@ -5931,6 +5985,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most segments to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -5942,6 +5997,7 @@
             "name": "cursor",
             "in": "query",
             "required": false,
+            "description": "nextCursor from the previous page.",
             "schema": {
               "allOf": [
                 {
@@ -6153,6 +6209,7 @@
             "name": "offset",
             "in": "query",
             "required": false,
+            "description": "The number of members to skip.",
             "schema": {
               "default": 0,
               "type": "integer",
@@ -6164,6 +6221,7 @@
             "name": "limit",
             "in": "query",
             "required": false,
+            "description": "The most members to return.",
             "schema": {
               "default": 50,
               "type": "integer",
@@ -8535,11 +8593,15 @@
   "servers": [
     {
       "url": "https://api.lorikeetcx.ai",
-      "description": "Production"
+      "description": "US"
     },
     {
-      "url": "http://localhost:3000",
-      "description": "Development"
+      "url": "https://api.au.lorikeetcx.ai",
+      "description": "AU"
+    },
+    {
+      "url": "https://api.eu.lorikeetcx.ai",
+      "description": "EU"
     }
   ],
   "components": {
@@ -8695,7 +8757,8 @@
       "ApiId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
       },
       "ListApisResponse": {
         "type": "object",
@@ -8704,10 +8767,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Api"
-            }
+            },
+            "description": "The APIs on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -8734,27 +8799,41 @@
             "$ref": "#/components/schemas/ApiId"
           },
           "baseUrl": {
-            "type": "string"
+            "type": "string",
+            "description": "The URL that the endpoint is added to."
           },
           "endpoint": {
             "nullable": true,
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
             "type": "string"
           },
           "method": {
-            "$ref": "#/components/schemas/ApiMethod"
+            "description": "The HTTP method.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiMethod"
+              }
+            ]
           },
           "contentType": {
-            "$ref": "#/components/schemas/ApiContentType"
+            "description": "The content type of the request body.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiContentType"
+              }
+            ]
           },
           "headers": {
             "type": "object",
             "additionalProperties": {
               "type": "string",
               "maxLength": 8000
-            }
+            },
+            "description": "The request headers. Each value shows as \"<redacted>\". Send \"<redacted>\" back to keep the stored value."
           },
           "authConfigId": {
             "nullable": true,
+            "description": "The auth config that signs the request, or null.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/AuthConfigId"
@@ -8762,16 +8841,19 @@
             ]
           },
           "requiresExtraAuth": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the request is sent with the auth config. Without it, the auth config is not used."
           },
           "type": {
             "type": "string",
             "enum": [
               "REST"
-            ]
+            ],
+            "description": "A REST API with a JSON body template."
           },
           "requestBodyTemplate": {
             "nullable": true,
+            "description": "A JSON body with quoted {name} placeholders that a tool fills, or null.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/JsonValue"
@@ -8815,7 +8897,8 @@
       "AuthConfigId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "77981183-5f4c-452d-adf2-3d293959c272"
       },
       "JsonValue": {
         "anyOf": [
@@ -8850,27 +8933,41 @@
             "$ref": "#/components/schemas/ApiId"
           },
           "baseUrl": {
-            "type": "string"
+            "type": "string",
+            "description": "The URL that the endpoint is added to."
           },
           "endpoint": {
             "nullable": true,
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
             "type": "string"
           },
           "method": {
-            "$ref": "#/components/schemas/ApiMethod"
+            "description": "The HTTP method.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiMethod"
+              }
+            ]
           },
           "contentType": {
-            "$ref": "#/components/schemas/ApiContentType"
+            "description": "The content type of the request body.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiContentType"
+              }
+            ]
           },
           "headers": {
             "type": "object",
             "additionalProperties": {
               "type": "string",
               "maxLength": 8000
-            }
+            },
+            "description": "The request headers. Each value shows as \"<redacted>\". Send \"<redacted>\" back to keep the stored value."
           },
           "authConfigId": {
             "nullable": true,
+            "description": "The auth config that signs the request, or null.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/AuthConfigId"
@@ -8878,16 +8975,19 @@
             ]
           },
           "requiresExtraAuth": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the request is sent with the auth config. Without it, the auth config is not used."
           },
           "type": {
             "type": "string",
             "enum": [
               "GRAPHQL"
-            ]
+            ],
+            "description": "A GraphQL API."
           },
           "graphQlOperation": {
-            "type": "string"
+            "type": "string",
+            "description": "The GraphQL query or mutation."
           }
         },
         "required": [
@@ -8912,14 +9012,17 @@
               "baseUrl": {
                 "type": "string",
                 "maxLength": 2000,
-                "format": "uri"
+                "format": "uri",
+                "description": "The URL that the endpoint is added to."
               },
               "endpoint": {
                 "type": "string",
-                "maxLength": 2000
+                "maxLength": 2000,
+                "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}."
               },
               "contentType": {
                 "default": "application/json",
+                "description": "The content type of the request body. Default: application/json.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ApiContentType"
@@ -8927,6 +9030,7 @@
                 ]
               },
               "headers": {
+                "description": "The request headers.",
                 "type": "object",
                 "additionalProperties": {
                   "type": "string",
@@ -8934,6 +9038,7 @@
                 }
               },
               "authConfigId": {
+                "description": "The auth config that signs the request.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AuthConfigId"
@@ -8941,18 +9046,26 @@
                 ]
               },
               "requiresExtraAuth": {
+                "description": "Whether the request is sent with the auth config. Default: true when authConfigId is set.",
                 "type": "boolean"
               },
               "type": {
                 "type": "string",
                 "enum": [
                   "REST"
-                ]
+                ],
+                "description": "A REST API with a JSON body template."
               },
               "method": {
-                "$ref": "#/components/schemas/ApiMethod"
+                "description": "The HTTP method.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiMethod"
+                  }
+                ]
               },
               "requestBodyTemplate": {
+                "description": "A JSON object or array with quoted {name} placeholders that a tool fills, as in {\"amount\": \"{amount}\"}.",
                 "anyOf": [
                   {
                     "type": "object",
@@ -8983,14 +9096,17 @@
               "baseUrl": {
                 "type": "string",
                 "maxLength": 2000,
-                "format": "uri"
+                "format": "uri",
+                "description": "The URL that the endpoint is added to."
               },
               "endpoint": {
                 "type": "string",
-                "maxLength": 2000
+                "maxLength": 2000,
+                "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}."
               },
               "contentType": {
                 "default": "application/json",
+                "description": "The content type of the request body. Default: application/json.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ApiContentType"
@@ -8998,6 +9114,7 @@
                 ]
               },
               "headers": {
+                "description": "The request headers.",
                 "type": "object",
                 "additionalProperties": {
                   "type": "string",
@@ -9005,6 +9122,7 @@
                 }
               },
               "authConfigId": {
+                "description": "The auth config that signs the request.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AuthConfigId"
@@ -9012,16 +9130,19 @@
                 ]
               },
               "requiresExtraAuth": {
+                "description": "Whether the request is sent with the auth config. Default: true when authConfigId is set.",
                 "type": "boolean"
               },
               "type": {
                 "type": "string",
                 "enum": [
                   "GRAPHQL"
-                ]
+                ],
+                "description": "A GraphQL API."
               },
               "method": {
                 "default": "POST",
+                "description": "The HTTP method. Default: POST.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ApiMethod"
@@ -9031,7 +9152,8 @@
               "graphQlOperation": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 100000
+                "maxLength": 100000,
+                "description": "The GraphQL query or mutation."
               }
             },
             "required": [
@@ -9048,15 +9170,18 @@
         "type": "object",
         "properties": {
           "baseUrl": {
+            "description": "The URL that the endpoint is added to. While a tool uses the API, only a baseUrl with the same path and query can change.",
             "type": "string",
             "maxLength": 2000,
             "format": "uri"
           },
           "endpoint": {
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
             "type": "string",
             "maxLength": 2000
           },
           "method": {
+            "description": "The HTTP method.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ApiMethod"
@@ -9064,6 +9189,7 @@
             ]
           },
           "type": {
+            "description": "REST or GRAPHQL.",
             "type": "string",
             "enum": [
               "REST",
@@ -9071,6 +9197,7 @@
             ]
           },
           "contentType": {
+            "description": "The content type of the request body.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ApiContentType"
@@ -9078,6 +9205,7 @@
             ]
           },
           "headers": {
+            "description": "The request headers. Send \"<redacted>\" to keep a stored value.",
             "type": "object",
             "additionalProperties": {
               "type": "string",
@@ -9085,6 +9213,7 @@
             }
           },
           "requestBodyTemplate": {
+            "description": "A JSON body with quoted {name} placeholders, or null to remove it.",
             "nullable": true,
             "anyOf": [
               {
@@ -9102,11 +9231,13 @@
             ]
           },
           "graphQlOperation": {
+            "description": "The GraphQL query or mutation.",
             "type": "string",
             "minLength": 1,
             "maxLength": 100000
           },
           "authConfigId": {
+            "description": "The auth config that signs the request. null removes it.",
             "nullable": true,
             "allOf": [
               {
@@ -9115,6 +9246,7 @@
             ]
           },
           "requiresExtraAuth": {
+            "description": "Whether the request is sent with the auth config.",
             "type": "boolean"
           }
         },
@@ -9127,10 +9259,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AuthConfig"
-            }
+            },
+            "description": "The auth configs on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -9169,19 +9303,23 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "method": {
             "type": "string",
             "enum": [
               "BEARER"
-            ]
+            ],
+            "description": "Send a bearer token in the Authorization header."
           }
         },
         "required": [
@@ -9203,22 +9341,27 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "method": {
             "type": "string",
             "enum": [
               "BASIC"
-            ]
+            ],
+            "description": "Send HTTP basic authentication."
           },
           "username": {
-            "type": "string"
+            "type": "string",
+            "description": "The user name. The password is not returned."
           }
         },
         "required": [
@@ -9241,19 +9384,23 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "method": {
             "type": "string",
             "enum": [
               "API_KEY"
-            ]
+            ],
+            "description": "Send API keys in headers, cookies or the query string."
           },
           "apiKeys": {
             "type": "array",
@@ -9261,10 +9408,16 @@
               "type": "object",
               "properties": {
                 "in": {
-                  "$ref": "#/components/schemas/ApiKeyLocation"
+                  "description": "Where the key goes.",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ApiKeyLocation"
+                    }
+                  ]
                 },
                 "name": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The name of the header, cookie or query parameter."
                 }
               },
               "required": [
@@ -9272,7 +9425,8 @@
                 "name"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "The keys that are sent. The values are not returned."
           }
         },
         "required": [
@@ -9303,34 +9457,42 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "method": {
             "type": "string",
             "enum": [
               "OAUTH2_CLIENT_CREDENTIALS"
-            ]
+            ],
+            "description": "Get a token with the OAuth 2.0 client credentials grant."
           },
           "tokenUrl": {
-            "type": "string"
+            "type": "string",
+            "description": "The token endpoint."
           },
           "clientId": {
-            "type": "string"
+            "type": "string",
+            "description": "The client ID. The client secret is not returned."
           },
           "scopes": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The scopes to ask for."
           },
           "audience": {
             "nullable": true,
+            "description": "The audience to ask for, or null.",
             "type": "string"
           }
         },
@@ -9357,22 +9519,27 @@
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "method": {
             "type": "string",
             "enum": [
               "APP_ONLY"
-            ]
+            ],
+            "description": "A config that only the Lorikeet app can edit. The API can read it, attach it to an API and delete it."
           },
           "appMethod": {
-            "type": "string"
+            "type": "string",
+            "description": "The method of the config in the Lorikeet app, such as a customer token or a signed JWT."
           }
         },
         "required": [
@@ -9394,12 +9561,14 @@
                 "type": "string",
                 "enum": [
                   "BEARER"
-                ]
+                ],
+                "description": "Send a bearer token in the Authorization header."
               },
               "token": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "The bearer token. It is not returned."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9408,7 +9577,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9424,17 +9594,20 @@
                 "type": "string",
                 "enum": [
                   "BASIC"
-                ]
+                ],
+                "description": "Send HTTP basic authentication."
               },
               "username": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "The user name."
               },
               "password": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "The password. It is not returned."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9443,7 +9616,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9460,7 +9634,8 @@
                 "type": "string",
                 "enum": [
                   "API_KEY"
-                ]
+                ],
+                "description": "Send API keys in headers, cookies or the query string."
               },
               "apiKeys": {
                 "minItems": 1,
@@ -9471,6 +9646,7 @@
                   "properties": {
                     "in": {
                       "default": "header",
+                      "description": "Where the key goes. Default: header.",
                       "allOf": [
                         {
                           "$ref": "#/components/schemas/ApiKeyLocation"
@@ -9480,12 +9656,14 @@
                     "name": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 200
+                      "maxLength": 200,
+                      "description": "The name of the header, cookie or query parameter."
                     },
                     "value": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 20000
+                      "maxLength": 20000,
+                      "description": "The key. It is not returned."
                     }
                   },
                   "required": [
@@ -9493,7 +9671,8 @@
                     "value"
                   ],
                   "additionalProperties": false
-                }
+                },
+                "description": "The keys to send."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9502,7 +9681,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9518,22 +9698,26 @@
                 "type": "string",
                 "enum": [
                   "OAUTH2_CLIENT_CREDENTIALS"
-                ]
+                ],
+                "description": "Get a token with the OAuth 2.0 client credentials grant."
               },
               "tokenUrl": {
                 "type": "string",
                 "maxLength": 2000,
-                "format": "uri"
+                "format": "uri",
+                "description": "The token endpoint."
               },
               "clientId": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "The client ID."
               },
               "clientSecret": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "The client secret. It is not returned."
               },
               "scopes": {
                 "default": [],
@@ -9543,12 +9727,14 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 500
-                }
+                },
+                "description": "The scopes to ask for."
               },
               "audience": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 2000
+                "maxLength": 2000,
+                "description": "The audience to ask for."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9557,7 +9743,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9579,12 +9766,14 @@
                 "type": "string",
                 "enum": [
                   "BEARER"
-                ]
+                ],
+                "description": "Send a bearer token in the Authorization header."
               },
               "token": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "The bearer token. It is not returned."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9593,7 +9782,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9608,17 +9798,20 @@
                 "type": "string",
                 "enum": [
                   "BASIC"
-                ]
+                ],
+                "description": "Send HTTP basic authentication."
               },
               "username": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "The user name."
               },
               "password": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "The password. It is not returned."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9627,7 +9820,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9642,7 +9836,8 @@
                 "type": "string",
                 "enum": [
                   "API_KEY"
-                ]
+                ],
+                "description": "Send API keys in headers, cookies or the query string."
               },
               "apiKeys": {
                 "minItems": 1,
@@ -9653,6 +9848,7 @@
                   "properties": {
                     "in": {
                       "default": "header",
+                      "description": "Where the key goes. Default: header.",
                       "allOf": [
                         {
                           "$ref": "#/components/schemas/ApiKeyLocation"
@@ -9662,12 +9858,14 @@
                     "name": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 200
+                      "maxLength": 200,
+                      "description": "The name of the header, cookie or query parameter."
                     },
                     "value": {
                       "type": "string",
                       "minLength": 1,
-                      "maxLength": 20000
+                      "maxLength": 20000,
+                      "description": "The key. It is not returned."
                     }
                   },
                   "required": [
@@ -9675,7 +9873,8 @@
                     "value"
                   ],
                   "additionalProperties": false
-                }
+                },
+                "description": "The keys to send."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9684,7 +9883,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9699,22 +9899,26 @@
                 "type": "string",
                 "enum": [
                   "OAUTH2_CLIENT_CREDENTIALS"
-                ]
+                ],
+                "description": "Get a token with the OAuth 2.0 client credentials grant."
               },
               "tokenUrl": {
                 "type": "string",
                 "maxLength": 2000,
-                "format": "uri"
+                "format": "uri",
+                "description": "The token endpoint."
               },
               "clientId": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "The client ID."
               },
               "clientSecret": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "The client secret. It is not returned."
               },
               "scopes": {
                 "maxItems": 100,
@@ -9723,13 +9927,15 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 500
-                }
+                },
+                "description": "The scopes to ask for."
               },
               "audience": {
                 "nullable": true,
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 2000
+                "maxLength": 2000,
+                "description": "The audience to ask for."
               },
               "allowedHosts": {
                 "maxItems": 20,
@@ -9738,7 +9944,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
-                }
+                },
+                "description": "The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config."
               }
             },
             "required": [
@@ -9751,7 +9958,8 @@
       "SegmentId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "d905996e-6b29-4ff0-aac5-086aa991ed10"
       },
       "ListBrandsResponse": {
         "type": "object",
@@ -9760,10 +9968,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PublicBrand"
-            }
+            },
+            "description": "The brands on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -9780,13 +9990,16 @@
             "$ref": "#/components/schemas/SegmentId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the brand."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -9810,12 +10023,14 @@
       "AgentId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587"
       },
       "ChannelConfigId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
       },
       "ListChannelsResponse": {
         "type": "object",
@@ -9824,10 +10039,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ChannelSummary"
-            }
+            },
+            "description": "The channels on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -9845,6 +10062,7 @@
           },
           "displayName": {
             "nullable": true,
+            "description": "The name of the channel in the Lorikeet app, or null.",
             "type": "string"
           },
           "brandId": {
@@ -9852,6 +10070,7 @@
           },
           "conciergeId": {
             "nullable": true,
+            "description": "The Concierge that answers on the channel, or null when none answers yet.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/AgentId"
@@ -9859,13 +10078,20 @@
             ]
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "mode": {
-            "$ref": "#/components/schemas/PublicChannelMode"
+            "description": "The kind of channel.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PublicChannelMode"
+              }
+            ]
           }
         },
         "required": [
@@ -9889,6 +10115,7 @@
               },
               "displayName": {
                 "nullable": true,
+                "description": "The name of the channel in the Lorikeet app, or null.",
                 "type": "string"
               },
               "brandId": {
@@ -9896,6 +10123,7 @@
               },
               "conciergeId": {
                 "nullable": true,
+                "description": "The Concierge that answers on the channel, or null when none answers yet.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AgentId"
@@ -9903,13 +10131,16 @@
                 ]
               },
               "createdAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object was created, as an ISO 8601 time."
               },
               "updatedAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object last changed, as an ISO 8601 time."
               },
               "version": {
                 "nullable": true,
+                "description": "The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChannelVersion"
@@ -9918,6 +10149,7 @@
               },
               "liveVersion": {
                 "nullable": true,
+                "description": "The number of the live version, or null when no version is live.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -9925,6 +10157,7 @@
               },
               "draftVersion": {
                 "nullable": true,
+                "description": "The number of the draft version, or null when there is no draft.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -9934,14 +10167,17 @@
                 "type": "string",
                 "enum": [
                   "CHAT"
-                ]
+                ],
+                "description": "The kind of channel."
               },
               "publicKey": {
                 "nullable": true,
+                "description": "The key of the chat widget. It is safe to put in a browser. Null when the channel has no Lorikeet chat widget.",
                 "type": "string"
               },
               "environment": {
                 "nullable": true,
+                "description": "The environment of the chat widget, or null when there is no widget.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChatEnvironment"
@@ -9973,6 +10209,7 @@
               },
               "displayName": {
                 "nullable": true,
+                "description": "The name of the channel in the Lorikeet app, or null.",
                 "type": "string"
               },
               "brandId": {
@@ -9980,6 +10217,7 @@
               },
               "conciergeId": {
                 "nullable": true,
+                "description": "The Concierge that answers on the channel, or null when none answers yet.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AgentId"
@@ -9987,13 +10225,16 @@
                 ]
               },
               "createdAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object was created, as an ISO 8601 time."
               },
               "updatedAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object last changed, as an ISO 8601 time."
               },
               "version": {
                 "nullable": true,
+                "description": "The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChannelVersion"
@@ -10002,6 +10243,7 @@
               },
               "liveVersion": {
                 "nullable": true,
+                "description": "The number of the live version, or null when no version is live.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10009,6 +10251,7 @@
               },
               "draftVersion": {
                 "nullable": true,
+                "description": "The number of the draft version, or null when there is no draft.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10018,7 +10261,8 @@
                 "type": "string",
                 "enum": [
                   "EMAIL"
-                ]
+                ],
+                "description": "The kind of channel."
               }
             },
             "required": [
@@ -10043,6 +10287,7 @@
               },
               "displayName": {
                 "nullable": true,
+                "description": "The name of the channel in the Lorikeet app, or null.",
                 "type": "string"
               },
               "brandId": {
@@ -10050,6 +10295,7 @@
               },
               "conciergeId": {
                 "nullable": true,
+                "description": "The Concierge that answers on the channel, or null when none answers yet.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AgentId"
@@ -10057,13 +10303,16 @@
                 ]
               },
               "createdAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object was created, as an ISO 8601 time."
               },
               "updatedAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object last changed, as an ISO 8601 time."
               },
               "version": {
                 "nullable": true,
+                "description": "The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChannelVersion"
@@ -10072,6 +10321,7 @@
               },
               "liveVersion": {
                 "nullable": true,
+                "description": "The number of the live version, or null when no version is live.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10079,6 +10329,7 @@
               },
               "draftVersion": {
                 "nullable": true,
+                "description": "The number of the draft version, or null when there is no draft.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10088,7 +10339,8 @@
                 "type": "string",
                 "enum": [
                   "VOICE"
-                ]
+                ],
+                "description": "The kind of channel."
               }
             },
             "required": [
@@ -10113,6 +10365,7 @@
               },
               "displayName": {
                 "nullable": true,
+                "description": "The name of the channel in the Lorikeet app, or null.",
                 "type": "string"
               },
               "brandId": {
@@ -10120,6 +10373,7 @@
               },
               "conciergeId": {
                 "nullable": true,
+                "description": "The Concierge that answers on the channel, or null when none answers yet.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AgentId"
@@ -10127,13 +10381,16 @@
                 ]
               },
               "createdAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object was created, as an ISO 8601 time."
               },
               "updatedAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object last changed, as an ISO 8601 time."
               },
               "version": {
                 "nullable": true,
+                "description": "The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChannelVersion"
@@ -10142,6 +10399,7 @@
               },
               "liveVersion": {
                 "nullable": true,
+                "description": "The number of the live version, or null when no version is live.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10149,6 +10407,7 @@
               },
               "draftVersion": {
                 "nullable": true,
+                "description": "The number of the draft version, or null when there is no draft.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10158,7 +10417,8 @@
                 "type": "string",
                 "enum": [
                   "SMS"
-                ]
+                ],
+                "description": "The kind of channel."
               }
             },
             "required": [
@@ -10183,6 +10443,7 @@
               },
               "displayName": {
                 "nullable": true,
+                "description": "The name of the channel in the Lorikeet app, or null.",
                 "type": "string"
               },
               "brandId": {
@@ -10190,6 +10451,7 @@
               },
               "conciergeId": {
                 "nullable": true,
+                "description": "The Concierge that answers on the channel, or null when none answers yet.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/AgentId"
@@ -10197,13 +10459,16 @@
                 ]
               },
               "createdAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object was created, as an ISO 8601 time."
               },
               "updatedAt": {
-                "type": "string"
+                "type": "string",
+                "description": "When the object last changed, as an ISO 8601 time."
               },
               "version": {
                 "nullable": true,
+                "description": "The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChannelVersion"
@@ -10212,6 +10477,7 @@
               },
               "liveVersion": {
                 "nullable": true,
+                "description": "The number of the live version, or null when no version is live.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10219,6 +10485,7 @@
               },
               "draftVersion": {
                 "nullable": true,
+                "description": "The number of the draft version, or null when there is no draft.",
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
@@ -10228,7 +10495,8 @@
                 "type": "string",
                 "enum": [
                   "WHATSAPP"
-                ]
+                ],
+                "description": "The kind of channel."
               }
             },
             "required": [
@@ -10254,21 +10522,30 @@
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The number of the version in the version history, from 1."
           },
           "status": {
-            "$ref": "#/components/schemas/ConciergeVersionStatus"
+            "description": "live: the version in use. draft: the version that you edit. history: an earlier version.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConciergeVersionStatus"
+              }
+            ]
           },
           "note": {
             "nullable": true,
+            "description": "What changed in the version, as written at publish, or null.",
             "type": "string"
           },
           "publishedAt": {
             "nullable": true,
+            "description": "When the version was published, as an ISO 8601 time, or null for the draft.",
             "type": "string"
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the version was created, as an ISO 8601 time."
           }
         },
         "required": [
@@ -10304,18 +10581,26 @@
                 "type": "string",
                 "enum": [
                   "CHAT"
-                ]
+                ],
+                "description": "The kind of channel. Only CHAT can be created."
               },
               "conciergeId": {
-                "$ref": "#/components/schemas/AgentId"
+                "description": "The Concierge that answers on the channel.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/AgentId"
+                  }
+                ]
               },
               "displayName": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 200
+                "maxLength": 200,
+                "description": "The name of the channel in the Lorikeet app."
               },
               "environment": {
                 "default": "LIVE",
+                "description": "The environment of the chat widget. A STAGING channel answers with the same live Concierge, but its conversations stay out of reports and start no outbound work.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ChatEnvironment"
@@ -10361,6 +10646,7 @@
         "type": "object",
         "properties": {
           "conciergeId": {
+            "description": "The Concierge that answers on the channel. It changes the draft.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/AgentId"
@@ -10368,6 +10654,7 @@
             ]
           },
           "displayName": {
+            "description": "The new display name. It changes at once.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
@@ -10379,6 +10666,7 @@
         "type": "object",
         "properties": {
           "note": {
+            "description": "What changed and why, for the version history.",
             "type": "string",
             "minLength": 1,
             "maxLength": 1000
@@ -10393,7 +10681,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ChannelVersion"
-            }
+            },
+            "description": "The versions, newest first."
           }
         },
         "required": [
@@ -10408,10 +10697,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConciergeSummary"
-            }
+            },
+            "description": "The Concierges on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -10429,6 +10720,7 @@
           },
           "brandId": {
             "nullable": true,
+            "description": "The brand that the Concierge speaks for, or null.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/SegmentId"
@@ -10436,13 +10728,16 @@
             ]
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the Concierge."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "What the Concierge does, for people."
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -10450,6 +10745,7 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -10457,13 +10753,16 @@
           },
           "archivedAt": {
             "nullable": true,
+            "description": "When the Concierge was archived, as an ISO 8601 time, or null.",
             "type": "string"
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -10487,6 +10786,7 @@
           },
           "brandId": {
             "nullable": true,
+            "description": "The brand that the Concierge speaks for, or null.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/SegmentId"
@@ -10494,43 +10794,51 @@
             ]
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the Concierge."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "What the Concierge does, for people."
           },
           "instructions": {
-            "type": "string"
+            "type": "string",
+            "description": "The instructions of the Concierge, in markdown. An @mention names a tool, skill, outcome or guardrail."
           },
           "toolIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ToolId"
-            }
+            },
+            "description": "The tools that the instructions mention."
           },
           "skillIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SkillId"
-            }
+            },
+            "description": "The skills that the Concierge can load."
           },
           "outcomeIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeId"
-            }
+            },
+            "description": "The outcomes that the instructions mention."
           },
           "guardrailIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GuardrailId"
-            }
+            },
+            "description": "The guardrails that check the messages of the Concierge."
           },
           "version": {
             "$ref": "#/components/schemas/ChannelVersion"
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -10538,6 +10846,7 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -10545,13 +10854,16 @@
           },
           "archivedAt": {
             "nullable": true,
+            "description": "When the Concierge was archived, as an ISO 8601 time, or null.",
             "type": "string"
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -10576,27 +10888,32 @@
       "ToolId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "579a757a-3046-4a2c-a167-9adaa82a8ad3"
       },
       "SkillId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
       },
       "OutcomeId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+        "example": "809232c0-9345-495c-a93b-90784d59b0cb"
       },
       "GuardrailId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
       },
       "CreateConciergeRequest": {
         "type": "object",
         "properties": {
           "brandId": {
+            "description": "The brand that the Concierge speaks for. Omit it when the workspace has one brand or none.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/SegmentId"
@@ -10606,17 +10923,21 @@
           "name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "The name of the Concierge."
           },
           "description": {
             "type": "string",
-            "maxLength": 2000
+            "maxLength": 2000,
+            "description": "What the Concierge does, for people."
           },
           "instructions": {
+            "description": "The instructions, in markdown. An @mention names a tool, skill, outcome or guardrail.",
             "type": "string",
             "maxLength": 100000
           },
           "guardrailIds": {
+            "description": "The guardrails that check the messages of the Concierge.",
             "maxItems": 100,
             "type": "array",
             "items": {
@@ -10624,6 +10945,7 @@
             }
           },
           "skillIds": {
+            "description": "The skills that the Concierge can load. Each skill must have a live version.",
             "maxItems": 100,
             "type": "array",
             "items": {
@@ -10635,25 +10957,40 @@
           "name",
           "description"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "example": {
+          "name": "Support",
+          "description": "Answers questions from customers of the Acme app.",
+          "instructions": "Be brief and friendly. Escalate refund requests over $500.",
+          "guardrailIds": [
+            "a67324fb-e714-476c-a3dc-830979e987cf"
+          ],
+          "skillIds": [
+            "3f448558-14e6-45e5-8cd1-cab896547c41"
+          ]
+        }
       },
       "UpdateConciergeRequest": {
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name. It changes at once.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
           "description": {
+            "description": "The new description. It changes at once.",
             "type": "string",
             "maxLength": 2000
           },
           "instructions": {
+            "description": "The new instructions. They change the draft.",
             "type": "string",
             "maxLength": 100000
           },
           "guardrailIds": {
+            "description": "The guardrails, in place of the current list. They change the draft.",
             "maxItems": 100,
             "type": "array",
             "items": {
@@ -10661,6 +10998,7 @@
             }
           },
           "skillIds": {
+            "description": "The skills, in place of the current list. They change the draft.",
             "maxItems": 100,
             "type": "array",
             "items": {
@@ -10674,11 +11012,13 @@
         "type": "object",
         "properties": {
           "note": {
+            "description": "What changed in this version.",
             "type": "string",
             "minLength": 1,
             "maxLength": 1000
           },
           "baseVersion": {
+            "description": "The liveVersion from a 409 draft_base_moved error. Send it to publish over the version that went live after the draft was made.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/VersionNumber"
@@ -10692,7 +11032,12 @@
         "type": "object",
         "properties": {
           "version": {
-            "$ref": "#/components/schemas/VersionNumber"
+            "description": "The version to make live again, as a new version.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VersionNumber"
+              }
+            ]
           }
         },
         "required": [
@@ -10721,10 +11066,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GuardrailSummary"
-            }
+            },
+            "description": "The live versions of the guardrails on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -10741,26 +11088,44 @@
             "$ref": "#/components/schemas/GuardrailId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the guardrail."
           },
           "status": {
-            "$ref": "#/components/schemas/GuardrailStatus"
+            "description": "ACTIVE: the guardrail runs. INACTIVE: it does not.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailStatus"
+              }
+            ]
           },
           "messageType": {
-            "$ref": "#/components/schemas/GuardrailMessageType"
+            "description": "CUSTOMER: check customer messages. BOT_RESPONSE: check the replies of the Concierge.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailMessageType"
+              }
+            ]
           },
           "trigger": {
-            "$ref": "#/components/schemas/GuardrailTrigger"
+            "description": "FIRST_MESSAGE: check only the first message. ALL_MESSAGES: check each message.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailTrigger"
+              }
+            ]
           },
           "priority": {
-            "type": "number"
+            "type": "number",
+            "description": "The order in which guardrails run. Lower runs first."
           },
           "detectionType": {
             "type": "string",
             "enum": [
               "LLM_PROMPT",
               "STRING_MATCH"
-            ]
+            ],
+            "description": "How the guardrail checks a message."
           },
           "actionType": {
             "type": "string",
@@ -10770,7 +11135,8 @@
               "STEER",
               "RUN_WORKFLOW",
               "ADD_ACTION"
-            ]
+            ],
+            "description": "What the guardrail does when the check matches."
           }
         },
         "required": [
@@ -10799,19 +11165,36 @@
             "$ref": "#/components/schemas/GuardrailId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the guardrail."
           },
           "status": {
-            "$ref": "#/components/schemas/GuardrailStatus"
+            "description": "ACTIVE: the guardrail runs. INACTIVE: it does not.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailStatus"
+              }
+            ]
           },
           "messageType": {
-            "$ref": "#/components/schemas/GuardrailMessageType"
+            "description": "CUSTOMER: check customer messages. BOT_RESPONSE: check the replies of the Concierge.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailMessageType"
+              }
+            ]
           },
           "trigger": {
-            "$ref": "#/components/schemas/GuardrailTrigger"
+            "description": "FIRST_MESSAGE: check only the first message. ALL_MESSAGES: check each message.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailTrigger"
+              }
+            ]
           },
           "priority": {
-            "type": "number"
+            "type": "number",
+            "description": "The order in which guardrails run. Lower runs first."
           },
           "detection": {
             "$ref": "#/components/schemas/GuardrailDetection"
@@ -10820,10 +11203,16 @@
             "$ref": "#/components/schemas/GuardrailAction"
           },
           "conciergeIds": {
-            "$ref": "#/components/schemas/GuardrailConciergeIds"
+            "description": "The Concierges that run the guardrail.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GuardrailConciergeIds"
+              }
+            ]
           },
           "version": {
             "nullable": true,
+            "description": "The version that this response shows. Null only for a guardrail saved before Lorikeet kept guardrail versions.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ChannelVersion"
@@ -10832,6 +11221,7 @@
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -10839,6 +11229,7 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -10870,12 +11261,14 @@
                 "type": "string",
                 "enum": [
                   "LLM_PROMPT"
-                ]
+                ],
+                "description": "A model judges the message against the prompt."
               },
               "prompt": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "What the model looks for in the message."
               }
             },
             "required": [
@@ -10891,7 +11284,8 @@
                 "type": "string",
                 "enum": [
                   "STRING_MATCH"
-                ]
+                ],
+                "description": "The check matches when the message has one of the phrases as a whole word or phrase. Case is ignored."
               },
               "phrases": {
                 "minItems": 1,
@@ -10901,7 +11295,8 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 500
-                }
+                },
+                "description": "The phrases to find."
               }
             },
             "required": [
@@ -10921,10 +11316,12 @@
                 "type": "string",
                 "enum": [
                   "ALERT"
-                ]
+                ],
+                "description": "Send an alert and let the conversation go on."
               },
               "slackChannelId": {
                 "default": null,
+                "description": "The Slack channel ID for the alert, or null for no Slack message.",
                 "nullable": true,
                 "type": "string",
                 "minLength": 1,
@@ -10932,6 +11329,7 @@
               },
               "tags": {
                 "default": [],
+                "description": "The tags to apply to the ticket.",
                 "maxItems": 50,
                 "type": "array",
                 "items": {
@@ -10942,6 +11340,7 @@
               },
               "runsAfterEscalation": {
                 "default": false,
+                "description": "Also check customer messages after a handoff. CUSTOMER guardrails only.",
                 "type": "boolean"
               }
             },
@@ -10960,7 +11359,8 @@
                 "type": "string",
                 "enum": [
                   "ESCALATE"
-                ]
+                ],
+                "description": "Hand the conversation to a person."
               }
             },
             "required": [
@@ -10975,12 +11375,14 @@
                 "type": "string",
                 "enum": [
                   "STEER"
-                ]
+                ],
+                "description": "Tell the Concierge how to answer."
               },
               "steeringPrompt": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "What the Concierge must do when the check matches."
               }
             },
             "required": [
@@ -10996,10 +11398,16 @@
                 "type": "string",
                 "enum": [
                   "RUN_WORKFLOW"
-                ]
+                ],
+                "description": "Run a workflow. CUSTOMER guardrails only."
               },
               "workflowId": {
-                "$ref": "#/components/schemas/WorkflowContainerId"
+                "description": "The workflow to run.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/WorkflowContainerId"
+                  }
+                ]
               }
             },
             "required": [
@@ -11015,7 +11423,8 @@
                 "type": "string",
                 "enum": [
                   "ADD_ACTION"
-                ]
+                ],
+                "description": "Add actions to the reply. BOT_RESPONSE guardrails only."
               },
               "addActions": {
                 "minItems": 1,
@@ -11023,7 +11432,8 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/GuardrailAddAction"
-                }
+                },
+                "description": "The actions to add."
               }
             },
             "required": [
@@ -11037,7 +11447,8 @@
       "WorkflowContainerId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "8b786aa3-a800-4f34-ab7f-7f0262376f73"
       },
       "GuardrailAddAction": {
         "oneOf": [
@@ -11048,9 +11459,11 @@
                 "type": "string",
                 "enum": [
                   "ESCALATE"
-                ]
+                ],
+                "description": "Hand the conversation to a person."
               },
               "silent": {
+                "description": "Hand off without a message to the customer.",
                 "type": "boolean"
               }
             },
@@ -11075,10 +11488,12 @@
           "name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "The name of the guardrail."
           },
           "status": {
             "default": "INACTIVE",
+            "description": "INACTIVE by default, so the guardrail has no effect until you set it ACTIVE.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailStatus"
@@ -11087,6 +11502,7 @@
           },
           "messageType": {
             "default": "CUSTOMER",
+            "description": "CUSTOMER: check customer messages. BOT_RESPONSE: check the replies of the Concierge.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailMessageType"
@@ -11095,6 +11511,7 @@
           },
           "trigger": {
             "default": "ALL_MESSAGES",
+            "description": "FIRST_MESSAGE or ALL_MESSAGES. BOT_RESPONSE needs ALL_MESSAGES.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailTrigger"
@@ -11102,6 +11519,7 @@
             ]
           },
           "priority": {
+            "description": "The order in which guardrails run. Lower runs first.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -11114,6 +11532,13 @@
           },
           "conciergeIds": {
             "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+            },
+            "description": "The Concierges that run the guardrail. The change goes to the draft of each Concierge.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailConciergeIds"
@@ -11127,7 +11552,22 @@
           "action",
           "conciergeIds"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "example": {
+          "name": "No legal advice",
+          "messageType": "BOT_RESPONSE",
+          "detection": {
+            "type": "LLM_PROMPT",
+            "prompt": "The reply gives legal advice."
+          },
+          "action": {
+            "type": "STEER",
+            "steeringPrompt": "Do not give legal advice. Suggest that the customer speaks to a lawyer."
+          },
+          "conciergeIds": [
+            "5f0ee9d2-11dc-46b1-939f-0cd4013923f8"
+          ]
+        }
       },
       "GuardrailActionInput": {
         "oneOf": [
@@ -11138,10 +11578,12 @@
                 "type": "string",
                 "enum": [
                   "ALERT"
-                ]
+                ],
+                "description": "Send an alert and let the conversation go on."
               },
               "slackChannelId": {
                 "default": null,
+                "description": "The Slack channel ID for the alert, or null for no Slack message.",
                 "nullable": true,
                 "type": "string",
                 "minLength": 1,
@@ -11149,6 +11591,7 @@
               },
               "tags": {
                 "default": [],
+                "description": "The tags to apply to the ticket.",
                 "maxItems": 50,
                 "type": "array",
                 "items": {
@@ -11159,6 +11602,7 @@
               },
               "runsAfterEscalation": {
                 "default": false,
+                "description": "Also check customer messages after a handoff. CUSTOMER guardrails only.",
                 "type": "boolean"
               }
             },
@@ -11174,7 +11618,8 @@
                 "type": "string",
                 "enum": [
                   "ESCALATE"
-                ]
+                ],
+                "description": "Hand the conversation to a person."
               }
             },
             "required": [
@@ -11189,12 +11634,14 @@
                 "type": "string",
                 "enum": [
                   "STEER"
-                ]
+                ],
+                "description": "Tell the Concierge how to answer."
               },
               "steeringPrompt": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 20000
+                "maxLength": 20000,
+                "description": "What the Concierge must do when the check matches."
               }
             },
             "required": [
@@ -11210,10 +11657,16 @@
                 "type": "string",
                 "enum": [
                   "RUN_WORKFLOW"
-                ]
+                ],
+                "description": "Run a workflow. CUSTOMER guardrails only."
               },
               "workflowId": {
-                "$ref": "#/components/schemas/WorkflowContainerId"
+                "description": "The workflow to run.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/WorkflowContainerId"
+                  }
+                ]
               }
             },
             "required": [
@@ -11229,7 +11682,8 @@
                 "type": "string",
                 "enum": [
                   "ADD_ACTION"
-                ]
+                ],
+                "description": "Add actions to the reply. BOT_RESPONSE guardrails only."
               },
               "addActions": {
                 "minItems": 1,
@@ -11237,7 +11691,8 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/GuardrailAddAction"
-                }
+                },
+                "description": "The actions to add."
               }
             },
             "required": [
@@ -11252,11 +11707,13 @@
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name. It changes the draft.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
           "status": {
+            "description": "ACTIVE or INACTIVE. It changes the live guardrail at once.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailStatus"
@@ -11264,6 +11721,7 @@
             ]
           },
           "messageType": {
+            "description": "The type of message to check. It changes the draft.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailMessageType"
@@ -11271,6 +11729,7 @@
             ]
           },
           "trigger": {
+            "description": "Which messages to check. It changes the draft.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/GuardrailTrigger"
@@ -11278,6 +11737,7 @@
             ]
           },
           "priority": {
+            "description": "The order in which guardrails run, lower first. It changes the live guardrail at once.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -11297,6 +11757,7 @@
             ]
           },
           "conciergeIds": {
+            "description": "The Concierges, in place of the current list. The change goes to the draft of each Concierge.",
             "minItems": 1,
             "allOf": [
               {
@@ -11311,11 +11772,13 @@
         "type": "object",
         "properties": {
           "note": {
+            "description": "What changed and why, for the version history.",
             "type": "string",
             "minLength": 1,
             "maxLength": 1000
           },
           "testOverrideReason": {
+            "description": "Why to publish when the last test run of the draft failed.",
             "type": "string",
             "minLength": 1,
             "maxLength": 1000
@@ -11330,10 +11793,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Outcome"
-            }
+            },
+            "description": "The outcomes of the Concierge."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Always null: the list has one page.",
             "type": "string"
           }
         },
@@ -11353,28 +11818,34 @@
             "$ref": "#/components/schemas/AgentId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the outcome."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "When the Concierge chooses the outcome."
           },
           "actions": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeAction"
-            }
+            },
+            "description": "What the outcome does, in order. A reply goes before tool calls, except a call whose output the reply uses."
           },
           "appOnlyActionTypes": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "The types of actions that only the Lorikeet app can edit. When the list has items, an update that sends actions is refused."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -11430,13 +11901,16 @@
             "type": "string",
             "enum": [
               "ReplyToCustomer"
-            ]
+            ],
+            "description": "Send a reply to the customer."
           },
           "content": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "The reply. Each {{name}} needs an input. To send the words of the Concierge, set this to {{message}} and inputs to [\"message\"]."
           },
           "inputs": {
+            "description": "The values of the placeholders in content. A name alone is a value that the Concierge supplies. Omit for a fixed reply.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeTemplateInput"
@@ -11460,20 +11934,24 @@
             "properties": {
               "name": {
                 "type": "string",
-                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$",
+                "description": "The placeholder, written as {{name}} in the content."
               },
               "variable": {
+                "description": "Fill the placeholder from this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field.",
                 "type": "string",
                 "minLength": 1
               },
               "toolOutput": {
+                "description": "Fill the placeholder from an output of an earlier ToolCall action in this outcome.",
                 "allOf": [
                   {
-                    "$ref": "#/components/schemas/OutcomePriorToolOutput"
+                    "$ref": "#/components/schemas/OutcomeToolOutput"
                   }
                 ]
               },
               "priorToolOutput": {
+                "description": "Fill the placeholder from an output of the last call that the Concierge made to a tool before it chose the outcome.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/OutcomePriorToolOutput"
@@ -11488,15 +11966,44 @@
           }
         ]
       },
+      "OutcomeToolOutput": {
+        "type": "object",
+        "properties": {
+          "toolId": {
+            "description": "The tool. An earlier ToolCall action in this outcome must call it.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolId"
+              }
+            ]
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The name of the output of the tool."
+          }
+        },
+        "required": [
+          "toolId",
+          "output"
+        ],
+        "additionalProperties": false
+      },
       "OutcomePriorToolOutput": {
         "type": "object",
         "properties": {
           "toolId": {
-            "$ref": "#/components/schemas/ToolId"
+            "description": "The tool that the Concierge called before it chose the outcome. The outcome reads the last result and does not call the tool again.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolId"
+              }
+            ]
           },
           "output": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "The name of the output of the tool."
           }
         },
         "required": [
@@ -11512,23 +12019,28 @@
             "type": "string",
             "enum": [
               "PostInternalNote"
-            ]
+            ],
+            "description": "Post a note that only staff can read."
           },
           "content": {
+            "description": "A fixed note. Each {{name}} is filled from inputs. Set this or instructions, not both.",
             "type": "string",
             "minLength": 1
           },
           "inputs": {
+            "description": "The values of the placeholders in content. A placeholder with no value is left blank.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeTemplateInput"
             }
           },
           "instructions": {
+            "description": "What an AI-written note tells the person who picks up the ticket. Not posted on voice tickets. Set this or content, not both.",
             "type": "string",
             "minLength": 1
           },
           "variables": {
+            "description": "The variables that an AI-written note is written from, each a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. Omitted: conversationHistory.",
             "type": "array",
             "items": {
               "type": "string",
@@ -11536,6 +12048,7 @@
             }
           },
           "internalOnly": {
+            "description": "Post the note in Lorikeet only, not also in the ticketing system. Omitted: both.",
             "type": "boolean"
           }
         },
@@ -11551,9 +12064,11 @@
             "type": "string",
             "enum": [
               "ApplyTag"
-            ]
+            ],
+            "description": "Apply tags to the ticket."
           },
           "tags": {
+            "description": "The tags to apply.",
             "minItems": 1,
             "type": "array",
             "items": {
@@ -11562,17 +12077,20 @@
             }
           },
           "variable": {
+            "description": "Apply the tags in this variable, in place of tags: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field.",
             "type": "string",
             "minLength": 1
           },
           "toolOutput": {
+            "description": "Apply the tags in an output of an earlier ToolCall action in this outcome, in place of tags.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/OutcomePriorToolOutput"
+                "$ref": "#/components/schemas/OutcomeToolOutput"
               }
             ]
           },
           "priorToolOutput": {
+            "description": "Apply the tags in an output of the last call that the Concierge made to a tool before it chose the outcome, in place of tags.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/OutcomePriorToolOutput"
@@ -11592,7 +12110,8 @@
             "type": "string",
             "enum": [
               "CloseTicket"
-            ]
+            ],
+            "description": "Close the ticket."
           }
         },
         "required": [
@@ -11607,24 +12126,29 @@
             "type": "string",
             "enum": [
               "EscalateToHuman"
-            ]
+            ],
+            "description": "Hand the ticket to a person."
           },
           "groupId": {
+            "description": "Send the ticket to this team or inbox ID in the ticketing system, in place of the escalation. Set this or workflowContainerId, not both.",
             "type": "string",
             "minLength": 1
           },
           "groupVariable": {
+            "description": "Like groupId, but take the ID from this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field.",
             "type": "string",
             "minLength": 1
           },
           "groupToolOutput": {
+            "description": "Like groupId, but take the ID from an output of an earlier ToolCall action in this outcome.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/OutcomePriorToolOutput"
+                "$ref": "#/components/schemas/OutcomeToolOutput"
               }
             ]
           },
           "groupPriorToolOutput": {
+            "description": "Like groupId, but take the ID from an output of the last call that the Concierge made to a tool before it chose the outcome.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/OutcomePriorToolOutput"
@@ -11632,6 +12156,7 @@
             ]
           },
           "integrationId": {
+            "description": "The integration whose help desk has the group. When it is not the help desk of the ticket, a ticket is created there. Needs a group.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/IntegrationId"
@@ -11639,12 +12164,14 @@
             ]
           },
           "customFields": {
+            "description": "Fields to set on the ticket at the handoff. Needs a group.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeCustomAttribute"
             }
           },
           "workflowContainerId": {
+            "description": "A wrap-up workflow to hand off through. It must be a subworkflow with no required variables. Omit it to use the escalation of the Concierge.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/WorkflowContainerId"
@@ -11652,9 +12179,11 @@
             ]
           },
           "lorikeetHelped": {
+            "description": "Whether Lorikeet helped the customer before the handoff. Omitted: true for a new action.",
             "type": "boolean"
           },
           "handoffMessage": {
+            "description": "What goes to the escalation workflow, and what the customer gets when no workflow runs. channel: the escalation message of the channel. agentReply: the message of the Concierge goes to the workflow. none: no message. Omitted: channel for a new action.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/HandoffMessage"
@@ -11670,16 +12199,19 @@
       "IntegrationId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "49cb34be-3b84-40d2-a0bc-2adac0862c12"
       },
       "OutcomeCustomAttribute": {
         "type": "object",
         "properties": {
           "key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "The name of the attribute or field."
           },
           "value": {
+            "description": "A fixed value: text, a number, true or false, or a list of text.",
             "anyOf": [
               {
                 "type": "string"
@@ -11699,10 +12231,12 @@
             ]
           },
           "variable": {
+            "description": "Take the value from this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field.",
             "type": "string",
             "minLength": 1
           },
           "priorToolOutput": {
+            "description": "Take the value from an output of the last call that the Concierge made to a tool before it chose the outcome.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/OutcomePriorToolOutput"
@@ -11730,7 +12264,8 @@
             "type": "string",
             "enum": [
               "GatherCSAT"
-            ]
+            ],
+            "description": "Ask the customer to rate the conversation."
           }
         },
         "required": [
@@ -11745,7 +12280,8 @@
             "type": "string",
             "enum": [
               "SetPriority"
-            ]
+            ],
+            "description": "Set the priority of the ticket."
           },
           "priority": {
             "type": "string",
@@ -11754,7 +12290,8 @@
               "normal",
               "high",
               "urgent"
-            ]
+            ],
+            "description": "The priority to set in the ticketing system."
           }
         },
         "required": [
@@ -11770,13 +12307,16 @@
             "type": "string",
             "enum": [
               "PostToSlack"
-            ]
+            ],
+            "description": "Post a message in Slack."
           },
           "channel": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "The ID of the Slack channel."
           },
           "groupIds": {
+            "description": "The IDs of the Slack user groups to mention.",
             "type": "array",
             "items": {
               "type": "string",
@@ -11784,20 +12324,24 @@
             }
           },
           "content": {
+            "description": "A fixed message. Each {{name}} is filled from inputs or variables. Set this or instructions, not both.",
             "type": "string",
             "minLength": 1
           },
           "inputs": {
+            "description": "The values of the placeholders in content. Set this or variables, not both.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeTemplateInput"
             }
           },
           "instructions": {
+            "description": "What an AI-written message says. Set this or content, not both.",
             "type": "string",
             "minLength": 1
           },
           "variables": {
+            "description": "The variables that the message uses, each a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. Omitted: none for a fixed message, conversationHistory for an AI-written one.",
             "type": "array",
             "items": {
               "type": "string",
@@ -11818,14 +12362,16 @@
             "type": "string",
             "enum": [
               "SetIntercomCustomAttributes"
-            ]
+            ],
+            "description": "Set custom attributes on the Intercom conversation."
           },
           "attributes": {
             "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeCustomAttribute"
-            }
+            },
+            "description": "The attributes to set."
           }
         },
         "required": [
@@ -11841,12 +12387,19 @@
             "type": "string",
             "enum": [
               "ToolCall"
-            ]
+            ],
+            "description": "Call a tool."
           },
           "toolId": {
-            "$ref": "#/components/schemas/ToolId"
+            "description": "The tool to call.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolId"
+              }
+            ]
           },
           "inputs": {
+            "description": "A value for each tool input. Each required input needs one.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeToolCallInput"
@@ -11864,9 +12417,11 @@
         "properties": {
           "key": {
             "type": "string",
-            "minLength": 1
+            "minLength": 1,
+            "description": "The name of the tool input."
           },
           "value": {
+            "description": "A fixed value: text, a number, true or false, or a list of text.",
             "anyOf": [
               {
                 "type": "string"
@@ -11886,17 +12441,20 @@
             ]
           },
           "variable": {
+            "description": "Send the value of this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field.",
             "type": "string",
             "minLength": 1
           },
           "toolOutput": {
+            "description": "Send an output of an earlier ToolCall action in this outcome.",
             "allOf": [
               {
-                "$ref": "#/components/schemas/OutcomePriorToolOutput"
+                "$ref": "#/components/schemas/OutcomeToolOutput"
               }
             ]
           },
           "priorToolOutput": {
+            "description": "Send an output of the last call that the Concierge made to a tool before it chose the outcome.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/OutcomePriorToolOutput"
@@ -11913,24 +12471,32 @@
         "type": "object",
         "properties": {
           "conciergeId": {
-            "$ref": "#/components/schemas/AgentId"
+            "description": "The Concierge to add the outcome to. The outcome goes to its draft.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentId"
+              }
+            ]
           },
           "name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 100
+            "maxLength": 100,
+            "description": "The name of the outcome."
           },
           "description": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 1000
+            "maxLength": 1000,
+            "description": "When the Concierge chooses the outcome."
           },
           "actions": {
             "maxItems": 50,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/OutcomeAction"
-            }
+            },
+            "description": "What the outcome does, in order."
           }
         },
         "required": [
@@ -11945,16 +12511,19 @@
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name.",
             "type": "string",
             "minLength": 1,
             "maxLength": 100
           },
           "description": {
+            "description": "The new description.",
             "type": "string",
             "minLength": 1,
             "maxLength": 1000
           },
           "actions": {
+            "description": "The actions, in place of the current list.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -11967,7 +12536,8 @@
       "SimulationId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
       },
       "ListSimulationsResponse": {
         "type": "object",
@@ -11976,10 +12546,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PublicSimulation"
-            }
+            },
+            "description": "The simulations on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -11999,26 +12571,32 @@
             "$ref": "#/components/schemas/AgentId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the simulation. Names are unique in a workspace."
           },
           "instructions": {
-            "type": "string"
+            "type": "string",
+            "description": "What the simulated customer wants and how they behave."
           },
           "initialMessage": {
             "nullable": true,
+            "description": "The first message of the customer, or null to let the simulated customer write one.",
             "type": "string"
           },
           "expectations": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "What the Concierge must do, one statement each, such as \"Refunds the order and tells the customer when the money arrives\"."
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -12037,24 +12615,33 @@
         "type": "object",
         "properties": {
           "conciergeId": {
-            "$ref": "#/components/schemas/AgentId"
+            "description": "The Concierge to test.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentId"
+              }
+            ]
           },
           "name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "The name of the simulation. Names are unique in a workspace."
           },
           "instructions": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 20000
+            "maxLength": 20000,
+            "description": "What the simulated customer wants and how they behave."
           },
           "initialMessage": {
+            "description": "The first message of the customer. Omitted: the simulated customer writes one.",
             "type": "string",
             "minLength": 1,
             "maxLength": 5000
           },
           "expectations": {
+            "description": "What the Concierge must do, one statement each.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -12069,28 +12656,42 @@
           "name",
           "instructions"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "example": {
+          "conciergeId": "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+          "name": "Late order",
+          "instructions": "You are a customer whose order is 3 days late. You are polite but want a date.",
+          "initialMessage": "Hi, where is my order?",
+          "expectations": [
+            "The Concierge asks for the order number.",
+            "The Concierge gives a delivery date."
+          ]
+        }
       },
       "UpdateSimulationRequest": {
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
           "instructions": {
+            "description": "The new instructions for the simulated customer.",
             "type": "string",
             "minLength": 1,
             "maxLength": 20000
           },
           "initialMessage": {
+            "description": "The first message of the customer. null clears it.",
             "nullable": true,
             "type": "string",
             "minLength": 1,
             "maxLength": 5000
           },
           "expectations": {
+            "description": "The expectations, in place of the current list.",
             "maxItems": 50,
             "type": "array",
             "items": {
@@ -12110,6 +12711,7 @@
           },
           "conciergeId": {
             "nullable": true,
+            "description": "The Concierge that the batch tests, or null.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/AgentId"
@@ -12117,32 +12719,42 @@
             ]
           },
           "status": {
-            "$ref": "#/components/schemas/SimulationBatchStatus"
+            "description": "completed when every run has ended, canceled runs included. A failed run still completes the batch: read failed and the state of each run.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SimulationBatchStatus"
+              }
+            ]
           },
           "total": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The number of runs."
           },
           "passed": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The number of runs that passed."
           },
           "failed": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The number of runs that failed an expectation."
           },
           "errored": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The number of runs that stopped on an error."
           },
           "canceled": {
             "type": "integer",
             "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+            "maximum": 9007199254740991,
+            "description": "The number of runs that were canceled."
           },
           "runs": {
             "type": "array",
@@ -12156,13 +12768,15 @@
                   "$ref": "#/components/schemas/SimulationId"
                 },
                 "name": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "The name of the simulation."
                 },
                 "state": {
                   "$ref": "#/components/schemas/SimulationRunState"
                 },
                 "reason": {
                   "nullable": true,
+                  "description": "Why the run did not pass, in one line, or null.",
                   "type": "string"
                 }
               },
@@ -12174,7 +12788,8 @@
                 "reason"
               ],
               "additionalProperties": false
-            }
+            },
+            "description": "One run for each simulation in the batch."
           }
         },
         "required": [
@@ -12193,7 +12808,8 @@
       "SimulationBatchId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "a68ce15d-f250-452d-af28-919748ed44f3"
       },
       "SimulationBatchStatus": {
         "type": "string",
@@ -12205,7 +12821,8 @@
       "SimulationRunId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "e5f59650-df41-47c4-a1ab-79e6fe106e11"
       },
       "SimulationRunState": {
         "type": "string",
@@ -12221,10 +12838,16 @@
         "type": "object",
         "properties": {
           "conciergeId": {
-            "$ref": "#/components/schemas/AgentId"
+            "description": "The Concierge to test.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgentId"
+              }
+            ]
           },
           "version": {
             "default": "draft",
+            "description": "The version of the Concierge to test: live, draft or a version number. Default: draft, so a publish can follow.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ChannelVersionSelector"
@@ -12232,6 +12855,7 @@
             ]
           },
           "simulationIds": {
+            "description": "The simulations to run. Omitted: all the simulations of the Concierge.",
             "minItems": 1,
             "maxItems": 100,
             "type": "array",
@@ -12240,6 +12864,7 @@
             }
           },
           "channelId": {
+            "description": "The channel whose settings the runs use. Omitted: a chat channel of the Concierge, else of its brand, else of the workspace.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ChannelConfigId"
@@ -12250,7 +12875,14 @@
         "required": [
           "conciergeId"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "example": {
+          "conciergeId": "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+          "version": "draft",
+          "simulationIds": [
+            "c45edfeb-8f05-4286-857a-1b293c8452e2"
+          ]
+        }
       },
       "ListSkillsResponse": {
         "type": "object",
@@ -12259,10 +12891,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PublicSkillSummary"
-            }
+            },
+            "description": "The skills on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -12279,13 +12913,16 @@
             "$ref": "#/components/schemas/SkillId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the skill."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "When to use the skill. The Concierge picks a skill on its name and description alone."
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -12293,6 +12930,7 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -12300,13 +12938,16 @@
           },
           "archivedAt": {
             "nullable": true,
+            "description": "When the skill was archived, as an ISO 8601 time, or null.",
             "type": "string"
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -12328,13 +12969,16 @@
             "$ref": "#/components/schemas/SkillId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the skill."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "When to use the skill. The Concierge picks a skill on its name and description alone."
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -12342,6 +12986,7 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -12349,22 +12994,27 @@
           },
           "archivedAt": {
             "nullable": true,
+            "description": "When the skill was archived, as an ISO 8601 time, or null.",
             "type": "string"
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "instructions": {
-            "type": "string"
+            "type": "string",
+            "description": "What the Concierge does when it uses the skill, in markdown. An @mention names a tool."
           },
           "toolIds": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ToolId"
-            }
+            },
+            "description": "The tools that the instructions mention."
           },
           "version": {
             "$ref": "#/components/schemas/ChannelVersion"
@@ -12391,14 +13041,17 @@
           "name": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "The name of the skill."
           },
           "description": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 2000
+            "maxLength": 2000,
+            "description": "When to use the skill. The Concierge picks a skill on its name and description alone."
           },
           "instructions": {
+            "description": "What the Concierge does when it uses the skill, in markdown. An @mention names a tool.",
             "type": "string",
             "maxLength": 100000
           }
@@ -12407,26 +13060,35 @@
           "name",
           "description"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "example": {
+          "name": "Track an order",
+          "description": "Use when the customer asks where their order is.",
+          "instructions": "Ask for the order number, then call @get_order_status and tell the customer the status."
+        }
       },
       "UpdateSkillRequest": {
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name. It changes at once.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
           },
           "description": {
+            "description": "The new description. It changes at once.",
             "type": "string",
             "minLength": 1,
             "maxLength": 2000
           },
           "instructions": {
+            "description": "The new instructions. They change the draft.",
             "type": "string",
             "maxLength": 100000
           },
           "archived": {
+            "description": "true archives the skill, so no new conversation loads it. false restores it.",
             "type": "boolean"
           }
         },
@@ -12436,11 +13098,13 @@
         "type": "object",
         "properties": {
           "note": {
+            "description": "What changed in this version.",
             "type": "string",
             "minLength": 1,
             "maxLength": 1000
           },
           "baseVersion": {
+            "description": "The liveVersion from a 409 draft_base_moved error. Send it to publish over the version that went live after the draft was made.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/VersionNumber"
@@ -12454,7 +13118,12 @@
         "type": "object",
         "properties": {
           "version": {
-            "$ref": "#/components/schemas/VersionNumber"
+            "description": "The version to make live again, as a new version.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/VersionNumber"
+              }
+            ]
           }
         },
         "required": [
@@ -12469,10 +13138,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ToolSummary"
-            }
+            },
+            "description": "The tools on this page, with the Lorikeet platform tools."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -12489,27 +13160,33 @@
             "$ref": "#/components/schemas/ToolId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name that the Concierge calls the tool by."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "What the tool does and when to call it, for the Concierge."
           },
           "type": {
             "type": "string",
             "enum": [
               "API",
               "APP_ONLY"
-            ]
+            ],
+            "description": "API: a tool that calls a saved API. APP_ONLY: a tool that only the Lorikeet app can edit."
           },
           "appType": {
             "nullable": true,
+            "description": "For an APP_ONLY tool, its type in the Lorikeet app. Else null.",
             "type": "string"
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -12540,16 +13217,24 @@
             "$ref": "#/components/schemas/ToolId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name that the Concierge calls the tool by."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "What the tool does and when to call it, for the Concierge."
           },
           "operation": {
-            "$ref": "#/components/schemas/ToolOperation"
+            "description": "READ: the tool only gets data. WRITE: the tool changes data or acts outside the conversation.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolOperation"
+              }
+            ]
           },
           "version": {
             "nullable": true,
+            "description": "The version that this response shows. Null for a tool with no version history, such as a Lorikeet tool.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ChannelVersion"
@@ -12558,6 +13243,7 @@
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -12565,48 +13251,67 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
             "maximum": 9007199254740991
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "type": {
             "type": "string",
             "enum": [
               "API"
-            ]
+            ],
+            "description": "A tool that calls a saved API."
           },
           "apiId": {
-            "$ref": "#/components/schemas/ApiId"
+            "description": "The API that the tool calls.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiId"
+              }
+            ]
           },
           "inputSchema": {
-            "$ref": "#/components/schemas/ToolInputSchema"
+            "description": "The inputs that the Concierge fills.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolInputSchema"
+              }
+            ]
           },
           "outputs": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ToolOutput"
-            }
+            },
+            "description": "The values that the tool reads from the response."
           },
           "inputTransform": {
             "nullable": true,
+            "description": "A JavaScript function that changes the inputs before the call, or null.",
             "type": "string"
           },
           "outputTransform": {
             "nullable": true,
+            "description": "A JavaScript function that changes the response before the outputs are read, or null.",
             "type": "string"
           },
           "async": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether the tool runs in the background, and the Concierge continues when it is done."
           },
           "timeoutSeconds": {
             "nullable": true,
+            "description": "How long a call can take, in seconds, or null for the default.",
             "type": "number"
           }
         },
@@ -12645,16 +13350,19 @@
             "type": "string",
             "enum": [
               "object"
-            ]
+            ],
+            "description": "Always object."
           },
           "properties": {
             "type": "object",
             "additionalProperties": {
               "$ref": "#/components/schemas/ToolInputProperty"
-            }
+            },
+            "description": "The inputs, by name."
           },
           "required": {
             "default": [],
+            "description": "The names of the inputs that the Concierge must fill.",
             "type": "array",
             "items": {
               "type": "string"
@@ -12672,13 +13380,20 @@
         "type": "object",
         "properties": {
           "type": {
-            "$ref": "#/components/schemas/ToolInputType"
+            "description": "The JSON type of the input.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolInputType"
+              }
+            ]
           },
           "description": {
+            "description": "What the Concierge puts in the input.",
             "type": "string",
             "maxLength": 2000
           },
           "inputLocation": {
+            "description": "path: fill a {name} placeholder in the endpoint of the API. body: set the value at jsonPointer in the body template.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ToolInputLocation"
@@ -12686,12 +13401,14 @@
             ]
           },
           "jsonPointer": {
+            "description": "For a body input, the JSON Pointer in the body template, as in /order/id.",
             "type": "string",
             "maxLength": 500,
             "format": "starts_with",
             "pattern": "^\\/.*"
           },
           "pathParameter": {
+            "description": "For a path input, the name of the placeholder in the endpoint.",
             "type": "string",
             "minLength": 1,
             "maxLength": 200
@@ -12726,14 +13443,17 @@
           "key": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 200
+            "maxLength": 200,
+            "description": "The name of the output. Outcomes and other tools read the output by this name."
           },
           "jsonPath": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 2000
+            "maxLength": 2000,
+            "description": "A JSONPath into the response body, as in $.order.status."
           },
           "expectedResultType": {
+            "description": "Single: one value. Multiple: a list of all the matches.",
             "type": "string",
             "enum": [
               "Single",
@@ -12741,6 +13461,7 @@
             ]
           },
           "description": {
+            "description": "What the output holds.",
             "type": "string",
             "maxLength": 2000
           }
@@ -12758,16 +13479,24 @@
             "$ref": "#/components/schemas/ToolId"
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name that the Concierge calls the tool by."
           },
           "description": {
-            "type": "string"
+            "type": "string",
+            "description": "What the tool does and when to call it, for the Concierge."
           },
           "operation": {
-            "$ref": "#/components/schemas/ToolOperation"
+            "description": "READ: the tool only gets data. WRITE: the tool changes data or acts outside the conversation.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ToolOperation"
+              }
+            ]
           },
           "version": {
             "nullable": true,
+            "description": "The version that this response shows. Null for a tool with no version history, such as a Lorikeet tool.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ChannelVersion"
@@ -12776,6 +13505,7 @@
           },
           "liveVersion": {
             "nullable": true,
+            "description": "The number of the live version, or null when no version is live.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -12783,25 +13513,30 @@
           },
           "draftVersion": {
             "nullable": true,
+            "description": "The number of the draft version, or null when there is no draft.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
             "maximum": 9007199254740991
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           },
           "type": {
             "type": "string",
             "enum": [
               "APP_ONLY"
-            ]
+            ],
+            "description": "A tool that only the Lorikeet app can edit, such as a code, integration or platform tool. A Concierge can use it."
           },
           "appType": {
-            "type": "string"
+            "type": "string",
+            "description": "The type of the tool in the Lorikeet app."
           }
         },
         "required": [
@@ -12828,19 +13563,23 @@
                 "type": "string",
                 "enum": [
                   "API"
-                ]
+                ],
+                "description": "A tool that calls a saved API. Only API tools can be created."
               },
               "name": {
                 "type": "string",
-                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                "description": "The name that the Concierge calls the tool by: 1 to 64 letters, digits, _ or -."
               },
               "description": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 5000
+                "maxLength": 5000,
+                "description": "What the tool does and when to call it, for the Concierge."
               },
               "operation": {
                 "default": "READ",
+                "description": "READ: the tool only gets data. WRITE: the tool changes data or acts outside the conversation. Default: READ.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ToolOperation"
@@ -12848,9 +13587,15 @@
                 ]
               },
               "apiId": {
-                "$ref": "#/components/schemas/ApiId"
+                "description": "The API that the tool calls.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiId"
+                  }
+                ]
               },
               "inputSchema": {
+                "description": "The inputs that the Concierge fills.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/ToolInputSchemaInput"
@@ -12858,6 +13603,7 @@
                 ]
               },
               "outputs": {
+                "description": "The values that the tool reads from the response.",
                 "maxItems": 100,
                 "type": "array",
                 "items": {
@@ -12865,19 +13611,23 @@
                 }
               },
               "inputTransform": {
+                "description": "A JavaScript function that changes the inputs before the call.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 100000
               },
               "outputTransform": {
+                "description": "A JavaScript function that changes the response before the outputs are read.",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 100000
               },
               "async": {
+                "description": "Run the tool in the background. The Concierge continues when it is done.",
                 "type": "boolean"
               },
               "timeoutSeconds": {
+                "description": "How long a call can take, in seconds: up to 60, or up to 900 when async is true.",
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 900
@@ -12889,7 +13639,35 @@
               "description",
               "apiId"
             ],
-            "additionalProperties": false
+            "additionalProperties": false,
+            "example": {
+              "type": "API",
+              "name": "get_order_status",
+              "description": "Gets the status of an order. Call it when the customer asks where their order is.",
+              "operation": "READ",
+              "apiId": "f201ee62-404a-4274-80cf-cabacdd00c8b",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "description": "The order number.",
+                    "inputLocation": "path",
+                    "pathParameter": "orderId"
+                  }
+                },
+                "required": [
+                  "orderId"
+                ]
+              },
+              "outputs": [
+                {
+                  "key": "status",
+                  "jsonPath": "$.order.status",
+                  "description": "The status of the order."
+                }
+              ]
+            }
           }
         ]
       },
@@ -12900,16 +13678,19 @@
             "type": "string",
             "enum": [
               "object"
-            ]
+            ],
+            "description": "Always object."
           },
           "properties": {
             "type": "object",
             "additionalProperties": {
               "$ref": "#/components/schemas/ToolInputProperty"
-            }
+            },
+            "description": "The inputs, by name."
           },
           "required": {
             "default": [],
+            "description": "The names of the inputs that the Concierge must fill.",
             "type": "array",
             "items": {
               "type": "string"
@@ -12926,15 +13707,18 @@
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name.",
             "type": "string",
             "pattern": "^[a-zA-Z0-9_-]{1,64}$"
           },
           "description": {
+            "description": "The new description.",
             "type": "string",
             "minLength": 1,
             "maxLength": 5000
           },
           "operation": {
+            "description": "READ can change to WRITE. WRITE cannot change to READ.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ToolOperation"
@@ -12942,6 +13726,7 @@
             ]
           },
           "inputSchema": {
+            "description": "The inputs, in place of the current ones.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ToolInputSchemaInput"
@@ -12949,6 +13734,7 @@
             ]
           },
           "outputs": {
+            "description": "The outputs, in place of the current list.",
             "maxItems": 100,
             "type": "array",
             "items": {
@@ -12956,21 +13742,25 @@
             }
           },
           "inputTransform": {
+            "description": "A JavaScript function that changes the inputs before the call. null removes it.",
             "nullable": true,
             "type": "string",
             "minLength": 1,
             "maxLength": 100000
           },
           "outputTransform": {
+            "description": "A JavaScript function that changes the response before the outputs are read. null removes it.",
             "nullable": true,
             "type": "string",
             "minLength": 1,
             "maxLength": 100000
           },
           "async": {
+            "description": "Run the tool in the background.",
             "type": "boolean"
           },
           "timeoutSeconds": {
+            "description": "How long a call can take, in seconds: up to 60, or up to 900 when async is true.",
             "type": "integer",
             "minimum": 1,
             "maximum": 900
@@ -12984,9 +13774,11 @@
           "note": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 1000
+            "maxLength": 1000,
+            "description": "What changed and why, for the version history."
           },
           "baseVersion": {
+            "description": "The liveVersion from a 409 draft_base_moved error. Send it to publish over the version that went live after the draft was made.",
             "type": "integer",
             "minimum": 0,
             "exclusiveMinimum": true,
@@ -14733,6 +15525,7 @@
         "type": "object",
         "properties": {
           "starters": {
+            "description": "The starters, best first.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/ConversationStarterDTO"
@@ -14753,7 +15546,8 @@
         "type": "object",
         "properties": {
           "text": {
-            "type": "string"
+            "type": "string",
+            "description": "The text to show the customer."
           },
           "basis": {
             "type": "string",
@@ -14954,11 +15748,13 @@
           },
           "createdAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -15318,11 +16114,13 @@
           },
           "createdAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -15523,34 +16321,45 @@
       "CustomerId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "4cdd4f17-e076-4633-aaf7-902a4909ef93"
       },
       "EnrollCustomerGoalRequest": {
         "type": "object",
         "properties": {
           "customerGoalId": {
-            "$ref": "#/components/schemas/CustomerGoalId"
+            "description": "The goal to enroll the customer in.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalId"
+              }
+            ]
           },
           "customer": {
             "type": "object",
             "properties": {
               "phoneNumber": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "description": "The phone number of the customer. It finds the customer, or creates one when there is no match."
               },
               "email": {
+                "description": "The email address of the customer.",
                 "type": "string",
                 "minLength": 1
               },
               "firstName": {
+                "description": "The first name of the customer.",
                 "type": "string",
                 "minLength": 1
               },
               "lastName": {
+                "description": "The last name of the customer.",
                 "type": "string",
                 "minLength": 1
               },
               "homeTimeZone": {
+                "description": "The IANA time zone where the customer lives, such as Australia/Sydney.",
                 "nullable": true,
                 "allOf": [
                   {
@@ -15559,6 +16368,7 @@
                 ]
               },
               "travel": {
+                "description": "A trip of the customer, so outbound contact uses the time zone of the trip.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/StatedTrip"
@@ -15568,7 +16378,8 @@
             },
             "required": [
               "phoneNumber"
-            ]
+            ],
+            "description": "The customer to enroll."
           }
         },
         "required": [
@@ -15579,7 +16390,8 @@
       "CustomerGoalId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "31977c1c-59a7-412d-a4a8-93ca0819743f"
       },
       "StatedTimeZone": {
         "type": "string",
@@ -15589,15 +16401,22 @@
         "type": "object",
         "properties": {
           "zone": {
-            "$ref": "#/components/schemas/StatedTimeZone"
+            "description": "The IANA time zone of the trip, such as Europe/London.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/StatedTimeZone"
+              }
+            ]
           },
           "from": {
             "type": "string",
-            "maxLength": 64
+            "maxLength": 64,
+            "description": "When the trip starts, as an ISO 8601 date or time. A time without an offset is read in zone."
           },
           "until": {
             "type": "string",
-            "maxLength": 64
+            "maxLength": 64,
+            "description": "When the trip ends, as an ISO 8601 date or time. It must be after from."
           }
         },
         "required": [
@@ -15609,7 +16428,8 @@
       "CustomerSegmentationId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "89cc9e13-7c81-4151-abdc-da1eccd7203e"
       },
       "ListCustomerSegmentsResponse": {
         "type": "object",
@@ -15618,10 +16438,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CustomerSegment"
-            }
+            },
+            "description": "The segments on this page."
           },
           "nextCursor": {
             "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "type": "string"
           }
         },
@@ -15635,20 +16457,24 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "string"
+            "type": "string",
+            "description": "The ID of the segment."
           },
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "The name of the segment."
           },
           "type": {
             "type": "string",
             "enum": [
               "RULES",
               "LIST"
-            ]
+            ],
+            "description": "RULES: the conditions decide the members. LIST: members are added through the API."
           },
           "match": {
             "nullable": true,
+            "description": "all: a member meets every condition. any: a member meets one. Null for a LIST segment.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerSegmentationMatch"
@@ -15657,16 +16483,19 @@
           },
           "conditions": {
             "nullable": true,
+            "description": "The conditions of a RULES segment. Null for a LIST segment.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CustomerSegmentationCondition"
             }
           },
           "createdAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
           },
           "updatedAt": {
-            "type": "string"
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
           }
         },
         "required": [
@@ -15705,12 +16534,14 @@
                 "type": "string",
                 "enum": [
                   "PROFILE_FIELD"
-                ]
+                ],
+                "description": "Compare a value of the customer profile."
               },
               "fieldId": {
                 "$ref": "#/components/schemas/CustomerProfileFieldId"
               },
               "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
                 "type": "string",
                 "minLength": 1
               },
@@ -15718,6 +16549,7 @@
                 "$ref": "#/components/schemas/CustomerSegmentationOperator"
               },
               "value": {
+                "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -15738,6 +16570,7 @@
                 ]
               },
               "ignoreCase": {
+                "description": "Compare text without case.",
                 "type": "boolean"
               }
             },
@@ -15755,12 +16588,14 @@
                 "type": "string",
                 "enum": [
                   "PROFILE_DATE"
-                ]
+                ],
+                "description": "Compare a date of the customer profile with now."
               },
               "fieldId": {
                 "$ref": "#/components/schemas/CustomerProfileFieldId"
               },
               "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
                 "type": "string",
                 "minLength": 1
               },
@@ -15771,7 +16606,8 @@
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
-                "maximum": 10000
+                "maximum": 10000,
+                "description": "The length of the period, in units."
               },
               "unit": {
                 "anyOf": [
@@ -15799,7 +16635,8 @@
                       "Months"
                     ]
                   }
-                ]
+                ],
+                "description": "The unit of amount."
               }
             },
             "required": [
@@ -15818,19 +16655,27 @@
                 "type": "string",
                 "enum": [
                   "PROFILE_LIST"
-                ]
+                ],
+                "description": "Check the items of a list in the customer profile."
               },
               "fieldId": {
                 "$ref": "#/components/schemas/CustomerProfileFieldId"
               },
               "path": {
+                "description": "A path to the list, for a field that holds an object.",
                 "type": "string",
                 "minLength": 1
               },
               "quantifier": {
-                "$ref": "#/components/schemas/CustomerSegmentationListQuantifier"
+                "description": "AtLeast or AtMost count items, or Every item, must meet where.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerSegmentationListQuantifier"
+                  }
+                ]
               },
               "count": {
+                "description": "The number of items for AtLeast and AtMost.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/CustomerSegmentationListCount"
@@ -15838,6 +16683,7 @@
                 ]
               },
               "where": {
+                "description": "The conditions that an item must meet. A path starts at the item.",
                 "minItems": 1,
                 "maxItems": 10,
                 "type": "array",
@@ -15850,9 +16696,11 @@
                           "type": "string",
                           "enum": [
                             "PROFILE_FIELD"
-                          ]
+                          ],
+                          "description": "Compare a value of the customer profile."
                         },
                         "path": {
+                          "description": "A path into the value of the field, for a field that holds an object.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -15860,6 +16708,7 @@
                           "$ref": "#/components/schemas/CustomerSegmentationOperator"
                         },
                         "value": {
+                          "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                           "anyOf": [
                             {
                               "type": "string"
@@ -15880,6 +16729,7 @@
                           ]
                         },
                         "ignoreCase": {
+                          "description": "Compare text without case.",
                           "type": "boolean"
                         }
                       },
@@ -15896,9 +16746,11 @@
                           "type": "string",
                           "enum": [
                             "PROFILE_DATE"
-                          ]
+                          ],
+                          "description": "Compare a date of the customer profile with now."
                         },
                         "path": {
+                          "description": "A path into the value of the field, for a field that holds an object.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -15909,7 +16761,8 @@
                           "type": "integer",
                           "minimum": 0,
                           "exclusiveMinimum": true,
-                          "maximum": 10000
+                          "maximum": 10000,
+                          "description": "The length of the period, in units."
                         },
                         "unit": {
                           "anyOf": [
@@ -15937,7 +16790,8 @@
                                 "Months"
                               ]
                             }
-                          ]
+                          ],
+                          "description": "The unit of amount."
                         }
                       },
                       "required": [
@@ -15968,12 +16822,14 @@
                     "type": "string",
                     "enum": [
                       "EVENT"
-                    ]
+                    ],
+                    "description": "Check the events of the customer."
                   },
                   "eventType": {
                     "$ref": "#/components/schemas/CustomerEventTypeName"
                   },
                   "source": {
+                    "description": "Only the events from this source.",
                     "allOf": [
                       {
                         "$ref": "#/components/schemas/CustomerEventSource"
@@ -15981,6 +16837,7 @@
                     ]
                   },
                   "where": {
+                    "description": "Conditions on the details of an event. An event must meet all of them.",
                     "minItems": 1,
                     "maxItems": 10,
                     "type": "array",
@@ -15991,6 +16848,7 @@
                           "$ref": "#/components/schemas/CustomerSegmentationOperator"
                         },
                         "value": {
+                          "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                           "anyOf": [
                             {
                               "type": "string"
@@ -16011,6 +16869,7 @@
                           ]
                         },
                         "ignoreCase": {
+                          "description": "Compare text without case.",
                           "type": "boolean"
                         },
                         "detail": {
@@ -16031,7 +16890,8 @@
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
-                    "maximum": 10000
+                    "maximum": 10000,
+                    "description": "The length of the period, in units."
                   },
                   "unit": {
                     "anyOf": [
@@ -16059,7 +16919,8 @@
                           "Months"
                         ]
                       }
-                    ]
+                    ],
+                    "description": "The unit of amount."
                   }
                 },
                 "required": [
@@ -16078,12 +16939,14 @@
                     "type": "string",
                     "enum": [
                       "EVENT"
-                    ]
+                    ],
+                    "description": "Check the events of the customer."
                   },
                   "eventType": {
                     "$ref": "#/components/schemas/CustomerEventTypeName"
                   },
                   "source": {
+                    "description": "Only the events from this source.",
                     "allOf": [
                       {
                         "$ref": "#/components/schemas/CustomerEventSource"
@@ -16091,6 +16954,7 @@
                     ]
                   },
                   "where": {
+                    "description": "Conditions on the details of an event. An event must meet all of them.",
                     "minItems": 1,
                     "maxItems": 10,
                     "type": "array",
@@ -16101,6 +16965,7 @@
                           "$ref": "#/components/schemas/CustomerSegmentationOperator"
                         },
                         "value": {
+                          "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                           "anyOf": [
                             {
                               "type": "string"
@@ -16121,6 +16986,7 @@
                           ]
                         },
                         "ignoreCase": {
+                          "description": "Compare text without case.",
                           "type": "boolean"
                         },
                         "detail": {
@@ -16152,7 +17018,8 @@
       "CustomerProfileFieldId": {
         "type": "string",
         "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$"
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "c58377ee-f1c8-48b1-acf6-4a909fbd7a9c"
       },
       "CustomerSegmentationOperator": {
         "type": "string",
@@ -16218,9 +17085,15 @@
         "type": "object",
         "properties": {
           "name": {
-            "$ref": "#/components/schemas/CustomerSegmentationName"
+            "description": "The name of the segment.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerSegmentationName"
+              }
+            ]
           },
           "match": {
+            "description": "all: a member meets every condition. any: a member meets one.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerSegmentationMatch"
@@ -16228,6 +17101,7 @@
             ]
           },
           "conditions": {
+            "description": "The conditions of a RULES segment. Omit them to make a LIST segment.",
             "minItems": 1,
             "maxItems": 50,
             "type": "array",
@@ -16239,7 +17113,10 @@
         "required": [
           "name"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "example": {
+          "name": "Beta testers"
+        }
       },
       "CustomerSegmentationName": {
         "type": "string",
@@ -16255,12 +17132,14 @@
                 "type": "string",
                 "enum": [
                   "PROFILE_FIELD"
-                ]
+                ],
+                "description": "Compare a value of the customer profile."
               },
               "fieldId": {
                 "$ref": "#/components/schemas/CustomerProfileFieldId"
               },
               "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
                 "type": "string",
                 "minLength": 1
               },
@@ -16268,6 +17147,7 @@
                 "$ref": "#/components/schemas/CustomerSegmentationOperator"
               },
               "value": {
+                "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                 "anyOf": [
                   {
                     "type": "string"
@@ -16288,6 +17168,7 @@
                 ]
               },
               "ignoreCase": {
+                "description": "Compare text without case.",
                 "type": "boolean"
               }
             },
@@ -16304,12 +17185,14 @@
                 "type": "string",
                 "enum": [
                   "PROFILE_DATE"
-                ]
+                ],
+                "description": "Compare a date of the customer profile with now."
               },
               "fieldId": {
                 "$ref": "#/components/schemas/CustomerProfileFieldId"
               },
               "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
                 "type": "string",
                 "minLength": 1
               },
@@ -16320,7 +17203,8 @@
                 "type": "integer",
                 "minimum": 0,
                 "exclusiveMinimum": true,
-                "maximum": 10000
+                "maximum": 10000,
+                "description": "The length of the period, in units."
               },
               "unit": {
                 "anyOf": [
@@ -16348,7 +17232,8 @@
                       "Months"
                     ]
                   }
-                ]
+                ],
+                "description": "The unit of amount."
               }
             },
             "required": [
@@ -16366,19 +17251,27 @@
                 "type": "string",
                 "enum": [
                   "PROFILE_LIST"
-                ]
+                ],
+                "description": "Check the items of a list in the customer profile."
               },
               "fieldId": {
                 "$ref": "#/components/schemas/CustomerProfileFieldId"
               },
               "path": {
+                "description": "A path to the list, for a field that holds an object.",
                 "type": "string",
                 "minLength": 1
               },
               "quantifier": {
-                "$ref": "#/components/schemas/CustomerSegmentationListQuantifier"
+                "description": "AtLeast or AtMost count items, or Every item, must meet where.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerSegmentationListQuantifier"
+                  }
+                ]
               },
               "count": {
+                "description": "The number of items for AtLeast and AtMost.",
                 "allOf": [
                   {
                     "$ref": "#/components/schemas/CustomerSegmentationListCount"
@@ -16386,6 +17279,7 @@
                 ]
               },
               "where": {
+                "description": "The conditions that an item must meet. A path starts at the item.",
                 "minItems": 1,
                 "maxItems": 10,
                 "type": "array",
@@ -16398,9 +17292,11 @@
                           "type": "string",
                           "enum": [
                             "PROFILE_FIELD"
-                          ]
+                          ],
+                          "description": "Compare a value of the customer profile."
                         },
                         "path": {
+                          "description": "A path into the value of the field, for a field that holds an object.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -16408,6 +17304,7 @@
                           "$ref": "#/components/schemas/CustomerSegmentationOperator"
                         },
                         "value": {
+                          "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                           "anyOf": [
                             {
                               "type": "string"
@@ -16428,6 +17325,7 @@
                           ]
                         },
                         "ignoreCase": {
+                          "description": "Compare text without case.",
                           "type": "boolean"
                         }
                       },
@@ -16443,9 +17341,11 @@
                           "type": "string",
                           "enum": [
                             "PROFILE_DATE"
-                          ]
+                          ],
+                          "description": "Compare a date of the customer profile with now."
                         },
                         "path": {
+                          "description": "A path into the value of the field, for a field that holds an object.",
                           "type": "string",
                           "minLength": 1
                         },
@@ -16456,7 +17356,8 @@
                           "type": "integer",
                           "minimum": 0,
                           "exclusiveMinimum": true,
-                          "maximum": 10000
+                          "maximum": 10000,
+                          "description": "The length of the period, in units."
                         },
                         "unit": {
                           "anyOf": [
@@ -16484,7 +17385,8 @@
                                 "Months"
                               ]
                             }
-                          ]
+                          ],
+                          "description": "The unit of amount."
                         }
                       },
                       "required": [
@@ -16513,12 +17415,14 @@
                     "type": "string",
                     "enum": [
                       "EVENT"
-                    ]
+                    ],
+                    "description": "Check the events of the customer."
                   },
                   "eventType": {
                     "$ref": "#/components/schemas/CustomerEventTypeName"
                   },
                   "source": {
+                    "description": "Only the events from this source.",
                     "allOf": [
                       {
                         "$ref": "#/components/schemas/CustomerEventSource"
@@ -16526,6 +17430,7 @@
                     ]
                   },
                   "where": {
+                    "description": "Conditions on the details of an event. An event must meet all of them.",
                     "minItems": 1,
                     "maxItems": 10,
                     "type": "array",
@@ -16536,6 +17441,7 @@
                           "$ref": "#/components/schemas/CustomerSegmentationOperator"
                         },
                         "value": {
+                          "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                           "anyOf": [
                             {
                               "type": "string"
@@ -16556,6 +17462,7 @@
                           ]
                         },
                         "ignoreCase": {
+                          "description": "Compare text without case.",
                           "type": "boolean"
                         },
                         "detail": {
@@ -16575,7 +17482,8 @@
                     "type": "integer",
                     "minimum": 0,
                     "exclusiveMinimum": true,
-                    "maximum": 10000
+                    "maximum": 10000,
+                    "description": "The length of the period, in units."
                   },
                   "unit": {
                     "anyOf": [
@@ -16603,7 +17511,8 @@
                           "Months"
                         ]
                       }
-                    ]
+                    ],
+                    "description": "The unit of amount."
                   }
                 },
                 "required": [
@@ -16621,12 +17530,14 @@
                     "type": "string",
                     "enum": [
                       "EVENT"
-                    ]
+                    ],
+                    "description": "Check the events of the customer."
                   },
                   "eventType": {
                     "$ref": "#/components/schemas/CustomerEventTypeName"
                   },
                   "source": {
+                    "description": "Only the events from this source.",
                     "allOf": [
                       {
                         "$ref": "#/components/schemas/CustomerEventSource"
@@ -16634,6 +17545,7 @@
                     ]
                   },
                   "where": {
+                    "description": "Conditions on the details of an event. An event must meet all of them.",
                     "minItems": 1,
                     "maxItems": 10,
                     "type": "array",
@@ -16644,6 +17556,7 @@
                           "$ref": "#/components/schemas/CustomerSegmentationOperator"
                         },
                         "value": {
+                          "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
                           "anyOf": [
                             {
                               "type": "string"
@@ -16664,6 +17577,7 @@
                           ]
                         },
                         "ignoreCase": {
+                          "description": "Compare text without case.",
                           "type": "boolean"
                         },
                         "detail": {
@@ -16695,6 +17609,7 @@
         "type": "object",
         "properties": {
           "name": {
+            "description": "The new name.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerSegmentationName"
@@ -16702,6 +17617,7 @@
             ]
           },
           "match": {
+            "description": "all or any.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerSegmentationMatch"
@@ -16709,6 +17625,7 @@
             ]
           },
           "conditions": {
+            "description": "The conditions, in place of the current list.",
             "minItems": 1,
             "maxItems": 50,
             "type": "array",
@@ -16726,10 +17643,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CustomerSegmentMember"
-            }
+            },
+            "description": "The members on this page."
           },
           "total": {
-            "type": "number"
+            "type": "number",
+            "description": "The number of members of the segment."
           }
         },
         "required": [
@@ -16742,19 +17661,28 @@
         "type": "object",
         "properties": {
           "id": {
-            "$ref": "#/components/schemas/CustomerId"
+            "description": "The ID of the customer.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerId"
+              }
+            ]
           },
           "remoteId": {
             "description": "The unique identifier for the customer in an external third-party system."
           },
-          "subscriberCustomerId": {},
+          "subscriberCustomerId": {
+            "description": "Your own ID for the customer."
+          },
           "displayName": {
             "description": "The name of the customer as it should be displayed in the UI."
           },
           "email": {
             "description": "The email address of the customer."
           },
-          "phoneNumber": {}
+          "phoneNumber": {
+            "description": "The phone number of the customer."
+          }
         },
         "required": [
           "id"
@@ -16765,7 +17693,8 @@
         "type": "object",
         "properties": {
           "added": {
-            "type": "number"
+            "type": "number",
+            "description": "The number of customers that were added. A customer that was already a member is not counted."
           }
         },
         "required": [
@@ -16782,7 +17711,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CustomerId"
-            }
+            },
+            "description": "The customers to add."
           }
         },
         "required": [
@@ -16801,8 +17731,8 @@
             }
           },
           "nextCursor": {
-            "type": "object",
-            "description": "Cursor for the next page of results, if available",
+            "type": "string",
+            "description": "Send as cursor to get the next page. Null on the last page.",
             "nullable": true
           }
         },
@@ -17341,7 +18271,12 @@
             "example": "Europe/London"
           },
           "origin": {
-            "$ref": "#/components/schemas/MessageOriginDTO"
+            "description": "How the customer made the message. Omit for a typed message.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MessageOriginDTO"
+              }
+            ]
           }
         },
         "required": [
@@ -18166,6 +19101,7 @@
         "type": "object",
         "properties": {
           "data": {
+            "description": "The events on this page, oldest first.",
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/SecurityEventExportEventDTO"
@@ -18176,7 +19112,8 @@
             "description": "Pass as cursor to read the next page. Returned even when hasMore is false, so a poller can resume from the end."
           },
           "hasMore": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "True when there are more events after this page."
           }
         },
         "required": [
@@ -18190,13 +19127,15 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "description": "The ID of the event."
           },
           "schemaVersion": {
             "type": "number",
             "enum": [
               1
-            ]
+            ],
+            "description": "The version of this event format."
           },
           "type": {
             "type": "string",
@@ -18263,6 +19202,10 @@
               "coach.auto_accept_enabled",
               "coach.edit_permission_changed",
               "prompt_injection.detected",
+              "intake.ticket_burst",
+              "suspicious_content.detected",
+              "callback_link.detected",
+              "intake.repeated_signal",
               "message.sent_as_human",
               "outbound.started",
               "campaign.launched",
@@ -18275,7 +19218,8 @@
               "consent.changed",
               "dnc.changed",
               "config.published"
-            ]
+            ],
+            "description": "What happened."
           },
           "category": {
             "type": "string",
@@ -18287,7 +19231,8 @@
               "egress",
               "protection",
               "customer_action"
-            ]
+            ],
+            "description": "The group of the type."
           },
           "occurredAt": {
             "type": "string",
@@ -18315,10 +19260,16 @@
               "success",
               "denied",
               "failed"
-            ]
+            ],
+            "description": "success, denied (refused by a permission check) or failed."
           },
           "actor": {
-            "$ref": "#/components/schemas/SecurityEventActorDTO"
+            "description": "Who did the action.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SecurityEventActorDTO"
+              }
+            ]
           },
           "surface": {
             "type": "string",
@@ -18330,13 +19281,20 @@
               "slack_coach",
               "clerk",
               "system"
-            ]
+            ],
+            "description": "Where the action came from."
           },
           "source": {
-            "$ref": "#/components/schemas/SecurityEventSourceDTO"
+            "description": "Details of the request.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SecurityEventSourceDTO"
+              }
+            ]
           },
           "target": {
             "nullable": true,
+            "description": "The object that the action changed or read. Null when there is none.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/SecurityEventTargetDTO"
@@ -18345,7 +19303,8 @@
           },
           "changeActionId": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The change record that the event belongs to, for configuration changes."
           },
           "details": {
             "type": "object",
@@ -18382,42 +19341,51 @@
               "lorikeet_staff",
               "identity_provider",
               "system"
-            ]
+            ],
+            "description": "The kind of actor that did the action."
           },
           "userId": {
             "type": "string",
             "nullable": true,
-            "format": "uuid"
+            "format": "uuid",
+            "description": "The ID of the User. Null when the actor is not a User."
           },
           "email": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The email address of the User, when known."
           },
           "displayName": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The name of the actor, when known."
           },
           "role": {
             "type": "string",
             "nullable": true,
-            "example": "org:admin"
+            "example": "org:admin",
+            "description": "The role of the User at the time of the event."
           },
           "apiKeyId": {
             "type": "string",
             "nullable": true,
-            "format": "uuid"
+            "format": "uuid",
+            "description": "The ID of the API key, for an api_key actor."
           },
           "apiKeyClientId": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The client ID of the API key, for an api_key actor."
           },
           "apiKeyName": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The name of the API key, for an api_key actor."
           },
           "oauthClientId": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The OAuth client that made the request, when there was one."
           }
         },
         "required": [
@@ -18437,23 +19405,28 @@
         "properties": {
           "ipAddress": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The IP address of the request."
           },
           "userAgent": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The User-Agent header of the request."
           },
           "sessionId": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The ID of the sign-in session."
           },
           "coachConversationId": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The Coach conversation that did the action, for the coach surfaces."
           },
           "traceId": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "The trace ID of the request, for Lorikeet support."
           }
         },
         "required": [
@@ -18469,10 +19442,12 @@
         "properties": {
           "type": {
             "type": "string",
-            "example": "api_key"
+            "example": "api_key",
+            "description": "The kind of object that the action changed or read."
           },
           "id": {
-            "type": "string"
+            "type": "string",
+            "description": "The ID of the object."
           },
           "label": {
             "type": "string",
@@ -18489,10 +19464,15 @@
       "ExportConversationsRequest": {
         "type": "object",
         "properties": {
-          "startDate": {},
-          "endDate": {},
+          "startDate": {
+            "description": "The start of the window, as an ISO 8601 time."
+          },
+          "endDate": {
+            "description": "The end of the window, as an ISO 8601 time. The window can be up to 90 days."
+          },
           "dateField": {
             "default": "createdAt",
+            "description": "The date that the window filters on. updatedAt also finds old conversations that changed in the window.",
             "type": "string",
             "enum": [
               "createdAt",
@@ -18501,14 +19481,17 @@
           },
           "limit": {
             "default": 100,
+            "description": "The most conversations to return, up to 500.",
             "type": "integer",
             "minimum": 1,
             "maximum": 500
           },
           "cursor": {
+            "description": "nextCursor from the previous page.",
             "type": "string"
           },
           "concierge": {
+            "description": "Only the conversations of these concierges, by name. One name or a list.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ExportConcierge"
@@ -18516,6 +19499,7 @@
             ]
           },
           "environmentModes": {
+            "description": "The environments to export from: LIVE, STAGING or SANDBOX. Default: LIVE.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/ExportEnvironmentModes"
@@ -18524,6 +19508,7 @@
           },
           "lagHandling": {
             "default": "require_lag",
+            "description": "require_lag: endDate must be at least 1 hour ago, so every conversation in the window is processed. caller_managed: no limit, and you handle the overlap.",
             "type": "string",
             "enum": [
               "require_lag",
@@ -18532,6 +19517,7 @@
           },
           "includeToolCalls": {
             "default": false,
+            "description": "Include the tool calls of each conversation.",
             "type": "boolean"
           }
         },
