@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListAuthConfigsResponse {
+    /** The auth configs on this page. */
     authConfigs: Lorikeet.AuthConfig[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

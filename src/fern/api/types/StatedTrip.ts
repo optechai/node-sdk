@@ -3,7 +3,10 @@
 import type * as Lorikeet from "../index.js";
 
 export interface StatedTrip {
+    /** The IANA time zone of the trip, such as Europe/London. */
     zone: Lorikeet.StatedTimeZone;
+    /** When the trip starts, as an ISO 8601 date or time. A time without an offset is read in zone. */
     from: string;
+    /** When the trip ends, as an ISO 8601 date or time. It must be after from. */
     until: string;
 }

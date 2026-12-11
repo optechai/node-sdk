@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListToolsResponse {
+    /** The tools on this page, with the Lorikeet platform tools. */
     tools: Lorikeet.ToolSummary[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

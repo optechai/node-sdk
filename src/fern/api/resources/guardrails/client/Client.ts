@@ -36,7 +36,9 @@ export class GuardrailsClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.guardrails.list()
+     *     await client.guardrails.list({
+     *         cursor: "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+     *     })
      */
     public async list(
         request: Lorikeet.ListGuardrailsRequest = {},
@@ -68,7 +70,7 @@ export class GuardrailsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/guardrails",
                     ),
                     method: "GET",
@@ -134,15 +136,17 @@ export class GuardrailsClient {
      *
      * @example
      *     await client.guardrails.create({
-     *         name: "name",
+     *         name: "No legal advice",
+     *         messageType: "BOT_RESPONSE",
      *         detection: {
      *             type: "LLM_PROMPT",
-     *             prompt: "prompt"
+     *             prompt: "The reply gives legal advice."
      *         },
      *         action: {
-     *             type: "ALERT"
+     *             type: "STEER",
+     *             steeringPrompt: "Do not give legal advice. Suggest that the customer speaks to a lawyer."
      *         },
-     *         conciergeIds: ["conciergeIds"]
+     *         conciergeIds: ["5f0ee9d2-11dc-46b1-939f-0cd4013923f8"]
      *     })
      */
     public create(
@@ -169,7 +173,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/guardrails",
             ),
             method: "POST",
@@ -257,7 +261,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/guardrails/${core.url.encodePathParam(guardrailId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -336,7 +340,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/guardrails/${core.url.encodePathParam(guardrailId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -417,7 +421,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/guardrails/${core.url.encodePathParam(guardrailId, errors.LorikeetError)}`,
             ),
             method: "PATCH",
@@ -503,7 +507,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/guardrails/${core.url.encodePathParam(guardrailId, errors.LorikeetError)}/publish`,
             ),
             method: "POST",
@@ -589,7 +593,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/guardrails/${core.url.encodePathParam(guardrailId, errors.LorikeetError)}/discard-draft`,
             ),
             method: "POST",
@@ -671,7 +675,7 @@ export class GuardrailsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/guardrails/${core.url.encodePathParam(guardrailId, errors.LorikeetError)}/versions`,
             ),
             method: "GET",

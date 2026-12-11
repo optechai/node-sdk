@@ -25,7 +25,9 @@ export interface ProfileFieldResponseDto {
     values?: string[] | undefined;
     /** Concierges this field is scoped to. Empty means every concierge. */
     segmentIds: string[];
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }
 

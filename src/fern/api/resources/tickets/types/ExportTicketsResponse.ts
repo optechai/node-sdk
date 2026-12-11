@@ -172,10 +172,9 @@ export namespace ExportTicketsResponse {
             }
 
             export const RolloutArm = {
-                New: "new",
+                Rollout: "rollout",
                 Live: "live",
                 SwitchedToLive: "switched-to-live",
-                NotInRollout: "not-in-rollout",
             } as const;
             export type RolloutArm = (typeof RolloutArm)[keyof typeof RolloutArm];
             export const RolloutUnit = {

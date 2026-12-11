@@ -4,13 +4,22 @@ import type * as Lorikeet from "../index.js";
 
 export interface AppOnlyTool {
     id: Lorikeet.ToolId;
+    /** The name that the Concierge calls the tool by. */
     name: string;
+    /** What the tool does and when to call it, for the Concierge. */
     description: string;
+    /** READ: the tool only gets data. WRITE: the tool changes data or acts outside the conversation. */
     operation: Lorikeet.ToolOperation;
+    /** The version that this response shows. Null for a tool with no version history, such as a Lorikeet tool. */
     version: Lorikeet.ChannelVersion | null;
+    /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;
+    /** The number of the draft version, or null when there is no draft. */
     draftVersion: number | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
+    /** The type of the tool in the Lorikeet app. */
     appType: string;
 }

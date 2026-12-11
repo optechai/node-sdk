@@ -3,10 +3,16 @@
 import type * as Lorikeet from "../index.js";
 
 export interface PostToSlackAction {
+    /** The ID of the Slack channel. */
     channel: string;
+    /** The IDs of the Slack user groups to mention. */
     groupIds?: string[] | undefined;
+    /** A fixed message. Each {{name}} is filled from inputs or variables. Set this or instructions, not both. */
     content?: string | undefined;
+    /** The values of the placeholders in content. Set this or variables, not both. */
     inputs?: Lorikeet.OutcomeTemplateInput[] | undefined;
+    /** What an AI-written message says. Set this or content, not both. */
     instructions?: string | undefined;
+    /** The variables that the message uses, each a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. Omitted: none for a fixed message, conversationHistory for an AI-written one. */
     variables?: string[] | undefined;
 }

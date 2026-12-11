@@ -3,9 +3,13 @@
 import type * as Lorikeet from "../index.js";
 
 export interface SecurityEventExportEventDto {
+    /** The ID of the event. */
     id: string;
+    /** The version of this event format. */
     schemaVersion: number;
+    /** What happened. */
     type: SecurityEventExportEventDto.Type;
+    /** The group of the type. */
     category: SecurityEventExportEventDto.Category;
     /** When it happened. For a coalesced event, the first occurrence in its window. */
     occurredAt: string;
@@ -15,17 +19,24 @@ export interface SecurityEventExportEventDto {
     occurrenceCount: number;
     /** When Lorikeet stored the event. For a coalesced event, its 30 minutes start about here. */
     recordedAt: string;
+    /** success, denied (refused by a permission check) or failed. */
     outcome: SecurityEventExportEventDto.Outcome;
+    /** Who did the action. */
     actor: Lorikeet.SecurityEventActorDto;
+    /** Where the action came from. */
     surface: SecurityEventExportEventDto.Surface;
+    /** Details of the request. */
     source: Lorikeet.SecurityEventSourceDto;
+    /** The object that the action changed or read. Null when there is none. */
     target: Lorikeet.SecurityEventTargetDto | null;
+    /** The change record that the event belongs to, for configuration changes. */
     changeActionId: string | null;
     /** Type-specific identifiers, counts and field names. Never message content or secrets. */
     details: Record<string, unknown>;
 }
 
 export namespace SecurityEventExportEventDto {
+    /** What happened. */
     export const Type = {
         SessionCreated: "session.created",
         SessionRevoked: "session.revoked",
@@ -103,6 +114,7 @@ export namespace SecurityEventExportEventDto {
         ConfigPublished: "config.published",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
+    /** The group of the type. */
     export const Category = {
         Identity: "identity",
         Credential: "credential",
@@ -113,12 +125,14 @@ export namespace SecurityEventExportEventDto {
         CustomerAction: "customer_action",
     } as const;
     export type Category = (typeof Category)[keyof typeof Category];
+    /** success, denied (refused by a permission check) or failed. */
     export const Outcome = {
         Success: "success",
         Denied: "denied",
         Failed: "failed",
     } as const;
     export type Outcome = (typeof Outcome)[keyof typeof Outcome];
+    /** Where the action came from. */
     export const Surface = {
         Web: "web",
         RestApi: "rest_api",

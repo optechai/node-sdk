@@ -5,24 +5,32 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         name: "name",
+ *         name: "No legal advice",
+ *         messageType: "BOT_RESPONSE",
  *         detection: {
  *             type: "LLM_PROMPT",
- *             prompt: "prompt"
+ *             prompt: "The reply gives legal advice."
  *         },
  *         action: {
- *             type: "ALERT"
+ *             type: "STEER",
+ *             steeringPrompt: "Do not give legal advice. Suggest that the customer speaks to a lawyer."
  *         },
- *         conciergeIds: ["conciergeIds"]
+ *         conciergeIds: ["5f0ee9d2-11dc-46b1-939f-0cd4013923f8"]
  *     }
  */
 export interface CreateGuardrailRequest {
+    /** The name of the guardrail. */
     name: string;
+    /** INACTIVE by default, so the guardrail has no effect until you set it ACTIVE. */
     status?: Lorikeet.GuardrailStatus;
+    /** CUSTOMER: check customer messages. BOT_RESPONSE: check the replies of the Concierge. */
     messageType?: Lorikeet.GuardrailMessageType;
+    /** FIRST_MESSAGE or ALL_MESSAGES. BOT_RESPONSE needs ALL_MESSAGES. */
     trigger?: Lorikeet.GuardrailTrigger;
+    /** The order in which guardrails run. Lower runs first. */
     priority?: number;
     detection: Lorikeet.GuardrailDetection;
     action: Lorikeet.GuardrailActionInput;
-    conciergeIds: Lorikeet.GuardrailConciergeIds;
+    /** The Concierges that run the guardrail. The change goes to the draft of each Concierge. */
+    conciergeIds: string[];
 }

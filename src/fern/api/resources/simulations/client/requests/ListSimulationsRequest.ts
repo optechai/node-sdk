@@ -5,12 +5,17 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         conciergeId: "conciergeId"
+ *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+ *         cursor: "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
  *     }
  */
 export interface ListSimulationsRequest {
+    /** The Concierge whose simulations to list. */
     conciergeId: Lorikeet.AgentId;
+    /** Only the simulation with exactly this name. Names are unique. */
     name?: string;
+    /** The most simulations to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.SimulationId;
 }

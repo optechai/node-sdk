@@ -5,11 +5,14 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         name: "name"
+ *         name: "Beta testers"
  *     }
  */
 export interface CreateCustomerSegmentRequest {
+    /** The name of the segment. */
     name: Lorikeet.CustomerSegmentationName;
+    /** all: a member meets every condition. any: a member meets one. */
     match?: Lorikeet.CustomerSegmentationMatch;
+    /** The conditions of a RULES segment. Omit them to make a LIST segment. */
     conditions?: Lorikeet.CustomerSegmentationConditionInput[];
 }
