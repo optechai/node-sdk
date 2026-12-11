@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ReplyToCustomerAction {
+    /** The reply. Each {{name}} needs an input. To send the words of the Concierge, set this to {{message}} and inputs to ["message"]. */
     content: string;
+    /** The values of the placeholders in content. A name alone is a value that the Concierge supplies. Omit for a fixed reply. */
     inputs?: Lorikeet.OutcomeTemplateInput[] | undefined;
 }

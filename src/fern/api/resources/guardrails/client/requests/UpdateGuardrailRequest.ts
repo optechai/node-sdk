@@ -7,12 +7,18 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateGuardrailRequest {
+    /** The new name. It changes the draft. */
     name?: string;
+    /** ACTIVE or INACTIVE. It changes the live guardrail at once. */
     status?: Lorikeet.GuardrailStatus;
+    /** The type of message to check. It changes the draft. */
     messageType?: Lorikeet.GuardrailMessageType;
+    /** Which messages to check. It changes the draft. */
     trigger?: Lorikeet.GuardrailTrigger;
+    /** The order in which guardrails run, lower first. It changes the live guardrail at once. */
     priority?: number;
     detection?: Lorikeet.GuardrailDetection;
     action?: Lorikeet.GuardrailActionInput;
+    /** The Concierges, in place of the current list. The change goes to the draft of each Concierge. */
     conciergeIds?: Lorikeet.GuardrailConciergeIds;
 }

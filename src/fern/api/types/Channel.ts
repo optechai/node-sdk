@@ -13,67 +13,104 @@ export namespace Channel {
     export interface Chat {
         mode: "CHAT";
         id: Lorikeet.ChannelConfigId;
+        /** The name of the channel in the Lorikeet app, or null. */
         displayName: string | null;
         brandId: Lorikeet.SegmentId;
+        /** The Concierge that answers on the channel, or null when none answers yet. */
         conciergeId: Lorikeet.AgentId | null;
+        /** When the object was created, as an ISO 8601 time. */
         createdAt: string;
+        /** When the object last changed, as an ISO 8601 time. */
         updatedAt: string;
+        /** The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions. */
         version: Lorikeet.ChannelVersion | null;
+        /** The number of the live version, or null when no version is live. */
         liveVersion: number | null;
+        /** The number of the draft version, or null when there is no draft. */
         draftVersion: number | null;
+        /** The key of the chat widget. It is safe to put in a browser. Null when the channel has no Lorikeet chat widget. */
         publicKey: string | null;
+        /** The environment of the chat widget, or null when there is no widget. */
         environment: Lorikeet.ChatEnvironment | null;
     }
 
     export interface Email {
         mode: "EMAIL";
         id: Lorikeet.ChannelConfigId;
+        /** The name of the channel in the Lorikeet app, or null. */
         displayName: string | null;
         brandId: Lorikeet.SegmentId;
+        /** The Concierge that answers on the channel, or null when none answers yet. */
         conciergeId: Lorikeet.AgentId | null;
+        /** When the object was created, as an ISO 8601 time. */
         createdAt: string;
+        /** When the object last changed, as an ISO 8601 time. */
         updatedAt: string;
+        /** The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions. */
         version: Lorikeet.ChannelVersion | null;
+        /** The number of the live version, or null when no version is live. */
         liveVersion: number | null;
+        /** The number of the draft version, or null when there is no draft. */
         draftVersion: number | null;
     }
 
     export interface Voice {
         mode: "VOICE";
         id: Lorikeet.ChannelConfigId;
+        /** The name of the channel in the Lorikeet app, or null. */
         displayName: string | null;
         brandId: Lorikeet.SegmentId;
+        /** The Concierge that answers on the channel, or null when none answers yet. */
         conciergeId: Lorikeet.AgentId | null;
+        /** When the object was created, as an ISO 8601 time. */
         createdAt: string;
+        /** When the object last changed, as an ISO 8601 time. */
         updatedAt: string;
+        /** The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions. */
         version: Lorikeet.ChannelVersion | null;
+        /** The number of the live version, or null when no version is live. */
         liveVersion: number | null;
+        /** The number of the draft version, or null when there is no draft. */
         draftVersion: number | null;
     }
 
     export interface Sms {
         mode: "SMS";
         id: Lorikeet.ChannelConfigId;
+        /** The name of the channel in the Lorikeet app, or null. */
         displayName: string | null;
         brandId: Lorikeet.SegmentId;
+        /** The Concierge that answers on the channel, or null when none answers yet. */
         conciergeId: Lorikeet.AgentId | null;
+        /** When the object was created, as an ISO 8601 time. */
         createdAt: string;
+        /** When the object last changed, as an ISO 8601 time. */
         updatedAt: string;
+        /** The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions. */
         version: Lorikeet.ChannelVersion | null;
+        /** The number of the live version, or null when no version is live. */
         liveVersion: number | null;
+        /** The number of the draft version, or null when there is no draft. */
         draftVersion: number | null;
     }
 
     export interface Whatsapp {
         mode: "WHATSAPP";
         id: Lorikeet.ChannelConfigId;
+        /** The name of the channel in the Lorikeet app, or null. */
         displayName: string | null;
         brandId: Lorikeet.SegmentId;
+        /** The Concierge that answers on the channel, or null when none answers yet. */
         conciergeId: Lorikeet.AgentId | null;
+        /** When the object was created, as an ISO 8601 time. */
         createdAt: string;
+        /** When the object last changed, as an ISO 8601 time. */
         updatedAt: string;
+        /** The version that this response shows. Null only for a channel saved before Lorikeet kept channel versions. */
         version: Lorikeet.ChannelVersion | null;
+        /** The number of the live version, or null when no version is live. */
         liveVersion: number | null;
+        /** The number of the draft version, or null when there is no draft. */
         draftVersion: number | null;
     }
 }

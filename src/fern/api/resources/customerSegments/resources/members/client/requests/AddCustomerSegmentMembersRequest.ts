@@ -5,9 +5,10 @@ import type * as Lorikeet from "../../../../../../index.js";
 /**
  * @example
  *     {
- *         customerIds: ["customerIds"]
+ *         customerIds: ["4cdd4f17-e076-4633-aaf7-902a4909ef93"]
  *     }
  */
 export interface AddCustomerSegmentMembersRequest {
+    /** The customers to add. */
     customerIds: Lorikeet.CustomerId[];
 }

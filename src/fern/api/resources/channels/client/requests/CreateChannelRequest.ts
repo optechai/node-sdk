@@ -6,18 +6,23 @@ import type * as Lorikeet from "../../../../index.js";
  * @example
  *     {
  *         mode: "CHAT",
- *         conciergeId: "conciergeId",
+ *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
  *         displayName: "displayName"
  *     }
  */
 export interface CreateChannelRequest {
+    /** The kind of channel. Only CHAT can be created. */
     mode: CreateChannelRequest.Mode;
+    /** The Concierge that answers on the channel. */
     conciergeId: Lorikeet.AgentId;
+    /** The name of the channel in the Lorikeet app. */
     displayName: string;
+    /** The environment of the chat widget. A STAGING channel answers with the same live Concierge, but its conversations stay out of reports and start no outbound work. */
     environment?: Lorikeet.ChatEnvironment;
 }
 
 export namespace CreateChannelRequest {
+    /** The kind of channel. Only CHAT can be created. */
     export const Mode = {
         Chat: "CHAT",
     } as const;

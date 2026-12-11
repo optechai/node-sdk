@@ -4,12 +4,20 @@ import type * as Lorikeet from "../index.js";
 
 export interface ConciergeSummary {
     id: Lorikeet.AgentId;
+    /** The brand that the Concierge speaks for, or null. */
     brandId: Lorikeet.SegmentId | null;
+    /** The name of the Concierge. */
     name: string;
+    /** What the Concierge does, for people. */
     description: string;
+    /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;
+    /** The number of the draft version, or null when there is no draft. */
     draftVersion: number | null;
+    /** When the Concierge was archived, as an ISO 8601 time, or null. */
     archivedAt: string | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }

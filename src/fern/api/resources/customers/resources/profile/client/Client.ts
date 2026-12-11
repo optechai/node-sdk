@@ -68,7 +68,7 @@ export class ProfileClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         `v1/customer/profile/${core.url.encodePathParam(id, errors.LorikeetError)}/history`,
                     ),
                     method: "GET",
@@ -168,7 +168,7 @@ export class ProfileClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/profile/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -251,7 +251,7 @@ export class ProfileClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/profile/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "PUT",
@@ -330,7 +330,7 @@ export class ProfileClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/profile/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "PATCH",

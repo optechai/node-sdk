@@ -4,8 +4,12 @@ import type * as Lorikeet from "../index.js";
 
 export interface AppOnlyAuthConfig {
     id: Lorikeet.AuthConfigId;
+    /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. */
     allowedHosts: string[];
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
+    /** The method of the config in the Lorikeet app, such as a customer token or a signed JWT. */
     appMethod: string;
 }

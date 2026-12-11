@@ -5,10 +5,16 @@ import type * as Lorikeet from "../index.js";
 export interface Outcome {
     id: Lorikeet.OutcomeId;
     conciergeId: Lorikeet.AgentId;
+    /** The name of the outcome. */
     name: string;
+    /** When the Concierge chooses the outcome. */
     description: string;
+    /** What the outcome does, in order. A reply goes before tool calls, except a call whose output the reply uses. */
     actions: Lorikeet.OutcomeAction[];
+    /** The types of actions that only the Lorikeet app can edit. When the list has items, an update that sends actions is refused. */
     appOnlyActionTypes: string[];
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }

@@ -22,5 +22,6 @@ export interface ConversationMessageDto {
     variables?: Record<string, unknown>;
     /** The IANA time zone the customer sent the message from, such as their device's zone. The agent reads the message's time in it. Omit on a message the agent sends. */
     timeZone?: string;
+    /** How the customer made the message. Omit for a typed message. */
     origin?: Lorikeet.MessageOriginDto;
 }
