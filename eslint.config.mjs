@@ -33,7 +33,8 @@ export default tseslint.config(
     },
   },
   {
-    files: ['tests/**', 'examples/**'],
+    // sync/ is its own package that depends on the published SDK.
+    files: ['tests/**', 'examples/**', 'sync/**'],
     rules: {
       'no-restricted-imports': 'off',
     },

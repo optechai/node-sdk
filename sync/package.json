@@ -1,0 +1,29 @@
+{
+  "name": "@lorikeetai/sync",
+  "version": "0.1.0",
+  "description": "Keep Lorikeet concierges, skills, tools, guardrails and message checks in your repository as Markdown, and sync them with pull and push.",
+  "license": "Apache-2.0",
+  "repository": "github:optechai/node-sdk",
+  "type": "module",
+  "bin": {
+    "lorikeet-sync": "src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "action.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@lorikeetai/node-sdk": "^4.2.0",
+    "yaml": "^2.9.1"
+  }
+}

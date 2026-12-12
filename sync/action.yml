@@ -1,0 +1,97 @@
+name: Lorikeet sync
+description: Check, publish and pull Lorikeet concierges, skills, tools, guardrails and message checks kept as Markdown in this repository.
+inputs:
+  command:
+    description: 'check (pull requests: dry run and a comment), deploy (push and publish), or pull (open a pull request with edits made in the app)'
+    required: true
+  dir:
+    description: Project folder
+    default: lorikeet
+  client-id:
+    description: Lorikeet client ID of a Full access key
+    required: true
+  client-secret:
+    description: Lorikeet client secret of a Full access key
+    required: true
+  base-url:
+    description: API root for the AU or EU region, for example https://api.au.lorikeetcx.ai
+    default: ''
+  github-token:
+    description: Token for the pull request comment and the pull request from pull
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - name: Install
+      shell: bash
+      run: npm ci --prefix "$GITHUB_ACTION_PATH" --omit=dev --no-audit --no-fund --loglevel=error
+
+    - name: Check
+      if: inputs.command == 'check'
+      shell: bash
+      env:
+        LORIKEET_CLIENT_ID: ${{ inputs.client-id }}
+        LORIKEET_CLIENT_SECRET: ${{ inputs.client-secret }}
+        LORIKEET_BASE_URL: ${{ inputs.base-url }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        PR: ${{ github.event.pull_request.number }}
+        SINCE: ${{ github.event.pull_request.base.sha }}
+        DIR: ${{ inputs.dir }}
+      run: |
+        set +e
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" push --dry-run --dir "$DIR" ${SINCE:+--since "$SINCE"} --summary "$RUNNER_TEMP/lorikeet.md"
+        status=$?
+        set -e
+        cat "$RUNNER_TEMP/lorikeet.md" >> "$GITHUB_STEP_SUMMARY" || true
+        if [ -n "$PR" ] && [ -s "$RUNNER_TEMP/lorikeet.md" ]; then
+          printf '%s\n\n<!-- lorikeet-sync -->\n' "$(cat "$RUNNER_TEMP/lorikeet.md")" > "$RUNNER_TEMP/comment.md"
+          gh pr comment "$PR" --edit-last --body-file "$RUNNER_TEMP/comment.md" 2>/dev/null \
+            || gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+        fi
+        exit $status
+
+    - name: Deploy
+      if: inputs.command == 'deploy'
+      shell: bash
+      env:
+        LORIKEET_CLIENT_ID: ${{ inputs.client-id }}
+        LORIKEET_CLIENT_SECRET: ${{ inputs.client-secret }}
+        LORIKEET_BASE_URL: ${{ inputs.base-url }}
+        SINCE: ${{ github.event.before }}
+        DIR: ${{ inputs.dir }}
+      run: |
+        set +e
+        case "$SINCE" in 0000000*) SINCE= ;; esac
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" push --dir "$DIR" ${SINCE:+--since "$SINCE"} --summary "$RUNNER_TEMP/lorikeet.md"
+        status=$?
+        set -e
+        cat "$RUNNER_TEMP/lorikeet.md" >> "$GITHUB_STEP_SUMMARY" || true
+        exit $status
+
+    - name: Pull edits made in the app
+      if: inputs.command == 'pull'
+      shell: bash
+      env:
+        LORIKEET_CLIENT_ID: ${{ inputs.client-id }}
+        LORIKEET_CLIENT_SECRET: ${{ inputs.client-secret }}
+        LORIKEET_BASE_URL: ${{ inputs.base-url }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        DIR: ${{ inputs.dir }}
+        BASE: ${{ github.event.repository.default_branch }}
+      run: |
+        node "$GITHUB_ACTION_PATH/src/cli.mjs" pull --dir "$DIR"
+        if [ -z "$(git status --porcelain -- "$DIR")" ]; then
+          echo "Nothing was changed in the app."
+          exit 0
+        fi
+        branch=lorikeet/app-edits
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout -B "$branch"
+        git add -- "$DIR"
+        git commit -m "Edits made in Lorikeet"
+        git push --force origin "$branch"
+        if ! gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+          gh pr create --base "$BASE" --head "$branch" --title "Edits made in Lorikeet" \
+            --body "These edits were made in the Lorikeet app after the files were last deployed. Merge this pull request to keep the repository current. Until it is merged, a deploy stops on the objects it changes, so these edits are not overwritten."
+        fi
