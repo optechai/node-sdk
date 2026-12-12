@@ -1,0 +1,17 @@
+{
+  "name": "@lorikeetai/cli-workspace",
+  "private": true,
+  "description": "Source of the @lorikeetai/cli npm package. scripts/cli-npm-pack.mjs copies lorikeet.js, sync/ and the dependencies below into the published package.",
+  "license": "Apache-2.0",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@lorikeetai/node-sdk": "^4.2.0",
+    "yaml": "^2.9.1"
+  }
+}

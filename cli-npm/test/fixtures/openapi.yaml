@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info: { title: Acme, version: '1' }
+servers:
+  - url: https://{env}.acme.com/v1
+    variables: { env: { default: api } }
+security: [{ bearer: [] }]
+paths:
+  /workspaces/{workspaceId}/members/remove:
+    parameters:
+      - {
+          name: workspaceId,
+          in: path,
+          required: true,
+          schema: { type: string },
+          description: The customer's workspace,
+        }
+    post:
+      operationId: removeMember
+      summary: Remove a member
+      parameters:
+        - { name: notify, in: query, required: true, schema: { type: boolean } }
+        - { name: trace, in: query, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RemoveMember' }
+  /members/{email}:
+    get:
+      operationId: getMember
+      security: []
+      parameters:
+        - { name: email, in: path, required: true, schema: { type: string } }
+components:
+  schemas:
+    RemoveMember:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, description: Email of the member to remove }
+        options:
+          type: object
+          properties:
+            reason: { type: string }
