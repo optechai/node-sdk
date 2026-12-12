@@ -4,7 +4,7 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fakeClient } from './fake-client.mjs';
-import { loadRemote, plan, push, pull, summary, guardAppEdits } from '../src/sync.mjs';
+import { loadRemote, plan, push, pull, summary, guardAppEdits } from '../sync/sync.mjs';
 
 const FIXTURE = path.resolve('test/fixtures/project');
 const auth = [{ id: 'auth-acme', method: 'BEARER', allowedHosts: ['api.acme.com'] }];

@@ -1,7 +1,19 @@
 #!/usr/bin/env node
 // Runs the native lorikeet binary from the package for this platform.
+// `lorikeet pull` and `lorikeet push` run in Node (sync/cli.mjs): they keep the agent in a repository folder.
 'use strict';
 const { spawnSync } = require('node:child_process');
+
+if (['pull', 'push'].includes(process.argv[2])) {
+  import('./sync/cli.mjs').then(
+    async ({ run }) => process.exit(await run(process.argv.slice(2))),
+    (e) => {
+      console.error(e.message);
+      process.exit(1);
+    },
+  );
+  return;
+}
 
 const key = `${process.platform}-${process.arch}`;
 const exe = process.platform === 'win32' ? 'lorikeet.exe' : 'lorikeet';

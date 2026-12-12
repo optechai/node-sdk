@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parse, stringify, skillMentions, atMentions, slug } from '../src/format.mjs';
+import { parse, stringify, skillMentions, atMentions, slug } from '../sync/format.mjs';
 
 test('front matter is optional and round-trips', () => {
   assert.deepEqual(parse('Just text.\n'), { data: {}, body: 'Just text.' });

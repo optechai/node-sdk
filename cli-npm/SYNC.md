@@ -1,6 +1,6 @@
-# Lorikeet sync
+# Keep your agent in a repository: lorikeet pull and lorikeet push
 
-Keep your Lorikeet concierges, skills, API tools, guardrails and message checks in your repository as Markdown. A GitHub Action checks each pull request, publishes on merge, and opens a pull request each night with any edits made in the Lorikeet app.
+`lorikeet pull` and `lorikeet push` keep your Lorikeet concierges, skills, API tools, guardrails and message checks in your repository as Markdown. A GitHub Action runs them: it checks each pull request, publishes on merge, and opens a pull request each night with any edits made in the Lorikeet app.
 
 ## Files
 
@@ -34,12 +34,15 @@ Front matter is optional. Add a field only when you need it:
 ## Commands
 
 ```sh
-npx @lorikeetai/sync pull             # write the workspace to lorikeet/
-npx @lorikeetai/sync push --dry-run   # check the files and show what would change
-npx @lorikeetai/sync push             # save drafts and publish
+lorikeet pull               # write the workspace to lorikeet/
+lorikeet push --dry-run     # check the files and show what would change
+lorikeet push               # save drafts and publish
+lorikeet push --help
 ```
 
-Set `LORIKEET_CLIENT_ID` and `LORIKEET_CLIENT_SECRET` to a Full access key, and `LORIKEET_BASE_URL` for the AU or EU region.
+Set `LORIKEET_CLIENT_ID` and `LORIKEET_CLIENT_SECRET` to a Full access key, and `LORIKEET_BASE_URL` for the AU or EU region. `pull` and `push` do not use `lorikeet auth login` yet.
+
+`pull` and `push` run in Node from the `@lorikeetai/cli` npm package (`sync/`). The native binary on its own (from the GitHub release) does not have them yet.
 
 `push` publishes tools, then skills, then guardrails and message checks, then concierges. It stops on an object that has an open draft made in the app. With `--since <commit>`, it also stops on an object that was changed and published in the app after that commit. `--force` overrides both. A file with an error stops the whole push before anything is written.
 
@@ -58,22 +61,25 @@ permissions:
   contents: write
   pull-requests: write
 jobs:
-  sync:
+  lorikeet:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: optechai/node-sdk/sync@main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: optechai/node-sdk/github-action@main
         with:
           command: ${{ github.event_name == 'pull_request' && 'check' || github.event_name == 'push' && 'deploy' || 'pull' }}
           client-id: ${{ secrets.LORIKEET_CLIENT_ID }}
           client-secret: ${{ secrets.LORIKEET_CLIENT_SECRET }}
 ```
 
-- **Pull request:** a dry run, and one comment with what would change or what to fix.
-- **Merge to main:** push and publish, with the commit as the version note.
-- **Every night, or by hand:** pull, then open or update one pull request named "Edits made in Lorikeet". Run it by hand once to start from an existing workspace.
+- **Pull request:** `lorikeet push --dry-run`, and one comment with what would change or what to fix.
+- **Merge to main:** `lorikeet push`, which publishes, with the commit as the version note.
+- **Every night, or by hand:** `lorikeet pull`, then open or update one pull request named "Edits made in Lorikeet". Run it by hand once to start from an existing workspace.
 
 ## Not yet
 

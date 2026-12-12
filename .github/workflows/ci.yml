@@ -93,14 +93,14 @@ jobs:
       - name: Run tests
         run: ./scripts/test
 
-  sync:
+  cli-sync:
     timeout-minutes: 5
-    name: sync
+    name: cli pull and push
     runs-on: ubuntu-latest
     if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     defaults:
       run:
-        working-directory: sync
+        working-directory: cli-npm
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 

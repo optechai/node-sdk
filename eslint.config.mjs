@@ -33,8 +33,8 @@ export default tseslint.config(
     },
   },
   {
-    // sync/ is its own package that depends on the published SDK.
-    files: ['tests/**', 'examples/**', 'sync/**'],
+    // cli-npm/ (lorikeet pull and push) depends on the published SDK.
+    files: ['tests/**', 'examples/**', 'cli-npm/**'],
     rules: {
       'no-restricted-imports': 'off',
     },

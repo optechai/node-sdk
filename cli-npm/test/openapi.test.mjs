@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fromOperation, allowsHost } from '../src/openapi.mjs';
+import { fromOperation, allowsHost } from '../sync/openapi.mjs';
 
 test('an operation becomes an API and inputs', async () => {
   const r = await fromOperation('test/fixtures/openapi.yaml#removeMember', process.cwd());

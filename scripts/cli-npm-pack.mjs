@@ -57,17 +57,22 @@ for (const p of PLATFORMS) {
 }
 
 const main = path.join(outDir, 'cli');
+// lorikeet.js runs `lorikeet pull` and `lorikeet push` from sync/ in Node, with the
+// dependencies of cli-npm/package.json, and passes every other command to the binary.
+const workspace = JSON.parse(fs.readFileSync(path.join(root, 'cli-npm', 'package.json'), 'utf8'));
 write(main, {
   name: '@lorikeetai/cli',
   description: 'The command line for the Lorikeet API.',
   ...common,
   bin: { lorikeet: 'lorikeet.js' },
-  files: ['lorikeet.js'],
-  engines: { node: '>=18' },
+  files: ['lorikeet.js', 'sync', 'SYNC.md'],
+  engines: workspace.engines,
+  dependencies: workspace.dependencies,
   optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [`@lorikeetai/cli-${p.key}`, version])),
 });
 fs.copyFileSync(path.join(root, 'cli-npm', 'lorikeet.js'), path.join(main, 'lorikeet.js'));
 fs.chmodSync(path.join(main, 'lorikeet.js'), 0o755);
-fs.copyFileSync(path.join(root, 'cli-npm', 'README.md'), path.join(main, 'README.md'));
+fs.cpSync(path.join(root, 'cli-npm', 'sync'), path.join(main, 'sync'), { recursive: true });
+for (const f of ['README.md', 'SYNC.md']) fs.copyFileSync(path.join(root, 'cli-npm', f), path.join(main, f));
 // Publish order: platform packages first, then @lorikeetai/cli.
 console.log([...PLATFORMS.map((p) => `cli-${p.key}`), 'cli'].join('\n'));

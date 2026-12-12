@@ -1,5 +1,5 @@
-name: Lorikeet sync
-description: Check, publish and pull Lorikeet concierges, skills, tools, guardrails and message checks kept as Markdown in this repository.
+name: Lorikeet
+description: Runs lorikeet push and lorikeet pull from the Lorikeet CLI to check, publish and pull the concierges, skills, tools, guardrails and message checks kept as Markdown in this repository.
 inputs:
   command:
     description: 'check (pull requests: dry run and a comment), deploy (push and publish), or pull (open a pull request with edits made in the app)'
@@ -19,12 +19,19 @@ inputs:
   github-token:
     description: Token for the pull request comment and the pull request from pull
     default: ${{ github.token }}
+  cli-version:
+    description: Version of @lorikeetai/cli to install
+    default: latest
 runs:
   using: composite
   steps:
-    - name: Install
+    - name: Install the Lorikeet CLI
       shell: bash
-      run: npm ci --prefix "$GITHUB_ACTION_PATH" --omit=dev --no-audit --no-fund --loglevel=error
+      env:
+        VERSION: ${{ inputs.cli-version }}
+      run: |
+        npm install --prefix "$RUNNER_TEMP/lorikeet-cli" "@lorikeetai/cli@$VERSION" --no-audit --no-fund --loglevel=error
+        echo "$RUNNER_TEMP/lorikeet-cli/node_modules/.bin" >> "$GITHUB_PATH"
 
     - name: Check
       if: inputs.command == 'check'
@@ -39,12 +46,12 @@ runs:
         DIR: ${{ inputs.dir }}
       run: |
         set +e
-        node "$GITHUB_ACTION_PATH/src/cli.mjs" push --dry-run --dir "$DIR" ${SINCE:+--since "$SINCE"} --summary "$RUNNER_TEMP/lorikeet.md"
+        lorikeet push --dry-run --dir "$DIR" ${SINCE:+--since "$SINCE"} --summary "$RUNNER_TEMP/lorikeet.md"
         status=$?
         set -e
         cat "$RUNNER_TEMP/lorikeet.md" >> "$GITHUB_STEP_SUMMARY" || true
         if [ -n "$PR" ] && [ -s "$RUNNER_TEMP/lorikeet.md" ]; then
-          printf '%s\n\n<!-- lorikeet-sync -->\n' "$(cat "$RUNNER_TEMP/lorikeet.md")" > "$RUNNER_TEMP/comment.md"
+          printf '%s\n\n<!-- lorikeet push -->\n' "$(cat "$RUNNER_TEMP/lorikeet.md")" > "$RUNNER_TEMP/comment.md"
           gh pr comment "$PR" --edit-last --body-file "$RUNNER_TEMP/comment.md" 2>/dev/null \
             || gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
         fi
@@ -62,7 +69,7 @@ runs:
       run: |
         set +e
         case "$SINCE" in 0000000*) SINCE= ;; esac
-        node "$GITHUB_ACTION_PATH/src/cli.mjs" push --dir "$DIR" ${SINCE:+--since "$SINCE"} --summary "$RUNNER_TEMP/lorikeet.md"
+        lorikeet push --dir "$DIR" ${SINCE:+--since "$SINCE"} --summary "$RUNNER_TEMP/lorikeet.md"
         status=$?
         set -e
         cat "$RUNNER_TEMP/lorikeet.md" >> "$GITHUB_STEP_SUMMARY" || true
@@ -79,7 +86,7 @@ runs:
         DIR: ${{ inputs.dir }}
         BASE: ${{ github.event.repository.default_branch }}
       run: |
-        node "$GITHUB_ACTION_PATH/src/cli.mjs" pull --dir "$DIR"
+        lorikeet pull --dir "$DIR"
         if [ -z "$(git status --porcelain -- "$DIR")" ]; then
           echo "Nothing was changed in the app."
           exit 0
