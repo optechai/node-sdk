@@ -67,9 +67,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - uses: optechai/node-sdk/github-action@main
         with:
           command: ${{ github.event_name == 'pull_request' && 'check' || github.event_name == 'push' && 'deploy' || 'pull' }}
