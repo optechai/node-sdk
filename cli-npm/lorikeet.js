@@ -27,7 +27,17 @@ try {
   );
   process.exit(1);
 }
-const result = spawnSync(bin, process.argv.slice(2), { stdio: 'inherit' });
+const args = process.argv.slice(2);
+const result = spawnSync(bin, args, { stdio: 'inherit' });
+// The binary's own help does not know pull and push, so add them to it.
+if (args.length === 0 || (args.length === 1 && ['help', '--help', '-h'].includes(args[0]))) {
+  console.log(`
+Repository commands (run by the npm package):
+  pull      Write concierges, skills, API tools, guardrails and message checks to a folder as Markdown
+  push      Publish the folder to Lorikeet; push --dry-run shows what would change
+
+See lorikeet push --help.`);
+}
 if (result.error) {
   console.error(result.error.message);
   process.exit(1);

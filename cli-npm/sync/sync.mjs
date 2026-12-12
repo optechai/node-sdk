@@ -217,7 +217,7 @@ const pickGuardrail = (g, priority) => ({
  * Each step: { kind, name, file, action, detail, apply? }, where action is
  * create | update | publish | unchanged | blocked | error | warning.
  */
-export async function plan({ dir, remote, force = false, root = process.cwd() }) {
+export async function plan({ dir, remote, force = false, root = process.cwd(), renamedFrom = new Map() }) {
   const { objects, errors } = await readProject(dir);
   const steps = errors.map((e) => ({
     kind: 'file',
@@ -244,6 +244,15 @@ export async function plan({ dir, remote, force = false, root = process.cwd() })
       const step = { kind, name: o.name, file: o.file, action: 'unchanged', detail: '' };
       steps.push(step);
       let r = idx[kind].get(key(o.name));
+      // A file renamed in git since the last deploy renames the object, so it keeps its ID and history.
+      const oldName = renamedFrom.get(o.file);
+      if (!r && oldName && key(oldName) !== key(o.name)) {
+        const old = idx[kind].get(key(oldName));
+        if (old && old !== 'DUPLICATE') {
+          r = old;
+          step.renamedFrom = old.name;
+        }
+      }
       if (r === 'DUPLICATE') {
         Object.assign(step, {
           action: 'error',
@@ -358,12 +367,22 @@ export async function plan({ dir, remote, force = false, root = process.cwd() })
         step.remote = r;
         step.want = want;
         if (!r) step.action = 'create';
-        else if (same(want, have)) step.action = r.draftVersion != null ? 'publish' : 'unchanged';
+        else if (step.renamedFrom && r.draftVersion != null && !force) {
+          Object.assign(step, {
+            action: 'blocked',
+            detail: `renamed from "${step.renamedFrom}", but someone has an open draft of it in the app; publish or discard it first`,
+          });
+        } else if (step.renamedFrom) {
+          step.action = 'update';
+          step.detail = [`renamed from "${step.renamedFrom}"`, describeChange(have, want)]
+            .filter(Boolean)
+            .join(', ');
+        } else if (same(want, have)) step.action = r.draftVersion != null ? 'publish' : 'unchanged';
         else if (r.draftVersion != null && !force) {
           Object.assign(step, {
             action: 'blocked',
             detail:
-              'someone has an open draft of this in the app; publish or discard it, or wait for the nightly pull request',
+              'someone has an open draft of this in the app; publish or discard it there, then push again',
           });
         } else {
           step.action = 'update';
@@ -415,6 +434,9 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
     }
     log(s);
   };
+  for (const s of steps) {
+    if (s.renamedFrom && ids[s.kind]) ids[s.kind].set(key(s.name), s.remote.id);
+  }
   const touched = new Set();
   const live = (s) => ['create', 'update', 'publish'].includes(s.action);
 
@@ -430,7 +452,7 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
         if (s.remote.api.baseUrl !== api.baseUrl)
           await client.apis.update(s.remote.apiId, { baseUrl: api.baseUrl });
         const { name: _n, ...fields } = tool;
-        await client.tools.update(s.remote.id, fields);
+        await client.tools.update(s.remote.id, s.renamedFrom ? tool : fields);
       }
       await client.tools.publish(s.remote.id, { note });
     });
@@ -440,16 +462,28 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
     await run(s, async () => {
       let id = s.remote?.id;
       if (s.action === 'create') id = (await client.skills.create({ name: s.name, ...s.want })).id;
-      else if (s.action === 'update') await client.skills.update(id, s.want);
+      else if (s.action === 'update')
+        await client.skills.update(id, { ...(s.renamedFrom && { name: s.name }), ...s.want });
       await client.skills.publish(id, { note });
       ids.skill.set(key(s.name), id);
     });
   }
 
+  // A concierge whose skill failed in this run is not changed, so it never goes live without it.
+  const failedSkills = new Set(
+    steps.filter((x) => x.kind === 'skill' && x.action === 'error').map((x) => key(x.name)),
+  );
   for (const s of steps.filter((x) => x.kind === 'concierge' && live(x))) {
     await run(s, async () => {
-      const skillIds = s.want.skills.map((n) => ids.skill.get(n)).filter(Boolean);
-      const body = { description: s.want.description, instructions: s.want.instructions, skillIds };
+      const failed = s.want.skills.filter((n) => failedSkills.has(n) || !ids.skill.has(n));
+      if (failed.length) throw new Error(`not changed, because the skill ${failed.join(', ')} failed`);
+      const skillIds = s.want.skills.map((n) => ids.skill.get(n));
+      const body = {
+        ...(s.renamedFrom && { name: s.name }),
+        description: s.want.description,
+        instructions: s.want.instructions,
+        skillIds,
+      };
       if (s.action === 'create') {
         const c = await client.concierges.create({
           name: s.name,
@@ -465,11 +499,21 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
   const blocked = new Set(
     steps.filter((x) => x.kind === 'concierge' && x.action === 'blocked').map((x) => key(x.name)),
   );
+  // A concierge that failed in this run keeps the bindings it had, and gets no new ones.
+  const failedConcierges = new Set(
+    steps.filter((x) => x.kind === 'concierge' && x.action === 'error').map((x) => key(x.name)),
+  );
   for (const s of steps.filter((x) => (x.kind === 'guardrail' || x.kind === 'messageCheck') && live(x))) {
     await run(s, async () => {
+      const wasBound = new Set(s.remote?.conciergeIds ?? []);
       const conciergeIds = [
         ...s.keptConciergeIds,
-        ...s.conciergeNames.map((n) => ids.concierge.get(n)).filter(Boolean),
+        ...s.conciergeNames
+          .map((n) => {
+            const id = ids.concierge.get(n);
+            return failedConcierges.has(n) && !wasBound.has(id) ? undefined : id;
+          })
+          .filter(Boolean),
       ];
       const body = { ...s.spec, conciergeIds };
       if (s.action === 'create') await client.guardrails.create(body);
@@ -477,7 +521,7 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
         if (s.action === 'update') await client.guardrails.update(s.remote.id, body);
         await client.guardrails.publish(s.remote.id, { note });
       }
-      for (const n of s.conciergeNames) if (!blocked.has(n)) touched.add(n);
+      for (const n of s.conciergeNames) if (!blocked.has(n) && !failedConcierges.has(n)) touched.add(n);
     });
   }
 
@@ -527,24 +571,65 @@ function guardrailData(g, conciergeName, repoConcierges) {
   return { data: d, body: g.detection.type === 'LLM_PROMPT' ? g.detection.prompt : '' };
 }
 
+// Front matter keys that pull writes. Pull sets each of them from Lorikeet, so a value removed
+// in the app is removed from the file too. It keeps any other key, such as a tool's operation.
+const GUARDRAIL_KEYS = [
+  'name',
+  'action',
+  'steer',
+  'slack',
+  'tags',
+  'after-escalation',
+  'workflow',
+  'silent',
+  'phrases',
+  'first-message-only',
+  'active',
+  'concierges',
+  'priority',
+];
+const MANAGED = {
+  concierge: ['name', 'description', 'brand', 'skills'],
+  skill: ['name', 'description'],
+  tool: ['name', 'method', 'url', 'path', 'body', 'inputs', 'required', 'outputs', 'writes', 'auth'],
+  openapiTool: ['name', 'outputs', 'writes'],
+  guardrail: GUARDRAIL_KEYS,
+  messageCheck: GUARDRAIL_KEYS,
+};
+
 /**
- * Writes the workspace to the project folder: live versions, or the draft of an object that was never published.
- * Keeps front matter keys it does not manage, and a tool's operation line.
+ * Writes the live version of each object in the workspace to the project folder.
+ * Skips objects that were never published, and deletes no file: it lists files with
+ * no object in Lorikeet instead.
  */
 export async function pull({ client, dir, remote, log = () => {} }) {
-  const liveOf = async (getter, x) =>
-    x.draftVersion != null && x.liveVersion != null ? getter(x.id, { version: 'live' }) : x;
-  const concierges = await Promise.all(
-    remote.concierges.map((c) => liveOf((...a) => client.concierges.get(...a), c)),
+  const liveOf = async (getter, x) => {
+    if (x.liveVersion == null) return null;
+    return x.draftVersion != null ? getter(x.id, { version: 'live' }) : x;
+  };
+  const skipped = [
+    ...remote.concierges.filter((c) => c.liveVersion == null).map((c) => ['concierge', c.name]),
+    ...remote.skills.filter((x) => x.liveVersion == null).map((x) => ['skill', x.name]),
+  ];
+  const present = (xs) => xs.filter(Boolean);
+  const concierges = present(
+    await Promise.all(remote.concierges.map((c) => liveOf((...a) => client.concierges.get(...a), c))),
   );
-  const skills = await Promise.all(remote.skills.map((s) => liveOf((...a) => client.skills.get(...a), s)));
-  const tools = await Promise.all(
-    remote.tools
-      .filter((t) => !t.appOnly)
-      .map(async (t) => ({ ...(await liveOf((...a) => client.tools.get(...a), t)), api: t.api })),
+  const skills = present(
+    await Promise.all(remote.skills.map((x) => liveOf((...a) => client.skills.get(...a), x))),
   );
-  const guardrails = await Promise.all(
-    remote.guardrails.map((g) => liveOf((...a) => client.guardrails.get(...a), g)),
+  const tools = present(
+    await Promise.all(
+      remote.tools
+        .filter((t) => !t.appOnly)
+        .map(async (t) => {
+          const live = await liveOf((...a) => client.tools.get(...a), t);
+          return live && { ...live, api: t.api };
+        }),
+    ),
+  );
+  const guardrails = present(
+    await Promise.all(remote.guardrails.map((g) => liveOf((...a) => client.guardrails.get(...a), g))),
   );
   const skillName = new Map(remote.skills.map((s) => [s.id, s.name]));
   const conciergeName = new Map(remote.concierges.map((c) => [c.id, c.name]));
@@ -555,11 +640,15 @@ export async function pull({ client, dir, remote, log = () => {} }) {
   const written = new Set();
   const changes = [];
 
-  const write = async (kind, name, data, body) => {
+  const fileFor = (kind, name) =>
+    existing.get(`${kind}:${key(name)}`)?.file ??
+    path.join(FOLDERS[kind], `${kind === 'tool' ? name : slug(name)}.md`);
+  const write = async (kind, name, data, body, managed = MANAGED[kind]) => {
     const prev = existing.get(`${kind}:${key(name)}`);
-    const file = prev?.file ?? path.join(FOLDERS[kind], `${kind === 'tool' ? name : slug(name)}.md`);
+    const file = fileFor(kind, name);
     const stem = path.basename(file).replace(/\.mdx?$/, '');
-    const merged = { ...(stem === name ? {} : { name }), ...(prev?.data ?? {}), ...data };
+    const kept = Object.fromEntries(Object.entries(prev?.data ?? {}).filter(([k]) => !managed.includes(k)));
+    const merged = { ...(stem === name ? {} : { name }), ...kept, ...data };
     if (stem === name) delete merged.name;
     const content = stringify(merged, body);
     const abs = path.join(dir, file);
@@ -592,8 +681,16 @@ export async function pull({ client, dir, remote, log = () => {} }) {
     const prev = existing.get(`tool:${key(t.name)}`);
     const writesDefault = t.api.method !== 'GET';
     const writes = t.operation === 'WRITE';
+    const outputs =
+      t.outputs?.length ? Object.fromEntries(t.outputs.map((x) => [x.key, x.jsonPath])) : undefined;
     if (prev?.data.operation) {
-      await write('tool', t.name, { writes: writes === writesDefault ? undefined : writes }, t.description);
+      await write(
+        'tool',
+        t.name,
+        { outputs, writes: writes === writesDefault ? undefined : writes },
+        t.description,
+        MANAGED.openapiTool,
+      );
       continue;
     }
     const host = new URL(t.api.baseUrl).host;
@@ -614,8 +711,7 @@ export async function pull({ client, dir, remote, log = () => {} }) {
         body: t.api.requestBodyTemplate ?? undefined,
         inputs: Object.keys(props).length ? props : undefined,
         required: sameSet(required, Object.keys(props)) ? undefined : required,
-        outputs:
-          t.outputs?.length ? Object.fromEntries(t.outputs.map((x) => [x.key, x.jsonPath])) : undefined,
+        outputs,
         writes: writes === writesDefault ? undefined : writes,
         auth,
       },
@@ -626,15 +722,35 @@ export async function pull({ client, dir, remote, log = () => {} }) {
   for (const g of guardrails) {
     const kind = g.messageType === 'CUSTOMER' ? 'messageCheck' : 'guardrail';
     const { data, body } = guardrailData(g, conciergeName, repoConcierges);
+    // Priority is written only where the file already sets it.
+    if (existing.get(`${kind}:${key(g.name)}`)?.data.priority !== undefined) data.priority = g.priority;
     await write(kind, g.name, data, body);
   }
+  for (const [kind, name] of skipped) {
+    changes.push({ file: fileFor(kind, name), action: 'skipped', detail: 'never published in Lorikeet' });
+    log(changes.at(-1));
+  }
   for (const o of objects) {
-    if (written.has(o.file)) continue;
-    await fs.rm(path.join(dir, o.file));
-    changes.push({ file: o.file, action: 'removed' });
+    if (written.has(o.file) || skipped.some(([k, n]) => k === o.kind && key(n) === key(o.name))) continue;
+    changes.push({ file: o.file, action: 'only in the repo', detail: 'not in Lorikeet; push creates it' });
     log(changes.at(-1));
   }
   return changes;
+}
+
+/** A Markdown summary of a pull, for the pull request body. */
+export function pullSummary(changes) {
+  const edits = changes.filter((c) => c.action === 'added' || c.action === 'updated');
+  const lines = [
+    edits.length ?
+      `These edits were made in the Lorikeet app after the files were last deployed. Merge this pull request to keep the repository current. Until it is merged, a deploy stops on the objects it changes, so these edits are not overwritten.`
+    : 'No edits were made in the Lorikeet app.',
+  ];
+  const row = (c) => `- \`${c.file}\`: ${c.action}${c.detail ? ` (${c.detail})` : ''}`;
+  if (edits.length) lines.push('', ...edits.map(row));
+  const other = changes.filter((c) => !edits.includes(c));
+  if (other.length) lines.push('', 'Not changed by this pull request:', '', ...other.map(row));
+  return `${lines.join('\n')}\n`;
 }
 
 // ---------- summary ----------
@@ -644,7 +760,7 @@ const ICON = {
   update: 'Changed',
   publish: 'Publish draft',
   unchanged: 'No change',
-  blocked: 'Blocked',
+  blocked: 'Skipped',
   error: 'Error',
   warning: 'Warning',
 };
@@ -652,14 +768,19 @@ const ICON = {
 /** A Markdown summary for a pull request comment or a job summary. */
 export function summary(steps, { dryRun }) {
   const shown = steps.filter((s) => s.action !== 'unchanged');
-  const errors = steps.filter((s) => s.action === 'error' || s.action === 'blocked');
+  const errors = steps.filter((s) => s.action === 'error');
+  const blocked = steps.filter((s) => s.action === 'blocked');
+  const changes = shown.filter((s) => !['warning', 'blocked', 'error'].includes(s.action));
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const skippedNote = blocked.length ? `, ${plural(blocked.length, 'object')} skipped` : '';
   const head =
-    errors.length ? `**Lorikeet sync: ${errors.length} problem${errors.length > 1 ? 's' : ''} to fix**`
-    : shown.length ?
-      `**Lorikeet sync: ${shown.filter((s) => s.action !== 'warning').length} change${
-        shown.length === 1 ? '' : 's'
-      } ${dryRun ? 'will publish on merge' : 'published'}**`
-    : '**Lorikeet sync: no changes**';
+    errors.length ? `**Lorikeet: ${plural(errors.length, 'problem')} to fix${skippedNote}**`
+    : changes.length ?
+      `**Lorikeet: ${plural(changes.length, 'change')} ${
+        dryRun ? 'will publish on merge' : 'published'
+      }${skippedNote}**`
+    : blocked.length ? `**Lorikeet: no changes${skippedNote}**`
+    : '**Lorikeet: no changes**';
   if (!shown.length) return `${head}\n`;
   const rows = shown.map(
     (s) =>
@@ -681,7 +802,8 @@ export function guardAppEdits(steps, baseSteps) {
     baseSteps.filter((s) => s.action === 'update').map((s) => `${s.kind}:${key(s.name)}`),
   );
   for (const s of steps) {
-    if (s.action === 'update' && changedInApp.has(`${s.kind}:${key(s.name)}`)) {
+    const was = s.renamedFrom ?? s.name;
+    if (s.action === 'update' && changedInApp.has(`${s.kind}:${key(was)}`)) {
       s.action = 'blocked';
       s.detail =
         'changed in the app since the last deploy; merge the "Edits made in Lorikeet" pull request first, or push with --force';

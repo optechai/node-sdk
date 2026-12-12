@@ -86,7 +86,7 @@ runs:
         DIR: ${{ inputs.dir }}
         BASE: ${{ github.event.repository.default_branch }}
       run: |
-        lorikeet pull --dir "$DIR"
+        lorikeet pull --dir "$DIR" --summary "$RUNNER_TEMP/pull.md"
         if [ -z "$(git status --porcelain -- "$DIR")" ]; then
           echo "Nothing was changed in the app."
           exit 0
@@ -98,7 +98,8 @@ runs:
         git add -- "$DIR"
         git commit -m "Edits made in Lorikeet"
         git push --force origin "$branch"
-        if ! gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
-          gh pr create --base "$BASE" --head "$branch" --title "Edits made in Lorikeet" \
-            --body "These edits were made in the Lorikeet app after the files were last deployed. Merge this pull request to keep the repository current. Until it is merged, a deploy stops on the objects it changes, so these edits are not overwritten."
+        if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+          gh pr edit "$branch" --body-file "$RUNNER_TEMP/pull.md"
+        else
+          gh pr create --base "$BASE" --head "$branch" --title "Edits made in Lorikeet" --body-file "$RUNNER_TEMP/pull.md"
         fi

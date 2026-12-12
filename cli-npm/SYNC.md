@@ -44,7 +44,13 @@ Set `LORIKEET_CLIENT_ID` and `LORIKEET_CLIENT_SECRET` to a Full access key, and 
 
 `pull` and `push` run in Node from the `@lorikeetai/cli` npm package (`sync/`). The native binary on its own (from the GitHub release) does not have them yet.
 
-`push` publishes tools, then skills, then guardrails and message checks, then concierges. It stops on an object that has an open draft made in the app. With `--since <commit>`, it also stops on an object that was changed and published in the app after that commit. `--force` overrides both. A file with an error stops the whole push before anything is written.
+`push` publishes tools, then skills, then guardrails and message checks, then concierges. A file with an error stops the whole push before anything is written. If a request fails during the push, a concierge that uses a skill that failed is not changed, so it never goes live without that skill.
+
+`push` skips an object that has an open draft made in the app, and reports it. With `--since <commit>`, it also skips an object that was changed and published in the app after that commit. A skipped object does not fail the command; a file or request error does (exit code 1). `--force` pushes skipped objects too. If `--since` cannot read the commit, push stops, unless you add `--force`.
+
+**Renames:** with `--since <commit>`, a file renamed in a commit after that commit renames the object in Lorikeet, so it keeps its ID and history. Without `--since`, a renamed file creates a new object and the old one stays.
+
+**Pull:** writes the live version of each object. It skips an object that was never published, sets every front matter key it manages from Lorikeet (so a value set back to its default in the app leaves the file), keeps other keys (such as a tool's `operation` or your own notes), and deletes no file. Files with no object in Lorikeet are listed, not removed.
 
 ## GitHub Action
 
@@ -76,8 +82,8 @@ jobs:
 
 - **Pull request:** `lorikeet push --dry-run`, and one comment with what would change or what to fix.
 - **Merge to main:** `lorikeet push`, which publishes, with the commit as the version note.
-- **Every night, or by hand:** `lorikeet pull`, then open or update one pull request named "Edits made in Lorikeet". Run it by hand once to start from an existing workspace.
+- **Every night, or by hand:** `lorikeet pull`, then open or update one pull request named "Edits made in Lorikeet", with a list of what changed, what was skipped and which files are only in the repo. Run it by hand once to start from an existing workspace.
 
 ## Not yet
 
-Outcomes, channels, code tools, integrations and knowledge stay in the app. Tests run in the app or through the API. Deleting a file does not delete the object in Lorikeet.
+Outcomes, channels, code tools, integrations and knowledge stay in the app. Tests run in the app or through the API. Deleting a file does not delete the object in Lorikeet, and the next pull writes the file back. Delete or archive the object in the app too.
