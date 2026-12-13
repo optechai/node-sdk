@@ -16,21 +16,30 @@ import type * as Lorikeet from "../../../../index.js";
 export interface ExportConversationsRequest {
     startDate?: unknown;
     endDate?: unknown;
+    /** The date that the window filters on. updatedAt also finds old conversations that changed in the window. */
     dateField?: ExportConversationsRequest.DateField;
+    /** The most conversations to return, up to 500. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: string;
+    /** Only the conversations of these concierges, by name. One name or a list. */
     concierge?: Lorikeet.ExportConcierge;
+    /** The environments to export from: LIVE, STAGING or SANDBOX. Default: LIVE. */
     environmentModes?: Lorikeet.ExportEnvironmentModes;
+    /** require_lag: endDate must be at least 1 hour ago, so every conversation in the window is processed. caller_managed: no limit, and you handle the overlap. */
     lagHandling?: ExportConversationsRequest.LagHandling;
+    /** Include the tool calls of each conversation. */
     includeToolCalls?: boolean;
 }
 
 export namespace ExportConversationsRequest {
+    /** The date that the window filters on. updatedAt also finds old conversations that changed in the window. */
     export const DateField = {
         CreatedAt: "createdAt",
         UpdatedAt: "updatedAt",
     } as const;
     export type DateField = (typeof DateField)[keyof typeof DateField];
+    /** require_lag: endDate must be at least 1 hour ago, so every conversation in the window is processed. caller_managed: no limit, and you handle the overlap. */
     export const LagHandling = {
         RequireLag: "require_lag",
         CallerManaged: "caller_managed",

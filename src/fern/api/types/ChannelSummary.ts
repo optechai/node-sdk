@@ -4,10 +4,15 @@ import type * as Lorikeet from "../index.js";
 
 export interface ChannelSummary {
     id: Lorikeet.ChannelConfigId;
+    /** The name of the channel in the Lorikeet app, or null. */
     displayName: string | null;
     brandId: Lorikeet.SegmentId;
+    /** The Concierge that answers on the channel, or null when none answers yet. */
     conciergeId: Lorikeet.AgentId | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
+    /** The kind of channel. */
     mode: Lorikeet.PublicChannelMode;
 }

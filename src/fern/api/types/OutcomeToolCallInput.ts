@@ -3,13 +3,21 @@
 import type * as Lorikeet from "../index.js";
 
 export interface OutcomeToolCallInput {
+    /** The name of the tool input. */
     key: string;
+    /** A fixed value: text, a number, true or false, or a list of text. */
     value?: OutcomeToolCallInput.Value | undefined;
+    /** Send the value of this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. */
     variable?: string | undefined;
-    toolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
+    /** Send an output of an earlier ToolCall action in this outcome. */
+    toolOutput?: Lorikeet.OutcomeToolOutput | undefined;
+    /** Send an output of the last call that the Concierge made to a tool before it chose the outcome. */
     priorToolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
 }
 
 export namespace OutcomeToolCallInput {
+    /**
+     * A fixed value: text, a number, true or false, or a list of text.
+     */
     export type Value = string | number | boolean | string[];
 }
