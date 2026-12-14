@@ -5,6 +5,8 @@
  *     {}
  */
 export interface PublishGuardrailRequest {
+    /** What changed and why, for the version history. */
     note?: string;
+    /** Why to publish when the last test run of the draft failed. */
     testOverrideReason?: string;
 }

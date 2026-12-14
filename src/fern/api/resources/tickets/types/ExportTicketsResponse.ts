@@ -35,6 +35,7 @@ export namespace ExportTicketsResponse {
             messages: Item.Messages.Item[];
             toolCalls?: Item.ToolCalls.Item[] | undefined;
             rolloutId?: (string | null) | undefined;
+            rolloutName?: (string | null) | undefined;
             rolloutArm?: (Item.RolloutArm | null) | undefined;
             rolloutUnit?: (Item.RolloutUnit | null) | undefined;
             rolloutReason?: (Item.RolloutReason | null) | undefined;
