@@ -171,6 +171,11 @@ impl AuthProvider for SignatureOrLogin {
     }
 }
 
+/// Tags each request with the client that sent it. The API records the name
+/// before the slash as `clientSource`. The publish workflow sets the version.
+const CLIENT_SOURCE_HEADER: &str = "x-lorikeet-client-source";
+const CLIENT_SOURCE: &str = concat!("cli/", env!("CARGO_PKG_VERSION"));
+
 /// The `lorikeetClientId` scheme: the API key client ID from the environment
 /// when it is set, else the access token from `lorikeet auth login`.
 #[derive(Debug)]
@@ -220,6 +225,8 @@ impl AuthProvider for ClientIdOrLogin {
         request: reqwest::RequestBuilder,
         endpoint: &EndpointAuthMetadata,
     ) -> Result<reqwest::RequestBuilder, CliError> {
+        // Every authenticated call passes this scheme, with a login or an API key.
+        let request = request.header(CLIENT_SOURCE_HEADER, CLIENT_SOURCE);
         self.active().apply(request, endpoint)
     }
 }

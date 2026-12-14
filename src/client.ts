@@ -9,6 +9,10 @@ import { EmailClient } from './fern/api/resources/conversations/resources/email/
 import { SimulationBatchesClient } from './fern/api/resources/simulationBatches/client/Client.js';
 import { signingFetch } from './signing-fetch.js';
 import { retryingFetch } from './retrying-fetch.js';
+import { VERSION } from './version.js';
+
+/** Tags each request with the client that sent it. The API records it as `clientSource`. */
+const CLIENT_SOURCE_HEADER = 'X-Lorikeet-Client-Source';
 
 export interface LorikeetOptions {
   /** Defaults to process.env.LORIKEET_CLIENT_ID. */
@@ -100,6 +104,7 @@ export class Lorikeet extends LorikeetClient {
       baseUrl: opts.baseURL ?? process.env['LORIKEET_BASE_URL'] ?? 'https://api.lorikeetcx.ai',
       token: clientID,
       lorikeetSignature: '',
+      headers: { [CLIENT_SOURCE_HEADER]: `sdk-node/${VERSION}` },
       maxRetries,
       timeoutInSeconds: opts.timeout ? opts.timeout / 1000 : undefined,
       // One retry layer: retryingFetch keeps one Idempotency-Key for all attempts of a call
