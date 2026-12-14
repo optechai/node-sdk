@@ -94,7 +94,10 @@ test('errors stop the push before anything is written', async () => {
   const client = fakeClient({ authConfigs: auth });
   const dir = await copyProject();
   await fs.writeFile(path.join(dir, 'skills/no-description.md'), 'Text only.\n');
-  await fs.writeFile(path.join(dir, 'support.md'), '---\ndescription: x\n---\nLoad /(Missing skill).\n');
+  await fs.writeFile(
+    path.join(dir, 'CONCIERGE.md'),
+    '---\nname: support\ndescription: x\n---\nLoad /(Missing skill).\n',
+  );
   const remote = await loadRemote(client);
   const steps = await plan({ dir, remote });
   const errors = steps.filter((s) => s.action === 'error').map((s) => s.detail);
@@ -123,10 +126,10 @@ test('pull writes files that push sees as unchanged', async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'lorikeet-pull-'));
   const changes = await pull({ client, dir, remote: await loadRemote(client) });
   assert.deepEqual(changes.map((c) => c.file).sort(), [
+    'CONCIERGE.md',
     'guardrails/no-medical-advice.md',
     'message-checks/legal-threat.md',
     'skills/refund-policy.md',
-    'support.md',
     'tools/remove_member.md',
   ]);
   const tool = await fs.readFile(path.join(dir, 'tools/remove_member.md'), 'utf8');
@@ -279,7 +282,7 @@ test('a renamed skill keeps its ID and the concierge points at the new name', as
   const text = (await fs.readFile(skillFile, 'utf8')).replace('name: Refund policy', 'name: Refunds');
   await fs.rm(skillFile);
   await fs.writeFile(path.join(dir, 'skills/refunds.md'), text);
-  const conciergeFile = path.join(dir, 'support.md');
+  const conciergeFile = path.join(dir, 'CONCIERGE.md');
   await fs.writeFile(
     conciergeFile,
     (await fs.readFile(conciergeFile, 'utf8')).replace('/(Refund policy)', '/(Refunds)'),
@@ -301,4 +304,67 @@ test('a renamed skill keeps its ID and the concierge points at the new name', as
     [[skillId, 'Refunds']],
   );
   assert.deepEqual(after.concierges[0].skillIds, [skillId]);
+});
+
+test('CONCIERGE.md needs a name in its front matter', async () => {
+  const client = fakeClient({ authConfigs: auth });
+  const dir = await copyProject();
+  await fs.writeFile(path.join(dir, 'CONCIERGE.md'), '---\ndescription: x\n---\nGreet the customer.\n');
+  const steps = await plan({ dir, remote: await loadRemote(client) });
+  const error = steps.find((s) => s.file === 'CONCIERGE.md');
+  assert.equal(error.action, 'error');
+  assert.match(error.detail, /add name:/);
+});
+
+test('pull writes the first concierge to CONCIERGE.md and others beside it', async () => {
+  const client = fakeClient({ authConfigs: auth });
+  await deploy(client, await copyProject());
+  const second = await client.concierges.create({
+    name: 'Billing',
+    description: 'Billing',
+    instructions: 'Help.',
+  });
+  await client.concierges.publish(second.id, {});
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'lorikeet-pull-'));
+  await pull({ client, dir, remote: await loadRemote(client) });
+  assert.match(await fs.readFile(path.join(dir, 'CONCIERGE.md'), 'utf8'), /^name: support$/m);
+  assert.match(await fs.readFile(path.join(dir, 'billing.md'), 'utf8'), /^name: Billing$/m);
+  const steps = await plan({ dir, remote: await loadRemote(client) });
+  assert.ok(
+    steps.every((s) => ['unchanged', 'warning'].includes(s.action)),
+    summary(steps, {}),
+  );
+});
+
+test('a tool can describe its request in front matter, with no OpenAPI file', async () => {
+  const client = fakeClient({ authConfigs: auth });
+  const dir = await copyProject();
+  await fs.writeFile(
+    path.join(dir, 'tools/get_order.md'),
+    [
+      '---',
+      'method: GET',
+      'url: https://api.acme.com/v1',
+      'path: /orders/{order_id}',
+      'inputs:',
+      '  order_id:',
+      '    type: string',
+      '    description: The order number the customer gives',
+      '---',
+      'Looks up an order by its number.',
+      '',
+    ].join('\n'),
+  );
+  const steps = await deploy(client, dir);
+  assert.equal(by(steps)['tool:get_order'], 'create');
+  const tool = (await loadRemote(client)).tools.find((t) => t.name === 'get_order');
+  assert.equal(tool.operation, 'READ');
+  assert.equal(tool.api.endpoint, '/orders/{order_id}');
+  assert.equal(tool.api.authConfigId, 'auth-acme');
+  assert.deepEqual(tool.inputSchema.required, ['order_id']);
+  assert.equal(tool.inputSchema.properties.order_id.inputLocation, 'path');
+  // pull writes the file back without the path keys that push adds.
+  await pull({ client, dir, remote: await loadRemote(client) });
+  assert.doesNotMatch(await fs.readFile(path.join(dir, 'tools/get_order.md'), 'utf8'), /inputLocation/);
+  assert.equal(by(await plan({ dir, remote: await loadRemote(client) }))['tool:get_order'], 'unchanged');
 });

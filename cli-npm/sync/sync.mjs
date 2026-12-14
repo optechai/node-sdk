@@ -2,7 +2,16 @@
 // Identity is the name. Nothing about Lorikeet IDs is written to the repo.
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
-import { readProject, skillMentions, atMentions, stringify, slug, FOLDERS } from './format.mjs';
+import {
+  readProject,
+  skillMentions,
+  atMentions,
+  stringify,
+  slug,
+  FOLDERS,
+  CONCIERGE_FILE,
+  isConciergeFile,
+} from './format.mjs';
 import { fromOperation, allowsHost } from './openapi.mjs';
 
 const KINDS = ['tool', 'skill', 'concierge', 'guardrail', 'messageCheck'];
@@ -122,7 +131,7 @@ async function toolSpec(o, ctx, remoteTool) {
       method: String(d.method).toUpperCase(),
     };
     if (d.body !== undefined) api.requestBodyTemplate = d.body;
-    const props = d.inputs ?? {};
+    const props = pathInputs(api.endpoint, d.inputs ?? {});
     inputSchema = { type: 'object', properties: props, required: d.required ?? Object.keys(props) };
   } else {
     throw new Error('a tool needs operation (openapi.yaml#operationId), or method, url and path');
@@ -159,6 +168,30 @@ async function toolSpec(o, ctx, remoteTool) {
       outputs: Object.entries(d.outputs ?? {}).map(([k, jsonPath]) => ({ key: k, jsonPath })),
     },
   };
+}
+
+// A {name} in the path takes the input of that name, so a file needs no inputLocation for it.
+const pathParams = (endpoint) => new Set([...String(endpoint).matchAll(/\{([^}]+)\}/g)].map((m) => m[1]));
+function pathInputs(endpoint, inputs) {
+  const params = pathParams(endpoint);
+  return Object.fromEntries(
+    Object.entries(inputs).map(([k, v]) =>
+      params.has(k) && v && typeof v === 'object' && !v.inputLocation ?
+        [k, { ...v, inputLocation: 'path', pathParameter: k }]
+      : [k, v],
+    ),
+  );
+}
+/** The reverse, for pull: leaves out what pathInputs would add. */
+function filePathInputs(endpoint, inputs) {
+  const params = pathParams(endpoint);
+  return Object.fromEntries(
+    Object.entries(inputs).map(([k, v]) => {
+      if (!params.has(k) || v?.inputLocation !== 'path' || v.pathParameter !== k) return [k, v];
+      const { inputLocation: _l, pathParameter: _p, ...rest } = v;
+      return [k, rest];
+    }),
+  );
 }
 
 const ACTIONS = ['escalate', 'steer', 'alert', 'run-workflow', 'add-escalation'];
@@ -640,16 +673,21 @@ export async function pull({ client, dir, remote, log = () => {} }) {
   const written = new Set();
   const changes = [];
 
-  const fileFor = (kind, name) =>
-    existing.get(`${kind}:${key(name)}`)?.file ??
-    path.join(FOLDERS[kind], `${kind === 'tool' ? name : slug(name)}.md`);
+  // The first concierge without a file gets CONCIERGE.md; any other gets <name>.md beside it.
+  const taken = () => [...objects.map((o) => o.file), ...written].some((f) => isConciergeFile(f));
+  const fileFor = (kind, name, claim = false) => {
+    const prev = existing.get(`${kind}:${key(name)}`);
+    if (prev) return prev.file;
+    if (kind === 'concierge' && claim && !taken()) return CONCIERGE_FILE;
+    return path.join(FOLDERS[kind], `${kind === 'tool' ? name : slug(name)}.md`);
+  };
   const write = async (kind, name, data, body, managed = MANAGED[kind]) => {
     const prev = existing.get(`${kind}:${key(name)}`);
-    const file = fileFor(kind, name);
+    const file = fileFor(kind, name, true);
     const stem = path.basename(file).replace(/\.mdx?$/, '');
     const kept = Object.fromEntries(Object.entries(prev?.data ?? {}).filter(([k]) => !managed.includes(k)));
-    const merged = { ...(stem === name ? {} : { name }), ...kept, ...data };
-    if (stem === name) delete merged.name;
+    const merged = { ...(stem === name && !isConciergeFile(file) ? {} : { name }), ...kept, ...data };
+    if (stem === name && !isConciergeFile(file)) delete merged.name;
     const content = stringify(merged, body);
     const abs = path.join(dir, file);
     const before = await fs.readFile(abs, 'utf8').catch(() => null);
@@ -699,7 +737,7 @@ export async function pull({ client, dir, remote, log = () => {} }) {
     if (t.api.authConfigId && !(matches.length === 1 && matches[0].id === t.api.authConfigId))
       auth = t.api.authConfigId;
     if (!t.api.authConfigId && matches.length) auth = 'none';
-    const props = t.inputSchema?.properties ?? {};
+    const props = filePathInputs(t.api.endpoint ?? '/', t.inputSchema?.properties ?? {});
     const required = t.inputSchema?.required ?? [];
     await write(
       'tool',

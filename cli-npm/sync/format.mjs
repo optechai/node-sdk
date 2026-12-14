@@ -1,5 +1,6 @@
 // The file format: Markdown (or MDX) with optional YAML front matter.
 // The folder says what an object is, the file name is its name, the body is its text.
+// The concierge is lorikeet/CONCIERGE.md, which names the concierge in its front matter.
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
@@ -14,6 +15,9 @@ export const FOLDERS = {
 };
 
 const EXT = /\.mdx?$/;
+/** The concierge's file. A project with more concierges adds other .md files at the top. */
+export const CONCIERGE_FILE = 'CONCIERGE.md';
+export const isConciergeFile = (file) => /^concierge\.mdx?$/i.test(path.basename(file));
 const SKIP = (file) =>
   file.startsWith('_') || file.startsWith('.') || /^readme\.mdx?$/i.test(file) || /\.test\.mdx?$/.test(file);
 
@@ -64,6 +68,8 @@ export async function readProject(dir) {
       try {
         const { data, body } = parse(await fs.readFile(path.join(dir, file), 'utf8'));
         const stem = f.name.replace(EXT, '');
+        if (kind === 'concierge' && isConciergeFile(f.name) && !data.name)
+          throw new Error(`add name: <concierge name> to the front matter of ${f.name}`);
         objects.push({ kind, file, stem, name: String(data.name ?? stem), data, body });
       } catch (e) {
         errors.push({ file, message: e.message });

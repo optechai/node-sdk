@@ -1,4 +1,5 @@
 ---
+name: support
 description: Answers Acme customers on chat and email
 ---
 
