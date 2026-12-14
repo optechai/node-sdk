@@ -4,11 +4,17 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "579a757a-3046-4a2c-a167-9adaa82a8ad3"
+ *     }
  */
 export interface ListToolsRequest {
+    /** Text to find in the name or description. */
     query?: string;
+    /** Only the tool with exactly this name. Tool names are unique. */
     name?: string;
+    /** The most tools to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.ToolId;
 }
