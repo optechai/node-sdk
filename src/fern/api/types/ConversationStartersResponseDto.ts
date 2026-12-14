@@ -3,6 +3,7 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ConversationStartersResponseDto {
+    /** The starters, best first. */
     starters: Lorikeet.ConversationStarterDto[];
     /** When this response was generated. */
     generatedAt: string;

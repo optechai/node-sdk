@@ -34,7 +34,9 @@ export class BrandsClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.brands.list()
+     *     await client.brands.list({
+     *         cursor: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+     *     })
      */
     public async list(
         request: Lorikeet.ListBrandsRequest = {},
@@ -53,6 +55,7 @@ export class BrandsClient {
                     _authRequest.headers,
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                         "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
                     }),
                     requestOptions?.headers,
@@ -61,7 +64,7 @@ export class BrandsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/brands",
                     ),
                     method: "GET",
@@ -144,6 +147,7 @@ export class BrandsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -152,7 +156,7 @@ export class BrandsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/brands/${core.url.encodePathParam(brandId, errors.LorikeetError)}`,
             ),
             method: "GET",

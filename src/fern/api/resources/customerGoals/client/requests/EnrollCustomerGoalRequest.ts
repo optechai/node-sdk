@@ -5,7 +5,7 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         customerGoalId: "customerGoalId",
+ *         customerGoalId: "31977c1c-59a7-412d-a4a8-93ca0819743f",
  *         customer: {
  *             phoneNumber: "phoneNumber"
  *         }
@@ -14,17 +14,28 @@ import type * as Lorikeet from "../../../../index.js";
 export interface EnrollCustomerGoalRequest {
     /** Your id for this enrollment request, up to 255 characters. A retry with the same key returns the first response and enrolls no one again, even after that enrollment has ended. Use a new key for each new reason to enroll, such as each missed appointment. Without a key, every request is handled as new. */
     "Idempotency-Key"?: string;
+    /** The goal to enroll the customer in. */
     customerGoalId: Lorikeet.CustomerGoalId;
+    /** The customer to enroll. */
     customer: EnrollCustomerGoalRequest.Customer;
 }
 
 export namespace EnrollCustomerGoalRequest {
+    /**
+     * The customer to enroll.
+     */
     export interface Customer {
+        /** The phone number of the customer. It finds the customer, or creates one when there is no match. */
         phoneNumber: string;
+        /** The email address of the customer. */
         email?: string | undefined;
+        /** The first name of the customer. */
         firstName?: string | undefined;
+        /** The last name of the customer. */
         lastName?: string | undefined;
+        /** The IANA time zone where the customer lives, such as Australia/Sydney. */
         homeTimeZone?: (Lorikeet.StatedTimeZone | null) | undefined;
+        /** A trip of the customer, so outbound contact uses the time zone of the trip. */
         travel?: Lorikeet.StatedTrip | undefined;
     }
 }
