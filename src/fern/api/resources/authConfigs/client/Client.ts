@@ -35,7 +35,9 @@ export class AuthConfigsClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.authConfigs.list()
+     *     await client.authConfigs.list({
+     *         cursor: "77981183-5f4c-452d-adf2-3d293959c272"
+     *     })
      */
     public async list(
         request: Lorikeet.ListAuthConfigsRequest = {},
@@ -63,7 +65,7 @@ export class AuthConfigsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/auth-configs",
                     ),
                     method: "GET",
@@ -157,7 +159,7 @@ export class AuthConfigsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/auth-configs",
             ),
             method: "POST",
@@ -235,7 +237,7 @@ export class AuthConfigsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/auth-configs/${core.url.encodePathParam(authConfigId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -316,7 +318,7 @@ export class AuthConfigsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/auth-configs/${core.url.encodePathParam(authConfigId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -405,7 +407,7 @@ export class AuthConfigsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/auth-configs/${core.url.encodePathParam(authConfigId, errors.LorikeetError)}`,
             ),
             method: "PATCH",

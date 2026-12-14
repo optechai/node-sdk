@@ -5,8 +5,12 @@
  *     {}
  */
 export interface UpdateSimulationRequest {
+    /** The new name. */
     name?: string;
+    /** The new instructions for the simulated customer. */
     instructions?: string;
+    /** The first message of the customer. null clears it. */
     initialMessage?: string | null;
+    /** The expectations, in place of the current list. */
     expectations?: string[];
 }

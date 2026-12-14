@@ -50,7 +50,7 @@ export class IngestClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "ingest/validate",
             ),
             method: "POST",
@@ -129,7 +129,7 @@ export class IngestClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `ingest/${core.url.encodePathParam(toolId, errors.LorikeetError)}/${core.url.encodePathParam(ticketId, errors.LorikeetError)}/${core.url.encodePathParam(inputHash, errors.LorikeetError)}/${core.url.encodePathParam(workflowId, errors.LorikeetError)}`,
             ),
             method: "POST",

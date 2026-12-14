@@ -4,12 +4,20 @@ import type * as Lorikeet from "../index.js";
 
 export interface GraphQlApi {
     id: Lorikeet.ApiId;
+    /** The URL that the endpoint is added to. */
     baseUrl: string;
+    /** The path, with {name} placeholders that a tool fills, as in /orders/{orderId}. */
     endpoint: string | null;
+    /** The HTTP method. */
     method: Lorikeet.ApiMethod;
+    /** The content type of the request body. */
     contentType: Lorikeet.ApiContentType;
+    /** The request headers. Each value shows as "<redacted>". Send "<redacted>" back to keep the stored value. */
     headers: Record<string, string>;
+    /** The auth config that signs the request, or null. */
     authConfigId: Lorikeet.AuthConfigId | null;
+    /** Whether the request is sent with the auth config. Without it, the auth config is not used. */
     requiresExtraAuth: boolean;
+    /** The GraphQL query or mutation. */
     graphQlOperation: string;
 }
