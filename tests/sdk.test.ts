@@ -3,6 +3,7 @@
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import Lorikeet, { Lorikeet as Named, generateSignature, LorikeetError } from '@lorikeetai/node-sdk';
+import { VERSION } from '@lorikeetai/node-sdk/version';
 
 type Seen = { method: string; url: string; body: string; headers: http.IncomingHttpHeaders };
 type Reply = (req: Seen) => { status?: number; headers?: Record<string, string>; body: string };
@@ -61,6 +62,11 @@ describe('Lorikeet', () => {
     expect(JSON.parse(req!.body)).toEqual({ name: 'Support', description: 'Billing' });
     expect(req!.headers['x-lorikeet-signature']).toBe(generateSignature(req!.body, 'test-secret'));
     expect(req!.headers.authorization).toBe('Bearer test-client');
+  });
+
+  it('tags each request with its client source and version', async () => {
+    await client().concierges.get('cng_1');
+    expect(seen[0]!.headers['x-lorikeet-client-source']).toBe(`sdk-node/${VERSION}`);
   });
 
   it('signs a read with the signature of an empty body', async () => {
