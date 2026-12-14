@@ -4,13 +4,21 @@ import type * as Lorikeet from "../index.js";
 
 export interface SimulationBatch {
     id: Lorikeet.SimulationBatchId;
+    /** The Concierge that the batch tests, or null. */
     conciergeId: Lorikeet.AgentId | null;
+    /** completed when every run has ended, canceled runs included. A failed run still completes the batch: read failed and the state of each run. */
     status: Lorikeet.SimulationBatchStatus;
+    /** The number of runs. */
     total: number;
+    /** The number of runs that passed. */
     passed: number;
+    /** The number of runs that failed an expectation. */
     failed: number;
+    /** The number of runs that stopped on an error. */
     errored: number;
+    /** The number of runs that were canceled. */
     canceled: number;
+    /** One run for each simulation in the batch. */
     runs: SimulationBatch.Runs.Item[];
 }
 
@@ -21,8 +29,10 @@ export namespace SimulationBatch {
         export interface Item {
             id: Lorikeet.SimulationRunId;
             simulationId: Lorikeet.SimulationId;
+            /** The name of the simulation. */
             name: string;
             state: Lorikeet.SimulationRunState;
+            /** Why the run did not pass, in one line, or null. */
             reason: string | null;
         }
     }

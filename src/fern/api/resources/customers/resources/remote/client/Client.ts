@@ -61,7 +61,7 @@ export class RemoteClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/remote/${core.url.encodePathParam(remoteId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -135,7 +135,7 @@ export class RemoteClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/remote/${core.url.encodePathParam(remoteIdPathParam, errors.LorikeetError)}`,
             ),
             method: "PATCH",

@@ -4,9 +4,13 @@ import type * as Lorikeet from "../index.js";
 
 export interface ApiKeyAuthConfig {
     id: Lorikeet.AuthConfigId;
+    /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. */
     allowedHosts: string[];
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
+    /** The keys that are sent. The values are not returned. */
     apiKeys: ApiKeyAuthConfig.ApiKeys.Item[];
 }
 
@@ -15,7 +19,9 @@ export namespace ApiKeyAuthConfig {
 
     export namespace ApiKeys {
         export interface Item {
+            /** Where the key goes. */
             in: Lorikeet.ApiKeyLocation;
+            /** The name of the header, cookie or query parameter. */
             name: string;
         }
     }

@@ -3,12 +3,16 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ToolInputSchemaInput {
+    /** Always object. */
     type: ToolInputSchemaInput.Type;
+    /** The inputs, by name. */
     properties: Record<string, Lorikeet.ToolInputProperty>;
+    /** The names of the inputs that the Concierge must fill. */
     required?: string[] | undefined;
 }
 
 export namespace ToolInputSchemaInput {
+    /** Always object. */
     export const Type = {
         Object: "object",
     } as const;

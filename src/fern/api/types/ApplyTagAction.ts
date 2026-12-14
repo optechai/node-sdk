@@ -3,8 +3,12 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ApplyTagAction {
+    /** The tags to apply. */
     tags?: string[] | undefined;
+    /** Apply the tags in this variable, in place of tags: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. */
     variable?: string | undefined;
-    toolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
+    /** Apply the tags in an output of an earlier ToolCall action in this outcome, in place of tags. */
+    toolOutput?: Lorikeet.OutcomeToolOutput | undefined;
+    /** Apply the tags in an output of the last call that the Concierge made to a tool before it chose the outcome, in place of tags. */
     priorToolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
 }
