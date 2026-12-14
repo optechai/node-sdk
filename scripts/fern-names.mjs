@@ -65,6 +65,13 @@ const EXTRA = {
   'get /v1/customer/{id}': [['customer'], 'getById'],
   'get /v1/customer/{id}/conversation-starters': [['customer', 'conversationStarters'], 'list'],
   'post /v1/knowledge/articles/import': [['knowledge', 'articles'], 'import'],
+  'get /v1/mcp-connections': [['mcpConnections'], 'list'],
+  'post /v1/mcp-connections': [['mcpConnections'], 'create'],
+  'get /v1/mcp-connections/{mcpConnectionId}': [['mcpConnections'], 'get'],
+  'patch /v1/mcp-connections/{mcpConnectionId}': [['mcpConnections'], 'update'],
+  'delete /v1/mcp-connections/{mcpConnectionId}': [['mcpConnections'], 'delete'],
+  'post /v1/mcp-connections/{mcpConnectionId}/resync': [['mcpConnections'], 'resync'],
+  'get /v1/mcp-connections/{mcpConnectionId}/tools': [['mcpConnections', 'tools'], 'list'],
   'post /v1/tickets/export': [['tickets'], 'export'],
 };
 
