@@ -39,7 +39,9 @@ export class SimulationBatchesClient {
      *
      * @example
      *     await client.simulationBatches.create({
-     *         conciergeId: "conciergeId"
+     *         conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+     *         version: "draft",
+     *         simulationIds: ["c45edfeb-8f05-4286-857a-1b293c8452e2"]
      *     })
      */
     public create(
@@ -58,6 +60,7 @@ export class SimulationBatchesClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -66,7 +69,7 @@ export class SimulationBatchesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/simulation-batches",
             ),
             method: "POST",
@@ -142,6 +145,7 @@ export class SimulationBatchesClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -150,7 +154,7 @@ export class SimulationBatchesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/simulation-batches/${core.url.encodePathParam(batchId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -222,6 +226,7 @@ export class SimulationBatchesClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -230,7 +235,7 @@ export class SimulationBatchesClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/simulation-batches/${core.url.encodePathParam(batchId, errors.LorikeetError)}/cancel`,
             ),
             method: "POST",

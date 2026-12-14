@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListBrandsResponse {
+    /** The brands on this page. */
     brands: Lorikeet.PublicBrand[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

@@ -148,6 +148,7 @@ export * from "./OutcomeId.js";
 export * from "./OutcomePriorToolOutput.js";
 export * from "./OutcomeTemplateInput.js";
 export * from "./OutcomeToolCallInput.js";
+export * from "./OutcomeToolOutput.js";
 export * from "./PostInternalNoteAction.js";
 export * from "./PostToSlackAction.js";
 export * from "./ProfileFieldListResponseDto.js";

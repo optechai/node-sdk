@@ -4,19 +4,34 @@ import type * as Lorikeet from "../index.js";
 
 export interface ApiTool {
     id: Lorikeet.ToolId;
+    /** The name that the Concierge calls the tool by. */
     name: string;
+    /** What the tool does and when to call it, for the Concierge. */
     description: string;
+    /** READ: the tool only gets data. WRITE: the tool changes data or acts outside the conversation. */
     operation: Lorikeet.ToolOperation;
+    /** The version that this response shows. Null for a tool with no version history, such as a Lorikeet tool. */
     version: Lorikeet.ChannelVersion | null;
+    /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;
+    /** The number of the draft version, or null when there is no draft. */
     draftVersion: number | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
+    /** The API that the tool calls. */
     apiId: Lorikeet.ApiId;
+    /** The inputs that the Concierge fills. */
     inputSchema: Lorikeet.ToolInputSchema;
+    /** The values that the tool reads from the response. */
     outputs: Lorikeet.ToolOutput[];
+    /** A JavaScript function that changes the inputs before the call, or null. */
     inputTransform: string | null;
+    /** A JavaScript function that changes the response before the outputs are read, or null. */
     outputTransform: string | null;
+    /** Whether the tool runs in the background, and the Concierge continues when it is done. */
     async: boolean;
+    /** How long a call can take, in seconds, or null for the default. */
     timeoutSeconds: number | null;
 }
