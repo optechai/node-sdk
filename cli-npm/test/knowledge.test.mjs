@@ -145,3 +145,42 @@ test('a project with no knowledge folder reads no knowledge', async () => {
   assert.equal(remote.knowledge, undefined);
   await assert.rejects(loadRemote(client, { knowledge: true }), /no knowledge API/);
 });
+
+test('pull gives titles with the same slug their own files, and keeps a file only the repo has', async () => {
+  const client = fakeClient();
+  client.knowledgeStore.seedArticle({ title: 'Refund?', content: 'One.' });
+  client.knowledgeStore.seedArticle({ title: 'Refund!', content: 'Two.' });
+  const dir = await project({ 'knowledge/refund-2.md': '---\ntitle: Draft refund note\n---\n\nMine.\n' });
+
+  const changes = await pull({ client, dir, remote: await loadRemote(client, { knowledge: true }) });
+  assert.deepEqual(
+    changes.map((c) => [c.file, c.action]),
+    [
+      ['knowledge/refund.md', 'added'],
+      ['knowledge/refund-3.md', 'added'],
+      ['knowledge/refund-2.md', 'only in the repo'],
+    ],
+  );
+  assert.match(await fs.readFile(path.join(dir, 'knowledge/refund-2.md'), 'utf8'), /Mine\./);
+  const steps = await plan({ dir, remote: await loadRemote(client, { knowledge: true }) });
+  assert.deepEqual(articles(steps), {
+    'Refund?': 'unchanged',
+    'Refund!': 'unchanged',
+    'Draft refund note': 'create',
+  });
+});
+
+test('pull writes a title the reader would skip to a file that it reads', async () => {
+  const client = fakeClient();
+  const notes = client.knowledgeStore.seedFolder('_notes');
+  client.knowledgeStore.seedArticle({ title: 'README', content: 'Start here.', folderId: notes });
+  const dir = await project({});
+
+  const changes = await pull({ client, dir, remote: await loadRemote(client, { knowledge: true }) });
+  assert.deepEqual(
+    changes.map((c) => c.file),
+    ['knowledge/_notes/article-readme.md'],
+  );
+  const steps = await plan({ dir, remote: await loadRemote(client, { knowledge: true }) });
+  assert.deepEqual(articles(steps), { README: 'unchanged' });
+});

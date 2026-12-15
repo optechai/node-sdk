@@ -43,7 +43,8 @@ export async function readKnowledge(dir) {
     }
     for (const e of entries) {
       const file = path.join(rel, e.name);
-      if (e.isDirectory() && !e.name.startsWith('.') && !e.name.startsWith('_')) await walk(file);
+      // Any folder name from Lorikeet can be a directory, but a dot directory is never read.
+      if (e.isDirectory() && !e.name.startsWith('.')) await walk(file);
       if (!e.isFile() || !EXT.test(e.name) || SKIP(e.name)) continue;
       try {
         const { data, body } = parse(await fs.readFile(path.join(dir, file), 'utf8'));
@@ -191,17 +192,41 @@ export async function articleBody({ step, ensureFolder, note }) {
   return { ...body, note: note.slice(0, 1000) };
 }
 
+// A file name that the reader skips (README, _notes, x.test) gets a prefix, so the pulled file syncs.
+const readableStem = (stem) => (SKIP(`${stem}.md`) ? `article-${stem}` : stem);
+
 /** Writes the articles that sync manages under knowledge/. Moves a file whose folder changed in the app. */
 export async function pullKnowledge({ dir, knowledge, changes, log }) {
   const { objects } = await readKnowledge(dir);
   const existing = new Map(objects.map((o) => [key(o.name), o]));
   const written = new Set();
+  // Paths that belong to an article, by lower case, so two titles with the same slug
+  // never share a file and a file that only the repo has is never overwritten.
+  const owner = new Map(objects.map((o) => [key(o.file), key(o.name)]));
+  const claim = (folder, stem, title) => {
+    for (let n = 1; ; n++) {
+      const file = path.join(KNOWLEDGE_FOLDER, ...folder, `${stem}${n > 1 ? `-${n}` : ''}.md`);
+      const held = owner.get(key(file));
+      if (!held || held === key(title)) {
+        owner.set(key(file), key(title));
+        return file;
+      }
+    }
+  };
   for (const a of knowledge.articles) {
     const prev = existing.get(key(a.title));
+    if ((a.folderPath ?? []).some((n) => n.startsWith('.'))) {
+      changes.push({
+        file: path.join(KNOWLEDGE_FOLDER, ...(a.folderPath ?? [])),
+        action: 'skipped',
+        detail: `"${a.title}": a folder name that starts with a dot cannot be a directory that sync reads`,
+      });
+      log(changes.at(-1));
+      continue;
+    }
     const folder = (a.folderPath ?? []).map((n) => n.replace(/[\\/]/g, '-'));
     const inFolder = prev && folderKey(prev.folderPath) === folderKey(a.folderPath ?? []);
-    const file =
-      inFolder ? prev.file : path.join(KNOWLEDGE_FOLDER, ...folder, `${prev?.stem ?? slug(a.title)}.md`);
+    const file = inFolder ? prev.file : claim(folder, prev?.stem ?? readableStem(slug(a.title)), a.title);
     const kept = Object.fromEntries(
       Object.entries(prev?.data ?? {}).filter(([k]) => !ARTICLE_KEYS.includes(k)),
     );
