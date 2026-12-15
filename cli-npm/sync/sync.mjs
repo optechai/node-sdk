@@ -13,6 +13,17 @@ import {
   isConciergeFile,
 } from './format.mjs';
 import { fromOperation, allowsHost } from './openapi.mjs';
+import {
+  loadKnowledge,
+  readKnowledge,
+  articleWant,
+  articleHave,
+  articleChanges,
+  checkFolder,
+  folderResolver,
+  articleBody,
+  pullKnowledge,
+} from './knowledge.mjs';
 
 const KINDS = ['tool', 'skill', 'concierge', 'guardrail', 'messageCheck'];
 const LABEL = {
@@ -21,6 +32,7 @@ const LABEL = {
   tool: 'Tool',
   guardrail: 'Guardrail',
   messageCheck: 'Message check',
+  article: 'Article',
 };
 const MESSAGE_TYPE = { guardrail: 'BOT_RESPONSE', messageCheck: 'CUSTOMER' };
 
@@ -62,8 +74,11 @@ const normAction = (a) => ({
 const normSchema = (s) => ({ ...s, required: [...(s?.required ?? [])].sort() });
 const sameSet = (a, b) => same([...new Set(a)].sort(), [...new Set(b)].sort());
 
-/** Reads everything sync manages from the workspace, at its draft when there is one, else live. */
-export async function loadRemote(client) {
+/**
+ * Reads everything sync manages from the workspace, at its draft when there is one, else live.
+ * With `knowledge`, also the knowledge articles that sync manages and the folders.
+ */
+export async function loadRemote(client, { knowledge = false } = {}) {
   const [brands, conciergeList, skillList, toolList, guardrailList, authConfigs] = await Promise.all([
     all(client.brands.list()),
     all(client.concierges.list()),
@@ -87,7 +102,16 @@ export async function loadRemote(client) {
     }),
   );
   const guardrails = await Promise.all(guardrailList.map((g) => client.guardrails.get(g.id)));
-  return { brands, concierges, skills, tools, guardrails, authConfigs, outcomes };
+  return {
+    brands,
+    concierges,
+    skills,
+    tools,
+    guardrails,
+    authConfigs,
+    outcomes,
+    ...(knowledge && { knowledge: await loadKnowledge(client) }),
+  };
 }
 
 function index(remote) {
@@ -426,6 +450,58 @@ export async function plan({ dir, remote, force = false, root = process.cwd(), r
       }
     }
   }
+  if (remote.knowledge) steps.push(...(await planArticles({ dir, remote, renamedFrom })));
+  return steps;
+}
+
+// Articles are live as soon as they are saved, so they have no drafts to block on.
+async function planArticles({ dir, remote, renamedFrom }) {
+  const { objects, errors } = await readKnowledge(dir);
+  const steps = errors.map((e) => ({
+    kind: 'file',
+    name: e.file,
+    file: e.file,
+    action: 'error',
+    detail: e.message,
+  }));
+  const { articles, folders, otherTitles } = remote.knowledge;
+  const byTitle = new Map();
+  for (const a of articles) byTitle.set(key(a.title), byTitle.has(key(a.title)) ? 'DUPLICATE' : a);
+  for (const o of objects) {
+    const step = { kind: 'article', name: o.name, file: o.file, action: 'unchanged', detail: '' };
+    steps.push(step);
+    try {
+      let r = byTitle.get(key(o.name));
+      // A file whose title changed in a commit since the last deploy renames the article.
+      const oldName = renamedFrom.get(o.file);
+      if (!r && oldName && key(oldName) !== key(o.name)) {
+        const old = byTitle.get(key(oldName));
+        if (old && old !== 'DUPLICATE') {
+          r = old;
+          step.renamedFrom = old.title;
+        }
+      }
+      if (r === 'DUPLICATE') throw new Error(`more than one article in Lorikeet is titled "${o.name}"`);
+      if (!r && otherTitles.has(key(o.name)))
+        throw new Error('a scraped or integration article has this title; give the file another title');
+      checkFolder(o.folderPath, folders);
+      const want = articleWant(o);
+      Object.assign(step, { object: o, remote: r, want });
+      if (!r) {
+        step.action = 'create';
+        continue;
+      }
+      step.changed = articleChanges(articleHave(r), want, same);
+      if (step.changed.length || step.renamedFrom) {
+        step.action = 'update';
+        step.detail = [step.renamedFrom && `renamed from "${step.renamedFrom}"`, step.changed.join(', ')]
+          .filter(Boolean)
+          .join(', ');
+      }
+    } catch (e) {
+      Object.assign(step, { action: 'error', detail: e.message });
+    }
+  }
   return steps;
 }
 
@@ -489,6 +565,18 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
       }
       await client.tools.publish(s.remote.id, { note });
     });
+  }
+
+  const articleSteps = steps.filter((x) => x.kind === 'article' && live(x));
+  if (articleSteps.length) {
+    const ensureFolder = folderResolver(client, remote.knowledge.folders);
+    for (const s of articleSteps) {
+      await run(s, async () => {
+        const body = await articleBody({ step: s, ensureFolder, note });
+        if (s.action === 'create') await client.knowledge.articles.create(body);
+        else await client.knowledge.articles.update(s.remote.id, body);
+      });
+    }
   }
 
   for (const s of steps.filter((x) => x.kind === 'skill' && live(x))) {
@@ -764,6 +852,7 @@ export async function pull({ client, dir, remote, log = () => {} }) {
     if (existing.get(`${kind}:${key(g.name)}`)?.data.priority !== undefined) data.priority = g.priority;
     await write(kind, g.name, data, body);
   }
+  if (remote.knowledge) await pullKnowledge({ dir, knowledge: remote.knowledge, changes, log });
   for (const [kind, name] of skipped) {
     changes.push({ file: fileFor(kind, name), action: 'skipped', detail: 'never published in Lorikeet' });
     log(changes.at(-1));
@@ -778,7 +867,7 @@ export async function pull({ client, dir, remote, log = () => {} }) {
 
 /** A Markdown summary of a pull, for the pull request body. */
 export function pullSummary(changes) {
-  const edits = changes.filter((c) => c.action === 'added' || c.action === 'updated');
+  const edits = changes.filter((c) => ['added', 'updated', 'moved'].includes(c.action));
   const lines = [
     edits.length ?
       `These edits were made in the Lorikeet app after the files were last deployed. Merge this pull request to keep the repository current. Until it is merged, a deploy stops on the objects it changes, so these edits are not overwritten.`
