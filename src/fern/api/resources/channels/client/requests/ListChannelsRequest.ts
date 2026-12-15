@@ -4,12 +4,20 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+ *         cursor: "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
+ *     }
  */
 export interface ListChannelsRequest {
+    /** Only the channels of this kind. */
     mode?: Lorikeet.PublicChannelMode;
+    /** Only the channels with exactly this display name. */
     displayName?: string;
+    /** Only the channels that this Concierge answers on. Returns one page. */
     conciergeId?: Lorikeet.AgentId;
+    /** The most channels to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.ChannelConfigId;
 }

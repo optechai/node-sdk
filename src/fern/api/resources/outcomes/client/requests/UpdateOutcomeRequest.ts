@@ -7,7 +7,10 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateOutcomeRequest {
+    /** The new name. */
     name?: string;
+    /** The new description. */
     description?: string;
+    /** The actions, in place of the current list. */
     actions?: Lorikeet.OutcomeAction[];
 }
