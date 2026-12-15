@@ -4,10 +4,15 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
+ *     }
  */
 export interface ListApisRequest {
+    /** Text to find in the URL or endpoint. */
     query?: string;
+    /** The most APIs to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.ApiId;
 }
