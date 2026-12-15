@@ -7,9 +7,14 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateConciergeRequest {
+    /** The new name. It changes at once. */
     name?: string;
+    /** The new description. It changes at once. */
     description?: string;
+    /** The new instructions. They change the draft. */
     instructions?: string;
+    /** The guardrails, in place of the current list. They change the draft. */
     guardrailIds?: Lorikeet.GuardrailId[];
+    /** The skills, in place of the current list. They change the draft. */
     skillIds?: Lorikeet.SkillId[];
 }

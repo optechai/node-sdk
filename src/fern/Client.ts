@@ -2,6 +2,8 @@
 
 import { ApiKeysClient } from "./api/resources/apiKeys/client/Client.js";
 import { ApisClient } from "./api/resources/apis/client/Client.js";
+import { ArticleFoldersClient } from "./api/resources/articleFolders/client/Client.js";
+import { ArticlesClient } from "./api/resources/articles/client/Client.js";
 import { AuthConfigsClient } from "./api/resources/authConfigs/client/Client.js";
 import { BrandsClient } from "./api/resources/brands/client/Client.js";
 import { ChannelsClient } from "./api/resources/channels/client/Client.js";
@@ -12,11 +14,13 @@ import { CustomerGoalsClient } from "./api/resources/customerGoals/client/Client
 import { CustomerSegmentsClient } from "./api/resources/customerSegments/client/Client.js";
 import { CustomersClient } from "./api/resources/customers/client/Client.js";
 import { GuardrailsClient } from "./api/resources/guardrails/client/Client.js";
+import { HelpCenterClient } from "./api/resources/helpCenter/client/Client.js";
 import { IngestClient } from "./api/resources/ingest/client/Client.js";
 import { OutcomesClient } from "./api/resources/outcomes/client/Client.js";
 import { SimulationBatchesClient } from "./api/resources/simulationBatches/client/Client.js";
 import { SimulationsClient } from "./api/resources/simulations/client/Client.js";
 import { SkillsClient } from "./api/resources/skills/client/Client.js";
+import { TestCustomersClient } from "./api/resources/testCustomers/client/Client.js";
 import { TicketsClient } from "./api/resources/tickets/client/Client.js";
 import { ToolsClient } from "./api/resources/tools/client/Client.js";
 import type { BaseClientOptions, BaseRequestOptions } from "./BaseClient.js";
@@ -34,15 +38,19 @@ export class LorikeetClient {
     protected _apiKeys: ApiKeysClient | undefined;
     protected _ingest: IngestClient | undefined;
     protected _apis: ApisClient | undefined;
+    protected _articles: ArticlesClient | undefined;
+    protected _articleFolders: ArticleFoldersClient | undefined;
     protected _authConfigs: AuthConfigsClient | undefined;
     protected _brands: BrandsClient | undefined;
     protected _channels: ChannelsClient | undefined;
     protected _concierges: ConciergesClient | undefined;
     protected _guardrails: GuardrailsClient | undefined;
+    protected _helpCenter: HelpCenterClient | undefined;
     protected _outcomes: OutcomesClient | undefined;
     protected _simulations: SimulationsClient | undefined;
     protected _simulationBatches: SimulationBatchesClient | undefined;
     protected _skills: SkillsClient | undefined;
+    protected _testCustomers: TestCustomersClient | undefined;
     protected _tools: ToolsClient | undefined;
     protected _customers: CustomersClient | undefined;
     protected _customerEvents: CustomerEventsClient | undefined;
@@ -67,6 +75,14 @@ export class LorikeetClient {
         return (this._apis ??= new ApisClient(this._options));
     }
 
+    public get articles(): ArticlesClient {
+        return (this._articles ??= new ArticlesClient(this._options));
+    }
+
+    public get articleFolders(): ArticleFoldersClient {
+        return (this._articleFolders ??= new ArticleFoldersClient(this._options));
+    }
+
     public get authConfigs(): AuthConfigsClient {
         return (this._authConfigs ??= new AuthConfigsClient(this._options));
     }
@@ -87,6 +103,10 @@ export class LorikeetClient {
         return (this._guardrails ??= new GuardrailsClient(this._options));
     }
 
+    public get helpCenter(): HelpCenterClient {
+        return (this._helpCenter ??= new HelpCenterClient(this._options));
+    }
+
     public get outcomes(): OutcomesClient {
         return (this._outcomes ??= new OutcomesClient(this._options));
     }
@@ -101,6 +121,10 @@ export class LorikeetClient {
 
     public get skills(): SkillsClient {
         return (this._skills ??= new SkillsClient(this._options));
+    }
+
+    public get testCustomers(): TestCustomersClient {
+        return (this._testCustomers ??= new TestCustomersClient(this._options));
     }
 
     public get tools(): ToolsClient {

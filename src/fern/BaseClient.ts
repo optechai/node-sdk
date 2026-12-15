@@ -15,6 +15,8 @@ export type BaseClientOptions = {
     environment?: core.Supplier<environments.LorikeetEnvironment | string>;
     /** Specify a custom URL to connect the client to. */
     baseUrl?: core.Supplier<string>;
+    /** Override the X-Lorikeet-Client-Source header */
+    clientSource?: core.Supplier<string | undefined>;
     /** Override the x-lorikeet-signature header */
     lorikeetSignature: core.Supplier<string>;
     /** Additional headers to include in requests. */
@@ -41,6 +43,8 @@ export interface BaseRequestOptions {
     maxRetries?: number;
     /** A hook to abort the request. */
     abortSignal?: AbortSignal;
+    /** Override the X-Lorikeet-Client-Source header */
+    clientSource?: string | undefined;
     /** Override the x-lorikeet-signature header */
     lorikeetSignature?: string;
     /** Additional query string parameters to include in the request. */
@@ -71,6 +75,7 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
             "X-Fern-Language": "JavaScript",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
+            "X-Lorikeet-Client-Source": options?.clientSource,
             "x-lorikeet-signature": options?.lorikeetSignature,
         },
         options?.headers,
