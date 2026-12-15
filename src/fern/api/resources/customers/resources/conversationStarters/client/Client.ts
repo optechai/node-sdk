@@ -63,6 +63,7 @@ export class ConversationStartersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -71,7 +72,7 @@ export class ConversationStartersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/${core.url.encodePathParam(id, errors.LorikeetError)}/conversation-starters`,
             ),
             method: "GET",

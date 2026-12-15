@@ -415,13 +415,17 @@ Lists the APIs of your workspace.
 <dd>
 
 ```typescript
-const pageableResponse = await client.apis.list();
+const pageableResponse = await client.apis.list({
+    cursor: "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.apis.list();
+let page = await client.apis.list({
+    cursor: "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -744,6 +748,833 @@ await client.apis.update("apiId");
 </dl>
 </details>
 
+## Articles
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ArticleSummary, Lorikeet.ListArticlesResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the articles of the knowledge base, without their content, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.articles.list({
+    folderId: "9291b066-a455-4da8-a01b-869826effd1f"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.articles.list({
+    folderId: "9291b066-a455-4da8-a01b-869826effd1f"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListArticlesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an article. It is live at once, so the Concierge can use it in its next reply.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articles.create({
+    title: "How do I reset my password?",
+    content: "Open **Settings**, choose **Security** and select **Reset password**. The link in the email works for 30 minutes.",
+    contentLabels: ["account"],
+    folderId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateArticleRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">get</a>(articleId, { ...params }) -> Lorikeet.Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets an article with its content.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articles.get("articleId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**articleId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetArticlesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">delete</a>(articleId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an article written in Lorikeet (MANUAL or TICKET). Remove a synced article at its source.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articles.delete("articleId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**articleId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteArticlesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">update</a>(articleId, { ...params }) -> Lorikeet.Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an article. The change is live at once. A field left out stays as it is.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articles.update("articleId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**articleId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateArticleRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">listVersions</a>(articleId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the versions of an article, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articles.listVersions("articleId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**articleId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsArticlesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articles.<a href="/src/api/resources/articles/client/Client.ts">restore</a>(articleId, { ...params }) -> Lorikeet.Article</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the title, content and other titles of an earlier version live again, as a new version. Content labels, classification and hidden stay as they are.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articles.restore("articleId", {
+    version: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**articleId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.RestoreArticleRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## ArticleFolders
+<details><summary><code>client.articleFolders.<a href="/src/api/resources/articleFolders/client/Client.ts">list</a>() -> Lorikeet.ListArticleFoldersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists every folder of the knowledge base.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articleFolders.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticleFoldersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articleFolders.<a href="/src/api/resources/articleFolders/client/Client.ts">create</a>({ ...params }) -> Lorikeet.ArticleFolder</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a folder at the top level or inside another folder.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articleFolders.create({
+    name: "name"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateArticleFolderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticleFoldersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articleFolders.<a href="/src/api/resources/articleFolders/client/Client.ts">get</a>(folderId, { ...params }) -> Lorikeet.ArticleFolder</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articleFolders.get("folderId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**folderId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetArticleFoldersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticleFoldersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articleFolders.<a href="/src/api/resources/articleFolders/client/Client.ts">delete</a>(folderId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an empty folder. Move its articles and folders out first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articleFolders.delete("folderId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**folderId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteArticleFoldersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticleFoldersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.articleFolders.<a href="/src/api/resources/articleFolders/client/Client.ts">update</a>(folderId, { ...params }) -> Lorikeet.ArticleFolder</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Renames a folder. A folder cannot move to another parent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.articleFolders.update("folderId", {
+    name: "name"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**folderId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateArticleFolderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ArticleFoldersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## AuthConfigs
 <details><summary><code>client.authConfigs.<a href="/src/api/resources/authConfigs/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.AuthConfig, Lorikeet.ListAuthConfigsResponse&gt;</code></summary>
 <dl>
@@ -772,13 +1603,17 @@ Lists the auth configs of your workspace, with no secrets.
 <dd>
 
 ```typescript
-const pageableResponse = await client.authConfigs.list();
+const pageableResponse = await client.authConfigs.list({
+    cursor: "77981183-5f4c-452d-adf2-3d293959c272"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.authConfigs.list();
+let page = await client.authConfigs.list({
+    cursor: "77981183-5f4c-452d-adf2-3d293959c272"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1131,13 +1966,17 @@ Lists the brands in your workspace. A Concierge belongs to one brand.
 <dd>
 
 ```typescript
-const pageableResponse = await client.brands.list();
+const pageableResponse = await client.brands.list({
+    cursor: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.brands.list();
+let page = await client.brands.list({
+    cursor: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1278,13 +2117,19 @@ Lists the channels of your workspace, live versions, with no versions or key.
 <dd>
 
 ```typescript
-const pageableResponse = await client.channels.list();
+const pageableResponse = await client.channels.list({
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.channels.list();
+let page = await client.channels.list({
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "b0a33d2b-e818-4d09-a92e-ca6a8cf2bd87"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1355,7 +2200,7 @@ Creates a `CHAT` channel on the Concierge's brand, with its own chat widget key.
 ```typescript
 await client.channels.create({
     mode: "CHAT",
-    conciergeId: "conciergeId",
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
     displayName: "displayName"
 });
 
@@ -1847,13 +2692,19 @@ Lists the Concierges in your workspace, without their instructions.
 <dd>
 
 ```typescript
-const pageableResponse = await client.concierges.list();
+const pageableResponse = await client.concierges.list({
+    cursor: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    brandId: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.concierges.list();
+let page = await client.concierges.list({
+    cursor: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    brandId: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -1923,8 +2774,11 @@ Creates a Concierge with a draft. Nothing is live until you publish.
 
 ```typescript
 await client.concierges.create({
-    name: "name",
-    description: "description"
+    name: "Support",
+    description: "Answers questions from customers of the Acme app.",
+    instructions: "Be brief and friendly. Escalate refund requests over $500.",
+    guardrailIds: ["a67324fb-e714-476c-a3dc-830979e987cf"],
+    skillIds: ["3f448558-14e6-45e5-8cd1-cab896547c41"]
 });
 
 ```
@@ -2488,13 +3342,17 @@ Lists the guardrails of your workspace, live versions, with no detection or acti
 <dd>
 
 ```typescript
-const pageableResponse = await client.guardrails.list();
+const pageableResponse = await client.guardrails.list({
+    cursor: "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.guardrails.list();
+let page = await client.guardrails.list({
+    cursor: "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -2564,15 +3422,17 @@ Creates a guardrail. It is live at once, and `INACTIVE` unless you set `status`.
 
 ```typescript
 await client.guardrails.create({
-    name: "name",
+    name: "No legal advice",
+    messageType: "BOT_RESPONSE",
     detection: {
         type: "LLM_PROMPT",
-        prompt: "prompt"
+        prompt: "The reply gives legal advice."
     },
     action: {
-        type: "ALERT"
+        type: "STEER",
+        steeringPrompt: "Do not give legal advice. Suggest that the customer speaks to a lawyer."
     },
-    conciergeIds: ["conciergeIds"]
+    conciergeIds: ["5f0ee9d2-11dc-46b1-939f-0cd4013923f8"]
 });
 
 ```
@@ -3035,6 +3895,238 @@ await client.guardrails.listVersions("guardrailId");
 </dl>
 </details>
 
+## HelpCenter
+<details><summary><code>client.helpCenter.<a href="/src/api/resources/helpCenter/client/Client.ts">get</a>() -> Lorikeet.HelpCenterSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets the public help center: its address, branding, whether it is published, and how many articles it lists.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.helpCenter.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `HelpCenterClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.helpCenter.<a href="/src/api/resources/helpCenter/client/Client.ts">update</a>({ ...params }) -> Lorikeet.HelpCenterSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes the address or branding of the help center. On a published site, a new slug moves the site at once, and the old address stops working.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.helpCenter.update({
+    slug: "acme",
+    accentColor: "#1A2B3C"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateHelpCenterRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `HelpCenterClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.helpCenter.<a href="/src/api/resources/helpCenter/client/Client.ts">publish</a>() -> Lorikeet.HelpCenterSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Puts the help center live at its address. It lists every article with PUBLIC classification that is not hidden. Publishing a live site again updates nothing but its publish time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.helpCenter.publish();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `HelpCenterClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.helpCenter.<a href="/src/api/resources/helpCenter/client/Client.ts">unpublish</a>() -> Lorikeet.HelpCenterSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Takes the help center offline and keeps its settings. Unpublishing a site that is not published changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.helpCenter.unpublish();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `HelpCenterClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Outcomes
 <details><summary><code>client.outcomes.<a href="/src/api/resources/outcomes/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListOutcomesResponse</code></summary>
 <dl>
@@ -3064,7 +4156,7 @@ Lists the outcomes of one version of a Concierge.
 
 ```typescript
 await client.outcomes.list({
-    conciergeId: "conciergeId"
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587"
 });
 
 ```
@@ -3129,7 +4221,7 @@ Creates an outcome on the Concierge's draft. It goes live when you publish the C
 
 ```typescript
 await client.outcomes.create({
-    conciergeId: "conciergeId",
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
     name: "name",
     description: "description",
     actions: [{
@@ -3414,7 +4506,8 @@ Lists the simulations of a Concierge.
 
 ```typescript
 const pageableResponse = await client.simulations.list({
-    conciergeId: "conciergeId"
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
 });
 for await (const item of pageableResponse) {
     console.log(item);
@@ -3422,7 +4515,8 @@ for await (const item of pageableResponse) {
 
 // Or you can manually iterate page-by-page
 let page = await client.simulations.list({
-    conciergeId: "conciergeId"
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
 });
 while (page.hasNextPage()) {
     page = await page.getNextPage();
@@ -3493,9 +4587,11 @@ Creates a simulation: a scripted test customer and what you expect the agent to 
 
 ```typescript
 await client.simulations.create({
-    conciergeId: "conciergeId",
-    name: "name",
-    instructions: "instructions"
+    conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+    name: "Late order",
+    instructions: "You are a customer whose order is 3 days late. You are polite but want a date.",
+    initialMessage: "Hi, where is my order?",
+    expectations: ["The Concierge asks for the order number.", "The Concierge gives a delivery date."]
 });
 
 ```
@@ -3774,7 +4870,9 @@ Runs the simulations of a Concierge on one version, `draft` by default. Read the
 
 ```typescript
 await client.simulationBatches.create({
-    conciergeId: "conciergeId"
+    conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+    version: "draft",
+    simulationIds: ["c45edfeb-8f05-4286-857a-1b293c8452e2"]
 });
 
 ```
@@ -3981,13 +5079,17 @@ Lists the skills in your workspace, without their instructions.
 <dd>
 
 ```typescript
-const pageableResponse = await client.skills.list();
+const pageableResponse = await client.skills.list({
+    cursor: "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.skills.list();
+let page = await client.skills.list({
+    cursor: "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -4057,8 +5159,9 @@ Creates a skill with a draft. Nothing is live until you publish. Attach it to a 
 
 ```typescript
 await client.skills.create({
-    name: "name",
-    description: "description"
+    name: "Track an order",
+    description: "Use when the customer asks where their order is.",
+    instructions: "Ask for the order number, then call @get_order_status and tell the customer the status."
 });
 
 ```
@@ -4594,6 +5697,375 @@ await client.skills.restore("skillId", {
 </dl>
 </details>
 
+## TestCustomers
+<details><summary><code>client.testCustomers.<a href="/src/api/resources/testCustomers/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.TestCustomer, Lorikeet.ListTestCustomersResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the test customers of your workspace, or those that the simulations of one Concierge can use.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.testCustomers.list({
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "1d4f4d26-bc54-44de-a025-fcc563c80211"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.testCustomers.list({
+    conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+    cursor: "1d4f4d26-bc54-44de-a025-fcc563c80211"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListTestCustomersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestCustomersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testCustomers.<a href="/src/api/resources/testCustomers/client/Client.ts">create</a>({ ...params }) -> Lorikeet.TestCustomer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a test customer: who a simulation runs as, and what its tools answer in the run. Set it on a simulation with `testCustomerId`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.testCustomers.create({
+    name: "Customer with a late order",
+    conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+    toolMocks: {
+        "a3c1c0a4-4b43-4a0e-9d4c-0a3f6f1d2b11": {}
+    },
+    variables: {
+        customerProfile: {
+            "plan": "pro"
+        }
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateTestCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestCustomersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testCustomers.<a href="/src/api/resources/testCustomers/client/Client.ts">get</a>(testCustomerId, { ...params }) -> Lorikeet.TestCustomer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets one test customer.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.testCustomers.get("testCustomerId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**testCustomerId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetTestCustomersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestCustomersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testCustomers.<a href="/src/api/resources/testCustomers/client/Client.ts">delete</a>(testCustomerId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a test customer that no simulation uses. The customer that its runs belong to stays.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.testCustomers.delete("testCustomerId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**testCustomerId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteTestCustomersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestCustomersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.testCustomers.<a href="/src/api/resources/testCustomers/client/Client.ts">update</a>(testCustomerId, { ...params }) -> Lorikeet.TestCustomer</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`toolMocks` and `variables` each replace the whole value. `description: null` clears it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.testCustomers.update("testCustomerId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**testCustomerId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateTestCustomerRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestCustomersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Tools
 <details><summary><code>client.tools.<a href="/src/api/resources/tools/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ToolSummary, Lorikeet.ListToolsResponse&gt;</code></summary>
 <dl>
@@ -4622,13 +6094,17 @@ Lists the tools that a Concierge in your workspace can use.
 <dd>
 
 ```typescript
-const pageableResponse = await client.tools.list();
+const pageableResponse = await client.tools.list({
+    cursor: "579a757a-3046-4a2c-a167-9adaa82a8ad3"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.tools.list();
+let page = await client.tools.list({
+    cursor: "579a757a-3046-4a2c-a167-9adaa82a8ad3"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -4699,9 +6175,27 @@ Creates an API tool.
 ```typescript
 await client.tools.create({
     type: "API",
-    name: "name",
-    description: "description",
-    apiId: "apiId"
+    name: "get_order_status",
+    description: "Gets the status of an order. Call it when the customer asks where their order is.",
+    operation: "READ",
+    apiId: "f201ee62-404a-4274-80cf-cabacdd00c8b",
+    inputSchema: {
+        type: "object",
+        properties: {
+            "orderId": {
+                type: "string",
+                description: "The order number.",
+                inputLocation: "path",
+                pathParameter: "orderId"
+            }
+        },
+        required: ["orderId"]
+    },
+    outputs: [{
+            key: "status",
+            jsonPath: "$.order.status",
+            description: "The status of the order."
+        }]
 });
 
 ```
@@ -5574,7 +7068,7 @@ Adds one customer to a launched goal. Lorikeet finds the customer by phone numbe
 
 ```typescript
 await client.customerGoals.enroll({
-    customerGoalId: "customerGoalId",
+    customerGoalId: "31977c1c-59a7-412d-a4a8-93ca0819743f",
     customer: {
         phoneNumber: "phoneNumber"
     }
@@ -5642,13 +7136,17 @@ Lists your customer segments, newest first. Use `nextCursor` from the response t
 <dd>
 
 ```typescript
-const pageableResponse = await client.customerSegments.list();
+const pageableResponse = await client.customerSegments.list({
+    cursor: "89cc9e13-7c81-4151-abdc-da1eccd7203e"
+});
 for await (const item of pageableResponse) {
     console.log(item);
 }
 
 // Or you can manually iterate page-by-page
-let page = await client.customerSegments.list();
+let page = await client.customerSegments.list({
+    cursor: "89cc9e13-7c81-4151-abdc-da1eccd7203e"
+});
 while (page.hasNextPage()) {
     page = await page.getNextPage();
 }
@@ -5718,7 +7216,7 @@ Creates a rule segment when you send `conditions`, or a list segment when you le
 
 ```typescript
 await client.customerSegments.create({
-    name: "name"
+    name: "Beta testers"
 });
 
 ```
@@ -5969,7 +7467,7 @@ await client.customerSegments.update("customerSegmentId");
 </details>
 
 ## Conversations
-<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ConversationListResponseDto</code></summary>
+<details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ConversationDetailsResponseDto, Lorikeet.ConversationListResponseDto&gt;</code></summary>
 <dl>
 <dd>
 
@@ -5996,7 +7494,19 @@ Retrieve a paginated list of conversations for the authenticated subscriber
 <dd>
 
 ```typescript
-await client.conversations.list();
+const pageableResponse = await client.conversations.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.conversations.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
 
 ```
 </dd>
@@ -7418,7 +8928,7 @@ Adds up to 100 customers to a list segment. Its launched, active goals enroll th
 
 ```typescript
 await client.customerSegments.members.create("customerSegmentId", {
-    customerIds: ["customerIds"]
+    customerIds: ["4cdd4f17-e076-4633-aaf7-902a4909ef93"]
 });
 
 ```

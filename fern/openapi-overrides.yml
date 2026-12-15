@@ -48,6 +48,52 @@ paths:
     delete:
       x-fern-sdk-group-name: [apis]
       x-fern-sdk-method-name: delete
+  "/v1/article-folders":
+    get:
+      x-fern-sdk-group-name: [articleFolders]
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: [articleFolders]
+      x-fern-sdk-method-name: create
+  "/v1/article-folders/{folderId}":
+    get:
+      x-fern-sdk-group-name: [articleFolders]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [articleFolders]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [articleFolders]
+      x-fern-sdk-method-name: delete
+  "/v1/articles":
+    get:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.articles
+    post:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: create
+  "/v1/articles/{articleId}":
+    get:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: delete
+  "/v1/articles/{articleId}/restore":
+    post:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: restore
+  "/v1/articles/{articleId}/versions":
+    get:
+      x-fern-sdk-group-name: [articles]
+      x-fern-sdk-method-name: list-versions
   "/v1/auth-configs":
     get:
       x-fern-sdk-group-name: [authConfigs]
@@ -218,6 +264,10 @@ paths:
     get:
       x-fern-sdk-group-name: [conversations]
       x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.conversations
   "/v1/conversation/{conversationId}":
     get:
       x-fern-sdk-group-name: [conversations]
@@ -454,6 +504,21 @@ paths:
     get:
       x-fern-sdk-group-name: [guardrails]
       x-fern-sdk-method-name: list-versions
+  "/v1/help-center":
+    get:
+      x-fern-sdk-group-name: [helpCenter]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [helpCenter]
+      x-fern-sdk-method-name: update
+  "/v1/help-center/publish":
+    post:
+      x-fern-sdk-group-name: [helpCenter]
+      x-fern-sdk-method-name: publish
+  "/v1/help-center/unpublish":
+    post:
+      x-fern-sdk-group-name: [helpCenter]
+      x-fern-sdk-method-name: unpublish
   "/v1/outcomes":
     get:
       x-fern-sdk-group-name: [outcomes]
@@ -550,6 +615,27 @@ paths:
     get:
       x-fern-sdk-group-name: [skills]
       x-fern-sdk-method-name: list-versions
+  "/v1/test-customers":
+    get:
+      x-fern-sdk-group-name: [testCustomers]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.testCustomers
+    post:
+      x-fern-sdk-group-name: [testCustomers]
+      x-fern-sdk-method-name: create
+  "/v1/test-customers/{testCustomerId}":
+    get:
+      x-fern-sdk-group-name: [testCustomers]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [testCustomers]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [testCustomers]
+      x-fern-sdk-method-name: delete
   "/v1/tickets/export":
     post:
       x-fern-sdk-group-name: [tickets]
