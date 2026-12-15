@@ -6,26 +6,56 @@ import type * as Lorikeet from "../../../../index.js";
  * @example
  *     {
  *         type: "API",
- *         name: "name",
- *         description: "description",
- *         apiId: "apiId"
+ *         name: "get_order_status",
+ *         description: "Gets the status of an order. Call it when the customer asks where their order is.",
+ *         operation: "READ",
+ *         apiId: "f201ee62-404a-4274-80cf-cabacdd00c8b",
+ *         inputSchema: {
+ *             type: "object",
+ *             properties: {
+ *                 "orderId": {
+ *                     type: "string",
+ *                     description: "The order number.",
+ *                     inputLocation: "path",
+ *                     pathParameter: "orderId"
+ *                 }
+ *             },
+ *             required: ["orderId"]
+ *         },
+ *         outputs: [{
+ *                 key: "status",
+ *                 jsonPath: "$.order.status",
+ *                 description: "The status of the order."
+ *             }]
  *     }
  */
 export interface CreateToolRequest {
+    /** A tool that calls a saved API. Only API tools can be created. */
     type: CreateToolRequest.Type;
+    /** The name that the Concierge calls the tool by: 1 to 64 letters, digits, _ or -. */
     name: string;
+    /** What the tool does and when to call it, for the Concierge. */
     description: string;
+    /** READ: the tool only gets data. WRITE: the tool changes data or acts outside the conversation. Default: READ. */
     operation?: Lorikeet.ToolOperation;
+    /** The API that the tool calls. */
     apiId: Lorikeet.ApiId;
+    /** The inputs that the Concierge fills. */
     inputSchema?: Lorikeet.ToolInputSchemaInput;
+    /** The values that the tool reads from the response. */
     outputs?: Lorikeet.ToolOutput[];
+    /** A JavaScript function that changes the inputs before the call. */
     inputTransform?: string;
+    /** A JavaScript function that changes the response before the outputs are read. */
     outputTransform?: string;
+    /** Run the tool in the background. The Concierge continues when it is done. */
     async?: boolean;
+    /** How long a call can take, in seconds: up to 60, or up to 900 when async is true. */
     timeoutSeconds?: number;
 }
 
 export namespace CreateToolRequest {
+    /** A tool that calls a saved API. Only API tools can be created. */
     export const Type = {
         Api: "API",
     } as const;

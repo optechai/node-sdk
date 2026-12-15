@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListGuardrailsResponse {
+    /** The live versions of the guardrails on this page. */
     guardrails: Lorikeet.GuardrailSummary[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

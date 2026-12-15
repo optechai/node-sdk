@@ -36,7 +36,9 @@ export class ToolsClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.tools.list()
+     *     await client.tools.list({
+     *         cursor: "579a757a-3046-4a2c-a167-9adaa82a8ad3"
+     *     })
      */
     public async list(
         request: Lorikeet.ListToolsRequest = {},
@@ -56,6 +58,7 @@ export class ToolsClient {
                     _authRequest.headers,
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                         "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
                     }),
                     requestOptions?.headers,
@@ -64,7 +67,7 @@ export class ToolsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/tools",
                     ),
                     method: "GET",
@@ -130,9 +133,27 @@ export class ToolsClient {
      * @example
      *     await client.tools.create({
      *         type: "API",
-     *         name: "name",
-     *         description: "description",
-     *         apiId: "apiId"
+     *         name: "get_order_status",
+     *         description: "Gets the status of an order. Call it when the customer asks where their order is.",
+     *         operation: "READ",
+     *         apiId: "f201ee62-404a-4274-80cf-cabacdd00c8b",
+     *         inputSchema: {
+     *             type: "object",
+     *             properties: {
+     *                 "orderId": {
+     *                     type: "string",
+     *                     description: "The order number.",
+     *                     inputLocation: "path",
+     *                     pathParameter: "orderId"
+     *                 }
+     *             },
+     *             required: ["orderId"]
+     *         },
+     *         outputs: [{
+     *                 key: "status",
+     *                 jsonPath: "$.order.status",
+     *                 description: "The status of the order."
+     *             }]
      *     })
      */
     public create(
@@ -151,6 +172,7 @@ export class ToolsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -159,7 +181,7 @@ export class ToolsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/tools",
             ),
             method: "POST",
@@ -243,6 +265,7 @@ export class ToolsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -251,7 +274,7 @@ export class ToolsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/tools/${core.url.encodePathParam(toolId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -322,6 +345,7 @@ export class ToolsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -330,7 +354,7 @@ export class ToolsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/tools/${core.url.encodePathParam(toolId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -398,6 +422,7 @@ export class ToolsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -406,7 +431,7 @@ export class ToolsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/tools/${core.url.encodePathParam(toolId, errors.LorikeetError)}`,
             ),
             method: "PATCH",
@@ -482,6 +507,7 @@ export class ToolsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -490,7 +516,7 @@ export class ToolsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/tools/${core.url.encodePathParam(toolId, errors.LorikeetError)}/publish`,
             ),
             method: "POST",
@@ -564,6 +590,7 @@ export class ToolsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -572,7 +599,7 @@ export class ToolsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/tools/${core.url.encodePathParam(toolId, errors.LorikeetError)}/versions`,
             ),
             method: "GET",
