@@ -31,9 +31,9 @@ test('push creates folders top down and the article in the deepest one', async (
 
   await push({ client, dir, steps, remote, note: 'Release abc1234' });
   assert.deepEqual(client.calls, [
-    'knowledge.folders.create',
-    'knowledge.folders.create',
-    'knowledge.articles.create',
+    'articleFolders.create',
+    'articleFolders.create',
+    'articles.create',
   ]);
   const [article] = client.knowledgeStore.articles.values();
   assert.equal(article.content, 'Refunds take 5 days.');
@@ -56,7 +56,7 @@ test('an edit sends only the changed fields, with the live version as baseVersio
   assert.equal(steps.find((s) => s.kind === 'article').detail, 'content');
 
   const update = [];
-  client.knowledge.articles.update = async (articleId, body) => update.push([articleId, body]);
+  client.articles.update = async (articleId, body) => update.push([articleId, body]);
   await push({ client, dir, steps, remote, note: 'Release abc1234' });
   assert.deepEqual(update, [[id, { content: 'New text.', baseVersion: 3, note: 'Release abc1234' }]]);
 });
@@ -138,12 +138,12 @@ test('pull moves a file whose article moved folder in the app', async () => {
 
 test('a project with no knowledge folder reads no knowledge', async () => {
   const client = fakeClient();
-  client.knowledge = undefined;
+  client.articles = undefined;
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'lorikeet-knowledge-'));
   assert.equal(await knowledgeEnabled(dir), false);
   const remote = await loadRemote(client, { knowledge: false });
   assert.equal(remote.knowledge, undefined);
-  await assert.rejects(loadRemote(client, { knowledge: true }), /no knowledge API/);
+  await assert.rejects(loadRemote(client, { knowledge: true }), /no articles API/);
 });
 
 test('pull gives titles with the same slug their own files, and keeps a file only the repo has', async () => {

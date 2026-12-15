@@ -573,8 +573,8 @@ export async function push({ client, dir, steps, remote, note, dryRun = false, l
     for (const s of articleSteps) {
       await run(s, async () => {
         const body = await articleBody({ step: s, ensureFolder, note });
-        if (s.action === 'create') await client.knowledge.articles.create(body);
-        else await client.knowledge.articles.update(s.remote.id, body);
+        if (s.action === 'create') await client.articles.create(body);
+        else await client.articles.update(s.remote.id, body);
       });
     }
   }

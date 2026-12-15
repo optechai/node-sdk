@@ -60,7 +60,7 @@ function knowledgeStore(calls) {
   const record =
     (name, fn) =>
     (...a) => {
-      calls.push(`knowledge.${name}`);
+      calls.push(name);
       return fn(...a);
     };
   return {
@@ -122,14 +122,14 @@ function knowledgeStore(calls) {
           return view(a);
         }),
       },
-      folders: {
+      articleFolders: {
         async list() {
           return {
             folders: [...folders.values()].map((f) => ({ ...f, path: pathOf(f.id) })),
             unfiledArticleCount: 0,
           };
         },
-        create: record('folders.create', async ({ name, parentId = null }) => {
+        create: record('articleFolders.create', async ({ name, parentId = null }) => {
           const id = randomUUID();
           folders.set(id, { id, name, parentId, synced: false });
           return { id, name, parentId, path: pathOf(id) };
@@ -164,7 +164,7 @@ export function fakeClient({ brands = [{ id: 'b1', name: 'Acme' }], authConfigs 
   const client = {
     calls,
     knowledgeStore: knowledge,
-    knowledge: knowledge.client,
+    ...knowledge.client,
     brands: { list: () => listOf(brands) },
     authConfigs: { list: () => listOf(authConfigs) },
     outcomes: { list: () => listOf([]) },

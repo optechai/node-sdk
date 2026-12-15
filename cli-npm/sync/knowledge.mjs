@@ -91,19 +91,19 @@ async function mapLimit(items, limit, fn) {
 
 /** Reads the articles that sync manages, every folder, and the titles of the other articles. */
 export async function loadKnowledge(client) {
-  if (!client.knowledge?.articles) {
+  if (!client.articles || !client.articleFolders) {
     throw new Error(
-      'this version of @lorikeetai/node-sdk has no knowledge API; update @lorikeetai/cli, or remove the knowledge/ folder',
+      'this version of @lorikeetai/node-sdk has no articles API; update @lorikeetai/cli, or remove the knowledge/ folder',
     );
   }
   const summaries = [];
-  for await (const a of await client.knowledge.articles.list({ limit: 100 })) summaries.push(a);
+  for await (const a of await client.articles.list({ limit: 100 })) summaries.push(a);
   const articles = await mapLimit(
     summaries.filter((a) => SYNCED_TYPES.has(a.contentType)),
     8,
-    (a) => client.knowledge.articles.get(a.id),
+    (a) => client.articles.get(a.id),
   );
-  const { folders } = await client.knowledge.folders.list();
+  const { folders } = await client.articleFolders.list();
   return {
     articles,
     folders,
@@ -167,7 +167,7 @@ export function folderResolver(client, folders) {
     const k = folderKey(names);
     if (ids.has(k)) return ids.get(k);
     const parentId = await ensure(names.slice(0, -1));
-    const created = await client.knowledge.folders.create({
+    const created = await client.articleFolders.create({
       name: names.at(-1),
       ...(parentId && { parentId }),
     });
