@@ -30,11 +30,7 @@ test('push creates folders top down and the article in the deepest one', async (
   assert.deepEqual(articles(steps), { 'How long does a refund take?': 'create' });
 
   await push({ client, dir, steps, remote, note: 'Release abc1234' });
-  assert.deepEqual(client.calls, [
-    'articleFolders.create',
-    'articleFolders.create',
-    'articles.create',
-  ]);
+  assert.deepEqual(client.calls, ['articleFolders.create', 'articleFolders.create', 'articles.create']);
   const [article] = client.knowledgeStore.articles.values();
   assert.equal(article.content, 'Refunds take 5 days.');
   assert.equal(article.classification, 'INTERNAL');
