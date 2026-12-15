@@ -29,6 +29,18 @@ const BODY = {
 
 /** "method path" -> [group path, method name] for operations that v3 does not have. */
 const EXTRA = {
+  'get /v1/articles': [['articles'], 'list'],
+  'post /v1/articles': [['articles'], 'create'],
+  'get /v1/articles/{articleId}': [['articles'], 'get'],
+  'patch /v1/articles/{articleId}': [['articles'], 'update'],
+  'delete /v1/articles/{articleId}': [['articles'], 'delete'],
+  'get /v1/articles/{articleId}/versions': [['articles'], 'listVersions'],
+  'post /v1/articles/{articleId}/restore': [['articles'], 'restore'],
+  'get /v1/article-folders': [['articleFolders'], 'list'],
+  'post /v1/article-folders': [['articleFolders'], 'create'],
+  'get /v1/article-folders/{folderId}': [['articleFolders'], 'get'],
+  'patch /v1/article-folders/{folderId}': [['articleFolders'], 'update'],
+  'delete /v1/article-folders/{folderId}': [['articleFolders'], 'delete'],
   'get /v1/conversation': [['conversation'], 'list'],
   'get /v1/conversation/remote/{remoteConversationId}': [['conversation', 'remote'], 'get'],
   'post /v1/conversation/sms/outbound': [['conversation', 'sms'], 'outbound'],
@@ -64,6 +76,10 @@ const EXTRA = {
   'get /v1/customer/profile/{id}/history': [['customer', 'profile'], 'listHistory'],
   'get /v1/customer/{id}': [['customer'], 'getById'],
   'get /v1/customer/{id}/conversation-starters': [['customer', 'conversationStarters'], 'list'],
+  'get /v1/help-center': [['helpCenter'], 'get'],
+  'patch /v1/help-center': [['helpCenter'], 'update'],
+  'post /v1/help-center/publish': [['helpCenter'], 'publish'],
+  'post /v1/help-center/unpublish': [['helpCenter'], 'unpublish'],
   'post /v1/knowledge/articles/import': [['knowledge', 'articles'], 'import'],
   'get /v1/mcp-connections': [['mcpConnections'], 'list'],
   'post /v1/mcp-connections': [['mcpConnections'], 'create'],
@@ -72,6 +88,11 @@ const EXTRA = {
   'delete /v1/mcp-connections/{mcpConnectionId}': [['mcpConnections'], 'delete'],
   'post /v1/mcp-connections/{mcpConnectionId}/resync': [['mcpConnections'], 'resync'],
   'get /v1/mcp-connections/{mcpConnectionId}/tools': [['mcpConnections', 'tools'], 'list'],
+  'get /v1/test-customers': [['testCustomers'], 'list'],
+  'post /v1/test-customers': [['testCustomers'], 'create'],
+  'get /v1/test-customers/{testCustomerId}': [['testCustomers'], 'get'],
+  'patch /v1/test-customers/{testCustomerId}': [['testCustomers'], 'update'],
+  'delete /v1/test-customers/{testCustomerId}': [['testCustomers'], 'delete'],
   'post /v1/tickets/export': [['tickets'], 'export'],
 };
 
