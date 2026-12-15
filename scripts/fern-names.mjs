@@ -81,6 +81,11 @@ const EXTRA = {
   'post /v1/help-center/publish': [['helpCenter'], 'publish'],
   'post /v1/help-center/unpublish': [['helpCenter'], 'unpublish'],
   'post /v1/knowledge/articles/import': [['knowledge', 'articles'], 'import'],
+  'get /v1/test-customers': [['testCustomers'], 'list'],
+  'post /v1/test-customers': [['testCustomers'], 'create'],
+  'get /v1/test-customers/{testCustomerId}': [['testCustomers'], 'get'],
+  'patch /v1/test-customers/{testCustomerId}': [['testCustomers'], 'update'],
+  'delete /v1/test-customers/{testCustomerId}': [['testCustomers'], 'delete'],
   'post /v1/tickets/export': [['tickets'], 'export'],
 };
 
