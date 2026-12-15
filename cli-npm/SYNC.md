@@ -1,6 +1,6 @@
 # Keep your agent in a repository: lorikeet pull and lorikeet push
 
-`lorikeet pull` and `lorikeet push` keep your Lorikeet concierges, skills, API tools, guardrails and message checks in your repository as Markdown. A GitHub Action runs them: it checks each pull request, publishes on merge, and opens a pull request each night with any edits made in the Lorikeet app.
+`lorikeet pull` and `lorikeet push` keep your Lorikeet concierges, skills, API tools, guardrails, message checks and knowledge articles in your repository as Markdown. A GitHub Action runs them: it checks each pull request, publishes on merge, and opens a pull request each night with any edits made in the Lorikeet app.
 
 ## Files
 
@@ -13,6 +13,7 @@ lorikeet/
   tools/get_order.md         # the request in front matter, the description in the body
   guardrails/no-medical-advice.md
   message-checks/legal-threat.md
+  knowledge/Billing/refund-times.md   # an article in the Billing folder
 ```
 
 Front matter is optional. Add a field only when you need it:
@@ -24,11 +25,33 @@ Front matter is optional. Add a field only when you need it:
 | `tools/`          | What the tool does, for the concierge      | `method`, `url`, `path`, `inputs`, `body`, `outputs`, `writes`, `auth`; or `operation` (OpenAPI)       |
 | `guardrails/`     | What to look for in Lorikeet's reply       | `action`, `steer`, `concierges`, `phrases`, `active`, `priority`                                       |
 | `message-checks/` | What to look for in the customer's message | Same as guardrails, plus `after-escalation` for an alert                                               |
+| `knowledge/`      | The article's content                      | `title`, `classification` (`internal`), `labels`, `ticket-tags`, `other-titles`, `hidden`              |
 
 - **Name:** the file name, unless `name:` says otherwise. A file name like `refund-policy.md` can carry `name: Refund policy`. `CONCIERGE.md` always sets `name:`.
 - **More than one concierge:** add another `.md` file at the top of the folder, such as `billing.md`. `pull` writes the first concierge to `CONCIERGE.md` and the others beside it.
 - **Skills of a concierge:** the `/skill` and `/(Skill name)` mentions in its instructions.
 - **Guardrails and message checks:** `action` is `escalate` (the default), `steer` (with `steer:` what to do instead), `alert` (with `slack:` and `tags:`), `run-workflow` (with `workflow:`) or `add-escalation`. They run on every concierge in the folder unless `concierges:` lists some. `phrases:` makes it a phrase match instead of a model check.
+
+### Knowledge articles
+
+Knowledge syncs only when the project has a `knowledge/` folder. Add one (with a `.gitkeep` file, so git keeps it) and run `lorikeet pull` to start from the articles in Lorikeet.
+
+```markdown
+---
+title: How long does a refund take?
+labels: [billing]
+other-titles:
+  - When do I get my money back?
+---
+
+Refunds reach your card 5 to 7 days after we approve them.
+```
+
+- **Folders:** the folders under `knowledge/` are the article's folders in Lorikeet. `push` creates a folder that is missing. A folder that a knowledge source owns (a scraper or an integration) cannot take a file.
+- **Title:** `title:` is the article's identity. Without it, the file name is the title. To rename an article, change `title:` in the same file: with `--since`, push renames the article and keeps its history.
+- **Which articles:** articles written in Lorikeet or made from a ticket. Scraped and integration articles stay with their source, and a file cannot take one of their titles.
+- **Live at once:** an article has no draft. `push` saves it live, sends the version it read as `baseVersion` so an edit made in the app at the same time is not overwritten, and writes the release as the version note.
+- **`classification`:** `public` (the default) or `internal`. **`hidden`:** `true` leaves the article out of knowledge search.
 
 ### Tools
 
@@ -108,4 +131,4 @@ jobs:
 
 ## Not yet
 
-Outcomes, channels, code tools, integrations and knowledge stay in the app. Tests run in the app or through the API. Deleting a file does not delete the object in Lorikeet, and the next pull writes the file back. Delete or archive the object in the app too.
+Outcomes, channels, code tools, integrations, scraped and integration articles, and knowledge sources stay in the app. Tests run in the app or through the API. Deleting a file does not delete the object in Lorikeet, and the next pull writes the file back. Delete or archive the object in the app too. This holds for articles and empty folders as well.

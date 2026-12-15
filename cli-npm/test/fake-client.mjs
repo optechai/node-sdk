@@ -47,6 +47,98 @@ function versioned(liveAtCreate) {
   };
 }
 
+/** Knowledge articles and folders, as the public API returns them. Articles are live at once. */
+function knowledgeStore(calls) {
+  const articles = new Map();
+  const folders = new Map();
+  const pathOf = (id) => {
+    const out = [];
+    for (let f = folders.get(id); f; f = folders.get(f.parentId)) out.unshift(f.name);
+    return out;
+  };
+  const view = (a) => ({ ...a, folderPath: a.folderId ? pathOf(a.folderId) : [] });
+  const record =
+    (name, fn) =>
+    (...a) => {
+      calls.push(name);
+      return fn(...a);
+    };
+  return {
+    articles,
+    folders,
+    seedArticle(fields) {
+      const id = randomUUID();
+      articles.set(id, {
+        id,
+        contentType: 'MANUAL',
+        otherTitles: [],
+        classification: 'PUBLIC',
+        contentLabels: [],
+        ticketAutoTags: [],
+        hidden: false,
+        folderId: null,
+        liveVersion: 1,
+        ...fields,
+      });
+      return id;
+    },
+    seedFolder(name, parentId = null, synced = false) {
+      const id = randomUUID();
+      folders.set(id, { id, name, parentId, synced });
+      return id;
+    },
+    client: {
+      articles: {
+        list: () =>
+          (async function* () {
+            for (const a of articles.values()) yield { id: a.id, title: a.title, contentType: a.contentType };
+          })(),
+        async get(id) {
+          return view(articles.get(id));
+        },
+        create: record('articles.create', async (b) => {
+          const { note: _n, ...fields } = b;
+          const id = randomUUID();
+          articles.set(id, {
+            id,
+            contentType: 'MANUAL',
+            otherTitles: [],
+            classification: 'PUBLIC',
+            contentLabels: [],
+            ticketAutoTags: [],
+            hidden: false,
+            folderId: null,
+            liveVersion: 1,
+            ...fields,
+          });
+          return view(articles.get(id));
+        }),
+        update: record('articles.update', async (id, b) => {
+          const a = articles.get(id);
+          const { note: _n, baseVersion, ...fields } = b;
+          if (baseVersion !== undefined && baseVersion !== a.liveVersion)
+            throw Object.assign(new Error('version_conflict'), { statusCode: 409 });
+          Object.assign(a, fields, { liveVersion: a.liveVersion + 1 });
+          return view(a);
+        }),
+      },
+      articleFolders: {
+        async list() {
+          return {
+            folders: [...folders.values()].map((f) => ({ ...f, path: pathOf(f.id) })),
+            unfiledArticleCount: 0,
+          };
+        },
+        create: record('articleFolders.create', async ({ name, parentId = null }) => {
+          const id = randomUUID();
+          folders.set(id, { id, name, parentId, synced: false });
+          return { id, name, parentId, path: pathOf(id) };
+        }),
+      },
+    },
+  };
+}
+
 export function fakeClient({ brands = [{ id: 'b1', name: 'Acme' }], authConfigs = [] } = {}) {
   const apis = new Map();
   const concierges = versioned(false);
@@ -68,8 +160,11 @@ export function fakeClient({ brands = [{ id: 'b1', name: 'Acme' }], authConfigs 
     (async function* () {
       yield* xs;
     })();
+  const knowledge = knowledgeStore(calls);
   const client = {
     calls,
+    knowledgeStore: knowledge,
+    ...knowledge.client,
     brands: { list: () => listOf(brands) },
     authConfigs: { list: () => listOf(authConfigs) },
     outcomes: { list: () => listOf([]) },
