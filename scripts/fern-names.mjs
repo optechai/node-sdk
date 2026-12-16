@@ -55,6 +55,14 @@ const EXTRA = {
   'put /v1/customer': [['customer'], 'updateByQuery'],
   'post /v1/customer/{id}/merge': [['customer'], 'merge'],
   'post /v1/customer-goals/enroll': [['customerGoals'], 'enroll'],
+  'post /v1/customer-goals/enrollments/{enrollmentId}/parties': [
+    ['customerGoals', 'enrollments', 'parties'],
+    'create',
+  ],
+  'delete /v1/customer-goals/enrollments/{enrollmentId}/parties/{partyId}': [
+    ['customerGoals', 'enrollments', 'parties'],
+    'delete',
+  ],
   'get /v1/customer-segments': [['customerSegments'], 'list'],
   'post /v1/customer-segments': [['customerSegments'], 'create'],
   'get /v1/customer-segments/{customerSegmentId}': [['customerSegments'], 'get'],
