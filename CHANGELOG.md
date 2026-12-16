@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.3.0
+
+### Added
+
+* **customers:** `customers.merge(id, { intoCustomerId })` merges a customer into another record for the same person, or with `intoCustomerId: null` undoes a merge. Needs server-to-server credentials.
+* **customerGoals:** `customerGoals.enrollments.parties.create` and `.delete` add people to an enrollment's case and remove them.
+* **articles, articleFolders, helpCenter:** methods for knowledge articles, article folders and the help center (#248).
+* **testCustomers:** methods for test customers (#250).
+* **client source:** requests send `X-Lorikeet-Client-Source` (`sdk-node/<version>`), so the API records which client made each request (#243).
+
+### Changed
+
+* **spec:** regenerated from the current public API spec (#239, #255).
+
 ## 4.2.0
 
 ### Changed
