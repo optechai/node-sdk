@@ -53,6 +53,7 @@ export class ChatClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -61,7 +62,7 @@ export class ChatClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/conversation/chat/create",
             ),
             method: "POST",
@@ -129,6 +130,7 @@ export class ChatClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -137,7 +139,7 @@ export class ChatClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/conversation/chat/message",
             ),
             method: "GET",
@@ -200,6 +202,7 @@ export class ChatClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -208,7 +211,7 @@ export class ChatClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/conversation/chat/message",
             ),
             method: "POST",

@@ -7,11 +7,13 @@ export type GuardrailDetection = Lorikeet.GuardrailDetection.LlmPrompt | Lorikee
 export namespace GuardrailDetection {
     export interface LlmPrompt {
         type: "LLM_PROMPT";
+        /** What the model looks for in the message. */
         prompt: string;
     }
 
     export interface StringMatch {
         type: "STRING_MATCH";
+        /** The phrases to find. */
         phrases: string[];
     }
 }

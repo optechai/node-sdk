@@ -89,6 +89,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -97,7 +98,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/customer",
             ),
             method: "GET",
@@ -161,6 +162,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -169,7 +171,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/customer",
             ),
             method: "POST",
@@ -233,6 +235,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -241,7 +244,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/customer",
             ),
             method: "PUT",
@@ -315,6 +318,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -323,7 +327,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/customer/consent",
             ),
             method: "PUT",
@@ -388,6 +392,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -396,7 +401,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -457,6 +462,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -465,7 +471,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer/${core.url.encodePathParam(id, errors.LorikeetError)}`,
             ),
             method: "PUT",
@@ -496,6 +502,93 @@ export class CustomersClient {
     }
 
     /**
+     * Merge a customer into another customer record for the same person. This is the same merge as in the app. Afterwards the agent reads both customers' conversations and history as one, and new conversations from either customer's details land on the kept customer. Send intoCustomerId null to undo a merge. Requires server-to-server API credentials.
+     *
+     * @param {string} id - The id of the customer in our system
+     * @param {Lorikeet.MergeCustomerRequest} request
+     * @param {CustomersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.BadRequestError}
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link Lorikeet.ConflictError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customers.merge("id", {
+     *         intoCustomerId: "4cdd4f17-e076-4633-aaf7-902a4909ef93"
+     *     })
+     */
+    public merge(
+        id: string,
+        request: Lorikeet.MergeCustomerRequest,
+        requestOptions?: CustomersClient.RequestOptions,
+    ): core.HttpResponsePromise<Lorikeet.CustomerResponseDto> {
+        return core.HttpResponsePromise.fromPromise(this.__merge(id, request, requestOptions));
+    }
+
+    private async __merge(
+        id: string,
+        request: Lorikeet.MergeCustomerRequest,
+        requestOptions?: CustomersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Lorikeet.CustomerResponseDto>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                `v1/customer/${core.url.encodePathParam(id, errors.LorikeetError)}/merge`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Lorikeet.CustomerResponseDto, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Lorikeet.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/customer/{id}/merge");
+    }
+
+    /**
      * @param {Lorikeet.CustomerTokenRequestDto} request
      * @param {CustomersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -523,6 +616,7 @@ export class CustomersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -531,7 +625,7 @@ export class CustomersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/customer/token",
             ),
             method: "POST",

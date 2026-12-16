@@ -5,6 +5,7 @@ export interface EnrollCustomerGoalsResponse {
     customerId: string;
     enrollmentId: string;
     experimentGroup: EnrollCustomerGoalsResponse.ExperimentGroup;
+    reference?: string | undefined;
 }
 
 export namespace EnrollCustomerGoalsResponse {

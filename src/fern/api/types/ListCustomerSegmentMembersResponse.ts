@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListCustomerSegmentMembersResponse {
+    /** The members on this page. */
     customers: Lorikeet.CustomerSegmentMember[];
+    /** The number of members of the segment. */
     total: number;
 }

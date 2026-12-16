@@ -4,15 +4,24 @@ import type * as Lorikeet from "../index.js";
 
 export interface Guardrail {
     id: Lorikeet.GuardrailId;
+    /** The name of the guardrail. */
     name: string;
+    /** ACTIVE: the guardrail runs. INACTIVE: it does not. */
     status: Lorikeet.GuardrailStatus;
+    /** CUSTOMER: check customer messages. BOT_RESPONSE: check the replies of the Concierge. */
     messageType: Lorikeet.GuardrailMessageType;
+    /** FIRST_MESSAGE: check only the first message. ALL_MESSAGES: check each message. */
     trigger: Lorikeet.GuardrailTrigger;
+    /** The order in which guardrails run. Lower runs first. */
     priority: number;
     detection: Lorikeet.GuardrailDetection;
     action: Lorikeet.GuardrailAction;
+    /** The Concierges that run the guardrail. */
     conciergeIds: Lorikeet.GuardrailConciergeIds;
+    /** The version that this response shows. Null only for a guardrail saved before Lorikeet kept guardrail versions. */
     version: Lorikeet.ChannelVersion | null;
+    /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;
+    /** The number of the draft version, or null when there is no draft. */
     draftVersion: number | null;
 }

@@ -5,10 +5,18 @@ import type * as Lorikeet from "../index.js";
 export interface PublicSimulation {
     id: Lorikeet.SimulationId;
     conciergeId: Lorikeet.AgentId;
+    /** The name of the simulation. Names are unique in a workspace. */
     name: string;
+    /** What the simulated customer wants and how they behave. */
     instructions: string;
+    /** The first message of the customer, or null to let the simulated customer write one. */
     initialMessage: string | null;
+    /** What the Concierge must do, one statement each, such as "Refunds the order and tells the customer when the money arrives". */
     expectations: string[];
+    /** The test customer that runs use. Null: it was deleted, and the simulation cannot run until you set another. */
+    testCustomerId: Lorikeet.MockProfileId | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }
