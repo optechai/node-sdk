@@ -8662,6 +8662,374 @@
                                 "additionalProperties": false
                               }
                             },
+                            "components": {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "card"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "images": {
+                                        "description": "Every image in order, shown as a gallery.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "src": {
+                                              "type": "string"
+                                            },
+                                            "alt": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "src"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "price": {
+                                        "type": "string"
+                                      },
+                                      "fields": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label",
+                                            "value"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "description": "Labelled facts, such as a plan and its price."
+                                      },
+                                      "paragraphs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "listItems": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "link": {
+                                        "type": "object",
+                                        "properties": {
+                                          "href": {
+                                            "type": "string"
+                                          },
+                                          "text": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "href",
+                                          "text"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "fields",
+                                      "paragraphs",
+                                      "listItems"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One record or option."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "carousel"
+                                        ]
+                                      },
+                                      "cards": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string",
+                                              "enum": [
+                                                "card"
+                                              ]
+                                            },
+                                            "title": {
+                                              "type": "string"
+                                            },
+                                            "images": {
+                                              "description": "Every image in order, shown as a gallery.",
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "src": {
+                                                    "type": "string"
+                                                  },
+                                                  "alt": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "src"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "price": {
+                                              "type": "string"
+                                            },
+                                            "fields": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "label": {
+                                                    "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "label",
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "description": "Labelled facts, such as a plan and its price."
+                                            },
+                                            "paragraphs": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "listItems": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "link": {
+                                              "type": "object",
+                                              "properties": {
+                                                "href": {
+                                                  "type": "string"
+                                                },
+                                                "text": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "href",
+                                                "text"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "fields",
+                                            "paragraphs",
+                                            "listItems"
+                                          ],
+                                          "additionalProperties": false,
+                                          "description": "One record or option."
+                                        }
+                                      },
+                                      "notes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Text that goes with the cards, such as \"Prices exclude tax\". Show it with the carousel."
+                                      },
+                                      "page": {
+                                        "description": "True when the customer picks one card. Give each card a choose button that sends the card's title as the customer's next message.",
+                                        "type": "boolean",
+                                        "enum": [
+                                          true
+                                        ]
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "cards",
+                                      "notes"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Options to compare side by side."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "table"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "headers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "rows": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "caption": {
+                                        "description": "Units, a billing period or tax treatment.",
+                                        "type": "string"
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "headers",
+                                      "rows"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "details"
+                                        ]
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "summary": {
+                                              "type": "string"
+                                            },
+                                            "body": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "summary",
+                                            "body"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "items"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Collapsible sections, each a summary and its body."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "chart"
+                                        ]
+                                      },
+                                      "bars": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "The bar's number as written, when it has one.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "bars"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A bar chart."
+                                  }
+                                ]
+                              },
+                              "description": "Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none."
+                            },
                             "authorName": {
                               "description": "The display name of a human agent. Only on human_agent messages.",
                               "type": "string"
@@ -8674,7 +9042,8 @@
                             "pending",
                             "createdAt",
                             "attachments",
-                            "quickReplies"
+                            "quickReplies",
+                            "components"
                           ],
                           "additionalProperties": false
                         }
@@ -8785,12 +9154,381 @@
                             "content": {
                               "type": "string",
                               "description": "The whole message text, so a client that missed deltas still has it."
+                            },
+                            "components": {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "card"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "images": {
+                                        "description": "Every image in order, shown as a gallery.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "src": {
+                                              "type": "string"
+                                            },
+                                            "alt": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "src"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "price": {
+                                        "type": "string"
+                                      },
+                                      "fields": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label",
+                                            "value"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "description": "Labelled facts, such as a plan and its price."
+                                      },
+                                      "paragraphs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "listItems": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "link": {
+                                        "type": "object",
+                                        "properties": {
+                                          "href": {
+                                            "type": "string"
+                                          },
+                                          "text": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "href",
+                                          "text"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "fields",
+                                      "paragraphs",
+                                      "listItems"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One record or option."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "carousel"
+                                        ]
+                                      },
+                                      "cards": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string",
+                                              "enum": [
+                                                "card"
+                                              ]
+                                            },
+                                            "title": {
+                                              "type": "string"
+                                            },
+                                            "images": {
+                                              "description": "Every image in order, shown as a gallery.",
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "src": {
+                                                    "type": "string"
+                                                  },
+                                                  "alt": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "src"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "price": {
+                                              "type": "string"
+                                            },
+                                            "fields": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "label": {
+                                                    "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "label",
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "description": "Labelled facts, such as a plan and its price."
+                                            },
+                                            "paragraphs": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "listItems": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "link": {
+                                              "type": "object",
+                                              "properties": {
+                                                "href": {
+                                                  "type": "string"
+                                                },
+                                                "text": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "href",
+                                                "text"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "fields",
+                                            "paragraphs",
+                                            "listItems"
+                                          ],
+                                          "additionalProperties": false,
+                                          "description": "One record or option."
+                                        }
+                                      },
+                                      "notes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Text that goes with the cards, such as \"Prices exclude tax\". Show it with the carousel."
+                                      },
+                                      "page": {
+                                        "description": "True when the customer picks one card. Give each card a choose button that sends the card's title as the customer's next message.",
+                                        "type": "boolean",
+                                        "enum": [
+                                          true
+                                        ]
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "cards",
+                                      "notes"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Options to compare side by side."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "table"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "headers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "rows": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "caption": {
+                                        "description": "Units, a billing period or tax treatment.",
+                                        "type": "string"
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "headers",
+                                      "rows"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "details"
+                                        ]
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "summary": {
+                                              "type": "string"
+                                            },
+                                            "body": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "summary",
+                                            "body"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "items"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Collapsible sections, each a summary and its body."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "chart"
+                                        ]
+                                      },
+                                      "bars": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "The bar's number as written, when it has one.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "bars"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A bar chart."
+                                  }
+                                ]
+                              },
+                              "description": "Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none."
                             }
                           },
                           "required": [
                             "messageId",
                             "role",
-                            "content"
+                            "content",
+                            "components"
                           ],
                           "additionalProperties": false
                         }
@@ -21166,6 +21904,374 @@
             "type": "string",
             "description": "The content of the message. Markdown on plain text."
           },
+          "components": {
+            "type": "array",
+            "description": "Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none.",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "card"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "images": {
+                      "description": "Every image in order, shown as a gallery.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "src": {
+                            "type": "string"
+                          },
+                          "alt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "src"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "price": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Labelled facts, such as a plan and its price."
+                    },
+                    "paragraphs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "listItems": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "link": {
+                      "type": "object",
+                      "properties": {
+                        "href": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "href",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fields",
+                    "paragraphs",
+                    "listItems"
+                  ],
+                  "additionalProperties": false,
+                  "description": "One record or option."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "carousel"
+                      ]
+                    },
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "card"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "images": {
+                            "description": "Every image in order, shown as a gallery.",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "src": {
+                                  "type": "string"
+                                },
+                                "alt": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "src"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "price": {
+                            "type": "string"
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Labelled facts, such as a plan and its price."
+                          },
+                          "paragraphs": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "listItems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "link": {
+                            "type": "object",
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              },
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "href",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "fields",
+                          "paragraphs",
+                          "listItems"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One record or option."
+                      }
+                    },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Text that goes with the cards, such as \"Prices exclude tax\". Show it with the carousel."
+                    },
+                    "page": {
+                      "description": "True when the customer picks one card. Give each card a choose button that sends the card's title as the customer's next message.",
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "cards",
+                    "notes"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Options to compare side by side."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "table"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "headers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "caption": {
+                      "description": "Units, a billing period or tax treatment.",
+                      "type": "string"
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "headers",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "details"
+                      ]
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "summary": {
+                            "type": "string"
+                          },
+                          "body": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "summary",
+                          "body"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "items"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Collapsible sections, each a summary and its body."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "chart"
+                      ]
+                    },
+                    "bars": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "description": "The bar's number as written, when it has one.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "bars"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A bar chart."
+                }
+              ]
+            }
+          },
           "rawContent": {
             "type": "string",
             "description": "The raw content of the message. Usually HTML."
@@ -21195,6 +22301,7 @@
           "id",
           "type",
           "content",
+          "components",
           "rawContent",
           "createdAt",
           "attachments"
