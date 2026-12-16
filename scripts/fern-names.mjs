@@ -53,6 +53,7 @@ const EXTRA = {
   'get /v1/conversation/{conversationId}/variables': [['conversation', 'variables'], 'get'],
   'patch /v1/conversation/{conversationId}/variables': [['conversation', 'variables'], 'update'],
   'put /v1/customer': [['customer'], 'updateByQuery'],
+  'post /v1/customer/{id}/merge': [['customer'], 'merge'],
   'post /v1/customer-goals/enroll': [['customerGoals'], 'enroll'],
   'get /v1/customer-segments': [['customerSegments'], 'list'],
   'post /v1/customer-segments': [['customerSegments'], 'create'],
