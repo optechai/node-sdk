@@ -1,6 +1,7 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -3,29 +3,25 @@
+@@ -2,41 +2,26 @@
+ // Edit the SDK template / generator if you need to change the shape.
  
  mod custom;
 +mod oauth;
@@ -19,6 +20,17 @@
 +    let login_provider = oauth::login_provider(&login);
      let app = CliApp::new("lorikeet")
 -        .auth(BearerAuth::new("lorikeetClientId").env("LORIKEET_TOKEN"))
+-        .global_parameter(GlobalParameter {
+-            name: "X-Lorikeet-Client-Source".into(),
+-            location: GlobalParameterLocation::Header,
+-            target: "X-Lorikeet-Client-Source".into(),
+-            env: None,
+-            default: None,
+-            optional: true,
+-            apply: GlobalParameterApplyMode::Auto,
+-            parameter_name: Some("clientSource".into()),
+-            docs: None,
+-        })
 -        .global_parameter(GlobalParameter {
 -            name: "x-lorikeet-signature".into(),
 -            location: GlobalParameterLocation::Header,
