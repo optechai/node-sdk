@@ -15,7 +15,9 @@ export interface CustomerConsentResponseDto {
     expiresAt?: (string | null) | undefined;
     /** The consent record ID. */
     id: string;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }
 

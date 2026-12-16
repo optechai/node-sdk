@@ -9,5 +9,6 @@ import type * as Lorikeet from "../../../../index.js";
  *     }
  */
 export interface RestoreConciergeRequest {
+    /** The version to make live again, as a new version. */
     version: Lorikeet.VersionNumber;
 }

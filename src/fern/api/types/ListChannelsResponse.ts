@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListChannelsResponse {
+    /** The channels on this page. */
     channels: Lorikeet.ChannelSummary[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

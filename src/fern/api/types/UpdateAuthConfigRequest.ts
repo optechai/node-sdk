@@ -11,20 +11,27 @@ export type UpdateAuthConfigRequest =
 export namespace UpdateAuthConfigRequest {
     export interface Bearer {
         method: "BEARER";
+        /** The bearer token. It is not returned. */
         token?: string | undefined;
+        /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config. */
         allowedHosts?: string[] | undefined;
     }
 
     export interface Basic {
         method: "BASIC";
+        /** The user name. */
         username?: string | undefined;
+        /** The password. It is not returned. */
         password?: string | undefined;
+        /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config. */
         allowedHosts?: string[] | undefined;
     }
 
     export interface ApiKey {
         method: "API_KEY";
+        /** The keys to send. */
         apiKeys?: UpdateAuthConfigRequestApiKey.ApiKeys.Item[] | undefined;
+        /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config. */
         allowedHosts?: string[] | undefined;
     }
 
@@ -33,8 +40,11 @@ export namespace UpdateAuthConfigRequest {
 
         export namespace ApiKeys {
             export interface Item {
+                /** Where the key goes. Default: header. */
                 in?: Lorikeet.ApiKeyLocation | undefined;
+                /** The name of the header, cookie or query parameter. */
                 name: string;
+                /** The key. It is not returned. */
                 value: string;
             }
         }
@@ -42,11 +52,30 @@ export namespace UpdateAuthConfigRequest {
 
     export interface Oauth2ClientCredentials {
         method: "OAUTH2_CLIENT_CREDENTIALS";
+        /** The token endpoint. */
         tokenUrl?: string | undefined;
+        /** The client ID. */
         clientId?: string | undefined;
+        /** The client secret. It is not returned. */
         clientSecret?: string | undefined;
+        /** The scopes to ask for. */
         scopes?: string[] | undefined;
+        /** The audience to ask for. */
         audience?: (string | null) | undefined;
+        /** The header that carries the access token, such as X-Access-Token. These names are refused, in any case: accept, accept-encoding, accept-language, cache-control, connection, content-encoding, content-language, content-length, content-type, date, host, user-agent, x-correlation-id, x-request-id. Send null to clear it and send the token as `Authorization: Bearer <token>` again. Omit to keep it. */
+        tokenHeaderName?: (string | null) | undefined;
+        /** How the token is written in the header that `tokenHeaderName` names. `NONE` sends the raw token and `BEARER` sends `Bearer <token>`. Ignored while `tokenHeaderName` is null. Omit to keep it, including when `tokenHeaderName` is cleared. Send `NONE` to reset it. */
+        tokenHeaderScheme?: UpdateAuthConfigRequestOauth2ClientCredentials.TokenHeaderScheme | undefined;
+        /** The HTTPS hosts, such as api.example.com, that Lorikeet can send the credentials to. Omitted: the host of the first API that uses the config. */
         allowedHosts?: string[] | undefined;
+    }
+
+    export namespace UpdateAuthConfigRequestOauth2ClientCredentials {
+        /** How the token is written in the header that `tokenHeaderName` names. `NONE` sends the raw token and `BEARER` sends `Bearer <token>`. Ignored while `tokenHeaderName` is null. Omit to keep it, including when `tokenHeaderName` is cleared. Send `NONE` to reset it. */
+        export const TokenHeaderScheme = {
+            None: "NONE",
+            Bearer: "BEARER",
+        } as const;
+        export type TokenHeaderScheme = (typeof TokenHeaderScheme)[keyof typeof TokenHeaderScheme];
     }
 }
