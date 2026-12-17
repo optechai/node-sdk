@@ -9,6 +9,8 @@ export interface TicketMessageDto {
     type: TicketMessageDto.Type;
     /** The content of the message. Markdown on plain text. */
     content: string;
+    /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+    components: Lorikeet.TicketMessageDtoComponentsItem[];
     /** The raw content of the message. Usually HTML. */
     rawContent: string;
     /** The timestamp of the message. */
