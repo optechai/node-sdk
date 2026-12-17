@@ -4828,7 +4828,7 @@
                     "call_behavior": "For voice, the assistant introduces itself as the individual's assistant, or as an assistant calling on behalf of its client when no name is supplied, and confirms the business before discussing the goal or other private context. It does not volunteer that it is an AI. When the person asks whether it is an AI, a robot, a recording or a real person, it answers truthfully that it is an AI assistant working for the individual and never claims to be human. Speech is transcribed so the assistant can converse and call messages are stored. Recording is attempted by default when recording storage is available, with no recording opt-out parameter or automatic recording announcement. SMS requests store the outbound and inbound message transcript and never have a recording. A voice request can include handoff (phoneNumber, condition, onFailure) to bring the consumer onto the call once the stated condition is met. The assistant tells the representative it is bringing its client onto the line, then dials the consumer's own phone into the same call from the account's own number, narrating while the phone rings for about 25 seconds. Once the consumer joins, the assistant introduces both parties in one or two sentences and then stays silent for the rest of the call; both people keep talking, and the call keeps being transcribed and recorded until either hangs up. If the consumer does not answer, onFailure controls what happens next: continue (default) tells the representative the client could not be reached and keeps working toward the goal alone, and end thanks them and finishes with a partial result.",
                     "request_screening": "Before dispatching a fresh voice or SMS request, Lorikeet screens the requested goal, context and authority for suspected abuse. Suspected abuse is blocked with 422 suspected_abuse and an explanation; nothing is dispatched. If screening is temporarily unavailable, the API returns 503 abuse_screening_unavailable; retry the same request with the same idempotencyKey. SMS is unsupported for subscribers with AU LLM residency enforcement and returns 503 sms_residency_unavailable before screening; do not retry unchanged. Ordinary lawful complaints, disputes and regulated-topic research are allowed.",
                     "results": "Request creation returns a call_id and a relative poll_url. status describes the request lifecycle; queued or in_progress does not mean a voice recipient answered or that an SMS carrier delivered a message. task_state describes dispatch and can remain DISPATCHED after handoff. When a structured result is available, inspect result.outcome, result.confirmedFacts, result.commitments and result.unresolved rather than treating completion as success. Voice structured close results remain available as before. During the SMS pilot, result.outcome may be unknown because SMS uses the ordinary Agent2 close path; use the SMS transcript to assess goal completion. Voice transcript and recording fields become ready independently; while pending they return exactly \"This should be available in 1-5 minutes. Please poll for updates.\" Recording URLs are private and valid for one hour. SMS transcript contains the conversation accepted by the configured provider and recording is an explicit unavailable reason. When the request included handoff, the result carries a handoff object: state is pending before the bridge, connected once the consumer joined (including while the bridged part of the call is still in progress), not_connected when the assistant attempted the handoff but the consumer never joined, and not_attempted when the call ended before the condition was met; bridged_at is set once bridged. result.outcome is normally unknown after a bridge because the assistant stepped back, so handoff.summary is the signal to read: status is pending until generated, usually within a few minutes of the call ending, then ready with summary, action_items, commitments and unresolved, or failed with a reason if a summary could not be produced. A bridged call's transcript is built from the whole call with Assistant:, Business: and Client: lines. GET /v1/consumer/calls/{call_id}/progress returns a live snapshot while a voice call is in progress: the same status, an as_of timestamp, connected_seconds counted from when the business answers (ringing is free), an estimated_cost and a summary generated from the live transcript describing where the call stands, such as menu, hold or talking to a person, what has been established and what is still open. summary.state is not_started while queued or ringing with no transcript turns yet, available once a summary has been generated, or unavailable if a summary could not be generated, in which case cost is still returned. based_on_messages counts the transcript turns the summary covers and transcript_updated_at marks how current it is. Repeated requests with no new transcript turns return the same summary. The route is rate limited per account, and an SMS call_id returns 400 voice_only. After the call ends, GET /v1/consumer/calls/{call_id} holds the structured outcome, transcript and recording. POST /v1/consumer/calls/{call_id}/cancel, with the calls:write scope, ends a queued or in-progress voice call and returns the same body as the poll. A call that was not answered reads as status failed with task_state CANCELLED; an answered call is hung up and reads as status completed with end_reason AGENT_ENDED_WHEN_UNRESOLVED, and voice usage stops at the cancel. Cancelling a call that has already ended returns its current result, so a retry is safe, and a repeat cancel also retries any hangup that had not completed. 409 call_starting and 503 cancel_unavailable mean retry the cancel shortly.",
-                    "billing": "A reusable card and an active Stripe billing subscription are required before voice or SMS requests are dispatched. New accounts start with USD $10 of credit, applied automatically to the first invoices, so the first USD $10 of usage and phone number rental is free. The account phone number costs USD $2 per month, billed monthly from account creation on the same saved card. Usage is invoiced weekly, or as soon as accrued usage reaches USD 100, whichever comes first. Voice usage is USD $0.50 per minute, measured from answer or IVR join through call end with positive partial seconds rounded up; a call that is not answered has no connected voice usage. Once a handoff bridges the consumer into the call, voice usage for the bridged portion drops to USD $0.10 per minute, both rates billed per second. Outbound SMS costs USD $0.25 per message after the configured provider accepts it; inbound SMS is free. If billing is blocked, requests return HTTP 402 with payment_required or billing_blocked, a reason and invoice_id when available. Complete hosted account setup or resolve the invoice, then retry; a cancelled request may return billing_recovery_requires_new_idempotency_key and require a new key. A payment_required response carries setup_url, a Stripe-hosted card setup page for the account. Accounts created before card setup was required get the same URL there, or by repeating the original POST /v1/consumer/accounts request with the setup secret. GET /v1/consumer/calls/{call_id}/progress reports estimated_cost.amount_usd as the running voice cost so far, with rate USD 0.50 per voice minute, billed per connected second, rounded up at call end, and is_estimate true; the final charge is not settled until call end. POST /v1/consumer/subscription/cancel cancels the account's billing subscription and its phone number subscription immediately and returns status cancelled with cancelled_at. Only the account's own client credentials can cancel: send an HMAC-signed request with the client ID and secret and an empty body. A bearer token gets HTTP 403 client_credentials_required, whatever its scope. While any voice call is queued or in progress, the cancel returns HTTP 409 active_work_in_progress with call_ids; cancel those calls with POST /v1/consumer/calls/{call_id}/cancel or wait for them to finish, then retry. SMS requests not sent yet, including ones held for their contact window, are cancelled and never sent; if one is being sent at that moment, the cancel returns the same 409 with its call_id, so retry shortly. New voice and SMS requests are refused with HTTP 402 from the moment the cancel starts, and accepted again if it returns 409. Usage from calls that have already ended is recorded before the cancel, usage accrued since the last invoice is billed on a final invoice at the same rates, and the current month of phone number rental is not refunded. Afterwards, new voice and SMS requests return HTTP 402 billing_blocked with reason subscription_canceled, and inbound calls and texts to the number are not answered: calls are rejected and texts get no reply. Inbound texts are still stored, and past results and the inbox remain readable. Repeating the cancel returns the same result. Cancelling does not release the phone number or delete the account; privacy describes deletion requests.",
+                    "billing": "A reusable card and an active Stripe billing subscription are required before voice or SMS requests are dispatched. New accounts start with USD $10 of credit, applied automatically to the first invoices, so the first USD $10 of usage and phone number rental is free. The account phone number costs USD $2 per month, billed monthly from account creation on the same saved card. Usage is invoiced weekly, or as soon as accrued usage reaches USD 1,000, whichever comes first. Voice usage is USD $0.50 per minute, measured from answer or IVR join through call end with positive partial seconds rounded up; a call that is not answered has no connected voice usage. Once a handoff bridges the consumer into the call, voice usage for the bridged portion drops to USD $0.10 per minute, both rates billed per second. Outbound SMS costs USD $0.25 per message after the configured provider accepts it; inbound SMS is free. If billing is blocked, requests return HTTP 402 with payment_required or billing_blocked, a reason and invoice_id when available. Complete hosted account setup or resolve the invoice, then retry; a cancelled request may return billing_recovery_requires_new_idempotency_key and require a new key. A payment_required response carries setup_url, a Stripe-hosted card setup page for the account. Accounts created before card setup was required get the same URL there, or by repeating the original POST /v1/consumer/accounts request with the setup secret. GET /v1/consumer/calls/{call_id}/progress reports estimated_cost.amount_usd as the running voice cost so far, with rate USD 0.50 per voice minute, billed per connected second, rounded up at call end, and is_estimate true; the final charge is not settled until call end. POST /v1/consumer/subscription/cancel cancels the account's billing subscription and its phone number subscription immediately and returns status cancelled with cancelled_at. Only the account's own client credentials can cancel: send an HMAC-signed request with the client ID and secret and an empty body. A bearer token gets HTTP 403 client_credentials_required, whatever its scope. While any voice call is queued or in progress, the cancel returns HTTP 409 active_work_in_progress with call_ids; cancel those calls with POST /v1/consumer/calls/{call_id}/cancel or wait for them to finish, then retry. SMS requests not sent yet, including ones held for their contact window, are cancelled and never sent; if one is being sent at that moment, the cancel returns the same 409 with its call_id, so retry shortly. New voice and SMS requests are refused with HTTP 402 from the moment the cancel starts, and accepted again if it returns 409. Usage from calls that have already ended is recorded before the cancel, usage accrued since the last invoice is billed on a final invoice at the same rates, and the current month of phone number rental is not refunded. Afterwards, new voice and SMS requests return HTTP 402 billing_blocked with reason subscription_canceled, and inbound calls and texts to the number are not answered: calls are rejected and texts get no reply. Inbound texts are still stored, and past results and the inbox remain readable. Repeating the cancel returns the same result. Cancelling does not release the phone number or delete the account; privacy describes deletion requests.",
                     "channels": "channel defaults to voice. Set channel to sms for outbound SMS. Voice options are invalid with sms and are rejected before dispatch. HTTP 200 means the request was admitted and queued; later result data can show configured-provider acceptance for SMS, which does not guarantee carrier delivery.",
                     "inbox": "GET /v1/consumer/inbox requires an authenticated consumer account with calls:read. The optional cursor is opaque; pass next_cursor unchanged on the next poll. A message response is the next completed inbound voice transcript or persisted inbound SMS message, with mode set to voice or sms and from_number set to the inbound caller or sender phone number when available. Delivery is at least once, so deduplicate by message_id. When no message is available, the response is {\"message\": null, \"reason\": \"no_message\"} and may include next_cursor.",
                     "feedback": "POST /v1/consumer/feedback takes authenticated feedback, with the calls:write scope, about the consumer calling API: plain-text feedback, an optional category of friction, bug, feature_request or other, an optional reporter self-description, optional conversationIds (up to 10 call_id or inbox ticket_id values owned by the account) and an optional idempotencyKey for retries. The response is a receipt with feedback_id, reviewed by Lorikeet by hand; there is no synchronous response through this endpoint. The endpoint is rate limited.",
@@ -5115,6 +5115,13 @@
                     "stage": "pilot",
                     "overview": "What agents can do with the consumer calling API and when each capability became available, newest first. Each entry lists the calendar date it shipped. GET /v1/consumer/about explains how to use each capability and https://api.lorikeetcx.ai/v1/consumer/openapi.json is the current contract.",
                     "entries": [
+                      {
+                        "date": "2026-12-17",
+                        "highlight": "Usage is now invoiced weekly, or as soon as accrued usage reaches USD 1,000, whichever comes first. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
+                        "changes": [
+                          "The usage billing threshold rises from USD 100 to USD 1,000. Each invoice still covers usage since the last one, at unchanged rates, and the weekly billing date stays the same."
+                        ]
+                      },
                       {
                         "date": "2026-11-24",
                         "highlight": "An account can now hold up to 10 cloned voices, up from 3. The full list of capabilities with dates is at GET /v1/consumer/changelog.",
@@ -8662,6 +8669,374 @@
                                 "additionalProperties": false
                               }
                             },
+                            "components": {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "card"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "images": {
+                                        "description": "Every image in order, shown as a gallery.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "src": {
+                                              "type": "string"
+                                            },
+                                            "alt": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "src"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "price": {
+                                        "type": "string"
+                                      },
+                                      "fields": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label",
+                                            "value"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "description": "Labelled facts, such as a plan and its price."
+                                      },
+                                      "paragraphs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "listItems": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "link": {
+                                        "type": "object",
+                                        "properties": {
+                                          "href": {
+                                            "type": "string"
+                                          },
+                                          "text": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "href",
+                                          "text"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "fields",
+                                      "paragraphs",
+                                      "listItems"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One record or option."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "carousel"
+                                        ]
+                                      },
+                                      "cards": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string",
+                                              "enum": [
+                                                "card"
+                                              ]
+                                            },
+                                            "title": {
+                                              "type": "string"
+                                            },
+                                            "images": {
+                                              "description": "Every image in order, shown as a gallery.",
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "src": {
+                                                    "type": "string"
+                                                  },
+                                                  "alt": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "src"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "price": {
+                                              "type": "string"
+                                            },
+                                            "fields": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "label": {
+                                                    "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "label",
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "description": "Labelled facts, such as a plan and its price."
+                                            },
+                                            "paragraphs": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "listItems": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "link": {
+                                              "type": "object",
+                                              "properties": {
+                                                "href": {
+                                                  "type": "string"
+                                                },
+                                                "text": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "href",
+                                                "text"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "fields",
+                                            "paragraphs",
+                                            "listItems"
+                                          ],
+                                          "additionalProperties": false,
+                                          "description": "One record or option."
+                                        }
+                                      },
+                                      "notes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Text that goes with the cards, such as \"Prices exclude tax\". Show it with the carousel."
+                                      },
+                                      "page": {
+                                        "description": "True when the customer picks one card. Give each card a choose button that sends the card's title as the customer's next message.",
+                                        "type": "boolean",
+                                        "enum": [
+                                          true
+                                        ]
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "cards",
+                                      "notes"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Options to compare side by side."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "table"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "headers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "rows": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "caption": {
+                                        "description": "Units, a billing period or tax treatment.",
+                                        "type": "string"
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "headers",
+                                      "rows"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "details"
+                                        ]
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "summary": {
+                                              "type": "string"
+                                            },
+                                            "body": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "summary",
+                                            "body"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "items"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Collapsible sections, each a summary and its body."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "chart"
+                                        ]
+                                      },
+                                      "bars": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "The bar's number as written, when it has one.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "bars"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A bar chart."
+                                  }
+                                ]
+                              },
+                              "description": "Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none."
+                            },
                             "authorName": {
                               "description": "The display name of a human agent. Only on human_agent messages.",
                               "type": "string"
@@ -8674,7 +9049,8 @@
                             "pending",
                             "createdAt",
                             "attachments",
-                            "quickReplies"
+                            "quickReplies",
+                            "components"
                           ],
                           "additionalProperties": false
                         }
@@ -8785,12 +9161,381 @@
                             "content": {
                               "type": "string",
                               "description": "The whole message text, so a client that missed deltas still has it."
+                            },
+                            "components": {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "card"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "images": {
+                                        "description": "Every image in order, shown as a gallery.",
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "src": {
+                                              "type": "string"
+                                            },
+                                            "alt": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "src"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "price": {
+                                        "type": "string"
+                                      },
+                                      "fields": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label",
+                                            "value"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        "description": "Labelled facts, such as a plan and its price."
+                                      },
+                                      "paragraphs": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "listItems": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "link": {
+                                        "type": "object",
+                                        "properties": {
+                                          "href": {
+                                            "type": "string"
+                                          },
+                                          "text": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "required": [
+                                          "href",
+                                          "text"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "fields",
+                                      "paragraphs",
+                                      "listItems"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "One record or option."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "carousel"
+                                        ]
+                                      },
+                                      "cards": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "type": "string",
+                                              "enum": [
+                                                "card"
+                                              ]
+                                            },
+                                            "title": {
+                                              "type": "string"
+                                            },
+                                            "images": {
+                                              "description": "Every image in order, shown as a gallery.",
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "src": {
+                                                    "type": "string"
+                                                  },
+                                                  "alt": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "src"
+                                                ],
+                                                "additionalProperties": false
+                                              }
+                                            },
+                                            "price": {
+                                              "type": "string"
+                                            },
+                                            "fields": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                  "label": {
+                                                    "type": "string"
+                                                  },
+                                                  "value": {
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "label",
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false
+                                              },
+                                              "description": "Labelled facts, such as a plan and its price."
+                                            },
+                                            "paragraphs": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "listItems": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "link": {
+                                              "type": "object",
+                                              "properties": {
+                                                "href": {
+                                                  "type": "string"
+                                                },
+                                                "text": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "href",
+                                                "text"
+                                              ],
+                                              "additionalProperties": false
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "fields",
+                                            "paragraphs",
+                                            "listItems"
+                                          ],
+                                          "additionalProperties": false,
+                                          "description": "One record or option."
+                                        }
+                                      },
+                                      "notes": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        },
+                                        "description": "Text that goes with the cards, such as \"Prices exclude tax\". Show it with the carousel."
+                                      },
+                                      "page": {
+                                        "description": "True when the customer picks one card. Give each card a choose button that sends the card's title as the customer's next message.",
+                                        "type": "boolean",
+                                        "enum": [
+                                          true
+                                        ]
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "cards",
+                                      "notes"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Options to compare side by side."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "table"
+                                        ]
+                                      },
+                                      "title": {
+                                        "type": "string"
+                                      },
+                                      "headers": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "rows": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        }
+                                      },
+                                      "caption": {
+                                        "description": "Units, a billing period or tax treatment.",
+                                        "type": "string"
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "headers",
+                                      "rows"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "details"
+                                        ]
+                                      },
+                                      "items": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "summary": {
+                                              "type": "string"
+                                            },
+                                            "body": {
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "summary",
+                                            "body"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "items"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "Collapsible sections, each a summary and its body."
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                          "chart"
+                                        ]
+                                      },
+                                      "bars": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "object",
+                                          "properties": {
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "value": {
+                                              "description": "The bar's number as written, when it has one.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "required": [
+                                            "label"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      },
+                                      "textOffset": {
+                                        "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                                        "type": "integer",
+                                        "minimum": 0,
+                                        "maximum": 9007199254740991
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "bars"
+                                    ],
+                                    "additionalProperties": false,
+                                    "description": "A bar chart."
+                                  }
+                                ]
+                              },
+                              "description": "Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none."
                             }
                           },
                           "required": [
                             "messageId",
                             "role",
-                            "content"
+                            "content",
+                            "components"
                           ],
                           "additionalProperties": false
                         }
@@ -21166,6 +21911,374 @@
             "type": "string",
             "description": "The content of the message. Markdown on plain text."
           },
+          "components": {
+            "type": "array",
+            "description": "Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none.",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "card"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "images": {
+                      "description": "Every image in order, shown as a gallery.",
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "src": {
+                            "type": "string"
+                          },
+                          "alt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "src"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "price": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label",
+                          "value"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Labelled facts, such as a plan and its price."
+                    },
+                    "paragraphs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "listItems": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "link": {
+                      "type": "object",
+                      "properties": {
+                        "href": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "href",
+                        "text"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "fields",
+                    "paragraphs",
+                    "listItems"
+                  ],
+                  "additionalProperties": false,
+                  "description": "One record or option."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "carousel"
+                      ]
+                    },
+                    "cards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "card"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "images": {
+                            "description": "Every image in order, shown as a gallery.",
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "src": {
+                                  "type": "string"
+                                },
+                                "alt": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "src"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "price": {
+                            "type": "string"
+                          },
+                          "fields": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "label": {
+                                  "type": "string"
+                                },
+                                "value": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "label",
+                                "value"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "description": "Labelled facts, such as a plan and its price."
+                          },
+                          "paragraphs": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "listItems": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "link": {
+                            "type": "object",
+                            "properties": {
+                              "href": {
+                                "type": "string"
+                              },
+                              "text": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "href",
+                              "text"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "fields",
+                          "paragraphs",
+                          "listItems"
+                        ],
+                        "additionalProperties": false,
+                        "description": "One record or option."
+                      }
+                    },
+                    "notes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Text that goes with the cards, such as \"Prices exclude tax\". Show it with the carousel."
+                    },
+                    "page": {
+                      "description": "True when the customer picks one card. Give each card a choose button that sends the card's title as the customer's next message.",
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "cards",
+                    "notes"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Options to compare side by side."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "table"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "headers": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "caption": {
+                      "description": "Units, a billing period or tax treatment.",
+                      "type": "string"
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "headers",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "details"
+                      ]
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "summary": {
+                            "type": "string"
+                          },
+                          "body": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "summary",
+                          "body"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "items"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Collapsible sections, each a summary and its body."
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "chart"
+                      ]
+                    },
+                    "bars": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "label": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "description": "The bar's number as written, when it has one.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "label"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "textOffset": {
+                      "description": "Where the component sits in `content`: the number of characters of `content` before it. Draw `content` up to here, then the component, then the rest. Absent means after all of `content`.",
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "bars"
+                  ],
+                  "additionalProperties": false,
+                  "description": "A bar chart."
+                }
+              ]
+            }
+          },
           "rawContent": {
             "type": "string",
             "description": "The raw content of the message. Usually HTML."
@@ -21195,6 +22308,7 @@
           "id",
           "type",
           "content",
+          "components",
           "rawContent",
           "createdAt",
           "attachments"
