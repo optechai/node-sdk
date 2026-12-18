@@ -54,6 +54,8 @@ export namespace StreamEventsConversationsResponse {
             createdAt: string;
             attachments: Data.Attachments.Item[];
             quickReplies: Data.QuickReplies.Item[];
+            /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+            components: Lorikeet.StreamEventsConversationsResponseMessageCreatedDataComponentsItem[];
             /** The display name of a human agent. Only on human_agent messages. */
             authorName?: string | undefined;
         }
@@ -134,6 +136,8 @@ export namespace StreamEventsConversationsResponse {
             role: Data.Role;
             /** The whole message text, so a client that missed deltas still has it. */
             content: string;
+            /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+            components: Lorikeet.StreamEventsConversationsResponseMessageCompletedDataComponentsItem[];
         }
 
         export namespace Data {
