@@ -54,6 +54,8 @@ export namespace StreamEventsConversationsResponse {
             createdAt: string;
             attachments: Data.Attachments.Item[];
             quickReplies: Data.QuickReplies.Item[];
+            /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+            components: Lorikeet.StreamEventsConversationsResponseMessageCreatedDataComponentsItem[];
             /** The display name of a human agent. Only on human_agent messages. */
             authorName?: string | undefined;
         }
@@ -134,6 +136,10 @@ export namespace StreamEventsConversationsResponse {
             role: Data.Role;
             /** The whole message text, so a client that missed deltas still has it. */
             content: string;
+            /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+            components: Lorikeet.StreamEventsConversationsResponseMessageCompletedDataComponentsItem[];
+            /** Quick-reply choices attached to the completed message, when any. */
+            quickReplies?: Data.QuickReplies.Item[] | undefined;
         }
 
         export namespace Data {
@@ -144,6 +150,16 @@ export namespace StreamEventsConversationsResponse {
                 HumanAgent: "human_agent",
             } as const;
             export type Role = (typeof Role)[keyof typeof Role];
+            export type QuickReplies = QuickReplies.Item[];
+
+            export namespace QuickReplies {
+                export interface Item {
+                    /** The button text. */
+                    label: string;
+                    /** The text to send when the customer picks it. Defaults to the label. */
+                    payload?: string | undefined;
+                }
+            }
         }
     }
 
