@@ -17,7 +17,7 @@ on:
     types: [published]
   # A pull request that changes the release path runs everything as a dry run.
   pull_request:
-    paths: ['.github/workflows/publish-cli.yml', 'cli-npm/**', 'scripts/cli-npm-pack.mjs']
+    paths: ['.github/workflows/publish-cli.yml', 'cli-npm/**', 'src/inbox.ts', 'scripts/cli-npm-pack.mjs']
   workflow_dispatch:
     inputs:
       tag:

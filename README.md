@@ -136,3 +136,45 @@ Node.js 20 or later. TypeScript 4.9 or later.
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). To generate the SDK again from the spec, run `scripts/fern-generate ts` ([fern/README.md](fern/README.md)).
+
+## Inbox
+
+Use `client.inbox.call(action, input)` with the same arguments as the corresponding
+MCP tool. API key calls default to the team queue. For a personal queue or a
+teammate action, use a user OAuth token with the appropriate tool scope.
+
+```ts
+import { Inbox } from '@lorikeetai/node-sdk';
+
+const inbox = new Inbox({ accessToken: process.env.LORIKEET_MCP_ACCESS_TOKEN });
+const queue = await inbox.call('list', { view: 'needs-you' });
+const thread = await inbox.call('messages', { ticket_id: ticketId });
+```
+
+| Action          | MCP tool                 | Scope         |
+| --------------- | ------------------------ | ------------- |
+| list            | list_help_desk_tickets   | tickets:read  |
+| teammates       | list_help_desk_teammates | tickets:read  |
+| search          | search_tickets           | tickets:read  |
+| get             | get_ticket               | tickets:read  |
+| messages        | list_ticket_messages     | tickets:read  |
+| save            | save_help_desk_ticket    | tickets:write |
+| settings        | get_help_desk_settings   | manage:read   |
+| save-settings   | save_help_desk_settings  | manage:write  |
+| tags            | search_ticket_tags       | tickets:read  |
+| feedback        | get_ticket_feedback      | tickets:read  |
+| save-feedback   | save_ticket_feedback     | manage:write  |
+| channels        | list_channel_configs     | manage:read   |
+| update-channel  | update_channel_config    | manage:write  |
+| publish-channel | publish_channel_config   | manage:write  |
+| save-widget     | save_chat_widget         | manage:write  |
+| email           | get_email_channel        | manage:read   |
+| save-email      | save_email_channel       | manage:write  |
+
+Use `save` with `ticket_id` and one change, such as `{ watching: true }` or
+`{ snooze_until: null }`. For a reply, pass `message` with `visibility: 'public'`,
+`text` and `seen_up_to` from the newest message's `createdAt`. A public reply
+reaches the customer. For a private note use `visibility: 'internal'` and `text`.
+These writes require teammate OAuth. Check the thread after an ambiguous failure
+before sending anything again. Inbox calls use the authenticated MCP endpoint
+and do not automatically retry.

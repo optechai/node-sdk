@@ -8,3 +8,4 @@ export { LorikeetError, LorikeetTimeoutError } from './fern/index.js';
 // Request and response types, and the error class for each status, by name.
 export * from './fern/api/index.js';
 export { VERSION } from './version.js';
+export { Inbox, type InboxOptions, type InboxAction } from './inbox.js';
