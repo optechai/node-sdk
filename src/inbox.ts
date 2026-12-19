@@ -1,3 +1,5 @@
+import type { LorikeetOptions } from './client.js';
+
 /** Inbox uses the authenticated Streamable HTTP transport on the public MCP endpoint. */
 export const inboxActions = {
   list: ['list_help_desk_tickets', 'tickets:read'],
@@ -20,15 +22,10 @@ export const inboxActions = {
 } as const;
 
 export type InboxAction = keyof typeof inboxActions;
-export interface InboxOptions {
-  baseURL?: string;
-  clientID?: string;
-  clientSecret?: string;
+export type InboxOptions = Omit<LorikeetOptions, 'maxRetries'> & {
   /** A signed-in teammate token for personal views and watching. */
   accessToken?: string;
-  fetch?: typeof fetch;
-  timeout?: number;
-}
+};
 
 // A stream can carry notifications before the response and remain open afterwards.
 async function readRpc(response: Response, id: number) {
