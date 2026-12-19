@@ -1,4 +1,4 @@
-/** Inbox uses the authenticated JSON transport on the public MCP endpoint. */
+/** Inbox uses the authenticated Streamable HTTP transport on the public MCP endpoint. */
 export const inboxActions = {
   list: ['list_help_desk_tickets', 'tickets:read'],
   teammates: ['list_help_desk_teammates', 'tickets:read'],
@@ -28,6 +28,48 @@ export interface InboxOptions {
   accessToken?: string;
   fetch?: typeof fetch;
   timeout?: number;
+}
+
+// A stream can carry notifications before the response and remain open afterwards.
+async function readRpc(response: Response, id: number) {
+  if (response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() !== 'text/event-stream') {
+    return response.json();
+  }
+  if (!response.body) throw new Error('Missing Inbox event stream');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let line = '';
+  let afterCR = false;
+  let data: string[] = [];
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) throw new Error('Inbox stream closed before a matching response');
+      for (const char of decoder.decode(value, { stream: true })) {
+        const skip = afterCR && char === '\n';
+        afterCR = char === '\r';
+        if (skip) continue;
+        if (char !== '\r' && char !== '\n') {
+          line += char;
+          continue;
+        }
+        if (!line) {
+          const payload = data.join('\n');
+          data = [];
+          if (payload.trim()) {
+            const message = JSON.parse(payload);
+            if (message?.id === id && ('result' in message || 'error' in message)) return message;
+          }
+        } else if (line === 'data' || line.startsWith('data:')) {
+          data.push(line.slice(5).replace(/^ /, ''));
+        }
+        line = '';
+      }
+    }
+  } finally {
+    void reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
 }
 
 export class Inbox {
@@ -71,13 +113,12 @@ export class Inbox {
     const rpc = async (method: string, params: object, id?: number) => {
       const response = await post('/v1/mcp', JSON.stringify({ jsonrpc: '2.0', method, params, id }), headers);
       if (id === undefined) return;
-      const message = await response.json();
+      const message = await readRpc(response, id);
       if (message.error) throw new Error(message.error.message);
       if (message.id !== id || !message.result) throw new Error('Invalid Inbox response');
       if (method === 'initialize') {
         const session = response.headers.get('mcp-session-id');
-        if (!session) throw new Error('Missing Inbox session');
-        headers['Mcp-Session-Id'] = session;
+        if (session) headers['Mcp-Session-Id'] = session;
         headers['MCP-Protocol-Version'] = message.result.protocolVersion;
       }
       return message.result;
