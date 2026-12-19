@@ -80,7 +80,8 @@ jobs:
           fern/smoke/with-keyring.sh fern/smoke/cli.sh
           .fern-out/cli/target/debug/lorikeet --version | grep -qx "lorikeet ${{ steps.version.outputs.version }}"
       - name: Pack the source
-        run: tar czf cli-src.tgz --exclude=target -C .fern-out cli
+        # Fern adds a .claude symlink for editors that Windows runners cannot extract.
+        run: tar czf cli-src.tgz --exclude=target --exclude=cli/.claude -C .fern-out cli
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cli-src
