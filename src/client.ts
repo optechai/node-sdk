@@ -1,6 +1,7 @@
 // v4 entry point: the Fern-generated client with the v3 constructor options, request
 // signing, and the v3 helpers that the spec cannot describe (polling, message, signatures).
 // src/fern is generated (scripts/fern-generate ts); this file is ours.
+import { Inbox } from './inbox.js';
 import { LorikeetClient } from './fern/index.js';
 import { fetcher } from './fern/core/index.js';
 import type * as Api from './fern/api/index.js';
@@ -94,6 +95,7 @@ SimulationBatchesClient.prototype.poll = function (batchId, o) {
 };
 
 export class Lorikeet extends LorikeetClient {
+  readonly inbox: Inbox;
   constructor(opts: LorikeetOptions = {}) {
     const clientID = opts.clientID ?? process.env['LORIKEET_CLIENT_ID'];
     const clientSecret = opts.clientSecret ?? process.env['LORIKEET_CLIENT_SECRET'];
@@ -113,6 +115,12 @@ export class Lorikeet extends LorikeetClient {
       fetch: signed, // client.fetch() passthrough requests
       fetcher: (args) =>
         fetcher({ ...args, maxRetries: 0, fetchFn: retryingFetch(args.maxRetries ?? maxRetries, signed) }),
+    });
+    this.inbox = new Inbox({
+      ...opts,
+      clientID,
+      clientSecret,
+      baseURL: opts.baseURL ?? process.env['LORIKEET_BASE_URL'],
     });
   }
 }
