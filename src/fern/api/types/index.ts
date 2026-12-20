@@ -141,6 +141,8 @@ export * from "./GuardrailTrigger.js";
 export * from "./HandoffMessage.js";
 export * from "./HelpCenterSite.js";
 export * from "./HelpCenterStatus.js";
+export * from "./InsightMetric.js";
+export * from "./InsightMetrics.js";
 export * from "./IntegrationId.js";
 export * from "./JsonValue.js";
 export * from "./KnowledgeFolderId.js";

@@ -531,6 +531,10 @@ paths:
     post:
       x-fern-sdk-group-name: [helpCenter]
       x-fern-sdk-method-name: unpublish
+  "/v1/insights/metrics":
+    get:
+      x-fern-sdk-group-name: [insights]
+      x-fern-sdk-method-name: metrics
   "/v1/outcomes":
     get:
       x-fern-sdk-group-name: [outcomes]

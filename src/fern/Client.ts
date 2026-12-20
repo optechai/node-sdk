@@ -16,6 +16,7 @@ import { CustomersClient } from "./api/resources/customers/client/Client.js";
 import { GuardrailsClient } from "./api/resources/guardrails/client/Client.js";
 import { HelpCenterClient } from "./api/resources/helpCenter/client/Client.js";
 import { IngestClient } from "./api/resources/ingest/client/Client.js";
+import { InsightsClient } from "./api/resources/insights/client/Client.js";
 import { OutcomesClient } from "./api/resources/outcomes/client/Client.js";
 import { SimulationBatchesClient } from "./api/resources/simulationBatches/client/Client.js";
 import { SimulationsClient } from "./api/resources/simulations/client/Client.js";
@@ -58,6 +59,7 @@ export class LorikeetClient {
     protected _customerSegments: CustomerSegmentsClient | undefined;
     protected _conversations: ConversationsClient | undefined;
     protected _tickets: TicketsClient | undefined;
+    protected _insights: InsightsClient | undefined;
 
     constructor(options: LorikeetClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -153,6 +155,10 @@ export class LorikeetClient {
 
     public get tickets(): TicketsClient {
         return (this._tickets ??= new TicketsClient(this._options));
+    }
+
+    public get insights(): InsightsClient {
+        return (this._insights ??= new InsightsClient(this._options));
     }
 
     /**

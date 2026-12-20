@@ -398,6 +398,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.helpCenter.get();"
     }
   ],
+  "get /v1/insights/metrics": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.insights.metrics({\n    focusMetric: \"success_rate\",\n    startDate: \"2024-01-15T09:30:00Z\",\n    endDate: \"2024-01-15T09:30:00Z\",\n    timeZone: \"timeZone\"\n});"
+    }
+  ],
   "get /v1/outcomes": [
     {
       "lang": "typescript",

@@ -9725,6 +9725,89 @@
           }
         }
       }
+    },
+    "/v1/insights/metrics": {
+      "get": {
+        "description": "Return one workspace measure by dimension or day. Requires server credentials and reporting access. Activity and SLA measures require native ticketing.",
+        "operationId": "InsightsController_queryMetrics",
+        "parameters": [
+          {
+            "name": "focusMetric",
+            "in": "query",
+            "required": true,
+            "description": "Measure to return. SLA measures are split by target. SLA attainment is met / (met + missed), or null without completed waits.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/InsightMetric"
+                }
+              ]
+            }
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "required": false,
+            "description": "Group by dimension or by calendar day.",
+            "schema": {
+              "default": "dimension",
+              "type": "string",
+              "enum": [
+                "dimension",
+                "day"
+              ]
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "description": "Inclusive ISO timestamp with offset.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "description": "Exclusive ISO timestamp with offset, up to 93 days after startDate.",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            }
+          },
+          {
+            "name": "timeZone",
+            "in": "query",
+            "required": true,
+            "description": "IANA time zone for day boundaries.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InsightMetrics"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Query insights metrics",
+        "tags": [
+          "Insights"
+        ],
+        "x-public-api": true
+      }
     }
   },
   "info": {
@@ -22298,6 +22381,72 @@
             }
           }
         ]
+      },
+      "InsightMetric": {
+        "type": "string",
+        "enum": [
+          "success_rate",
+          "irr",
+          "matched_rate",
+          "csat",
+          "ticket_count",
+          "created_count",
+          "resolved_count",
+          "open_count",
+          "reply_count",
+          "tickets_replied_to",
+          "median_close_seconds",
+          "median_first_reply_seconds",
+          "median_reply_seconds",
+          "sla_met",
+          "sla_missed",
+          "sla_attainment"
+        ]
+      },
+      "InsightMetrics": {
+        "type": "object",
+        "properties": {
+          "focusMetric": {
+            "$ref": "#/components/schemas/InsightMetric"
+          },
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "dimension",
+              "day"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "dimensionValue": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "timeBucket": {
+                  "type": "string"
+                },
+                "value": {
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "dimensionValue",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "focusMetric",
+          "groupBy",
+          "rows"
+        ],
+        "additionalProperties": false
       }
     }
   },

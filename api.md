@@ -7902,6 +7902,75 @@ await client.tickets.export({
 </dl>
 </details>
 
+## Insights
+<details><summary><code>client.insights.<a href="/src/api/resources/insights/client/Client.ts">metrics</a>({ ...params }) -> Lorikeet.InsightMetrics</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Return one workspace measure by dimension or day. Requires server credentials and reporting access. Activity and SLA measures require native ticketing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.insights.metrics({
+    focusMetric: "success_rate",
+    startDate: "2024-01-15T09:30:00Z",
+    endDate: "2024-01-15T09:30:00Z",
+    timeZone: "timeZone"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.MetricsInsightsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InsightsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Conversations Remote
 <details><summary><code>client.conversations.remote.<a href="/src/api/resources/conversations/resources/remote/client/Client.ts">get</a>(remoteConversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
 <dl>
