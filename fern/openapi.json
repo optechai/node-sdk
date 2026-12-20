@@ -9726,16 +9726,43 @@
         }
       }
     },
-    "/v1/tickets/report": {
+    "/v1/insights/metrics": {
       "get": {
-        "description": "Workspace totals and daily counts for native tickets and SLA targets. The reporting window is at most 93 days. Requires server credentials.",
-        "operationId": "TicketExportController_report",
+        "description": "Return one workspace measure by dimension or day. Requires server credentials and reporting access. Activity and SLA measures require native ticketing.",
+        "operationId": "InsightsController_queryMetrics",
         "parameters": [
+          {
+            "name": "focusMetric",
+            "in": "query",
+            "required": true,
+            "description": "Measure to return. SLA measures are split by target. SLA attainment is met / (met + missed), or null without completed waits.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/InsightMetric"
+                }
+              ]
+            }
+          },
+          {
+            "name": "groupBy",
+            "in": "query",
+            "required": false,
+            "description": "Group by dimension or by calendar day.",
+            "schema": {
+              "default": "dimension",
+              "type": "string",
+              "enum": [
+                "dimension",
+                "day"
+              ]
+            }
+          },
           {
             "name": "startDate",
             "in": "query",
             "required": true,
-            "description": "Inclusive start timestamp with offset.",
+            "description": "Inclusive ISO timestamp with offset.",
             "schema": {
               "type": "string",
               "format": "date-time",
@@ -9746,7 +9773,7 @@
             "name": "endDate",
             "in": "query",
             "required": true,
-            "description": "Exclusive end timestamp, up to 93 days after startDate.",
+            "description": "Exclusive ISO timestamp with offset, up to 93 days after startDate.",
             "schema": {
               "type": "string",
               "format": "date-time",
@@ -9757,7 +9784,7 @@
             "name": "timeZone",
             "in": "query",
             "required": true,
-            "description": "IANA time zone for daily totals.",
+            "description": "IANA time zone for day boundaries.",
             "schema": {
               "type": "string"
             }
@@ -9769,15 +9796,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TicketReport"
+                  "$ref": "#/components/schemas/InsightMetrics"
                 }
               }
             }
           }
         },
-        "summary": "Get ticket performance and SLA adherence",
+        "summary": "Query insights metrics",
         "tags": [
-          "Ticket Export"
+          "Insights"
         ],
         "x-public-api": true
       }
@@ -22355,363 +22382,69 @@
           }
         ]
       },
-      "TicketReport": {
+      "InsightMetric": {
+        "type": "string",
+        "enum": [
+          "success_rate",
+          "irr",
+          "matched_rate",
+          "csat",
+          "ticket_count",
+          "created_count",
+          "resolved_count",
+          "open_count",
+          "reply_count",
+          "tickets_replied_to",
+          "median_close_seconds",
+          "median_first_reply_seconds",
+          "median_reply_seconds",
+          "sla_met",
+          "sla_missed",
+          "sla_attainment"
+        ]
+      },
+      "InsightMetrics": {
         "type": "object",
         "properties": {
-          "totals": {
-            "type": "object",
-            "properties": {
-              "created": {
-                "type": "number"
-              },
-              "resolved": {
-                "type": "number"
-              },
-              "open": {
-                "type": "number"
-              },
-              "medianCloseSeconds": {
-                "nullable": true,
-                "type": "number"
-              },
-              "replies": {
-                "type": "number"
-              },
-              "ticketsRepliedTo": {
-                "type": "number"
-              },
-              "medianFirstReplySeconds": {
-                "nullable": true,
-                "type": "number"
-              },
-              "medianReplySeconds": {
-                "nullable": true,
-                "type": "number"
-              }
-            },
-            "required": [
-              "created",
-              "resolved",
-              "open",
-              "medianCloseSeconds",
-              "replies",
-              "ticketsRepliedTo",
-              "medianFirstReplySeconds",
-              "medianReplySeconds"
-            ],
-            "additionalProperties": false
+          "focusMetric": {
+            "$ref": "#/components/schemas/InsightMetric"
           },
-          "days": {
+          "groupBy": {
+            "type": "string",
+            "enum": [
+              "dimension",
+              "day"
+            ]
+          },
+          "rows": {
             "type": "array",
             "items": {
               "type": "object",
               "properties": {
-                "created": {
-                  "type": "number"
-                },
-                "resolved": {
-                  "type": "number"
-                },
-                "open": {
-                  "type": "number"
-                },
-                "medianCloseSeconds": {
+                "dimensionValue": {
                   "nullable": true,
-                  "type": "number"
-                },
-                "replies": {
-                  "type": "number"
-                },
-                "ticketsRepliedTo": {
-                  "type": "number"
-                },
-                "medianFirstReplySeconds": {
-                  "nullable": true,
-                  "type": "number"
-                },
-                "medianReplySeconds": {
-                  "nullable": true,
-                  "type": "number"
-                },
-                "date": {
                   "type": "string"
+                },
+                "timeBucket": {
+                  "type": "string"
+                },
+                "value": {
+                  "nullable": true,
+                  "type": "number"
                 }
               },
               "required": [
-                "created",
-                "resolved",
-                "open",
-                "medianCloseSeconds",
-                "replies",
-                "ticketsRepliedTo",
-                "medianFirstReplySeconds",
-                "medianReplySeconds",
-                "date"
+                "dimensionValue",
+                "value"
               ],
               "additionalProperties": false
             }
-          },
-          "adherence": {
-            "type": "object",
-            "properties": {
-              "first_reply": {
-                "type": "object",
-                "properties": {
-                  "totals": {
-                    "type": "object",
-                    "properties": {
-                      "met": {
-                        "type": "number"
-                      },
-                      "missed": {
-                        "type": "number"
-                      },
-                      "running": {
-                        "type": "number"
-                      },
-                      "at_risk": {
-                        "type": "number"
-                      },
-                      "overdue": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "met",
-                      "missed",
-                      "running",
-                      "at_risk",
-                      "overdue"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "days": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "date": {
-                          "type": "string"
-                        },
-                        "met": {
-                          "type": "number"
-                        },
-                        "missed": {
-                          "type": "number"
-                        }
-                      },
-                      "required": [
-                        "date",
-                        "met",
-                        "missed"
-                      ],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": [
-                  "totals",
-                  "days"
-                ],
-                "additionalProperties": false
-              },
-              "next_reply": {
-                "type": "object",
-                "properties": {
-                  "totals": {
-                    "type": "object",
-                    "properties": {
-                      "met": {
-                        "type": "number"
-                      },
-                      "missed": {
-                        "type": "number"
-                      },
-                      "running": {
-                        "type": "number"
-                      },
-                      "at_risk": {
-                        "type": "number"
-                      },
-                      "overdue": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "met",
-                      "missed",
-                      "running",
-                      "at_risk",
-                      "overdue"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "days": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "date": {
-                          "type": "string"
-                        },
-                        "met": {
-                          "type": "number"
-                        },
-                        "missed": {
-                          "type": "number"
-                        }
-                      },
-                      "required": [
-                        "date",
-                        "met",
-                        "missed"
-                      ],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": [
-                  "totals",
-                  "days"
-                ],
-                "additionalProperties": false
-              },
-              "close": {
-                "type": "object",
-                "properties": {
-                  "totals": {
-                    "type": "object",
-                    "properties": {
-                      "met": {
-                        "type": "number"
-                      },
-                      "missed": {
-                        "type": "number"
-                      },
-                      "running": {
-                        "type": "number"
-                      },
-                      "at_risk": {
-                        "type": "number"
-                      },
-                      "overdue": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "met",
-                      "missed",
-                      "running",
-                      "at_risk",
-                      "overdue"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "days": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "date": {
-                          "type": "string"
-                        },
-                        "met": {
-                          "type": "number"
-                        },
-                        "missed": {
-                          "type": "number"
-                        }
-                      },
-                      "required": [
-                        "date",
-                        "met",
-                        "missed"
-                      ],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": [
-                  "totals",
-                  "days"
-                ],
-                "additionalProperties": false
-              },
-              "resolve": {
-                "type": "object",
-                "properties": {
-                  "totals": {
-                    "type": "object",
-                    "properties": {
-                      "met": {
-                        "type": "number"
-                      },
-                      "missed": {
-                        "type": "number"
-                      },
-                      "running": {
-                        "type": "number"
-                      },
-                      "at_risk": {
-                        "type": "number"
-                      },
-                      "overdue": {
-                        "type": "number"
-                      }
-                    },
-                    "required": [
-                      "met",
-                      "missed",
-                      "running",
-                      "at_risk",
-                      "overdue"
-                    ],
-                    "additionalProperties": false
-                  },
-                  "days": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "date": {
-                          "type": "string"
-                        },
-                        "met": {
-                          "type": "number"
-                        },
-                        "missed": {
-                          "type": "number"
-                        }
-                      },
-                      "required": [
-                        "date",
-                        "met",
-                        "missed"
-                      ],
-                      "additionalProperties": false
-                    }
-                  }
-                },
-                "required": [
-                  "totals",
-                  "days"
-                ],
-                "additionalProperties": false
-              }
-            },
-            "required": [
-              "first_reply",
-              "next_reply",
-              "close",
-              "resolve"
-            ],
-            "additionalProperties": false
           }
         },
         "required": [
-          "totals",
-          "days",
-          "adherence"
+          "focusMetric",
+          "groupBy",
+          "rows"
         ],
         "additionalProperties": false
       }

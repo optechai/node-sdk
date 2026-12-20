@@ -7902,7 +7902,8 @@ await client.tickets.export({
 </dl>
 </details>
 
-<details><summary><code>client.tickets.<a href="/src/api/resources/tickets/client/Client.ts">report</a>({ ...params }) -> Lorikeet.TicketReport</code></summary>
+## Insights
+<details><summary><code>client.insights.<a href="/src/api/resources/insights/client/Client.ts">metrics</a>({ ...params }) -> Lorikeet.InsightMetrics</code></summary>
 <dl>
 <dd>
 
@@ -7914,7 +7915,7 @@ await client.tickets.export({
 <dl>
 <dd>
 
-Workspace totals and daily counts for native tickets and SLA targets. The reporting window is at most 93 days. Requires server credentials.
+Return one workspace measure by dimension or day. Requires server credentials and reporting access. Activity and SLA measures require native ticketing.
 </dd>
 </dl>
 </dd>
@@ -7929,7 +7930,8 @@ Workspace totals and daily counts for native tickets and SLA targets. The report
 <dd>
 
 ```typescript
-await client.tickets.report({
+await client.insights.metrics({
+    focusMetric: "success_rate",
     startDate: "2024-01-15T09:30:00Z",
     endDate: "2024-01-15T09:30:00Z",
     timeZone: "timeZone"
@@ -7949,7 +7951,7 @@ await client.tickets.report({
 <dl>
 <dd>
 
-**request:** `Lorikeet.ReportTicketsRequest` 
+**request:** `Lorikeet.MetricsInsightsRequest` 
     
 </dd>
 </dl>
@@ -7957,7 +7959,7 @@ await client.tickets.report({
 <dl>
 <dd>
 
-**requestOptions:** `TicketsClient.RequestOptions` 
+**requestOptions:** `InsightsClient.RequestOptions` 
     
 </dd>
 </dl>
