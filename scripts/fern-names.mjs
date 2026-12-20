@@ -96,6 +96,7 @@ const EXTRA = {
   'patch /v1/test-customers/{testCustomerId}': [['testCustomers'], 'update'],
   'delete /v1/test-customers/{testCustomerId}': [['testCustomers'], 'delete'],
   'post /v1/tickets/export': [['tickets'], 'export'],
+  'get /v1/tickets/report': [['tickets'], 'report'],
 };
 
 /**

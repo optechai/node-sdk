@@ -3,7 +3,6 @@
 // which depends on them as optionalDependencies, so npm installs only the one that matches.
 // Usage: node scripts/cli-npm-pack.mjs <version> <binary dir> <out dir>
 // The binary dir has lorikeet-<platform>-<arch>[.exe], for example lorikeet-linux-x64.
-import { stripTypeScriptTypes } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -63,15 +62,11 @@ write(main, {
   description: 'The command line for the Lorikeet API.',
   ...common,
   bin: { lorikeet: 'lorikeet.js' },
-  files: ['lorikeet.js', 'inbox.mjs'],
+  files: ['lorikeet.js'],
   engines: { node: '>=18' },
   optionalDependencies: Object.fromEntries(PLATFORMS.map((p) => [`@lorikeetai/cli-${p.key}`, version])),
 });
 fs.copyFileSync(path.join(root, 'cli-npm', 'lorikeet.js'), path.join(main, 'lorikeet.js'));
-fs.writeFileSync(
-  path.join(main, 'inbox.mjs'),
-  stripTypeScriptTypes(fs.readFileSync(path.join(root, 'src/inbox.ts'), 'utf8')),
-);
 fs.chmodSync(path.join(main, 'lorikeet.js'), 0o755);
 fs.copyFileSync(path.join(root, 'cli-npm', 'README.md'), path.join(main, 'README.md'));
 // Publish order: platform packages first, then @lorikeetai/cli.

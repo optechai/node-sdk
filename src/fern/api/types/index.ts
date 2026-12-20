@@ -212,6 +212,7 @@ export * from "./TestCustomerVariables.js";
 export * from "./TestCustomerVariablesInput.js";
 export * from "./TicketEvent.js";
 export * from "./TicketMessageDto.js";
+export * from "./TicketReport.js";
 export * from "./TokenHeaderName.js";
 export * from "./TokenHeaderScheme.js";
 export * from "./Tool.js";

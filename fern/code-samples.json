@@ -468,6 +468,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.testCustomers.get(\"testCustomerId\");"
     }
   ],
+  "get /v1/tickets/report": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tickets.report({\n    startDate: \"2024-01-15T09:30:00Z\",\n    endDate: \"2024-01-15T09:30:00Z\",\n    timeZone: \"timeZone\"\n});"
+    }
+  ],
   "get /v1/tools": [
     {
       "lang": "typescript",

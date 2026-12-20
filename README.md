@@ -136,18 +136,3 @@ Node.js 20 or later. TypeScript 4.9 or later.
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). To generate the SDK again from the spec, run `scripts/fern-generate ts` ([fern/README.md](fern/README.md)).
-
-## Inbox
-
-`client.inbox.call('list')` reads the team queue. [Inbox actions](src/inbox.ts) take the corresponding MCP tool arguments.
-For personal views and teammate writes, use a signed-in user's OAuth token.
-
-```ts
-import { Inbox } from '@lorikeetai/node-sdk';
-
-const inbox = new Inbox({ accessToken: process.env.LORIKEET_MCP_ACCESS_TOKEN });
-await inbox.call('save', { ticket_id: ticketId, watching: true });
-```
-
-Public replies reach the customer. Include the newest message’s `createdAt` as `message.seen_up_to`.
-Inbox never retries automatically. Check the thread before repeating a write.

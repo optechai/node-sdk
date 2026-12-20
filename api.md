@@ -7902,6 +7902,73 @@ await client.tickets.export({
 </dl>
 </details>
 
+<details><summary><code>client.tickets.<a href="/src/api/resources/tickets/client/Client.ts">report</a>({ ...params }) -> Lorikeet.TicketReport</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Workspace totals and daily counts for native tickets and SLA targets. The reporting window is at most 93 days. Requires server credentials.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tickets.report({
+    startDate: "2024-01-15T09:30:00Z",
+    endDate: "2024-01-15T09:30:00Z",
+    timeZone: "timeZone"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ReportTicketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TicketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Conversations Remote
 <details><summary><code>client.conversations.remote.<a href="/src/api/resources/conversations/resources/remote/client/Client.ts">get</a>(remoteConversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
 <dl>

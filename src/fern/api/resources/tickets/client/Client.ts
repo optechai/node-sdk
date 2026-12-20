@@ -96,4 +96,82 @@ export class TicketsClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/tickets/export");
     }
+
+    /**
+     * Workspace totals and daily counts for native tickets and SLA targets. The reporting window is at most 93 days. Requires server credentials.
+     *
+     * @param {Lorikeet.ReportTicketsRequest} request
+     * @param {TicketsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.tickets.report({
+     *         startDate: "2024-01-15T09:30:00Z",
+     *         endDate: "2024-01-15T09:30:00Z",
+     *         timeZone: "timeZone"
+     *     })
+     */
+    public report(
+        request: Lorikeet.ReportTicketsRequest,
+        requestOptions?: TicketsClient.RequestOptions,
+    ): core.HttpResponsePromise<Lorikeet.TicketReport> {
+        return core.HttpResponsePromise.fromPromise(this.__report(request, requestOptions));
+    }
+
+    private async __report(
+        request: Lorikeet.ReportTicketsRequest,
+        requestOptions?: TicketsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Lorikeet.TicketReport>> {
+        const { startDate, endDate, timeZone } = request;
+        const _queryParams: Record<string, unknown> = {
+            startDate,
+            endDate,
+            timeZone,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                "v1/tickets/report",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Lorikeet.TicketReport, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            throw new errors.LorikeetError({
+                statusCode: _response.error.statusCode,
+                body: _response.error.body,
+                rawResponse: _response.rawResponse,
+            });
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/tickets/report");
+    }
 }

@@ -652,6 +652,10 @@ paths:
     post:
       x-fern-sdk-group-name: [tickets]
       x-fern-sdk-method-name: export
+  "/v1/tickets/report":
+    get:
+      x-fern-sdk-group-name: [tickets]
+      x-fern-sdk-method-name: report
   "/v1/tools":
     get:
       x-fern-sdk-group-name: [tools]
