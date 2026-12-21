@@ -1,0 +1,15 @@
+{
+  "name": "lorikeet-claims-intake-example",
+  "private": true,
+  "description": "A claims intake page with chat, voice and documents on the Lorikeet public API and Voice Widget.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@lorikeetai/node-sdk": "^4.3.0"
+  }
+}
