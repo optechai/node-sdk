@@ -54,8 +54,14 @@ const EXTRA = {
   'patch /v1/conversation/{conversationId}/variables': [['conversation', 'variables'], 'update'],
   'get /v1/conversation/{conversationId}/team-chat/messages': [['conversation', 'teamChat'], 'list'],
   'post /v1/conversation/{conversationId}/team-chat/messages': [['conversation', 'teamChat'], 'create'],
-  'patch /v1/conversation/{conversationId}/team-chat/messages/{messageId}': [['conversation', 'teamChat'], 'update'],
-  'delete /v1/conversation/{conversationId}/team-chat/messages/{messageId}': [['conversation', 'teamChat'], 'delete'],
+  'patch /v1/conversation/{conversationId}/team-chat/messages/{messageId}': [
+    ['conversation', 'teamChat'],
+    'update',
+  ],
+  'delete /v1/conversation/{conversationId}/team-chat/messages/{messageId}': [
+    ['conversation', 'teamChat'],
+    'delete',
+  ],
   'get /v1/conversation/{conversationId}/team-chat/events': [['conversation', 'teamChat'], 'streamEvents'],
   'put /v1/customer': [['customer'], 'updateByQuery'],
   'post /v1/customer/{id}/merge': [['customer'], 'merge'],
