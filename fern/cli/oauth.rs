@@ -17,17 +17,25 @@ use fern_cli_sdk::error::CliError;
 const SCHEME: &str = "lorikeetClientId";
 const DEFAULT_BASE_URL: &str = "https://api.lorikeetcx.ai";
 
-/// The Clerk instance that signs people in, and the CLI's public OAuth
-/// application there, for production and for staging. LORIKEET_CLERK_ISSUER
-/// and LORIKEET_CLERK_CLIENT_ID override them, for a development instance.
+/// The Clerk instance that signs people in, the CLI's public OAuth
+/// application there, and the web app that shows the signed-in page, for
+/// production and for staging. LORIKEET_CLERK_ISSUER, LORIKEET_CLERK_CLIENT_ID
+/// and LORIKEET_APP_URL override them, for a development instance.
 struct ClerkApp {
     issuer: &'static str,
     client_id: &'static str,
+    web: &'static str,
 }
-const CLERK_PRODUCTION: ClerkApp =
-    ClerkApp { issuer: "https://clerk.lorikeetcx.ai", client_id: "" };
-const CLERK_STAGING: ClerkApp =
-    ClerkApp { issuer: "https://clerk.app-staging.lorikeetcx.ai", client_id: "" };
+const CLERK_PRODUCTION: ClerkApp = ClerkApp {
+    issuer: "https://clerk.lorikeetcx.ai",
+    client_id: "",
+    web: "https://app.lorikeetcx.ai",
+};
+const CLERK_STAGING: ClerkApp = ClerkApp {
+    issuer: "https://clerk.app-staging.lorikeetcx.ai",
+    client_id: "",
+    web: "https://app-staging.lorikeetcx.ai",
+};
 
 /// `user:org:read` has Clerk ask which workspace the CLI acts in.
 const SCOPES: [&str; 4] = ["profile", "email", "user:org:read", "offline_access"];
@@ -133,6 +141,10 @@ pub fn login_flow() -> PkceLoginFlow {
     // Clerk issues the token for this region's API, and the API refuses a
     // token issued for any other resource.
     let resource = [("resource", format!("{base}/v1"))];
+    // Once it has the code, the listener sends the browser to the web app's
+    // page, which says to go back to the terminal.
+    let web = env("LORIKEET_APP_URL").unwrap_or_else(|| app.web.to_string());
+    let signed_in = |status| format!("{web}/oauth-complete?status={status}&service=CLI");
     PkceLoginFlow::new(SCHEME)
         .client_id(client_id)
         .authorization_url(format!("{issuer}/oauth/authorize"))
@@ -141,6 +153,8 @@ pub fn login_flow() -> PkceLoginFlow {
         .authorization_params(resource.clone())
         .token_params(resource.clone())
         .refresh_params(resource)
+        .success_redirect_url(signed_in("success"))
+        .error_redirect_url(signed_in("error"))
 }
 
 /// The provider that sends the token `lorikeet auth login` stored.
