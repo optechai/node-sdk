@@ -4,7 +4,9 @@
 //! signing key can no longer mint a CLI token. Fern runs the flow, stores the
 //! tokens in the OS keyring and refreshes them.
 //! An API key pair in LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET still wins,
-//! so CI and agents keep signing requests with HMAC.
+//! so CI and agents keep signing requests with HMAC. The pair counts only when
+//! the shell exports it: a project's `.env`, such as the one in Lorikeet's own
+//! repository, must not take priority over a sign-in.
 use std::sync::{Arc, OnceLock};
 
 use fern_cli_sdk::auth::login::LoginFlow;
@@ -59,6 +61,67 @@ fn clerk_app(base: &str) -> ClerkApp {
         CLERK_STAGING
     } else {
         CLERK_PRODUCTION
+    }
+}
+
+/// The API key pair the shell exported, read before `CliApp::run` loads a
+/// `.env` from the working directory or its parents into the environment.
+#[derive(Debug)]
+struct ShellApiKey {
+    client_id: Option<String>,
+    secret: Option<String>,
+}
+
+static SHELL_API_KEY: OnceLock<ShellApiKey> = OnceLock::new();
+
+fn shell_api_key() -> &'static ShellApiKey {
+    SHELL_API_KEY.get_or_init(|| {
+        let var = |name| std::env::var(name).ok().filter(|v: &String| !v.is_empty());
+        ShellApiKey { client_id: var("LORIKEET_CLIENT_ID"), secret: var("LORIKEET_CLIENT_SECRET") }
+    })
+}
+
+/// Records the shell's API key pair. Call first in `main`, before `CliApp::run`.
+pub fn read_api_key_from_shell() {
+    shell_api_key();
+}
+
+/// LORIKEET_CLIENT_SECRET as the shell exported it.
+pub fn shell_client_secret() -> Option<String> {
+    shell_api_key().secret.clone()
+}
+
+fn uses_shell_api_key() -> bool {
+    let key = shell_api_key();
+    key.client_id.is_some() || key.secret.is_some()
+}
+
+/// Says once, on stderr, that a `.env` key pair was left out, so someone who
+/// meant to use it knows to export it instead.
+fn note_ignored_dotenv_api_key() {
+    static NOTED: OnceLock<()> = OnceLock::new();
+    let in_env = |name| std::env::var(name).map_or(false, |v: String| !v.is_empty());
+    if !uses_shell_api_key() && (in_env("LORIKEET_CLIENT_ID") || in_env("LORIKEET_CLIENT_SECRET")) {
+        NOTED.get_or_init(|| {
+            eprintln!(
+                "note: ignoring LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET from .env. \
+Export them from your shell to use an API key instead of `lorikeet auth login`."
+            )
+        });
+    }
+}
+
+/// Says once, on stderr, that the shell's key pair is used in place of a
+/// stored sign-in, so a stale export doesn't look like a failed sign-in.
+fn note_shell_api_key_over_login(login: &DynAuthProvider) {
+    static NOTED: OnceLock<()> = OnceLock::new();
+    if uses_shell_api_key() && login.has_credentials() {
+        NOTED.get_or_init(|| {
+            eprintln!(
+                "note: using LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET from your shell, not your \
+`lorikeet auth login` sign-in. Unset them to use the sign-in."
+            )
+        });
     }
 }
 
@@ -182,8 +245,7 @@ impl SignatureOrLogin {
     /// environment wins, else a stored login token, which goes unsigned even
     /// when an older `--with-token` secret is still in the keyring.
     fn uses_login(&self) -> bool {
-        let unset = |name| std::env::var(name).map_or(true, |v: String| v.is_empty());
-        unset("LORIKEET_CLIENT_ID") && unset("LORIKEET_CLIENT_SECRET") && self.login.has_credentials()
+        !uses_shell_api_key() && self.login.has_credentials()
     }
 }
 
@@ -217,7 +279,7 @@ impl AuthProvider for SignatureOrLogin {
 const CLIENT_SOURCE_HEADER: &str = "x-lorikeet-client-source";
 const CLIENT_SOURCE: &str = concat!("cli/", env!("CARGO_PKG_VERSION"));
 
-/// The `lorikeetClientId` scheme: the API key client ID from the environment
+/// The `lorikeetClientId` scheme: the API key client ID the shell exported
 /// when it is set, else the access token from `lorikeet auth login`.
 #[derive(Debug)]
 pub struct ClientIdOrLogin {
@@ -230,7 +292,10 @@ impl ClientIdOrLogin {
         Self {
             client_id: BearerAuthProvider::new(
                 SCHEME,
-                AuthCredentialSource::from_env("LORIKEET_CLIENT_ID"),
+                match &shell_api_key().client_id {
+                    Some(id) => AuthCredentialSource::literal(id.clone()),
+                    None => AuthCredentialSource::Missing,
+                },
             ),
             login,
         }
@@ -267,6 +332,8 @@ impl AuthProvider for ClientIdOrLogin {
         endpoint: &EndpointAuthMetadata,
     ) -> Result<reqwest::RequestBuilder, CliError> {
         // Every authenticated call passes this scheme, with a login or an API key.
+        note_ignored_dotenv_api_key();
+        note_shell_api_key_over_login(&self.login);
         let request = request.header(CLIENT_SOURCE_HEADER, CLIENT_SOURCE);
         self.active().apply(request, endpoint)
     }

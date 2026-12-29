@@ -1,6 +1,6 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -2,41 +2,26 @@
+@@ -2,41 +2,27 @@
  // Edit the SDK template / generator if you need to change the shape.
  
  mod custom;
@@ -15,6 +15,7 @@
 +
  
  fn main() {
++    oauth::read_api_key_from_shell();
 +    oauth::use_os_keyring_only();
 +    let login = oauth::login_flow();
 +    let login_provider = oauth::login_provider(&login);

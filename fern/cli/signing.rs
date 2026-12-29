@@ -20,9 +20,10 @@ fn stored_secret() -> Option<String> {
         .filter(|s| !s.is_empty())
 }
 
-/// LORIKEET_CLIENT_SECRET wins over the keyring, as LORIKEET_CLIENT_ID does.
+/// LORIKEET_CLIENT_SECRET from the shell wins over the keyring, as
+/// LORIKEET_CLIENT_ID does. One from a `.env` is ignored.
 fn secret() -> Option<String> {
-    std::env::var("LORIKEET_CLIENT_SECRET").ok().filter(|s| !s.is_empty()).or_else(stored_secret)
+    crate::oauth::shell_client_secret().or_else(stored_secret)
 }
 
 impl AuthProvider for LorikeetSignature {
