@@ -2,7 +2,7 @@
 # Gate: the generated CLI signs requests and streams SSE. Start fern/smoke/mock-server.mjs first.
 # Run inside an unlocked Secret Service (see fern/smoke/with-keyring.sh): tokens go only to the OS keyring.
 set -euo pipefail
-B="$(dirname "$0")/../../.fern-out/cli/target/debug/lorikeet"
+B="$(cd "$(dirname "$0")/../.." && pwd)/.fern-out/cli/target/debug/lorikeet"
 export LORIKEET_CLIENT_ID=test-client LORIKEET_CLIENT_SECRET=test-secret
 run() { "$B" --base-url http://localhost:4010 --format json "$@"; }
 check() { if eval "$2"; then echo "PASS $1"; else echo "FAIL $1" >&2; exit 1; fi; }
@@ -47,6 +47,9 @@ browser_login() {
     export LORIKEET_CLERK_CLIENT_ID=test-cli-client BROWSER="$(cd "$(dirname "$0")" && pwd)/fake-browser.sh"
     timeout 30 "$B" auth login </dev/null >/dev/null 2>&1
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
+    # A project's .env with an API key pair must not take priority over the login.
+    ( cd "$(mktemp -d)" && printf 'LORIKEET_CLIENT_ID=test-client\nLORIKEET_CLIENT_SECRET=revoked\n' > .env
+      "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
     # An older --with-token secret in the keyring must not sign a login token.
     echo stale-secret | "$B" auth login --with-token --scheme lorikeetSignatureAuthV1 >/dev/null 2>&1
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
