@@ -100,6 +100,18 @@ http
         res.writeHead(401, { 'content-type': 'application/json' });
         return res.end(JSON.stringify({ error: 'bad signature' }));
       }
+      if (req.url === '/v1/whoami') {
+        const workspace = { id: '00000000-0000-4000-8000-000000000001', name: 'Acme', region: 'US' };
+        const scopes = ['tickets:read'];
+        const user = { name: 'Ada Lovelace', email: 'ada@example.com', role: 'Admin' };
+        return json(
+          res,
+          200,
+          accessTokens.has(bearer) ?
+            { authMethod: 'oauth', app: 'Lorikeet CLI', user, scopes, workspace }
+          : { authMethod: 'api_key', apiKey: { clientId: bearer, name: 'smoke' }, scopes, workspace },
+        );
+      }
       if (req.url.includes('/events')) {
         res.writeHead(200, { 'content-type': 'text/event-stream' });
         res.write(

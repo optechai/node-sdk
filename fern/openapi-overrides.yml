@@ -685,3 +685,7 @@ paths:
     get:
       x-fern-sdk-group-name: [tools]
       x-fern-sdk-method-name: list-versions
+  "/v1/whoami":
+    get:
+      x-fern-sdk-group-name: []
+      x-fern-sdk-method-name: whoami

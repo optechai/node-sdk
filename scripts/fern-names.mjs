@@ -108,6 +108,8 @@ const EXTRA = {
   'delete /v1/test-customers/{testCustomerId}': [['testCustomers'], 'delete'],
   'post /v1/tickets/export': [['tickets'], 'export'],
   'get /v1/insights/metrics': [['insights'], 'metrics'],
+  // No group: `client.whoami()` and `lorikeet whoami`.
+  'get /v1/whoami': [[], 'whoami'],
 };
 
 /**
