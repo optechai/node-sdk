@@ -5,6 +5,8 @@
  *     {}
  */
 export interface ListMembersRequest {
+    /** The number of members to skip. */
     offset?: number;
+    /** The most members to return. */
     limit?: number;
 }

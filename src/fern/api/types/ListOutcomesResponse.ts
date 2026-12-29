@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListOutcomesResponse {
+    /** The outcomes of the Concierge. */
     outcomes: Lorikeet.Outcome[];
+    /** Always null: the list has one page. */
     nextCursor: string | null;
 }

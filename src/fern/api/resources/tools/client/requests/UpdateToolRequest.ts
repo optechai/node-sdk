@@ -7,13 +7,22 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateToolRequest {
+    /** The new name. */
     name?: string;
+    /** The new description. */
     description?: string;
+    /** READ can change to WRITE. WRITE cannot change to READ. */
     operation?: Lorikeet.ToolOperation;
+    /** The inputs, in place of the current ones. */
     inputSchema?: Lorikeet.ToolInputSchemaInput;
+    /** The outputs, in place of the current list. */
     outputs?: Lorikeet.ToolOutput[];
+    /** A JavaScript function that changes the inputs before the call. null removes it. */
     inputTransform?: string | null;
+    /** A JavaScript function that changes the response before the outputs are read. null removes it. */
     outputTransform?: string | null;
+    /** Run the tool in the background. */
     async?: boolean;
+    /** How long a call can take, in seconds: up to 60, or up to 900 when async is true. */
     timeoutSeconds?: number;
 }

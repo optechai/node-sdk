@@ -4,15 +4,22 @@ import type * as Lorikeet from "../index.js";
 
 export interface ToolSummary {
     id: Lorikeet.ToolId;
+    /** The name that the Concierge calls the tool by. */
     name: string;
+    /** What the tool does and when to call it, for the Concierge. */
     description: string;
+    /** API: a tool that calls a saved API. APP_ONLY: a tool that only the Lorikeet app can edit. */
     type: ToolSummary.Type;
+    /** For an APP_ONLY tool, its type in the Lorikeet app. Else null. */
     appType: string | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }
 
 export namespace ToolSummary {
+    /** API: a tool that calls a saved API. APP_ONLY: a tool that only the Lorikeet app can edit. */
     export const Type = {
         Api: "API",
         AppOnly: "APP_ONLY",

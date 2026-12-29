@@ -5,7 +5,7 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         conciergeId: "conciergeId",
+ *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
  *         name: "name",
  *         description: "description",
  *         actions: [{
@@ -15,8 +15,12 @@ import type * as Lorikeet from "../../../../index.js";
  *     }
  */
 export interface CreateOutcomeRequest {
+    /** The Concierge to add the outcome to. The outcome goes to its draft. */
     conciergeId: Lorikeet.AgentId;
+    /** The name of the outcome. */
     name: string;
+    /** When the Concierge chooses the outcome. */
     description: string;
+    /** What the outcome does, in order. */
     actions: Lorikeet.OutcomeAction[];
 }

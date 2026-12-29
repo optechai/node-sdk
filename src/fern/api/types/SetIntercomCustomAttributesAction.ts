@@ -3,5 +3,6 @@
 import type * as Lorikeet from "../index.js";
 
 export interface SetIntercomCustomAttributesAction {
+    /** The attributes to set. */
     attributes: Lorikeet.OutcomeCustomAttribute[];
 }

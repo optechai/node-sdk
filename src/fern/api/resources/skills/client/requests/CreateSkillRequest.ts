@@ -3,12 +3,16 @@
 /**
  * @example
  *     {
- *         name: "name",
- *         description: "description"
+ *         name: "Track an order",
+ *         description: "Use when the customer asks where their order is.",
+ *         instructions: "Ask for the order number, then call @get_order_status and tell the customer the status."
  *     }
  */
 export interface CreateSkillRequest {
+    /** The name of the skill. */
     name: string;
+    /** When to use the skill. The Concierge picks a skill on its name and description alone. */
     description: string;
+    /** What the Concierge does when it uses the skill, in markdown. An @mention names a tool. */
     instructions?: string;
 }

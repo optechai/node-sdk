@@ -1,8 +1,12 @@
 //! `lorikeet auth login`: OAuth 2.1 authorization code with PKCE (S256) on a
-//! loopback listener, against the Lorikeet API's CLI client `lorikeet-cli`.
-//! Fern runs the flow, stores the tokens in the OS keyring and refreshes them.
+//! loopback listener, against Clerk, which signs people in to Lorikeet. The
+//! API checks each Clerk token with Clerk on every request, so a leaked
+//! signing key can no longer mint a CLI token. Fern runs the flow, stores the
+//! tokens in the OS keyring and refreshes them.
 //! An API key pair in LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET still wins,
-//! so CI and agents keep signing requests with HMAC.
+//! so CI and agents keep signing requests with HMAC. The pair counts only when
+//! the shell exports it: a project's `.env`, such as the one in Lorikeet's own
+//! repository, must not take priority over a sign-in.
 use std::sync::{Arc, OnceLock};
 
 use fern_cli_sdk::auth::login::LoginFlow;
@@ -13,25 +17,111 @@ use fern_cli_sdk::auth::{
 use fern_cli_sdk::error::CliError;
 
 const SCHEME: &str = "lorikeetClientId";
-const CLIENT_ID: &str = "lorikeet-cli";
 const DEFAULT_BASE_URL: &str = "https://api.lorikeetcx.ai";
 
-/// The API region the CLI talks to. The token endpoint must be the region
-/// of the workspace, because that region signed the code.
+/// The Clerk instance that signs people in, the CLI's public OAuth
+/// application there, and the web app that shows the signed-in page, for
+/// production and for staging. LORIKEET_CLERK_ISSUER, LORIKEET_CLERK_CLIENT_ID
+/// and LORIKEET_APP_URL override them, for a development instance.
+struct ClerkApp {
+    issuer: &'static str,
+    client_id: &'static str,
+    web: &'static str,
+}
+const CLERK_PRODUCTION: ClerkApp = ClerkApp {
+    issuer: "https://clerk.lorikeetcx.ai",
+    client_id: "uVbtwe4g6kRMZEKR",
+    web: "https://app.lorikeetcx.ai",
+};
+const CLERK_STAGING: ClerkApp = ClerkApp {
+    issuer: "https://clerk.app-staging.lorikeetcx.ai",
+    client_id: "Wcue4Cqha30lKiWS",
+    web: "https://app-staging.lorikeetcx.ai",
+};
+
+/// `user:org:read` has Clerk ask which workspace the CLI acts in.
+const SCOPES: [&str; 4] = ["profile", "email", "user:org:read", "offline_access"];
+
+/// The API region the CLI talks to: the region of the workspace, which checks
+/// the token was issued for it.
 fn base_url() -> String {
-    std::env::var("LORIKEET_BASE_URL")
+    env("LORIKEET_BASE_URL").unwrap_or_else(|| DEFAULT_BASE_URL.to_string())
+}
+
+fn env(name: &str) -> Option<String> {
+    std::env::var(name)
         .ok()
         .map(|v| v.trim().trim_end_matches('/').to_string())
         .filter(|v| !v.is_empty())
-        .unwrap_or_else(|| DEFAULT_BASE_URL.to_string())
 }
 
-/// One web app serves every region; staging has its own.
-fn web_url(base: &str) -> &'static str {
+/// Staging has its own Clerk instance; every production region shares one.
+fn clerk_app(base: &str) -> ClerkApp {
     if base.contains("staging") {
-        "https://app-staging.lorikeetcx.ai"
+        CLERK_STAGING
     } else {
-        "https://app.lorikeetcx.ai"
+        CLERK_PRODUCTION
+    }
+}
+
+/// The API key pair the shell exported, read before `CliApp::run` loads a
+/// `.env` from the working directory or its parents into the environment.
+#[derive(Debug)]
+struct ShellApiKey {
+    client_id: Option<String>,
+    secret: Option<String>,
+}
+
+static SHELL_API_KEY: OnceLock<ShellApiKey> = OnceLock::new();
+
+fn shell_api_key() -> &'static ShellApiKey {
+    SHELL_API_KEY.get_or_init(|| {
+        let var = |name| std::env::var(name).ok().filter(|v: &String| !v.is_empty());
+        ShellApiKey { client_id: var("LORIKEET_CLIENT_ID"), secret: var("LORIKEET_CLIENT_SECRET") }
+    })
+}
+
+/// Records the shell's API key pair. Call first in `main`, before `CliApp::run`.
+pub fn read_api_key_from_shell() {
+    shell_api_key();
+}
+
+/// LORIKEET_CLIENT_SECRET as the shell exported it.
+pub fn shell_client_secret() -> Option<String> {
+    shell_api_key().secret.clone()
+}
+
+fn uses_shell_api_key() -> bool {
+    let key = shell_api_key();
+    key.client_id.is_some() || key.secret.is_some()
+}
+
+/// Says once, on stderr, that a `.env` key pair was left out, so someone who
+/// meant to use it knows to export it instead.
+fn note_ignored_dotenv_api_key() {
+    static NOTED: OnceLock<()> = OnceLock::new();
+    let in_env = |name| std::env::var(name).map_or(false, |v: String| !v.is_empty());
+    if !uses_shell_api_key() && (in_env("LORIKEET_CLIENT_ID") || in_env("LORIKEET_CLIENT_SECRET")) {
+        NOTED.get_or_init(|| {
+            eprintln!(
+                "note: ignoring LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET from .env. \
+Export them from your shell to use an API key instead of `lorikeet auth login`."
+            )
+        });
+    }
+}
+
+/// Says once, on stderr, that the shell's key pair is used in place of a
+/// stored sign-in, so a stale export doesn't look like a failed sign-in.
+fn note_shell_api_key_over_login(login: &DynAuthProvider) {
+    static NOTED: OnceLock<()> = OnceLock::new();
+    if uses_shell_api_key() && login.has_credentials() {
+        NOTED.get_or_init(|| {
+            eprintln!(
+                "note: using LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET from your shell, not your \
+`lorikeet auth login` sign-in. Unset them to use the sign-in."
+            )
+        });
     }
 }
 
@@ -108,12 +198,26 @@ impl KeyringStore for OsKeyringOnly {
 
 pub fn login_flow() -> PkceLoginFlow {
     let base = base_url();
+    let app = clerk_app(&base);
+    let issuer = env("LORIKEET_CLERK_ISSUER").unwrap_or_else(|| app.issuer.to_string());
+    let client_id = env("LORIKEET_CLERK_CLIENT_ID").unwrap_or_else(|| app.client_id.to_string());
+    // Clerk issues the token for this region's API, and the API refuses a
+    // token issued for any other resource.
+    let resource = [("resource", format!("{base}/v1"))];
+    // Once it has the code, the listener sends the browser to the web app's
+    // page, which says to go back to the terminal.
+    let web = env("LORIKEET_APP_URL").unwrap_or_else(|| app.web.to_string());
+    let signed_in = |status| format!("{web}/oauth-complete?status={status}&service=CLI");
     PkceLoginFlow::new(SCHEME)
-        .client_id(CLIENT_ID)
-        .authorization_url(format!("{}/cli/authorize", web_url(&base)))
-        .token_url(format!("{base}/v1/oauth/cli/token"))
-        // The approval page grants Full access only when an admin ticks it.
-        .scopes(["api", "api:full"])
+        .client_id(client_id)
+        .authorization_url(format!("{issuer}/oauth/authorize"))
+        .token_url(format!("{issuer}/oauth/token"))
+        .scopes(SCOPES)
+        .authorization_params(resource.clone())
+        .token_params(resource.clone())
+        .refresh_params(resource)
+        .success_redirect_url(signed_in("success"))
+        .error_redirect_url(signed_in("error"))
 }
 
 /// The provider that sends the token `lorikeet auth login` stored.
@@ -141,8 +245,7 @@ impl SignatureOrLogin {
     /// environment wins, else a stored login token, which goes unsigned even
     /// when an older `--with-token` secret is still in the keyring.
     fn uses_login(&self) -> bool {
-        let unset = |name| std::env::var(name).map_or(true, |v: String| v.is_empty());
-        unset("LORIKEET_CLIENT_ID") && unset("LORIKEET_CLIENT_SECRET") && self.login.has_credentials()
+        !uses_shell_api_key() && self.login.has_credentials()
     }
 }
 
@@ -176,7 +279,7 @@ impl AuthProvider for SignatureOrLogin {
 const CLIENT_SOURCE_HEADER: &str = "x-lorikeet-client-source";
 const CLIENT_SOURCE: &str = concat!("cli/", env!("CARGO_PKG_VERSION"));
 
-/// The `lorikeetClientId` scheme: the API key client ID from the environment
+/// The `lorikeetClientId` scheme: the API key client ID the shell exported
 /// when it is set, else the access token from `lorikeet auth login`.
 #[derive(Debug)]
 pub struct ClientIdOrLogin {
@@ -189,7 +292,10 @@ impl ClientIdOrLogin {
         Self {
             client_id: BearerAuthProvider::new(
                 SCHEME,
-                AuthCredentialSource::from_env("LORIKEET_CLIENT_ID"),
+                match &shell_api_key().client_id {
+                    Some(id) => AuthCredentialSource::literal(id.clone()),
+                    None => AuthCredentialSource::Missing,
+                },
             ),
             login,
         }
@@ -226,6 +332,8 @@ impl AuthProvider for ClientIdOrLogin {
         endpoint: &EndpointAuthMetadata,
     ) -> Result<reqwest::RequestBuilder, CliError> {
         // Every authenticated call passes this scheme, with a login or an API key.
+        note_ignored_dotenv_api_key();
+        note_shell_api_key_over_login(&self.login);
         let request = request.header(CLIENT_SOURCE_HEADER, CLIENT_SOURCE);
         self.active().apply(request, endpoint)
     }

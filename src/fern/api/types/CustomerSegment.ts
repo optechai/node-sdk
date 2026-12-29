@@ -3,16 +3,24 @@
 import type * as Lorikeet from "../index.js";
 
 export interface CustomerSegment {
+    /** The ID of the segment. */
     id: string;
+    /** The name of the segment. */
     name: string;
+    /** RULES: the conditions decide the members. LIST: members are added through the API. */
     type: CustomerSegment.Type;
+    /** all: a member meets every condition. any: a member meets one. Null for a LIST segment. */
     match: Lorikeet.CustomerSegmentationMatch | null;
+    /** The conditions of a RULES segment. Null for a LIST segment. */
     conditions: Lorikeet.CustomerSegmentationCondition[] | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }
 
 export namespace CustomerSegment {
+    /** RULES: the conditions decide the members. LIST: members are added through the API. */
     export const Type = {
         Rules: "RULES",
         List: "LIST",

@@ -35,7 +35,9 @@ export namespace ExportTicketsResponse {
             messages: Item.Messages.Item[];
             toolCalls?: Item.ToolCalls.Item[] | undefined;
             rolloutId?: (string | null) | undefined;
+            rolloutName?: (string | null) | undefined;
             rolloutArm?: (Item.RolloutArm | null) | undefined;
+            rolloutStartArm?: (Item.RolloutStartArm | null) | undefined;
             rolloutUnit?: (Item.RolloutUnit | null) | undefined;
             rolloutReason?: (Item.RolloutReason | null) | undefined;
             rolloutEndedAt?: (unknown | null) | undefined;
@@ -177,6 +179,11 @@ export namespace ExportTicketsResponse {
                 SwitchedToLive: "switched-to-live",
             } as const;
             export type RolloutArm = (typeof RolloutArm)[keyof typeof RolloutArm];
+            export const RolloutStartArm = {
+                Rollout: "rollout",
+                Live: "live",
+            } as const;
+            export type RolloutStartArm = (typeof RolloutStartArm)[keyof typeof RolloutStartArm];
             export const RolloutUnit = {
                 Customer: "customer",
                 Ticket: "ticket",

@@ -3,13 +3,22 @@
 import type * as Lorikeet from "../index.js";
 
 export interface EscalateToHumanAction {
+    /** Send the ticket to this team or inbox ID in the ticketing system, in place of the escalation. Set this or workflowContainerId, not both. */
     groupId?: string | undefined;
+    /** Like groupId, but take the ID from this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. */
     groupVariable?: string | undefined;
-    groupToolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
+    /** Like groupId, but take the ID from an output of an earlier ToolCall action in this outcome. */
+    groupToolOutput?: Lorikeet.OutcomeToolOutput | undefined;
+    /** Like groupId, but take the ID from an output of the last call that the Concierge made to a tool before it chose the outcome. */
     groupPriorToolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
+    /** The integration whose help desk has the group. When it is not the help desk of the ticket, a ticket is created there. Needs a group. */
     integrationId?: Lorikeet.IntegrationId | undefined;
+    /** Fields to set on the ticket at the handoff. Needs a group. */
     customFields?: Lorikeet.OutcomeCustomAttribute[] | undefined;
+    /** A wrap-up workflow to hand off through. It must be a subworkflow with no required variables. Omit it to use the escalation of the Concierge. */
     workflowContainerId?: Lorikeet.WorkflowContainerId | undefined;
+    /** Whether Lorikeet helped the customer before the handoff. Omitted: true for a new action. */
     lorikeetHelped?: boolean | undefined;
+    /** What goes to the escalation workflow, and what the customer gets when no workflow runs. channel: the escalation message of the channel. agentReply: the message of the Concierge goes to the workflow. none: no message. Omitted: channel for a new action. */
     handoffMessage?: Lorikeet.HandoffMessage | undefined;
 }

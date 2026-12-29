@@ -4,21 +4,30 @@ import type * as Lorikeet from "../index.js";
 
 export interface GuardrailSummary {
     id: Lorikeet.GuardrailId;
+    /** The name of the guardrail. */
     name: string;
+    /** ACTIVE: the guardrail runs. INACTIVE: it does not. */
     status: Lorikeet.GuardrailStatus;
+    /** CUSTOMER: check customer messages. BOT_RESPONSE: check the replies of the Concierge. */
     messageType: Lorikeet.GuardrailMessageType;
+    /** FIRST_MESSAGE: check only the first message. ALL_MESSAGES: check each message. */
     trigger: Lorikeet.GuardrailTrigger;
+    /** The order in which guardrails run. Lower runs first. */
     priority: number;
+    /** How the guardrail checks a message. */
     detectionType: GuardrailSummary.DetectionType;
+    /** What the guardrail does when the check matches. */
     actionType: GuardrailSummary.ActionType;
 }
 
 export namespace GuardrailSummary {
+    /** How the guardrail checks a message. */
     export const DetectionType = {
         LlmPrompt: "LLM_PROMPT",
         StringMatch: "STRING_MATCH",
     } as const;
     export type DetectionType = (typeof DetectionType)[keyof typeof DetectionType];
+    /** What the guardrail does when the check matches. */
     export const ActionType = {
         Alert: "ALERT",
         Escalate: "ESCALATE",

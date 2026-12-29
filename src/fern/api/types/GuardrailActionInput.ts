@@ -12,8 +12,11 @@ export type GuardrailActionInput =
 export namespace GuardrailActionInput {
     export interface Alert {
         type: "ALERT";
+        /** The Slack channel ID for the alert, or null for no Slack message. */
         slackChannelId?: (string | null) | undefined;
+        /** The tags to apply to the ticket. */
         tags?: string[] | undefined;
+        /** Also check customer messages after a handoff. CUSTOMER guardrails only. */
         runsAfterEscalation?: boolean | undefined;
     }
 
@@ -23,16 +26,19 @@ export namespace GuardrailActionInput {
 
     export interface Steer {
         type: "STEER";
+        /** What the Concierge must do when the check matches. */
         steeringPrompt: string;
     }
 
     export interface RunWorkflow {
         type: "RUN_WORKFLOW";
+        /** The workflow to run. */
         workflowId: Lorikeet.WorkflowContainerId;
     }
 
     export interface AddAction {
         type: "ADD_ACTION";
+        /** The actions to add. */
         addActions: Lorikeet.GuardrailAddAction[];
     }
 }

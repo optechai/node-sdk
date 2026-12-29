@@ -5,12 +5,18 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         conciergeId: "conciergeId"
+ *         conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+ *         version: "draft",
+ *         simulationIds: ["c45edfeb-8f05-4286-857a-1b293c8452e2"]
  *     }
  */
 export interface CreateSimulationBatchRequest {
+    /** The Concierge to test. */
     conciergeId: Lorikeet.AgentId;
+    /** The version of the Concierge to test: live, draft or a version number. Default: draft, so a publish can follow. */
     version?: Lorikeet.ChannelVersionSelector;
+    /** The simulations to run. Omitted: all the simulations of the Concierge. */
     simulationIds?: Lorikeet.SimulationId[];
+    /** The channel whose settings the runs use. Omitted: a chat channel of the Concierge, else of its brand, else of the workspace. */
     channelId?: Lorikeet.ChannelConfigId;
 }

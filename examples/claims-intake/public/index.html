@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claims intake example</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Claims intake</h1>
+        <p class="muted">
+          A reference example for the Lorikeet public API and Voice Widget. The customer is fictional.
+        </p>
+      </header>
+
+      <section id="screen-choose">
+        <h2>How would you like to make your claim?</h2>
+        <div class="choices">
+          <article class="panel">
+            <h3>Chat</h3>
+            <p>Type what happened, attach your documents and record voice notes.</p>
+            <button id="start-chat" class="primary" disabled>Start chat</button>
+            <p class="setup" id="chat-setup"></p>
+          </article>
+          <article class="panel">
+            <h3>Talk</h3>
+            <p>Speak to the assistant, and share your documents during the call.</p>
+            <button id="start-voice" class="primary" disabled>Start talking</button>
+            <p class="setup" id="voice-setup"></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-chat" hidden>
+        <div class="bar">
+          <button class="back">Back</button>
+          <span id="chat-status" class="muted"></span>
+        </div>
+        <ol id="messages" class="messages" aria-live="polite"></ol>
+        <p id="typing" class="muted" hidden>The assistant is typing…</p>
+        <form id="composer" class="panel">
+          <textarea id="text" rows="2" placeholder="Tell us what happened"></textarea>
+          <ul id="chosen-files" class="files"></ul>
+          <div class="row">
+            <button type="button" id="attach">Attach documents</button>
+            <input type="file" id="files" accept=".pdf,.png,.jpg,.jpeg" multiple hidden />
+            <button type="button" id="record">Record voice note</button>
+            <button type="submit" class="primary" id="send">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="screen-voice" hidden>
+        <div class="bar">
+          <button class="back">Back</button>
+          <span id="call-status" class="muted">Loading the Voice Widget…</span>
+        </div>
+        <div class="voice">
+          <div id="voice-widget" class="panel"></div>
+          <div>
+            <div class="row">
+              <button id="call-start" class="primary" disabled>Start call</button>
+              <button id="call-pause" disabled>Pause</button>
+              <button id="call-share" disabled>Share documents</button>
+              <input type="file" id="call-files" accept=".pdf,.png,.jpg,.jpeg" multiple hidden />
+              <button id="call-end" disabled>End call</button>
+            </div>
+            <div id="call-files-status" class="muted"></div>
+            <h3>Live transcript</h3>
+            <ol id="transcript" class="transcript">
+              <li class="muted">What you and the assistant say appears here.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

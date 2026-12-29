@@ -7,7 +7,10 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateCustomerSegmentRequest {
+    /** The new name. */
     name?: Lorikeet.CustomerSegmentationName;
+    /** all or any. */
     match?: Lorikeet.CustomerSegmentationMatch;
+    /** The conditions, in place of the current list. */
     conditions?: Lorikeet.CustomerSegmentationConditionInput[];
 }

@@ -1,11 +1,13 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -3,29 +3,25 @@
+@@ -2,44 +2,31 @@
+ // Edit the SDK template / generator if you need to change the shape.
  
  mod custom;
 +mod oauth;
  mod sdk;
 +mod signing;
++mod whoami;
  
  use fern_cli_sdk::app::CliApp;
  use fern_cli_sdk::openapi::OpenApiBinding;
@@ -14,11 +16,23 @@
 +
  
  fn main() {
++    oauth::read_api_key_from_shell();
 +    oauth::use_os_keyring_only();
 +    let login = oauth::login_flow();
 +    let login_provider = oauth::login_provider(&login);
      let app = CliApp::new("lorikeet")
 -        .auth(BearerAuth::new("lorikeetClientId").env("LORIKEET_TOKEN"))
+-        .global_parameter(GlobalParameter {
+-            name: "X-Lorikeet-Client-Source".into(),
+-            location: GlobalParameterLocation::Header,
+-            target: "X-Lorikeet-Client-Source".into(),
+-            env: None,
+-            default: None,
+-            optional: true,
+-            apply: GlobalParameterApplyMode::Auto,
+-            parameter_name: Some("clientSource".into()),
+-            docs: None,
+-        })
 -        .global_parameter(GlobalParameter {
 -            name: "x-lorikeet-signature".into(),
 -            location: GlobalParameterLocation::Header,
@@ -39,4 +53,9 @@
 +                .auth_provider("lorikeetSignatureAuthV1", oauth::SignatureOrLogin::new(login_provider))
          );
  
-     let app = custom::register(app);
+-    let app = custom::register(app);
++    let app = whoami::register(custom::register(app));
+ 
+-    app.run()
++    app.run_with_args(whoami::args())
+ }

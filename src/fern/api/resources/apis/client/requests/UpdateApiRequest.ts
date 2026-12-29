@@ -7,23 +7,37 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateApiRequest {
+    /** The URL that the endpoint is added to. While a tool uses the API, only a baseUrl with the same path and query can change. */
     baseUrl?: string;
+    /** The path, with {name} placeholders that a tool fills, as in /orders/{orderId}. */
     endpoint?: string;
+    /** The HTTP method. */
     method?: Lorikeet.ApiMethod;
+    /** REST or GRAPHQL. */
     type?: UpdateApiRequest.Type;
+    /** The content type of the request body. */
     contentType?: Lorikeet.ApiContentType;
+    /** The request headers. Send "<redacted>" to keep a stored value. */
     headers?: Record<string, string>;
+    /** A JSON body with quoted {name} placeholders, or null to remove it. */
     requestBodyTemplate?: UpdateApiRequest.RequestBodyTemplate | null;
+    /** The GraphQL query or mutation. */
     graphQlOperation?: string;
+    /** The auth config that signs the request. null removes it. */
     authConfigId?: Lorikeet.AuthConfigId | null;
+    /** Whether the request is sent with the auth config. */
     requiresExtraAuth?: boolean;
 }
 
 export namespace UpdateApiRequest {
+    /** REST or GRAPHQL. */
     export const Type = {
         Rest: "REST",
         Graphql: "GRAPHQL",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
+    /**
+     * A JSON body with quoted {name} placeholders, or null to remove it.
+     */
     export type RequestBodyTemplate = Record<string, Lorikeet.JsonValue | null> | (Lorikeet.JsonValue | null)[];
 }

@@ -4,9 +4,13 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "77981183-5f4c-452d-adf2-3d293959c272"
+ *     }
  */
 export interface ListAuthConfigsRequest {
+    /** The most auth configs to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.AuthConfigId;
 }

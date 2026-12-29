@@ -35,7 +35,9 @@ export class ApisClient {
      * @throws {@link errors.LorikeetTimeoutError}
      *
      * @example
-     *     await client.apis.list()
+     *     await client.apis.list({
+     *         cursor: "b1ced5a3-d567-4d9e-aef3-8f77d15799b4"
+     *     })
      */
     public async list(
         request: Lorikeet.ListApisRequest = {},
@@ -54,6 +56,7 @@ export class ApisClient {
                     _authRequest.headers,
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                         "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
                     }),
                     requestOptions?.headers,
@@ -62,7 +65,7 @@ export class ApisClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/apis",
                     ),
                     method: "GET",
@@ -148,6 +151,7 @@ export class ApisClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -156,7 +160,7 @@ export class ApisClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/apis",
             ),
             method: "POST",
@@ -228,6 +232,7 @@ export class ApisClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -236,7 +241,7 @@ export class ApisClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/apis/${core.url.encodePathParam(apiId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -304,6 +309,7 @@ export class ApisClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -312,7 +318,7 @@ export class ApisClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/apis/${core.url.encodePathParam(apiId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -383,6 +389,7 @@ export class ApisClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -391,7 +398,7 @@ export class ApisClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/apis/${core.url.encodePathParam(apiId, errors.LorikeetError)}`,
             ),
             method: "PATCH",

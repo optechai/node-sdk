@@ -4,10 +4,15 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "89cc9e13-7c81-4151-abdc-da1eccd7203e"
+ *     }
  */
 export interface ListCustomerSegmentsRequest {
+    /** Text to find in the name. */
     query?: string;
+    /** The most segments to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.CustomerSegmentationId;
 }

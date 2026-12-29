@@ -9,6 +9,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as Lorikeet from "../../../index.js";
+import { EnrollmentsClient } from "../resources/enrollments/client/Client.js";
 
 export declare namespace CustomerGoalsClient {
     export type Options = BaseClientOptions;
@@ -18,9 +19,14 @@ export declare namespace CustomerGoalsClient {
 
 export class CustomerGoalsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CustomerGoalsClient.Options>;
+    protected _enrollments: EnrollmentsClient | undefined;
 
     constructor(options: CustomerGoalsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get enrollments(): EnrollmentsClient {
+        return (this._enrollments ??= new EnrollmentsClient(this._options));
     }
 
     /**
@@ -38,7 +44,7 @@ export class CustomerGoalsClient {
      *
      * @example
      *     await client.customerGoals.enroll({
-     *         customerGoalId: "customerGoalId",
+     *         customerGoalId: "31977c1c-59a7-412d-a4a8-93ca0819743f",
      *         customer: {
      *             phoneNumber: "phoneNumber"
      *         }
@@ -62,6 +68,7 @@ export class CustomerGoalsClient {
             this._options?.headers,
             mergeOnlyDefinedHeaders({
                 "Idempotency-Key": idempotencyKey,
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -70,7 +77,7 @@ export class CustomerGoalsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/customer-goals/enroll",
             ),
             method: "POST",

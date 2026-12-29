@@ -5,6 +5,6 @@ import type * as Lorikeet from "../index.js";
 export interface ConversationListResponseDto {
     /** The conversations returned in this response */
     conversations: Lorikeet.ConversationDetailsResponseDto[];
-    /** Cursor for the next page of results, if available */
-    nextCursor: Record<string, unknown> | null;
+    /** Send as cursor to get the next page. Null on the last page. */
+    nextCursor: string | null;
 }

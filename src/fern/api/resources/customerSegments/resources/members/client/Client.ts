@@ -58,6 +58,7 @@ export class MembersClient {
                     _authRequest.headers,
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                         "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
                     }),
                     requestOptions?.headers,
@@ -66,7 +67,7 @@ export class MembersClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         `v1/customer-segments/${core.url.encodePathParam(customerSegmentId, errors.LorikeetError)}/members`,
                     ),
                     method: "GET",
@@ -150,7 +151,7 @@ export class MembersClient {
      *
      * @example
      *     await client.customerSegments.members.create("customerSegmentId", {
-     *         customerIds: ["customerIds"]
+     *         customerIds: ["4cdd4f17-e076-4633-aaf7-902a4909ef93"]
      *     })
      */
     public create(
@@ -171,6 +172,7 @@ export class MembersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -179,7 +181,7 @@ export class MembersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer-segments/${core.url.encodePathParam(customerSegmentId, errors.LorikeetError)}/members`,
             ),
             method: "POST",
@@ -265,6 +267,7 @@ export class MembersClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -273,7 +276,7 @@ export class MembersClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/customer-segments/${core.url.encodePathParam(customerSegmentId, errors.LorikeetError)}/members/${core.url.encodePathParam(customerId, errors.LorikeetError)}`,
             ),
             method: "DELETE",

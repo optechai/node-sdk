@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ToolCallAction {
+    /** The tool to call. */
     toolId: Lorikeet.ToolId;
+    /** A value for each tool input. Each required input needs one. */
     inputs?: Lorikeet.OutcomeToolCallInput[] | undefined;
 }

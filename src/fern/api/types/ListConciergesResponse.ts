@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListConciergesResponse {
+    /** The Concierges on this page. */
     concierges: Lorikeet.ConciergeSummary[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

@@ -37,7 +37,8 @@ export class SimulationsClient {
      *
      * @example
      *     await client.simulations.list({
-     *         conciergeId: "conciergeId"
+     *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+     *         cursor: "4a6aea4c-dfb5-4ed7-abac-e26f13a6ff8e"
      *     })
      */
     public async list(
@@ -60,6 +61,7 @@ export class SimulationsClient {
                     _authRequest.headers,
                     this._options?.headers,
                     mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                         "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
                     }),
                     requestOptions?.headers,
@@ -68,7 +70,7 @@ export class SimulationsClient {
                     url: core.url.join(
                         (await core.Supplier.get(this._options.baseUrl)) ??
                             (await core.Supplier.get(this._options.environment)) ??
-                            environments.LorikeetEnvironment.Production,
+                            environments.LorikeetEnvironment.Default,
                         "v1/simulations",
                     ),
                     method: "GET",
@@ -138,9 +140,11 @@ export class SimulationsClient {
      *
      * @example
      *     await client.simulations.create({
-     *         conciergeId: "conciergeId",
-     *         name: "name",
-     *         instructions: "instructions"
+     *         conciergeId: "5f0ee9d2-11dc-46b1-939f-0cd4013923f8",
+     *         name: "Late order",
+     *         instructions: "You are a customer whose order is 3 days late. You are polite but want a date.",
+     *         initialMessage: "Hi, where is my order?",
+     *         expectations: ["The Concierge asks for the order number.", "The Concierge gives a delivery date."]
      *     })
      */
     public create(
@@ -159,6 +163,7 @@ export class SimulationsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -167,7 +172,7 @@ export class SimulationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 "v1/simulations",
             ),
             method: "POST",
@@ -241,6 +246,7 @@ export class SimulationsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -249,7 +255,7 @@ export class SimulationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/simulations/${core.url.encodePathParam(simulationId, errors.LorikeetError)}`,
             ),
             method: "GET",
@@ -321,6 +327,7 @@ export class SimulationsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -329,7 +336,7 @@ export class SimulationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/simulations/${core.url.encodePathParam(simulationId, errors.LorikeetError)}`,
             ),
             method: "DELETE",
@@ -403,6 +410,7 @@ export class SimulationsClient {
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
             requestOptions?.headers,
@@ -411,7 +419,7 @@ export class SimulationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
-                    environments.LorikeetEnvironment.Production,
+                    environments.LorikeetEnvironment.Default,
                 `v1/simulations/${core.url.encodePathParam(simulationId, errors.LorikeetError)}`,
             ),
             method: "PATCH",

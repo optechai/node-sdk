@@ -5,15 +5,24 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         name: "name",
- *         description: "description"
+ *         name: "Support",
+ *         description: "Answers questions from customers of the Acme app.",
+ *         instructions: "Be brief and friendly. Escalate refund requests over $500.",
+ *         guardrailIds: ["a67324fb-e714-476c-a3dc-830979e987cf"],
+ *         skillIds: ["3f448558-14e6-45e5-8cd1-cab896547c41"]
  *     }
  */
 export interface CreateConciergeRequest {
+    /** The brand that the Concierge speaks for. Omit it when the workspace has one brand or none. */
     brandId?: Lorikeet.SegmentId;
+    /** The name of the Concierge. */
     name: string;
+    /** What the Concierge does, for people. */
     description: string;
+    /** The instructions, in markdown. An @mention names a tool, skill, outcome or guardrail. */
     instructions?: string;
+    /** The guardrails that check the messages of the Concierge. */
     guardrailIds?: Lorikeet.GuardrailId[];
+    /** The skills that the Concierge can load. Each skill must have a live version. */
     skillIds?: Lorikeet.SkillId[];
 }

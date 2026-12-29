@@ -3,8 +3,10 @@
 import type * as Lorikeet from "../index.js";
 
 export interface SecurityEventExportResponseDto {
+    /** The events on this page, oldest first. */
     data: Lorikeet.SecurityEventExportEventDto[];
     /** Pass as cursor to read the next page. Returned even when hasMore is false, so a poller can resume from the end. */
     nextCursor: string;
+    /** True when there are more events after this page. */
     hasMore: boolean;
 }

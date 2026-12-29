@@ -4,12 +4,19 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "a0dcb413-6ff7-469e-a0d0-835b00bfe135"
+ *     }
  */
 export interface ListSkillsRequest {
+    /** Text to find in the name or description. */
     query?: string;
+    /** Only the skills with exactly this name. */
     name?: string;
+    /** true also lists archived skills. */
     archived?: Lorikeet.ListSkillsRequestArchived;
+    /** The most skills to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.SkillId;
 }

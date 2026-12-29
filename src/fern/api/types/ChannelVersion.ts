@@ -3,9 +3,14 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ChannelVersion {
+    /** The number of the version in the version history, from 1. */
     number: number;
+    /** live: the version in use. draft: the version that you edit. history: an earlier version. */
     status: Lorikeet.ConciergeVersionStatus;
+    /** What changed in the version, as written at publish, or null. */
     note: string | null;
+    /** When the version was published, as an ISO 8601 time, or null for the draft. */
     publishedAt: string | null;
+    /** When the version was created, as an ISO 8601 time. */
     createdAt: string;
 }

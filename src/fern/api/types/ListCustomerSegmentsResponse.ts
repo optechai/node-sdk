@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListCustomerSegmentsResponse {
+    /** The segments on this page. */
     segments: Lorikeet.CustomerSegment[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

@@ -3,5 +3,6 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListChannelVersionsResponse {
+    /** The versions, newest first. */
     versions: Lorikeet.ChannelVersion[];
 }

@@ -7,6 +7,8 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface PublishConciergeRequest {
+    /** What changed in this version. */
     note?: string;
+    /** The liveVersion from a 409 draft_base_moved error. Send it to publish over the version that went live after the draft was made. */
     baseVersion?: Lorikeet.VersionNumber;
 }

@@ -4,12 +4,20 @@ import type * as Lorikeet from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         cursor: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587",
+ *         brandId: "d905996e-6b29-4ff0-aac5-086aa991ed10"
+ *     }
  */
 export interface ListConciergesRequest {
+    /** Text to find in the name or description. */
     query?: string;
+    /** Only the Concierges with exactly this name. */
     name?: string;
+    /** The most Concierges to return. */
     limit?: number;
+    /** nextCursor from the previous page. */
     cursor?: Lorikeet.AgentId;
+    /** Only the Concierges of this brand. */
     brandId?: Lorikeet.SegmentId;
 }

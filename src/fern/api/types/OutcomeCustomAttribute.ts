@@ -3,12 +3,19 @@
 import type * as Lorikeet from "../index.js";
 
 export interface OutcomeCustomAttribute {
+    /** The name of the attribute or field. */
     key: string;
+    /** A fixed value: text, a number, true or false, or a list of text. */
     value?: OutcomeCustomAttribute.Value | undefined;
+    /** Take the value from this variable: a built-in variable name, such as ticketSubject, or the ID of a customer profile or ticket field. */
     variable?: string | undefined;
+    /** Take the value from an output of the last call that the Concierge made to a tool before it chose the outcome. */
     priorToolOutput?: Lorikeet.OutcomePriorToolOutput | undefined;
 }
 
 export namespace OutcomeCustomAttribute {
+    /**
+     * A fixed value: text, a number, true or false, or a list of text.
+     */
     export type Value = string | number | boolean | string[];
 }

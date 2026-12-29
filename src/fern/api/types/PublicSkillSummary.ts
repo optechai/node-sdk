@@ -4,11 +4,18 @@ import type * as Lorikeet from "../index.js";
 
 export interface PublicSkillSummary {
     id: Lorikeet.SkillId;
+    /** The name of the skill. */
     name: string;
+    /** When to use the skill. The Concierge picks a skill on its name and description alone. */
     description: string;
+    /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;
+    /** The number of the draft version, or null when there is no draft. */
     draftVersion: number | null;
+    /** When the skill was archived, as an ISO 8601 time, or null. */
     archivedAt: string | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }

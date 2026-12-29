@@ -5,8 +5,12 @@
  *     {}
  */
 export interface UpdateSkillRequest {
+    /** The new name. It changes at once. */
     name?: string;
+    /** The new description. It changes at once. */
     description?: string;
+    /** The new instructions. They change the draft. */
     instructions?: string;
+    /** true archives the skill, so no new conversation loads it. false restores it. */
     archived?: boolean;
 }

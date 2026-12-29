@@ -4,18 +4,31 @@ import type * as Lorikeet from "../index.js";
 
 export interface Concierge {
     id: Lorikeet.AgentId;
+    /** The brand that the Concierge speaks for, or null. */
     brandId: Lorikeet.SegmentId | null;
+    /** The name of the Concierge. */
     name: string;
+    /** What the Concierge does, for people. */
     description: string;
+    /** The instructions of the Concierge, in markdown. An @mention names a tool, skill, outcome or guardrail. */
     instructions: string;
+    /** The tools that the instructions mention. */
     toolIds: Lorikeet.ToolId[];
+    /** The skills that the Concierge can load. */
     skillIds: Lorikeet.SkillId[];
+    /** The outcomes that the instructions mention. */
     outcomeIds: Lorikeet.OutcomeId[];
+    /** The guardrails that check the messages of the Concierge. */
     guardrailIds: Lorikeet.GuardrailId[];
     version: Lorikeet.ChannelVersion;
+    /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;
+    /** The number of the draft version, or null when there is no draft. */
     draftVersion: number | null;
+    /** When the Concierge was archived, as an ISO 8601 time, or null. */
     archivedAt: string | null;
+    /** When the object was created, as an ISO 8601 time. */
     createdAt: string;
+    /** When the object last changed, as an ISO 8601 time. */
     updatedAt: string;
 }

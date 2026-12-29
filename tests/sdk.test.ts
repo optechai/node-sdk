@@ -69,6 +69,31 @@ describe('Lorikeet', () => {
     expect(seen[0]!.headers['x-lorikeet-client-source']).toBe(`sdk-node/${VERSION}`);
   });
 
+  it('queries an SLA measure through Insights', async () => {
+    const period = {
+      focusMetric: 'sla_attainment' as const,
+      groupBy: 'day' as const,
+      startDate: '2026-01-01T00:00:00+11:00',
+      endDate: '2026-02-01T00:00:00+11:00',
+      timeZone: 'Australia/Sydney',
+    };
+    reply = () => ({
+      body: JSON.stringify({
+        focusMetric: period.focusMetric,
+        groupBy: period.groupBy,
+        rows: [{ dimensionValue: 'first_reply', value: 0.8 }],
+      }),
+    });
+    const report = await client().insights.metrics(period);
+    expect(report.rows[0]?.value).toBe(0.8);
+    const request = seen[0]!;
+    const url = new URL(request.url, baseURL);
+    expect(request.method).toBe('GET');
+    expect(url.pathname).toBe('/v1/insights/metrics');
+    expect(Object.fromEntries(url.searchParams)).toEqual(period);
+    expect(request.headers['x-lorikeet-signature']).toBe(generateSignature('', 'test-secret'));
+  });
+
   it('signs a read with the signature of an empty body', async () => {
     await client().concierges.get('cng_1');
     expect(seen[0]!.method).toBe('GET');

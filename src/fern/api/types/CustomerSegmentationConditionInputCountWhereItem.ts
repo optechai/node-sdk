@@ -9,25 +9,37 @@ export type CustomerSegmentationConditionInputCountWhereItem =
 export namespace CustomerSegmentationConditionInputCountWhereItem {
     export interface ProfileField {
         type: "PROFILE_FIELD";
+        /** A path into the value of the field, for a field that holds an object. */
         path?: string | undefined;
         operator: Lorikeet.CustomerSegmentationOperator;
+        /** The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none. */
         value?: CustomerSegmentationConditionInputCountWhereItemProfileField.Value | undefined;
+        /** Compare text without case. */
         ignoreCase?: boolean | undefined;
     }
 
     export namespace CustomerSegmentationConditionInputCountWhereItemProfileField {
+        /**
+         * The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.
+         */
         export type Value = string | number | boolean | string[];
     }
 
     export interface ProfileDate {
         type: "PROFILE_DATE";
+        /** A path into the value of the field, for a field that holds an object. */
         path?: string | undefined;
         operator: Lorikeet.CustomerSegmentationDateOperator;
+        /** The length of the period, in units. */
         amount: number;
+        /** The unit of amount. */
         unit: CustomerSegmentationConditionInputCountWhereItemProfileDate.Unit;
     }
 
     export namespace CustomerSegmentationConditionInputCountWhereItemProfileDate {
+        /**
+         * The unit of amount.
+         */
         export type Unit = "Hours" | "Days" | "Weeks" | "Months";
     }
 }

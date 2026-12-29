@@ -5,10 +5,12 @@ import type * as Lorikeet from "../../../../index.js";
 /**
  * @example
  *     {
- *         conciergeId: "conciergeId"
+ *         conciergeId: "d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587"
  *     }
  */
 export interface ListOutcomesRequest {
+    /** The Concierge whose outcomes to list. */
     conciergeId: Lorikeet.AgentId;
+    /** The version of the Concierge: live, draft or a version number. Omitted: the draft when there is one, else the live version. */
     version?: Lorikeet.ChannelVersionSelector;
 }

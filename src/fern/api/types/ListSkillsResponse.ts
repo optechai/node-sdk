@@ -3,6 +3,8 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ListSkillsResponse {
+    /** The skills on this page. */
     skills: Lorikeet.PublicSkillSummary[];
+    /** Send as cursor to get the next page. Null on the last page. */
     nextCursor: string | null;
 }

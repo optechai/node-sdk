@@ -3,9 +3,14 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ToolInputProperty {
+    /** The JSON type of the input. */
     type: Lorikeet.ToolInputType;
+    /** What the Concierge puts in the input. */
     description?: string | undefined;
+    /** path: fill a {name} placeholder in the endpoint of the API. body: set the value at jsonPointer in the body template. */
     inputLocation?: Lorikeet.ToolInputLocation | undefined;
+    /** For a body input, the JSON Pointer in the body template, as in /order/id. */
     jsonPointer?: string | undefined;
+    /** For a path input, the name of the placeholder in the endpoint. */
     pathParameter?: string | undefined;
 }

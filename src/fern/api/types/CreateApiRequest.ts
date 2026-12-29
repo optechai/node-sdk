@@ -7,29 +7,48 @@ export type CreateApiRequest = Lorikeet.CreateApiRequest.Rest | Lorikeet.CreateA
 export namespace CreateApiRequest {
     export interface Rest {
         type: "REST";
+        /** The URL that the endpoint is added to. */
         baseUrl: string;
+        /** The path, with {name} placeholders that a tool fills, as in /orders/{orderId}. */
         endpoint: string;
+        /** The content type of the request body. Default: application/json. */
         contentType?: Lorikeet.ApiContentType | undefined;
+        /** The request headers. */
         headers?: Record<string, string> | undefined;
+        /** The auth config that signs the request. */
         authConfigId?: Lorikeet.AuthConfigId | undefined;
+        /** Whether the request is sent with the auth config. Default: true when authConfigId is set. */
         requiresExtraAuth?: boolean | undefined;
+        /** The HTTP method. */
         method: Lorikeet.ApiMethod;
+        /** A JSON object or array with quoted {name} placeholders that a tool fills, as in {"amount": "{amount}"}. */
         requestBodyTemplate?: CreateApiRequestRest.RequestBodyTemplate | undefined;
     }
 
     export namespace CreateApiRequestRest {
+        /**
+         * A JSON object or array with quoted {name} placeholders that a tool fills, as in {"amount": "{amount}"}.
+         */
         export type RequestBodyTemplate = Record<string, Lorikeet.JsonValue | null> | (Lorikeet.JsonValue | null)[];
     }
 
     export interface Graphql {
         type: "GRAPHQL";
+        /** The URL that the endpoint is added to. */
         baseUrl: string;
+        /** The path, with {name} placeholders that a tool fills, as in /orders/{orderId}. */
         endpoint: string;
+        /** The content type of the request body. Default: application/json. */
         contentType?: Lorikeet.ApiContentType | undefined;
+        /** The request headers. */
         headers?: Record<string, string> | undefined;
+        /** The auth config that signs the request. */
         authConfigId?: Lorikeet.AuthConfigId | undefined;
+        /** Whether the request is sent with the auth config. Default: true when authConfigId is set. */
         requiresExtraAuth?: boolean | undefined;
+        /** The HTTP method. Default: POST. */
         method?: Lorikeet.ApiMethod | undefined;
+        /** The GraphQL query or mutation. */
         graphQlOperation: string;
     }
 }

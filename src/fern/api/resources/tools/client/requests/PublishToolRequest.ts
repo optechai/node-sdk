@@ -7,6 +7,8 @@
  *     }
  */
 export interface PublishToolRequest {
+    /** What changed and why, for the version history. */
     note: string;
+    /** The liveVersion from a 409 draft_base_moved error. Send it to publish over the version that went live after the draft was made. */
     baseVersion?: number;
 }
