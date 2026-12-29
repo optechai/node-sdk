@@ -13,7 +13,12 @@ check 'DELETE signed' 'run concierges delete --concierge-id cng_1 >/dev/null'
 check 'SSE streamEvents' '[ "$("$B" --base-url http://localhost:4010 --format jsonl conversations stream-events --conversation-id c1 | wc -l)" = 2 ]'
 check 'GET positional ID' 'run concierges get cng_1 | grep -q cng_1'
 check 'action positional ID' 'run concierges discard-draft cng_1 >/dev/null'
-check 'whoami is in the help, its group is not' '"$B" --help | grep -q "^  whoami" && ! "$B" --help | grep -q "^  account"'
+help_lists_whoami() {
+  local out; out="$("$B" --help)"
+  grep -E '^ +(whoami|account|auth) ' <<<"$out" >&2
+  grep -q '^  whoami ' <<<"$out" && ! grep -q '^  account ' <<<"$out"
+}
+check 'whoami is in the help, its group is not' 'help_lists_whoami'
 check 'whoami names the API key' 'run whoami | tee /dev/stderr | grep -q test-client'
 check 'whoami as a flag value stays a value' 'run concierges create --name whoami --description Billing | grep -q whoami'
 # A refused credential is an error, not an empty answer.
