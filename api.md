@@ -1,59 +1,4 @@
 # Reference
-<details><summary><code>client.<a href="/src/Client.ts">whoami</a>() -> Lorikeet.WhoamiResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Shows who the credential belongs to, which workspace it acts in and what it may do. It never returns the credential.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.whoami();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestOptions:** `LorikeetClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## ApiKeys
 <details><summary><code>client.apiKeys.<a href="/src/api/resources/apiKeys/client/Client.ts">list</a>() -> Lorikeet.ApiKeyListResponseDto</code></summary>
 <dl>
@@ -8015,6 +7960,62 @@ await client.insights.metrics({
 <dd>
 
 **requestOptions:** `InsightsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Account
+<details><summary><code>client.account.<a href="/src/api/resources/account/client/Client.ts">whoami</a>() -> Lorikeet.WhoamiResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Shows who the credential belongs to, which workspace it acts in and what it may do. It never returns the credential.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.account.whoami();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountClient.RequestOptions` 
     
 </dd>
 </dl>

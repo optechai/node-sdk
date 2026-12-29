@@ -500,7 +500,7 @@
     {
       "lang": "typescript",
       "label": "Node SDK",
-      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.whoami();"
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.account.whoami();"
     }
   ],
   "patch /v1/apis/{apiId}": [
