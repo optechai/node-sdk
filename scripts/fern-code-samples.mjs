@@ -24,8 +24,7 @@ for (const line of fs.readFileSync(overridesPath, 'utf8').split('\n')) {
   let m;
   if ((m = line.match(/^ {2}"(.+)":$/))) path = m[1];
   else if ((m = line.match(/^ {4}(get|post|put|patch|delete):$/))) method = m[1];
-  else if ((m = line.match(/^ {6}x-fern-sdk-group-name: \[(.*)\]$/)))
-    group = m[1].split(', ').filter(Boolean);
+  else if ((m = line.match(/^ {6}x-fern-sdk-group-name: \[(.*)\]$/))) group = m[1].split(', ');
   else if ((m = line.match(/^ {6}x-fern-sdk-method-name: (.+)$/))) {
     operations.set(`${method} ${path}`, [...group, camel(m[1])].join('.'));
   }
@@ -35,10 +34,9 @@ for (const line of fs.readFileSync(overridesPath, 'utf8').split('\n')) {
 const usages = new Map();
 const api = fs.readFileSync(apiPath, 'utf8');
 for (const block of api.split('<details><summary><code>').slice(1)) {
-  // A method with no group is `client.<a ...>whoami</a>`.
-  const name = block.match(/^client\.(?:([\w.]+?)\.)?<a [^>]*>(\w+)<\/a>/);
+  const name = block.match(/^client\.([\w.]+?)\.?<a [^>]*>(\w+)<\/a>/);
   const code = block.match(/#### 🔌 Usage[\s\S]*?```typescript\n([\s\S]*?)\n```/);
-  if (name && code) usages.set([name[1], name[2]].filter(Boolean).join('.'), code[1].trim());
+  if (name && code) usages.set(`${name[1]}.${name[2]}`, code[1].trim());
 }
 
 const HEADER = "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\n";
