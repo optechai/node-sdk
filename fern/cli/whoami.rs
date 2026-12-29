@@ -18,14 +18,10 @@ pub fn register(app: CliApp) -> CliApp {
 
 /// The command line, with `whoami` as `account whoami`.
 pub fn args() -> Vec<OsString> {
-    grouped(std::env::args_os().collect())
-}
-
-fn grouped(mut args: Vec<OsString>) -> Vec<OsString> {
-    let is_flag = |arg: &OsString| arg.to_string_lossy().starts_with('-');
+    let mut args: Vec<OsString> = std::env::args_os().collect();
+    let is_flag = |i: usize| args[i].to_string_lossy().starts_with('-');
     // Only flags and their values can come before the command.
-    let command = (1..args.len())
-        .find(|&i| args[i] == "whoami" || !(is_flag(&args[i]) || is_flag(&args[i - 1])));
+    let command = (1..args.len()).find(|&i| args[i] == "whoami" || !(is_flag(i) || is_flag(i - 1)));
     if let Some(i) = command.filter(|&i| args[i] == "whoami") {
         args.insert(i, "account".into());
     }
