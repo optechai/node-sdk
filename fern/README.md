@@ -88,9 +88,10 @@ opens the browser, the user signs in and picks a workspace on Clerk's consent pa
 keeps Clerk's tokens in the OS keyring and refreshes them. The CLI asks Clerk for a token for
 `${LORIKEET_BASE_URL}/v1`, and the API checks each token with Clerk on every request, so AU and EU
 users set `LORIKEET_BASE_URL` before they sign in. Staging has its own Clerk instance.
-`LORIKEET_CLERK_ISSUER`, `LORIKEET_CLERK_CLIENT_ID` and `LORIKEET_APP_URL` point the CLI at a development instance; after sign-in the browser lands on the web app's `/oauth-complete` page. An API key pair in `LORIKEET_CLIENT_ID` and
-`LORIKEET_CLIENT_SECRET` wins over a login. A login token is sent unsigned; the API refuses a
-signature with it. The smoke test drives the flow with `fern/smoke/fake-browser.sh`.
+`LORIKEET_CLERK_ISSUER`, `LORIKEET_CLERK_CLIENT_ID` and `LORIKEET_APP_URL` point the CLI at a
+development instance; after sign-in the browser lands on the web app's `/oauth-complete` page. An
+API key pair in `LORIKEET_CLIENT_ID` and `LORIKEET_CLIENT_SECRET` wins over a login. A login token
+is sent unsigned; the API refuses a signature with it. The smoke test drives the flow with `fern/smoke/fake-browser.sh`.
 
 Tokens go only to the OS keyring. Fern falls back to a file when there is no keyring;
 `oauth::use_os_keyring_only()` removes that fallback. Without a keyring, `lorikeet auth login`
