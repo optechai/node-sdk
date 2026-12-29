@@ -111,6 +111,20 @@ Export them from your shell to use an API key instead of `lorikeet auth login`."
     }
 }
 
+/// Says once, on stderr, that the shell's key pair is used in place of a
+/// stored sign-in, so a stale export doesn't look like a failed sign-in.
+fn note_shell_api_key_over_login(login: &DynAuthProvider) {
+    static NOTED: OnceLock<()> = OnceLock::new();
+    if uses_shell_api_key() && login.has_credentials() {
+        NOTED.get_or_init(|| {
+            eprintln!(
+                "note: using LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET from your shell, not your \
+`lorikeet auth login` sign-in. Unset them to use the sign-in."
+            )
+        });
+    }
+}
+
 const NO_KEYRING: &str = "No OS keyring is available on this machine, so `lorikeet auth login` \
 cannot store a token. Set LORIKEET_CLIENT_ID and LORIKEET_CLIENT_SECRET to an API key pair.";
 
@@ -319,6 +333,7 @@ impl AuthProvider for ClientIdOrLogin {
     ) -> Result<reqwest::RequestBuilder, CliError> {
         // Every authenticated call passes this scheme, with a login or an API key.
         note_ignored_dotenv_api_key();
+        note_shell_api_key_over_login(&self.login);
         let request = request.header(CLIENT_SOURCE_HEADER, CLIENT_SOURCE);
         self.active().apply(request, endpoint)
     }

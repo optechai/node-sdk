@@ -49,7 +49,10 @@ browser_login() {
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
     # A project's .env with an API key pair must not take priority over the login.
     ( cd "$(mktemp -d)" && printf 'LORIKEET_CLIENT_ID=test-client\nLORIKEET_CLIENT_SECRET=revoked\n' > .env
-      "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 )
+      "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1 ) || exit 1
+    # A key pair the shell exports still wins, and the CLI says so.
+    LORIKEET_CLIENT_ID=test-client LORIKEET_CLIENT_SECRET=test-secret \
+      "$B" --base-url http://localhost:4010 --format json concierges get cng_1 2>&1 >/dev/null | grep -q 'from your shell' || exit 1
     # An older --with-token secret in the keyring must not sign a login token.
     echo stale-secret | "$B" auth login --with-token --scheme lorikeetSignatureAuthV1 >/dev/null 2>&1
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
