@@ -24,7 +24,8 @@ for (const line of fs.readFileSync(overridesPath, 'utf8').split('\n')) {
   let m;
   if ((m = line.match(/^ {2}"(.+)":$/))) path = m[1];
   else if ((m = line.match(/^ {4}(get|post|put|patch|delete):$/))) method = m[1];
-  else if ((m = line.match(/^ {6}x-fern-sdk-group-name: \[(.*)\]$/))) group = m[1].split(', ').filter(Boolean);
+  else if ((m = line.match(/^ {6}x-fern-sdk-group-name: \[(.*)\]$/)))
+    group = m[1].split(', ').filter(Boolean);
   else if ((m = line.match(/^ {6}x-fern-sdk-method-name: (.+)$/))) {
     operations.set(`${method} ${path}`, [...group, camel(m[1])].join('.'));
   }
