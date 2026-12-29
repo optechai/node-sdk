@@ -108,6 +108,8 @@ const EXTRA = {
   'delete /v1/test-customers/{testCustomerId}': [['testCustomers'], 'delete'],
   'post /v1/tickets/export': [['tickets'], 'export'],
   'get /v1/insights/metrics': [['insights'], 'metrics'],
+  // The CLI offers this as `lorikeet whoami` too (fern/cli/whoami.rs).
+  'get /v1/whoami': [['account'], 'whoami'],
 };
 
 /**

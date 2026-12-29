@@ -7971,6 +7971,62 @@ await client.insights.metrics({
 </dl>
 </details>
 
+## Account
+<details><summary><code>client.account.<a href="/src/api/resources/account/client/Client.ts">whoami</a>() -> Lorikeet.WhoamiResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Shows who the credential belongs to, which workspace it acts in and what it may do. It never returns the credential.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.account.whoami();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `AccountClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Conversations Remote
 <details><summary><code>client.conversations.remote.<a href="/src/api/resources/conversations/resources/remote/client/Client.ts">get</a>(remoteConversationId, { ...params }) -> Lorikeet.ConversationDetailsResponseDto</code></summary>
 <dl>

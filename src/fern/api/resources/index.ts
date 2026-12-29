@@ -1,3 +1,4 @@
+export * as account from "./account/index.js";
 export * from "./apiKeys/client/requests/index.js";
 export * as apiKeys from "./apiKeys/index.js";
 export * from "./apis/client/requests/index.js";

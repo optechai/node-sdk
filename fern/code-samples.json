@@ -496,6 +496,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.listVersions(\"toolId\");"
     }
   ],
+  "get /v1/whoami": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.account.whoami();"
+    }
+  ],
   "patch /v1/apis/{apiId}": [
     {
       "lang": "typescript",

@@ -9808,6 +9808,36 @@
         ],
         "x-public-api": true
       }
+    },
+    "/v1/whoami": {
+      "get": {
+        "description": "Shows who the credential belongs to, which workspace it acts in and what it may do. It never returns the credential.",
+        "operationId": "WhoamiController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The caller, its workspace and its access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhoamiResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credential is not valid."
+          },
+          "403": {
+            "description": "The request does not use an API key or a Lorikeet CLI sign-in."
+          }
+        },
+        "summary": "Get the current credential",
+        "tags": [
+          "Account"
+        ],
+        "x-public-api": true
+      }
     }
   },
   "info": {
@@ -22447,6 +22477,115 @@
           "rows"
         ],
         "additionalProperties": false
+      },
+      "WhoamiResponse": {
+        "type": "object",
+        "properties": {
+          "authMethod": {
+            "type": "string",
+            "enum": [
+              "oauth",
+              "api_key"
+            ],
+            "description": "How the caller signed in: oauth for a person who signed in through a browser, api_key for an API key."
+          },
+          "app": {
+            "description": "The app the person signed in through, such as Lorikeet CLI. Left out for an API key, and for an app Lorikeet cannot name.",
+            "type": "string"
+          },
+          "user": {
+            "description": "The person who signed in. Left out for an API key.",
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "The name of the person.",
+                "type": "string"
+              },
+              "email": {
+                "description": "The email of the person.",
+                "type": "string"
+              },
+              "role": {
+                "description": "The role of the person in the workspace, such as Admin or Member. Left out when it cannot be read.",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "apiKey": {
+            "description": "The API key, never its secret. Left out for a person.",
+            "type": "object",
+            "properties": {
+              "clientId": {
+                "type": "string",
+                "description": "The client ID of the key."
+              },
+              "name": {
+                "type": "string",
+                "description": "The name of the key."
+              }
+            },
+            "required": [
+              "clientId",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the credential may do, as API key scopes. The config API needs manage:write."
+          },
+          "workspace": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/SubscriberId"
+              },
+              "name": {
+                "type": "string",
+                "description": "The name the app shows in its workspace switcher."
+              },
+              "region": {
+                "description": "The region that holds the data of the workspace.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/DataRegion"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "region"
+            ],
+            "additionalProperties": false,
+            "description": "The workspace the credential acts in."
+          }
+        },
+        "required": [
+          "authMethod",
+          "scopes",
+          "workspace"
+        ],
+        "additionalProperties": false
+      },
+      "SubscriberId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "f2aa6f9e-d7fe-4a52-a656-2050bf3be422"
+      },
+      "DataRegion": {
+        "type": "string",
+        "enum": [
+          "US",
+          "AU",
+          "EU"
+        ]
       }
     }
   },
