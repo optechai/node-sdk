@@ -33,7 +33,8 @@ export default tseslint.config(
     },
   },
   {
-    files: ['tests/**', 'examples/**'],
+    // cli-npm/ (lorikeet pull and push) depends on the published SDK.
+    files: ['tests/**', 'examples/**', 'cli-npm/**'],
     rules: {
       'no-restricted-imports': 'off',
     },
