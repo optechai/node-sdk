@@ -28,12 +28,12 @@ struct ClerkApp {
 }
 const CLERK_PRODUCTION: ClerkApp = ClerkApp {
     issuer: "https://clerk.lorikeetcx.ai",
-    client_id: "",
+    client_id: "uVbtwe4g6kRMZEKR",
     web: "https://app.lorikeetcx.ai",
 };
 const CLERK_STAGING: ClerkApp = ClerkApp {
     issuer: "https://clerk.app-staging.lorikeetcx.ai",
-    client_id: "",
+    client_id: "Wcue4Cqha30lKiWS",
     web: "https://app-staging.lorikeetcx.ai",
 };
 
