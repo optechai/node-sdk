@@ -37,13 +37,14 @@ no_keyring() {
     [ -z "$(find "$home" -type f)" ] )
 }
 check 'no keyring: login refuses, no file' 'no_keyring'
-# Browser login: OAuth code + PKCE on the loopback listener, then a bearer token
-# (no signature) that refreshes once it expires.
+# Browser login: OAuth code + PKCE with Clerk on the loopback listener, then a
+# bearer token (no signature) that refreshes once it expires.
 browser_login() {
   local home; home="$(mktemp -d)"
   ( unset LORIKEET_CLIENT_ID LORIKEET_CLIENT_SECRET
     export HOME="$home" XDG_CONFIG_HOME="$home/.config"
-    export LORIKEET_BASE_URL=http://localhost:4010 BROWSER="$(cd "$(dirname "$0")" && pwd)/fake-browser.sh"
+    export LORIKEET_BASE_URL=http://localhost:4010 LORIKEET_CLERK_ISSUER=http://localhost:4010
+    export LORIKEET_CLERK_CLIENT_ID=test-cli-client BROWSER="$(cd "$(dirname "$0")" && pwd)/fake-browser.sh"
     timeout 30 "$B" auth login </dev/null >/dev/null 2>&1
     "$B" --base-url http://localhost:4010 --format json concierges get cng_1 | grep -q cng_1
     # An older --with-token secret in the keyring must not sign a login token.
