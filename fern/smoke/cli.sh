@@ -13,6 +13,11 @@ check 'DELETE signed' 'run concierges delete --concierge-id cng_1 >/dev/null'
 check 'SSE streamEvents' '[ "$("$B" --base-url http://localhost:4010 --format jsonl conversations stream-events --conversation-id c1 | wc -l)" = 2 ]'
 check 'GET positional ID' 'run concierges get cng_1 | grep -q cng_1'
 check 'action positional ID' 'run concierges discard-draft cng_1 >/dev/null'
+# TEMP: show how the runtime names a method with no group.
+"$B" --help >&2 || true
+"$B" account --help >&2 || true
+P="$(dirname "$0")/../../.fern-out/cli/src/openapi/parser.rs"
+grep -n 'group_name\|group-name\|CommandNaming\|method_name' "$P" >&2 || true
 check 'whoami names the API key' 'run whoami | tee /dev/stderr | grep -q test-client'
 # A refused credential is an error, not an empty answer.
 refused() {
