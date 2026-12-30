@@ -20,6 +20,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0 # tags and history for the Slack post
 
       - name: Set up Node
         uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3.9.1
@@ -34,14 +36,18 @@ jobs:
         run: |
           bash ./bin/publish-npm
 
-      - name: Post the published version to Slack
-        # Never fails the job: the package is already on npm.
+      - name: Tell Slack
         continue-on-error: true
-        timeout-minutes: 2
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_RELEASES_WEBHOOK }}
-          RELEASED_BY: ${{ github.triggering_actor }}
-          RELEASE_URL: ${{ github.event.release.html_url }}
+          WEBHOOK: ${{ secrets.DEPLOYS_SLACK_WEBHOOK }}
         run: |
-          jq -r '"\(.name)@\(.version)"' dist/package.json > "$RUNNER_TEMP/published.txt"
-          scripts/slack-publish-log "$RUNNER_TEMP/published.txt"
+          VERSION="$(jq -r .version dist/package.json)"
+          PREVIOUS="$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^)"
+          PRS="$(git log --format='• (%an) %s' "$PREVIOUS..HEAD" | sed -E "s,^• (.*) \(#([0-9]+)\)$,• <$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/\2|#\2> \1,")"
+          TEXT="Commit: \`$(git rev-parse --short=12 HEAD)\`
+          Status: :large_green_circle: *Published*
+          Package: <https://www.npmjs.com/package/@lorikeetai/node-sdk/v/$VERSION|@lorikeetai/node-sdk $VERSION>
+
+          *Included PRs:*
+          $PRS"
+          jq -n --arg text "$TEXT" '{$text, unfurl_links: false}' | curl -sSf --max-time 10 --json @- "$WEBHOOK"

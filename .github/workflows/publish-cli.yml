@@ -171,6 +171,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           ref: ${{ env.REF }}
+          fetch-depth: 0 # tags and history for the Slack post
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '26'
@@ -208,17 +209,21 @@ jobs:
               echo "$NAME@$VERSION is already on npm."
             else
               (cd "npm-out/$dir" && npm publish --access public --tag "$DIST_TAG")
-              echo "$NAME@$VERSION" >> "$RUNNER_TEMP/published.txt"
             fi
           done < publish-order.txt
-      - name: Post the published versions to Slack
-        # Also after a failure, because some packages can already be on npm.
-        if: ${{ always() && env.DRY_RUN != 'true' }}
-        # Never fails the job.
+      - name: Tell Slack
+        if: env.DRY_RUN != 'true'
         continue-on-error: true
-        timeout-minutes: 2
         env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_RELEASES_WEBHOOK }}
-          RELEASED_BY: ${{ github.triggering_actor }}
-          RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ env.TAG }}
-        run: scripts/slack-publish-log "$RUNNER_TEMP/published.txt"
+          WEBHOOK: ${{ secrets.DEPLOYS_SLACK_WEBHOOK }}
+          VERSION: ${{ needs.generate.outputs.version }}
+        run: |
+          PREVIOUS="$(git describe --tags --abbrev=0 --match 'cli-v[0-9]*' HEAD^)"
+          PRS="$(git log --format='• (%an) %s' "$PREVIOUS..HEAD" | sed -E "s,^• (.*) \(#([0-9]+)\)$,• <$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/\2|#\2> \1,")"
+          TEXT="Commit: \`$(git rev-parse --short=12 HEAD)\`
+          Status: :large_green_circle: *Published*
+          Package: <https://www.npmjs.com/package/@lorikeetai/cli/v/$VERSION|@lorikeetai/cli $VERSION>
+
+          *Included PRs:*
+          $PRS"
+          jq -n --arg text "$TEXT" '{$text, unfurl_links: false}' | curl -sSf --max-time 10 --json @- "$WEBHOOK"
