@@ -22,6 +22,8 @@ export interface VoiceConversationInitDto {
     email?: string;
     /** The custom attributes of the customer - should be provided as key value object */
     state?: Record<string, VoiceConversationInitDto.State.Value>;
+    /** Signs the verification claims in `state`: the keys whose name contains "verif" or "authenticat", such as `isVerifiedUser`, and `isKnownPhoneNumber`. The value is `t=<unix seconds>,v1=<hex HMAC-SHA256>`, keyed with this channel's client secret, over `<t>.<phoneNumber>.<remoteId>.<claims>`, with `<remoteId>` empty when you send none. `<claims>` is each claim as a `key=value` pair in key order, joined by `&`; a value that is not a string is written as JSON. Every part is URL-encoded, with `.` written as `%2E`. A signature is good for 5 minutes either side of `t`. When your workspace requires signed claims, an unsigned or badly signed claim is stored as `false`, and so is a claim already on the profile that `state` leaves out. */
+    stateSignature?: string;
 }
 
 export namespace VoiceConversationInitDto {

@@ -14,6 +14,7 @@ import { ChatClient } from "../resources/chat/client/Client.js";
 import { EmailClient } from "../resources/email/client/Client.js";
 import { RemoteClient } from "../resources/remote/client/Client.js";
 import { SmsClient } from "../resources/sms/client/Client.js";
+import { TeamChatClient } from "../resources/teamChat/client/Client.js";
 import { VariablesClient } from "../resources/variables/client/Client.js";
 import { VoiceClient } from "../resources/voice/client/Client.js";
 import { WhatsappClient } from "../resources/whatsapp/client/Client.js";
@@ -34,6 +35,7 @@ export class ConversationsClient {
     protected _sms: SmsClient | undefined;
     protected _whatsapp: WhatsappClient | undefined;
     protected _campaign: CampaignClient | undefined;
+    protected _teamChat: TeamChatClient | undefined;
 
     constructor(options: ConversationsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -69,6 +71,10 @@ export class ConversationsClient {
 
     public get campaign(): CampaignClient {
         return (this._campaign ??= new CampaignClient(this._options));
+    }
+
+    public get teamChat(): TeamChatClient {
+        return (this._teamChat ??= new TeamChatClient(this._options));
     }
 
     /**

@@ -6,4 +6,7 @@ export interface ToolMockCase {
     presentInputKeys: string[];
     match?: Record<string, Lorikeet.ToolMockMatchPredicate> | undefined;
     response: Lorikeet.ToolMockJsonValue;
+    failure?: Lorikeet.ToolMockFailure | undefined;
+    approximate?: boolean | undefined;
+    exactOnly?: boolean | undefined;
 }
