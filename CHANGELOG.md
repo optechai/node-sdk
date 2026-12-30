@@ -1,5 +1,19 @@
 # Changelog
 
+## 4.5.0
+
+### Added
+
+* **customerGoals:** `list`, `create`, `get`, `update`, `delete` and `launch` manage customer goals. `customerGoals.enrollments` has `list`, `get`, `reopen` and `delete`.
+* **integrations:** `list`, `create`, `get`, `update`, `delete` and `publish` manage integrations. `integrations.endpoints` has the same six methods for the endpoints of an integration.
+* **customers, teammates:** `customers.list` lists the customers of the workspace, and `teammates.list` lists the teammates.
+* **conversations:** `update` sets `helpDeskStatus`, `assignee`, `tags` and `snoozedUntil`. `get` returns `helpDeskStatus`, `assignee` and `snoozedUntil`, and `list` filters by `helpDeskStatus`.
+
+### Changed
+
+* **spec:** regenerated from the current public API spec (#280).
+* **customerSegments:** the `remoteId`, `subscriberCustomerId`, `displayName`, `email` and `phoneNumber` fields of `CustomerSegmentMember` have the type `string`. They had the type `unknown`.
+
 ## 4.4.0
 
 ### Added
