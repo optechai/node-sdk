@@ -53,7 +53,7 @@ jobs:
       - name: Build
         run: cd .fern-out/cli && cargo build --locked
       - name: Install an OS keyring (Secret Service) for the login checks
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dbus gnome-keyring
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dbus gnome-keyring libsecret-tools
       - name: Smoke test (signing, SSE, browser login, no-keyring refusal)
         run: |
           node fern/smoke/mock-server.mjs &
