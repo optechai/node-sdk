@@ -21,7 +21,7 @@ fn stored_secret() -> Option<String> {
 }
 
 /// LORIKEET_CLIENT_SECRET from the shell wins over the keyring, as
-/// LORIKEET_CLIENT_ID does. One from a `.env` is ignored.
+/// LORIKEET_CLIENT_ID does.
 fn secret() -> Option<String> {
     crate::oauth::shell_client_secret().or_else(stored_secret)
 }

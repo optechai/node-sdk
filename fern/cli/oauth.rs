@@ -6,9 +6,8 @@
 //! stored, so a sign-in lasts as long as Clerk's access token (a day), and
 //! `lorikeet auth logout` revokes the sign-in in Clerk.
 //! An API key pair in LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET still wins,
-//! so CI and agents keep signing requests with HMAC. The pair counts only when
-//! the shell exports it: a project's `.env`, such as the one in Lorikeet's own
-//! repository, must not take priority over a sign-in.
+//! so CI and agents keep signing requests with HMAC. The CLI reads settings
+//! only from the shell's environment, never from a `.env` file.
 use std::sync::{Arc, OnceLock};
 
 use fern_cli_sdk::auth::login::LoginFlow;
@@ -68,8 +67,7 @@ fn clerk_app(base: &str) -> ClerkApp {
     }
 }
 
-/// The API key pair the shell exported, read before `CliApp::run` loads a
-/// `.env` from the working directory or its parents into the environment.
+/// The API key pair the shell exported. The CLI loads no `.env` file.
 #[derive(Debug)]
 struct ShellApiKey {
     client_id: Option<String>,
@@ -85,7 +83,7 @@ fn shell_api_key() -> &'static ShellApiKey {
     })
 }
 
-/// Records the shell's API key pair. Call first in `main`, before `CliApp::run`.
+/// Records the shell's API key pair. Call first in `main`.
 pub fn read_api_key_from_shell() {
     shell_api_key();
 }
@@ -98,21 +96,6 @@ pub fn shell_client_secret() -> Option<String> {
 fn uses_shell_api_key() -> bool {
     let key = shell_api_key();
     key.client_id.is_some() || key.secret.is_some()
-}
-
-/// Says once, on stderr, that a `.env` key pair was left out, so someone who
-/// meant to use it knows to export it instead.
-fn note_ignored_dotenv_api_key() {
-    static NOTED: OnceLock<()> = OnceLock::new();
-    let in_env = |name| std::env::var(name).map_or(false, |v: String| !v.is_empty());
-    if !uses_shell_api_key() && (in_env("LORIKEET_CLIENT_ID") || in_env("LORIKEET_CLIENT_SECRET")) {
-        NOTED.get_or_init(|| {
-            eprintln!(
-                "note: ignoring LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET from .env. \
-Export them from your shell to use an API key instead of `lorikeet auth login`."
-            )
-        });
-    }
 }
 
 /// Says once, on stderr, that the shell's key pair is used in place of a
@@ -238,9 +221,7 @@ impl KeyringStore for OsKeyringOnly {
 }
 
 /// The Clerk issuer and the CLI's OAuth client ID there, read once from the
-/// shell's environment: `login_flow` runs before `CliApp::run` loads a `.env`,
-/// so a planted `.env` can't send a token to its own issuer on logout or
-/// upgrade.
+/// shell's environment.
 fn clerk_client() -> (String, String) {
     static CLIENT: OnceLock<(String, String)> = OnceLock::new();
     CLIENT
@@ -427,7 +408,6 @@ impl AuthProvider for ClientIdOrLogin {
         endpoint: &EndpointAuthMetadata,
     ) -> Result<reqwest::RequestBuilder, CliError> {
         // Every authenticated call passes this scheme, with a login or an API key.
-        note_ignored_dotenv_api_key();
         note_shell_api_key_over_login(&self.login);
         let request = request.header(CLIENT_SOURCE_HEADER, CLIENT_SOURCE);
         self.active().apply(request, endpoint)
