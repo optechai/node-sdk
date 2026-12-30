@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // Writes fern/openapi-overrides.yml: the SDK and CLI name of every public operation.
 //
-// v3 names come from fern/v3-api.md and other v4 names from EXTRA. scripts/fern-renames.mjs
-// then gives the 4.1 name. Method names are written in kebab case: Fern gives the SDK the
-// camel-case form (discardDraft) and the CLI the kebab-case form (discard-draft).
-// Fails when an operation in the spec has no name.
+// The name is the one that the spec declares: optechai/support writes it on each route with
+// @PublicApi({ sdk: 'guardrails.discardDraft' }), or `sdk: false` for a route outside the SDK.
+// A spec from before that has no names, so an operation without one falls back to
+// fern/v3-api.md and EXTRA, with the 4.1 renames of scripts/fern-renames.mjs. Do not add to
+// EXTRA. Method names are written in kebab case: Fern gives the SDK the camel-case form
+// (discardDraft) and the CLI the kebab-case form (discard-draft).
+// Fails when an operation has no name in either place.
 //
 // Usage: node scripts/fern-names.mjs fern/openapi.json > fern/openapi-overrides.yml
 
@@ -46,6 +49,7 @@ const EXTRA = {
   'post /v1/conversation/sms/outbound': [['conversation', 'sms'], 'outbound'],
   'post /v1/conversation/email/outbound': [['conversation', 'email'], 'outbound'],
   'post /v1/conversation/campaign/touch': [['conversation', 'campaign'], 'touch'],
+  'post /v1/conversation/voice/attachments': [['conversation', 'voice', 'attachments'], 'create'],
   'post /v1/conversation/voice/create': [['conversation', 'voice'], 'create'],
   'post /v1/conversation/whatsapp/outbound': [['conversation', 'whatsapp'], 'outbound'],
   'get /v1/conversation/{conversationId}': [['conversation'], 'get'],
@@ -96,6 +100,8 @@ const EXTRA = {
   'get /v1/customer/profile/{id}/history': [['customer', 'profile'], 'listHistory'],
   'get /v1/customer/{id}': [['customer'], 'getById'],
   'get /v1/customer/{id}/conversation-starters': [['customer', 'conversationStarters'], 'list'],
+  'post /v1/guardrails/{guardrailId}/test-runs': [['guardrails', 'testRuns'], 'create'],
+  'get /v1/guardrails/{guardrailId}/test-runs/{runId}': [['guardrails', 'testRuns'], 'get'],
   'get /v1/help-center': [['helpCenter'], 'get'],
   'patch /v1/help-center': [['helpCenter'], 'update'],
   'post /v1/help-center/publish': [['helpCenter'], 'publish'],
@@ -111,12 +117,24 @@ const EXTRA = {
   'get /v1/qa-checks/{qaCheckId}/versions': [['qaChecks'], 'listVersions'],
   'post /v1/qa-checks/{qaCheckId}/test-runs': [['qaChecks', 'testRuns'], 'create'],
   'get /v1/qa-checks/{qaCheckId}/test-runs/{runId}': [['qaChecks', 'testRuns'], 'get'],
+  'get /v1/tables': [['tables'], 'list'],
+  'post /v1/tables': [['tables'], 'create'],
+  'get /v1/tables/{tableId}': [['tables'], 'get'],
+  'put /v1/tables/{tableId}': [['tables'], 'update'],
+  'get /v1/tables/{tableId}/rows': [['tables', 'rows'], 'list'],
+  'post /v1/tables/{tableId}/rows': [['tables', 'rows'], 'create'],
+  'get /v1/tables/{tableId}/rows/{rowId}': [['tables', 'rows'], 'get'],
+  'patch /v1/tables/{tableId}/rows/{rowId}': [['tables', 'rows'], 'update'],
+  'delete /v1/tables/{tableId}/rows/{rowId}': [['tables', 'rows'], 'delete'],
+  'post /v1/tables/{tableId}/rows/batch': [['tables', 'rows'], 'createBatch'],
   'get /v1/test-customers': [['testCustomers'], 'list'],
   'post /v1/test-customers': [['testCustomers'], 'create'],
   'get /v1/test-customers/{testCustomerId}': [['testCustomers'], 'get'],
   'patch /v1/test-customers/{testCustomerId}': [['testCustomers'], 'update'],
   'delete /v1/test-customers/{testCustomerId}': [['testCustomers'], 'delete'],
   'post /v1/tickets/export': [['tickets'], 'export'],
+  'post /v1/tools/{toolId}/test-runs': [['tools', 'testRuns'], 'create'],
+  'get /v1/tools/{toolId}/test-runs/{runId}': [['tools', 'testRuns'], 'get'],
   'get /v1/insights/metrics': [['insights'], 'metrics'],
   // The CLI offers this as `lorikeet whoami` too (fern/cli/whoami.rs).
   'get /v1/whoami': [['account'], 'whoami'],
@@ -131,6 +149,15 @@ const OUTSIDE_SDK = ['/v1/consumer/', '/v1/agent-signup', '/v1/showcases'];
 
 const names = new Map(Object.entries(EXTRA));
 for (const m of v3Methods()) names.set(`${m.http} ${m.path}`, [m.group, m.method]);
+
+/** [group path, method name] of an operation: as the spec declares it, or from the lists above. */
+function sdkName(key, op) {
+  const group = op['x-fern-sdk-group-name'];
+  const method = op['x-fern-sdk-method-name'];
+  if (group && method) return [group, method];
+  const listed = names.get(key);
+  return listed && v41Name(...listed);
+}
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 /** `Last-Event-ID` -> `lastEventId`, the name Fern gives the property. */
@@ -221,18 +248,18 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
     // Routes that need other credentials (security events) are not in the SDK either.
     const security = item[k].security;
     if (
+      item[k]['x-fern-ignore'] ||
       OUTSIDE_SDK.some((prefix) => p.startsWith(prefix)) ||
       (security && !security.some((s) => 'lorikeetClientId' in s))
     ) {
       out.push(`    ${k}:`, '      x-fern-ignore: true');
       continue;
     }
-    const v4 = names.get(`${k} ${p}`);
-    if (!v4) {
+    const name = sdkName(`${k} ${p}`, item[k]);
+    if (!name) {
       missing.push(`${k} ${p}`);
       continue;
     }
-    const name = v41Name(...v4);
     out.push(`    ${k}:`);
     out.push(`      x-fern-sdk-group-name: [${name[0].join(', ')}]`);
     out.push(`      x-fern-sdk-method-name: ${kebab(name[1])}`);
@@ -260,7 +287,9 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
   }
 }
 if (missing.length) {
-  console.error(`No SDK name for: ${missing.join(', ')}. Add them to EXTRA in scripts/fern-names.mjs.`);
+  console.error(
+    `No SDK name for: ${missing.join(', ')}. Name them on the route in optechai/support, with @PublicApi({ sdk: 'group.method' }).`,
+  );
   process.exit(1);
 }
 console.log(out.join('\n'));
