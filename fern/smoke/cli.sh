@@ -27,6 +27,14 @@ whoami_table() {
 }
 check 'whoami table shows the whole reply, not only the scopes' 'whoami_table'
 check 'whoami JSON keeps scopes as a list' 'run whoami | grep -q "\"tickets:read\""'
+dotenv_ignored() {
+  local dir out; dir="$(mktemp -d)"
+  printf 'LORIKEET_OUTPUT=yaml\nhttp_proxy=http://127.0.0.1:9\nhttps_proxy=http://127.0.0.1:9\n' > "$dir/.env"
+  out="$(cd "$dir" && "$B" --base-url http://localhost:4010 whoami)" || return 1
+  echo "$out" >&2
+  node -e 'JSON.parse(process.argv[1])' "$out"
+}
+check 'a .env file has no effect' 'dotenv_ignored'
 check 'whoami as a flag value stays a value' 'run concierges create --name whoami --description Billing | grep -q whoami'
 # A refused credential is an error, not an empty answer.
 refused() {

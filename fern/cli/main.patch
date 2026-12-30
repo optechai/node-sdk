@@ -1,6 +1,6 @@
 --- a/cli/lorikeet/main.rs
 +++ b/cli/lorikeet/main.rs
-@@ -2,44 +2,31 @@
+@@ -2,44 +2,34 @@
  // Edit the SDK template / generator if you need to change the shape.
  
  mod custom;
@@ -57,5 +57,8 @@
 +    let app = whoami::register(custom::register(app));
  
 -    app.run()
-+    app.run_with_args(whoami::args())
++    // Not `run`: it loads a `.env` from the working directory into the environment.
++    fern_cli_sdk::reset_sigpipe();
++    fern_cli_sdk::init_logging("lorikeet");
++    std::process::exit(app.try_run_from(whoami::args()))
  }
