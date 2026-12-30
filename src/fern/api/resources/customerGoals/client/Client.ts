@@ -30,6 +30,521 @@ export class CustomerGoalsClient {
     }
 
     /**
+     * Lists your customer goals, highest ranked first, without their results. Use `nextCursor` from the response to get the next page.
+     *
+     * @param {Lorikeet.ListCustomerGoalsRequest} request
+     * @param {CustomerGoalsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.BadRequestError}
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customerGoals.list({
+     *         cursor: "31977c1c-59a7-412d-a4a8-93ca0819743f"
+     *     })
+     */
+    public async list(
+        request: Lorikeet.ListCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): Promise<core.Page<Lorikeet.CustomerGoal, Lorikeet.ListCustomerGoalsResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Lorikeet.ListCustomerGoalsRequest,
+            ): Promise<core.WithRawResponse<Lorikeet.ListCustomerGoalsResponse>> => {
+                const { limit, cursor, query, status } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    query,
+                    status: status != null ? status : undefined,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                        "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await (this._options.fetcher ?? core.fetcher)({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.LorikeetEnvironment.Default,
+                        "v1/customer-goals",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as Lorikeet.ListCustomerGoalsResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                        case 403:
+                            throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        default:
+                            throw new errors.LorikeetError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/customer-goals");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Lorikeet.CustomerGoal, Lorikeet.ListCustomerGoalsResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.customerGoals ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+        });
+    }
+
+    /**
+     * Creates a customer goal. It contacts nobody until you launch it. Send `customerSegmentId` to choose who is in it, or leave it out to give the goal a list of its own.
+     *
+     * @param {Lorikeet.CreateCustomerGoalRequest} request
+     * @param {CustomerGoalsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.BadRequestError}
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customerGoals.create({
+     *         name: "Book a check-up",
+     *         description: "Help customers who are due for a check-up to book one. Offer the next free times.",
+     *         completion: {
+     *             type: "EVENT",
+     *             eventType: "appointment.booked"
+     *         },
+     *         deadlineMinutes: 20160
+     *     })
+     */
+    public create(
+        request: Lorikeet.CreateCustomerGoalRequest,
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): core.HttpResponsePromise<Lorikeet.CustomerGoalDetail> {
+        return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
+    }
+
+    private async __create(
+        request: Lorikeet.CreateCustomerGoalRequest,
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Lorikeet.CustomerGoalDetail>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                "v1/customer-goals",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Lorikeet.CustomerGoalDetail, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/customer-goals");
+    }
+
+    /**
+     * Gets one customer goal: its settings, its contact policy and its results so far.
+     *
+     * @param {string} customerGoalId
+     * @param {Lorikeet.GetCustomerGoalsRequest} request
+     * @param {CustomerGoalsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customerGoals.get("customerGoalId")
+     */
+    public get(
+        customerGoalId: string,
+        request: Lorikeet.GetCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): core.HttpResponsePromise<Lorikeet.CustomerGoalDetail> {
+        return core.HttpResponsePromise.fromPromise(this.__get(customerGoalId, request, requestOptions));
+    }
+
+    private async __get(
+        customerGoalId: string,
+        _request: Lorikeet.GetCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Lorikeet.CustomerGoalDetail>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                `v1/customer-goals/${core.url.encodePathParam(customerGoalId, errors.LorikeetError)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Lorikeet.CustomerGoalDetail, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v1/customer-goals/{customerGoalId}",
+        );
+    }
+
+    /**
+     * Deletes a customer goal. Its open enrollments end and its queued contacts are cancelled. This cannot be undone: set `status` to `ARCHIVED` to end a goal you may want again.
+     *
+     * @param {string} customerGoalId
+     * @param {Lorikeet.DeleteCustomerGoalsRequest} request
+     * @param {CustomerGoalsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customerGoals.delete("customerGoalId")
+     */
+    public delete(
+        customerGoalId: string,
+        request: Lorikeet.DeleteCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__delete(customerGoalId, request, requestOptions));
+    }
+
+    private async __delete(
+        customerGoalId: string,
+        _request: Lorikeet.DeleteCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                `v1/customer-goals/${core.url.encodePathParam(customerGoalId, errors.LorikeetError)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 403:
+                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/v1/customer-goals/{customerGoalId}",
+        );
+    }
+
+    /**
+     * Changes only the fields you send. Everything is checked before anything is saved. The settings are saved first, then `contactPolicy`, then `status`, so a goal you make active starts with its new settings. A change to a launched goal, or one that makes a goal active, is refused while it would leave nobody to contact or an outcome that cannot be read. Follow-ups that are already booked keep their time.
+     *
+     * @param {string} customerGoalId
+     * @param {Lorikeet.UpdateCustomerGoalRequest} request
+     * @param {CustomerGoalsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.BadRequestError}
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customerGoals.update("customerGoalId")
+     */
+    public update(
+        customerGoalId: string,
+        request: Lorikeet.UpdateCustomerGoalRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): core.HttpResponsePromise<Lorikeet.CustomerGoalDetail> {
+        return core.HttpResponsePromise.fromPromise(this.__update(customerGoalId, request, requestOptions));
+    }
+
+    private async __update(
+        customerGoalId: string,
+        request: Lorikeet.UpdateCustomerGoalRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Lorikeet.CustomerGoalDetail>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                `v1/customer-goals/${core.url.encodePathParam(customerGoalId, errors.LorikeetError)}`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Lorikeet.CustomerGoalDetail, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
+            "/v1/customer-goals/{customerGoalId}",
+        );
+    }
+
+    /**
+     * Starts the goal: the customers of its segment are enrolled in the background and the Concierge starts to contact them. A first launch is refused while nobody can be contacted, so add customers to a list first. Launch again to enroll customers that the first launch missed. A launch through the API leaves the start and update code of the goal as it is: only a person who launches in the app turns code on.
+     *
+     * @param {string} customerGoalId
+     * @param {Lorikeet.LaunchCustomerGoalsRequest} request
+     * @param {CustomerGoalsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.BadRequestError}
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customerGoals.launch("customerGoalId")
+     */
+    public launch(
+        customerGoalId: string,
+        request: Lorikeet.LaunchCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): core.HttpResponsePromise<Lorikeet.LaunchCustomerGoalResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__launch(customerGoalId, request, requestOptions));
+    }
+
+    private async __launch(
+        customerGoalId: string,
+        _request: Lorikeet.LaunchCustomerGoalsRequest = {},
+        requestOptions?: CustomerGoalsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Lorikeet.LaunchCustomerGoalResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.LorikeetEnvironment.Default,
+                `v1/customer-goals/${core.url.encodePathParam(customerGoalId, errors.LorikeetError)}/launch`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Lorikeet.LaunchCustomerGoalResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.LorikeetError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v1/customer-goals/{customerGoalId}/launch",
+        );
+    }
+
+    /**
      * Adds one customer to a launched goal. Lorikeet finds the customer by phone number, or creates them. On a list segment it adds them to the list. On a rule segment they must match its conditions.
      *
      * @param {Lorikeet.EnrollCustomerGoalRequest} request

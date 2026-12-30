@@ -2450,6 +2450,528 @@
         }
       }
     },
+    "/v1/customer-goals": {
+      "get": {
+        "description": "Lists your customer goals, highest ranked first, without their results. Use `nextCursor` from the response to get the next page.",
+        "operationId": "CustomerGoalConfigController_list",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most goals to return.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "nextCursor from the previous page.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/CustomerGoalId"
+                }
+              ]
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Text to find in the name or description.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only the goals with this status.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/CustomerGoalStatus"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of customer goals.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCustomerGoalsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          }
+        },
+        "summary": "List customer goals",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "x-public-api": true
+      },
+      "post": {
+        "description": "Creates a customer goal. It contacts nobody until you launch it. Send `customerSegmentId` to choose who is in it, or leave it out to give the goal a list of its own.",
+        "operationId": "CustomerGoalConfigController_create",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "The customer goal was created and is not launched.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerGoalDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, names a segment, field, tool or Concierge the goal cannot use, or leaves out brandId in a workspace with several brands."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          }
+        },
+        "summary": "Create a customer goal",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals"
+        ],
+        "x-fern-sdk-method-name": "create",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCustomerGoalRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/customer-goals/{customerGoalId}": {
+      "get": {
+        "description": "Gets one customer goal: its settings, its contact policy and its results so far.",
+        "operationId": "CustomerGoalConfigController_get",
+        "parameters": [
+          {
+            "name": "customerGoalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The customer goal.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerGoalDetail"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The customer goal does not exist."
+          }
+        },
+        "summary": "Get a customer goal",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals"
+        ],
+        "x-fern-sdk-method-name": "get",
+        "x-public-api": true
+      },
+      "patch": {
+        "description": "Changes only the fields you send. Everything is checked before anything is saved. The settings are saved first, then `contactPolicy`, then `status`, so a goal you make active starts with its new settings. A change to a launched goal, or one that makes a goal active, is refused while it would leave nobody to contact or an outcome that cannot be read. Follow-ups that are already booked keep their time.",
+        "operationId": "CustomerGoalConfigController_update",
+        "parameters": [
+          {
+            "name": "customerGoalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The customer goal was updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerGoalDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, or the goal cannot take the change."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The customer goal does not exist."
+          }
+        },
+        "summary": "Update a customer goal",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals"
+        ],
+        "x-fern-sdk-method-name": "update",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerGoalRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes a customer goal. Its open enrollments end and its queued contacts are cancelled. This cannot be undone: set `status` to `ARCHIVED` to end a goal you may want again.",
+        "operationId": "CustomerGoalConfigController_delete",
+        "parameters": [
+          {
+            "name": "customerGoalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The customer goal was deleted."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The customer goal does not exist."
+          }
+        },
+        "summary": "Delete a customer goal",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "x-public-api": true
+      }
+    },
+    "/v1/customer-goals/{customerGoalId}/launch": {
+      "post": {
+        "description": "Starts the goal: the customers of its segment are enrolled in the background and the Concierge starts to contact them. A first launch is refused while nobody can be contacted, so add customers to a list first. Launch again to enroll customers that the first launch missed. A launch through the API leaves the start and update code of the goal as it is: only a person who launches in the app turns code on.",
+        "operationId": "CustomerGoalConfigController_launch",
+        "parameters": [
+          {
+            "name": "customerGoalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Customers are being enrolled in the background.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchCustomerGoalResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The goal is not active, or a check stops its first launch."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The customer goal does not exist."
+          }
+        },
+        "summary": "Launch a customer goal",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals"
+        ],
+        "x-fern-sdk-method-name": "launch",
+        "x-public-api": true
+      }
+    },
+    "/v1/customer-goals/{customerGoalId}/enrollments": {
+      "get": {
+        "description": "Lists the enrollments of a customer goal, open and ended. Use `nextCursor` from the response to get the next page.",
+        "operationId": "GoalEnrollmentController_list",
+        "parameters": [
+          {
+            "name": "customerGoalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most enrollments to return.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "nextCursor from the previous page.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/GoalEnrollmentId"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Only the enrollments with this status. ASSIGNED for the open ones.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/GoalEnrollmentStatus"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of enrollments.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListGoalEnrollmentsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The customer goal does not exist."
+          }
+        },
+        "summary": "List a goal's enrollments",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals",
+          "enrollments"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "x-public-api": true
+      }
+    },
+    "/v1/customer-goals/enrollments/{enrollmentId}": {
+      "get": {
+        "description": "Gets one enrollment: its status, why it ended, and the case and parties it works.",
+        "operationId": "GoalEnrollmentController_get",
+        "parameters": [
+          {
+            "name": "enrollmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The enrollment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalEnrollment"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The enrollment does not exist."
+          }
+        },
+        "summary": "Get an enrollment",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals",
+          "enrollments"
+        ],
+        "x-fern-sdk-method-name": "get",
+        "x-public-api": true
+      },
+      "patch": {
+        "description": "Opens an enrollment again that failed or stopped by mistake. Send `status` as `ASSIGNED` and say why in `reason`. The Concierge works it again before its unchanged deadline. An enrollment that ended at the customer’s request or by the rules of the goal cannot be reopened. Reopening must be turned on for your account.",
+        "operationId": "GoalEnrollmentController_reopen",
+        "parameters": [
+          {
+            "name": "enrollmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The enrollment is open again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GoalEnrollment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, the enrollment cannot be reopened, or reopening is not turned on for this account."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The enrollment does not exist."
+          }
+        },
+        "summary": "Reopen an enrollment",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals",
+          "enrollments"
+        ],
+        "x-fern-sdk-method-name": "reopen",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGoalEnrollmentRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Ends an open enrollment early, as `STOPPED`, and cancels its queued contacts. The enrollment stays on record. The customer stays in the segment of the goal, and a new reason to enroll them enrolls them again. One that already ended stays as it is.",
+        "operationId": "GoalEnrollmentController_delete",
+        "parameters": [
+          {
+            "name": "enrollmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The enrollment has ended."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The enrollment or its customer goal does not exist."
+          }
+        },
+        "summary": "End an enrollment",
+        "tags": [
+          "Customer Goals"
+        ],
+        "x-fern-sdk-group-name": [
+          "customerGoals",
+          "enrollments"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "x-public-api": true
+      }
+    },
     "/v1/guardrails": {
       "get": {
         "description": "Lists the guardrails of your workspace, live versions, with no detection or action content.",
@@ -3130,6 +3652,680 @@
         ],
         "x-fern-sdk-method-name": "unpublish",
         "x-public-api": true
+      }
+    },
+    "/v1/integrations": {
+      "get": {
+        "description": "Lists the integrations of your workspace, of every protocol. Get one to see its environments.",
+        "operationId": "IntegrationController_list",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most integrations to return.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "nextCursor from the previous page.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/IntegrationId"
+                }
+              ]
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Text to find in the name, a protocol such as MCP, or the host of a base URL.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of integrations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListIntegrationsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          }
+        },
+        "summary": "List integrations",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "x-public-api": true
+      },
+      "post": {
+        "description": "Creates an API integration with its first environment, live at once. Add the endpoints that tools call with POST /v1/integrations/{integrationId}/endpoints.",
+        "operationId": "IntegrationController_create",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, or the auth config was entered for another host (`credential_reentry_required`)."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The environment or the auth config does not exist."
+          }
+        },
+        "summary": "Create an integration",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ],
+        "x-fern-sdk-method-name": "create",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateIntegrationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/integrations/{integrationId}": {
+      "get": {
+        "description": "Gets an integration with its environments. An environment with a draft shows it beside the live values.",
+        "operationId": "IntegrationController_get",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integration"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration does not exist."
+          }
+        },
+        "summary": "Get an integration",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ],
+        "x-fern-sdk-method-name": "get",
+        "x-public-api": true
+      },
+      "patch": {
+        "description": "Renames, activates or deactivates an integration, and adds or changes its environments. A new environment and a new authConfigId are live at once. A new baseUrl on an existing environment goes to its draft: publish it with POST /v1/integrations/{integrationId}/publish. Environments save in the order that you send them. When one cannot move its saved credentials to a new host, the ones before it stay saved.",
+        "operationId": "IntegrationController_update",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, the integration takes no environments, one environment changes its baseUrl and authConfigId together, or a saved credential would go to a new host (`credential_reentry_required`)."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration, an environment or an auth config does not exist."
+          },
+          "409": {
+            "description": "Tools use the integration, so it cannot be deactivated."
+          }
+        },
+        "summary": "Update an integration",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ],
+        "x-fern-sdk-method-name": "update",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateIntegrationRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes an integration and its environments. Delete its endpoints first. Auth configs stay.",
+        "operationId": "IntegrationController_delete",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The integration was deleted."
+          },
+          "400": {
+            "description": "The integration is connected through OAuth, so only the Lorikeet app can disconnect it."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration does not exist."
+          },
+          "409": {
+            "description": "An endpoint, a tool, a channel or a knowledge source uses the integration."
+          }
+        },
+        "summary": "Delete an integration",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "x-public-api": true
+      }
+    },
+    "/v1/integrations/{integrationId}/publish": {
+      "post": {
+        "description": "Makes the draft of one environment live, for every tool on the integration.",
+        "operationId": "IntegrationController_publish",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The draft is live.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Integration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, the environment is a browser portal, which a signed-in admin or member publishes in the app, or a saved credential would go to a new host (`credential_reentry_required`)."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration does not exist, or it has no such environment."
+          },
+          "409": {
+            "description": "The environment has no draft."
+          }
+        },
+        "summary": "Publish an integration environment",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations"
+        ],
+        "x-fern-sdk-method-name": "publish",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishIntegrationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/integrations/{integrationId}/endpoints": {
+      "get": {
+        "description": "Lists the endpoints of an integration as tools call them now. Get one to see its headers, body and draft.",
+        "operationId": "IntegrationEndpointController_list",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most endpoints to return.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "nextCursor from the previous page.",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/IntegrationEndpointId"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of endpoints.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListIntegrationEndpointsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration does not exist."
+          }
+        },
+        "summary": "List integration endpoints",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations",
+          "endpoints"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "x-public-api": true
+      },
+      "post": {
+        "description": "Adds a request that tools can make through the integration. It is live at once.",
+        "operationId": "IntegrationEndpointController_create",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrationEndpoint"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, a header holds a credential, or the integration takes no endpoints."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration does not exist."
+          }
+        },
+        "summary": "Create an integration endpoint",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations",
+          "endpoints"
+        ],
+        "x-fern-sdk-method-name": "create",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateIntegrationEndpointRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/integrations/{integrationId}/endpoints/{endpointId}": {
+      "get": {
+        "description": "Gets an endpoint. The response shows the draft when there is one, else the live request. Header values are redacted.",
+        "operationId": "IntegrationEndpointController_get",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endpointId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrationEndpoint"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration or the endpoint does not exist."
+          }
+        },
+        "summary": "Get an integration endpoint",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations",
+          "endpoints"
+        ],
+        "x-fern-sdk-method-name": "get",
+        "x-public-api": true
+      },
+      "patch": {
+        "description": "Writes changes to the endpoint's draft. Publish the endpoint to make the draft live. Headers have no draft, so a header change is live at once.",
+        "operationId": "IntegrationEndpointController_update",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endpointId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrationEndpoint"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid, or a header holds a credential."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration or the endpoint does not exist."
+          },
+          "409": {
+            "description": "Headers change while a tool on the endpoint is in use."
+          }
+        },
+        "summary": "Update an integration endpoint",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations",
+          "endpoints"
+        ],
+        "x-fern-sdk-method-name": "update",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateIntegrationEndpointRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "description": "Deletes an endpoint that no tool uses.",
+        "operationId": "IntegrationEndpointController_delete",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endpointId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The endpoint was deleted."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration or the endpoint does not exist."
+          },
+          "409": {
+            "description": "A tool uses the endpoint."
+          }
+        },
+        "summary": "Delete an integration endpoint",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations",
+          "endpoints"
+        ],
+        "x-fern-sdk-method-name": "delete",
+        "x-public-api": true
+      }
+    },
+    "/v1/integrations/{integrationId}/endpoints/{endpointId}/publish": {
+      "post": {
+        "description": "Makes the endpoint's draft live, for every tool on it.",
+        "operationId": "IntegrationEndpointController_publish",
+        "parameters": [
+          {
+            "name": "integrationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endpointId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The draft is live.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntegrationEndpoint"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request body is invalid."
+          },
+          "403": {
+            "description": "The request does not use a Full access API key of the workspace."
+          },
+          "404": {
+            "description": "The integration or the endpoint does not exist."
+          },
+          "409": {
+            "description": "The endpoint has no draft."
+          }
+        },
+        "summary": "Publish an integration endpoint",
+        "tags": [
+          "Integrations"
+        ],
+        "x-fern-sdk-group-name": [
+          "integrations",
+          "endpoints"
+        ],
+        "x-fern-sdk-method-name": "publish",
+        "x-public-api": true,
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublishIntegrationEndpointRequest"
+              }
+            }
+          }
+        }
       }
     },
     "/v1/outcomes": {
@@ -8353,6 +9549,74 @@
         "x-public-api": true
       }
     },
+    "/v1/customers": {
+      "get": {
+        "description": "Lists your customers, or searches them with `query`. Use `nextCursor` from the response to get the next page, with the same `query`. A search pages through its first 10,000 matches. A customer merged into another is left out. Requires server-to-server API credentials.",
+        "operationId": "CustomerListController_list",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "The most customers to return.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "nextCursor from the previous page.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "description": "Text to find in the name, email address or phone number. A customer matches when it holds every word. Leave out to list every customer.",
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of customers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCustomersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The query is invalid."
+          },
+          "403": {
+            "description": "The request does not use server-to-server API credentials."
+          }
+        },
+        "summary": "List customers",
+        "tags": [
+          "Customer"
+        ],
+        "x-fern-sdk-group-name": [
+          "customers"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "x-public-api": true
+      }
+    },
     "/v1/customer/profile-fields": {
       "get": {
         "description": "Lists the field definitions available on the customer profile: subscriber-defined variables and read-only tool-backed fields. Requires the subscriber-server API client_id + HMAC principal.",
@@ -9301,6 +10565,37 @@
         "x-public-api": true
       }
     },
+    "/v1/teammates": {
+      "get": {
+        "description": "Lists the teammates a conversation can be assigned to: members of your workspace whose role can work conversations. Requires server-to-server API credentials and the Lorikeet help desk.",
+        "operationId": "TeammateController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Every teammate, in one response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTeammatesResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The request does not use server-to-server API credentials, or the Lorikeet help desk is not turned on for the workspace."
+          }
+        },
+        "summary": "List teammates",
+        "tags": [
+          "Conversation"
+        ],
+        "x-fern-sdk-group-name": [
+          "teammates"
+        ],
+        "x-fern-sdk-method-name": "list",
+        "x-public-api": true
+      }
+    },
     "/v1/conversation": {
       "get": {
         "description": "Retrieve a paginated list of conversations for the authenticated subscriber",
@@ -9320,6 +10615,15 @@
             "required": false,
             "in": "query",
             "description": "Opaque cursor for the next page of results",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "helpDeskStatus",
+            "required": false,
+            "in": "query",
+            "description": "Only include conversations your team holds in the Lorikeet help desk with one of these statuses, comma-separated (e.g. `OPEN,REPLIED`). One of: OPEN, REPLIED, RESOLVED, FAILED_TO_ESCALATE.",
             "schema": {
               "type": "string"
             }
@@ -9471,7 +10775,7 @@
         "x-public-api": true
       },
       "patch": {
-        "description": "Update fields on a conversation, such as a CSAT score collected in your own UI. Requires server-to-server API credentials.",
+        "description": "Update fields on a conversation, such as its help desk status, assignee and tags, or a CSAT score collected in your own UI. Requires server-to-server API credentials.",
         "operationId": "ConversationsController_updateConversation",
         "parameters": [
           {
@@ -9537,6 +10841,42 @@
                       },
                       "title": {
                         "type": "string"
+                      },
+                      "helpDeskStatus": {
+                        "type": "string",
+                        "enum": [
+                          "OPEN",
+                          "REPLIED",
+                          "RESOLVED"
+                        ],
+                        "description": "Set where the conversation stands with your team in the help desk. A conversation Concierge holds has no status, so assign it to a teammate or to nobody first, or in the same request."
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "maxItems": 100,
+                        "description": "The full list of tags for the conversation. Replaces the tags it has.",
+                        "example": [
+                          "refund"
+                        ]
+                      },
+                      "snoozedUntil": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true,
+                        "description": "Snooze an open conversation until this time, at most 90 days ahead, or send null to wake it. Send without assignee or helpDeskStatus."
+                      },
+                      "assignee": {
+                        "allOf": [
+                          {
+                            "$ref": "#/components/schemas/ConversationAssigneeDTO"
+                          }
+                        ],
+                        "description": "Assign the conversation to Concierge, a teammate or nobody. Send Concierge without helpDeskStatus."
                       }
                     },
                     "anyOf": [
@@ -9560,6 +10900,74 @@
                         },
                         "required": [
                           "title"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "helpDeskStatus": {
+                            "type": "string",
+                            "enum": [
+                              "OPEN",
+                              "REPLIED",
+                              "RESOLVED"
+                            ],
+                            "description": "Set where the conversation stands with your team in the help desk. A conversation Concierge holds has no status, so assign it to a teammate or to nobody first, or in the same request."
+                          }
+                        },
+                        "required": [
+                          "helpDeskStatus"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "tags": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 100
+                            },
+                            "maxItems": 100,
+                            "description": "The full list of tags for the conversation. Replaces the tags it has.",
+                            "example": [
+                              "refund"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "tags"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "snoozedUntil": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true,
+                            "description": "Snooze an open conversation until this time, at most 90 days ahead, or send null to wake it. Send without assignee or helpDeskStatus."
+                          }
+                        },
+                        "required": [
+                          "snoozedUntil"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "assignee": {
+                            "allOf": [
+                              {
+                                "$ref": "#/components/schemas/ConversationAssigneeDTO"
+                              }
+                            ],
+                            "description": "Assign the conversation to Concierge, a teammate or nobody. Send Concierge without helpDeskStatus."
+                          }
+                        },
+                        "required": [
+                          "assignee"
                         ]
                       }
                     ]
@@ -9605,10 +11013,10 @@
             }
           },
           "400": {
-            "description": "The conversation ID or request body is invalid"
+            "description": "The conversation ID or request body is invalid, or the help desk refuses the change"
           },
           "403": {
-            "description": "Requires server-to-server API credentials"
+            "description": "Requires server-to-server API credentials, and the Lorikeet help desk for help desk fields and tags"
           },
           "404": {
             "description": "Conversation not found"
@@ -16567,6 +17975,2423 @@
         ],
         "additionalProperties": false
       },
+      "CustomerGoalId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "31977c1c-59a7-412d-a4a8-93ca0819743f"
+      },
+      "CustomerGoalStatus": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "PAUSED",
+          "ARCHIVED"
+        ]
+      },
+      "ListCustomerGoalsResponse": {
+        "type": "object",
+        "properties": {
+          "customerGoals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerGoal"
+            },
+            "description": "The goals on this page, highest ranked first."
+          },
+          "nextCursor": {
+            "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customerGoals",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "CustomerGoal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the goal.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalId"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the goal."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the goal is for, in markdown. The Concierge follows it. An @mention names a tool and a /mention names a skill."
+          },
+          "status": {
+            "description": "ACTIVE: the goal can enroll and contact customers. PAUSED: enrollments stay open and nothing is sent. ARCHIVED: its enrollments ended.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalStatus"
+              }
+            ]
+          },
+          "launched": {
+            "type": "boolean",
+            "description": "Whether the goal was launched and works on customers."
+          },
+          "customerSegmentId": {
+            "description": "The customer segment that decides who is in the goal.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerSegmentationId"
+              }
+            ]
+          },
+          "completion": {
+            "$ref": "#/components/schemas/CustomerGoalCompletion"
+          },
+          "failCriteria": {
+            "$ref": "#/components/schemas/CustomerGoalFailCriteria"
+          },
+          "deadlineMinutes": {
+            "nullable": true,
+            "description": "Minutes after a customer starts before the goal expires for them. Null for no deadline.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "maxActiveEnrollments": {
+            "nullable": true,
+            "description": "How many customers the goal works at once. Null works everyone at once.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsentChannelType"
+            },
+            "description": "The channels the goal may contact customers on."
+          },
+          "conciergeIds": {
+            "nullable": true,
+            "description": "The only Concierges the goal contacts customers through. Null for every Concierge.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentId"
+            }
+          },
+          "purpose": {
+            "nullable": true,
+            "description": "Why the goal contacts customers, which sets the contact rules that apply. Null reads as MARKETING.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactPurpose"
+              }
+            ]
+          },
+          "mode": {
+            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalMode"
+              }
+            ]
+          },
+          "approvalExpiryHours": {
+            "nullable": true,
+            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "endsAt": {
+            "nullable": true,
+            "description": "When the goal is archived by itself, as an ISO 8601 time. Null runs until someone ends it.",
+            "type": "string"
+          },
+          "agentMayEndEarly": {
+            "nullable": true,
+            "description": "Whether the Concierge may stop or fail the goal from a conversation. Null follows the goal settings of the account.",
+            "type": "boolean"
+          },
+          "baselinePct": {
+            "nullable": true,
+            "description": "Of every 100 customers, how many reach the goal without the Concierge, as you estimate it. Results compare with it.",
+            "type": "number"
+          },
+          "valuePerSuccess": {
+            "nullable": true,
+            "description": "What one success is worth, in valueCurrency.",
+            "type": "number"
+          },
+          "valueCurrency": {
+            "nullable": true,
+            "description": "The ISO 4217 code of the currency of valuePerSuccess.",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "launched",
+          "customerSegmentId",
+          "completion",
+          "failCriteria",
+          "deadlineMinutes",
+          "maxActiveEnrollments",
+          "channels",
+          "conciergeIds",
+          "purpose",
+          "mode",
+          "approvalExpiryHours",
+          "endsAt",
+          "agentMayEndEarly",
+          "baselinePct",
+          "valuePerSuccess",
+          "valueCurrency",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "CustomerSegmentationId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "89cc9e13-7c81-4151-abdc-da1eccd7203e"
+      },
+      "CustomerGoalCompletion": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "EVENT"
+                ],
+                "description": "Done when the event occurs."
+              },
+              "eventType": {
+                "description": "The type of the customer event.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerEventTypeName"
+                  }
+                ]
+              },
+              "where": {
+                "description": "Conditions on the details of the event. Only an event that meets all of them completes the goal.",
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "operator": {
+                      "$ref": "#/components/schemas/CustomerSegmentationOperator"
+                    },
+                    "value": {
+                      "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "ignoreCase": {
+                      "description": "Compare text without case.",
+                      "type": "boolean"
+                    },
+                    "detail": {
+                      "$ref": "#/components/schemas/CustomerEventDetailName"
+                    }
+                  },
+                  "required": [
+                    "operator",
+                    "detail"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "type",
+              "eventType"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ATTRIBUTE_CHANGE"
+                ],
+                "description": "Done when the profile field reaches targetValue."
+              },
+              "fieldId": {
+                "description": "The customer profile field to read.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerProfileFieldId"
+                  }
+                ]
+              },
+              "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "The value the field must reach."
+              }
+            },
+            "required": [
+              "type",
+              "fieldId",
+              "targetValue"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ATTRIBUTE_MAINTENANCE"
+                ],
+                "description": "Done when the profile field still holds targetValue at the deadline, so it needs deadlineMinutes."
+              },
+              "fieldId": {
+                "description": "The customer profile field to read.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerProfileFieldId"
+                  }
+                ]
+              },
+              "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "The value the field must reach."
+              }
+            },
+            "required": [
+              "type",
+              "fieldId",
+              "targetValue"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ANY"
+                ],
+                "description": "Done when any one of the rules is met."
+              },
+              "rules": {
+                "minItems": 2,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CustomerGoalCompletionRule"
+                },
+                "description": "The rules. List each rule once."
+              }
+            },
+            "required": [
+              "type",
+              "rules"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "CONTACT_REACHED"
+                ],
+                "description": "Done when a person answers a call of the goal or the customer replies to its message. Lorikeet sets it on goals that follow up a campaign. A request cannot set it."
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ],
+        "description": "What proves that a customer is done."
+      },
+      "CustomerEventTypeName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "CustomerSegmentationOperator": {
+        "type": "string",
+        "enum": [
+          "GreaterThan",
+          "GreaterThanOrEqual",
+          "LessThan",
+          "LessThanOrEqual",
+          "Equals",
+          "NotEquals",
+          "In",
+          "NotIn",
+          "ContainsAll",
+          "Exists",
+          "NotExists",
+          "Between",
+          "Contains",
+          "StartsWith"
+        ]
+      },
+      "CustomerEventDetailName": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "CustomerProfileFieldId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "c58377ee-f1c8-48b1-acf6-4a909fbd7a9c"
+      },
+      "CustomerGoalCompletionRule": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "EVENT"
+                ],
+                "description": "Done when the event occurs."
+              },
+              "eventType": {
+                "description": "The type of the customer event.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerEventTypeName"
+                  }
+                ]
+              },
+              "where": {
+                "description": "Conditions on the details of the event. Only an event that meets all of them completes the goal.",
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "operator": {
+                      "$ref": "#/components/schemas/CustomerSegmentationOperator"
+                    },
+                    "value": {
+                      "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "ignoreCase": {
+                      "description": "Compare text without case.",
+                      "type": "boolean"
+                    },
+                    "detail": {
+                      "$ref": "#/components/schemas/CustomerEventDetailName"
+                    }
+                  },
+                  "required": [
+                    "operator",
+                    "detail"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "type",
+              "eventType"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ATTRIBUTE_CHANGE"
+                ],
+                "description": "Done when the profile field reaches targetValue."
+              },
+              "fieldId": {
+                "description": "The customer profile field to read.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerProfileFieldId"
+                  }
+                ]
+              },
+              "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "The value the field must reach."
+              }
+            },
+            "required": [
+              "type",
+              "fieldId",
+              "targetValue"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "CustomerGoalFailCriteria": {
+        "type": "object",
+        "properties": {
+          "maxInteractions": {
+            "description": "Fail the goal for a customer after this many contacts.",
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991
+          },
+          "whenUnreachable": {
+            "description": "Fail the goal for a customer who cannot be contacted on any channel.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "description": "When the goal gives up on a customer."
+      },
+      "ConsentChannelType": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "VOICE"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "SMS"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "WHATSAPP"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "EMAIL"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "CHAT"
+            ]
+          }
+        ]
+      },
+      "ContactPurpose": {
+        "type": "string",
+        "enum": [
+          "MARKETING",
+          "SERVICE",
+          "COLLECTIONS"
+        ]
+      },
+      "CustomerGoalMode": {
+        "type": "string",
+        "enum": [
+          "LIVE",
+          "APPROVE",
+          "SILENT"
+        ]
+      },
+      "CustomerGoalDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the goal.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalId"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the goal."
+          },
+          "description": {
+            "type": "string",
+            "description": "What the goal is for, in markdown. The Concierge follows it. An @mention names a tool and a /mention names a skill."
+          },
+          "status": {
+            "description": "ACTIVE: the goal can enroll and contact customers. PAUSED: enrollments stay open and nothing is sent. ARCHIVED: its enrollments ended.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalStatus"
+              }
+            ]
+          },
+          "launched": {
+            "type": "boolean",
+            "description": "Whether the goal was launched and works on customers."
+          },
+          "customerSegmentId": {
+            "description": "The customer segment that decides who is in the goal.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerSegmentationId"
+              }
+            ]
+          },
+          "completion": {
+            "$ref": "#/components/schemas/CustomerGoalCompletion"
+          },
+          "failCriteria": {
+            "$ref": "#/components/schemas/CustomerGoalFailCriteria"
+          },
+          "deadlineMinutes": {
+            "nullable": true,
+            "description": "Minutes after a customer starts before the goal expires for them. Null for no deadline.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "maxActiveEnrollments": {
+            "nullable": true,
+            "description": "How many customers the goal works at once. Null works everyone at once.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsentChannelType"
+            },
+            "description": "The channels the goal may contact customers on."
+          },
+          "conciergeIds": {
+            "nullable": true,
+            "description": "The only Concierges the goal contacts customers through. Null for every Concierge.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentId"
+            }
+          },
+          "purpose": {
+            "nullable": true,
+            "description": "Why the goal contacts customers, which sets the contact rules that apply. Null reads as MARKETING.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactPurpose"
+              }
+            ]
+          },
+          "mode": {
+            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalMode"
+              }
+            ]
+          },
+          "approvalExpiryHours": {
+            "nullable": true,
+            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "endsAt": {
+            "nullable": true,
+            "description": "When the goal is archived by itself, as an ISO 8601 time. Null runs until someone ends it.",
+            "type": "string"
+          },
+          "agentMayEndEarly": {
+            "nullable": true,
+            "description": "Whether the Concierge may stop or fail the goal from a conversation. Null follows the goal settings of the account.",
+            "type": "boolean"
+          },
+          "baselinePct": {
+            "nullable": true,
+            "description": "Of every 100 customers, how many reach the goal without the Concierge, as you estimate it. Results compare with it.",
+            "type": "number"
+          },
+          "valuePerSuccess": {
+            "nullable": true,
+            "description": "What one success is worth, in valueCurrency.",
+            "type": "number"
+          },
+          "valueCurrency": {
+            "nullable": true,
+            "description": "The ISO 4217 code of the currency of valuePerSuccess.",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          },
+          "contactPolicy": {
+            "nullable": true,
+            "description": "When and how often the goal contacts each customer. Null when the goal has no policy of its own and follows the policy of the business.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalContactPolicy"
+              }
+            ]
+          },
+          "results": {
+            "$ref": "#/components/schemas/CustomerGoalResults"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "launched",
+          "customerSegmentId",
+          "completion",
+          "failCriteria",
+          "deadlineMinutes",
+          "maxActiveEnrollments",
+          "channels",
+          "conciergeIds",
+          "purpose",
+          "mode",
+          "approvalExpiryHours",
+          "endsAt",
+          "agentMayEndEarly",
+          "baselinePct",
+          "valuePerSuccess",
+          "valueCurrency",
+          "createdAt",
+          "updatedAt",
+          "contactPolicy",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "CustomerGoalContactPolicy": {
+        "type": "object",
+        "properties": {
+          "maxOutboundTouches": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 100,
+            "description": "The most contacts each customer gets in maxOutboundTouchWindowDays. It counts every contact the business made to the customer, not only this goal’s."
+          },
+          "maxOutboundTouchWindowDays": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 90,
+            "description": "The number of days that maxOutboundTouches counts over."
+          },
+          "sendWindowStartMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30,
+            "description": "When contact may start each day, in minutes after midnight, on the hour or the half hour. 540 is 9:00."
+          },
+          "sendWindowEndMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30,
+            "description": "When contact stops each day, in minutes after midnight, on the hour or the half hour. An end before the start is an overnight window."
+          },
+          "sendWindowTimezone": {
+            "type": "string",
+            "description": "The IANA time zone the hours are read in for a customer whose own time zone is not known, such as Australia/Sydney."
+          },
+          "sendWindowWeekdays": {
+            "default": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "The days contact may happen on, from 0 for Sunday to 6 for Saturday. Every day by default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Weekdays"
+              }
+            ]
+          },
+          "sendWindowZoneMode": {
+            "default": "CUSTOMER",
+            "description": "CUSTOMER reads the hours in each customer’s time zone. FIXED reads them in sendWindowTimezone for everyone.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SendWindowZoneMode"
+              }
+            ]
+          },
+          "customerRequestsMayWiden": {
+            "default": true,
+            "description": "Whether a customer who asks for contact outside these hours can get it.",
+            "type": "boolean"
+          },
+          "channelHours": {
+            "default": [],
+            "description": "Hours of one channel, in place of the send window, in minutes after midnight. Without weekdays the channel keeps sendWindowWeekdays.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundChannelHours"
+            }
+          },
+          "additionalWindows": {
+            "default": [],
+            "description": "Further windows that a contact must also be inside. zone is customer or an IANA time zone. An empty channels list applies the window to every channel.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundContactWindow"
+            }
+          },
+          "frequencyCaps": {
+            "default": [],
+            "description": "Further limits on contacts to one customer: per local day (DAY), in the last seven days (WEEK) or in the last days days (DAYS). Without a channel a limit counts every channel.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundFrequencyCap"
+            }
+          }
+        },
+        "required": [
+          "maxOutboundTouches",
+          "maxOutboundTouchWindowDays",
+          "sendWindowStartMinute",
+          "sendWindowEndMinute",
+          "sendWindowTimezone",
+          "sendWindowWeekdays",
+          "sendWindowZoneMode",
+          "customerRequestsMayWiden",
+          "channelHours",
+          "additionalWindows",
+          "frequencyCaps"
+        ],
+        "additionalProperties": false
+      },
+      "Weekdays": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      },
+      "SendWindowZoneMode": {
+        "type": "string",
+        "enum": [
+          "FIXED",
+          "CUSTOMER"
+        ]
+      },
+      "OutboundChannelHours": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/OutboundChannel"
+          },
+          "startMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "endMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "weekdays": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Weekdays"
+              }
+            ]
+          }
+        },
+        "required": [
+          "channel",
+          "startMinute",
+          "endMinute"
+        ],
+        "additionalProperties": false
+      },
+      "OutboundChannel": {
+        "anyOf": [
+          {
+            "type": "string",
+            "enum": [
+              "VOICE"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "SMS"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "WHATSAPP"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "EMAIL"
+            ]
+          },
+          {
+            "type": "string",
+            "enum": [
+              "CHAT"
+            ]
+          }
+        ]
+      },
+      "OutboundContactWindow": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "customer"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundChannel"
+            }
+          },
+          "hours": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundContactWindowHours"
+            }
+          }
+        },
+        "required": [
+          "zone",
+          "channels",
+          "hours"
+        ],
+        "additionalProperties": false
+      },
+      "OutboundContactWindowHours": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OutboundChannel"
+              }
+            ]
+          },
+          "startMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30
+          },
+          "endMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30
+          },
+          "weekdays": {
+            "$ref": "#/components/schemas/Weekdays"
+          }
+        },
+        "required": [
+          "startMinute",
+          "endMinute",
+          "weekdays"
+        ],
+        "additionalProperties": false
+      },
+      "OutboundFrequencyCap": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OutboundChannel"
+              }
+            ]
+          },
+          "maxTouches": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 100
+          },
+          "period": {
+            "$ref": "#/components/schemas/ContactFrequencyPeriod"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "maxTouches",
+          "period"
+        ],
+        "additionalProperties": false
+      },
+      "ContactFrequencyPeriod": {
+        "type": "string",
+        "enum": [
+          "DAY",
+          "WEEK",
+          "DAYS"
+        ]
+      },
+      "CustomerGoalResults": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "The customers the goal enrolled."
+          },
+          "assigned": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Customers in progress, those waiting their turn included."
+          },
+          "queued": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Of assigned, the customers waiting their turn under maxActiveEnrollments."
+          },
+          "completed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Customers who reached the goal."
+          },
+          "failed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Customers the goal failed for."
+          },
+          "expired": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Customers whose deadline passed."
+          },
+          "stopped": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Customers the goal was stopped for."
+          },
+          "invalidated": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Customers who no longer count, such as those who left the segment."
+          },
+          "firstEnrolledAt": {
+            "nullable": true,
+            "description": "When the first customer was enrolled, as an ISO 8601 time. Null before that.",
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string",
+            "description": "When the results were counted, as an ISO 8601 time."
+          }
+        },
+        "required": [
+          "total",
+          "assigned",
+          "queued",
+          "completed",
+          "failed",
+          "expired",
+          "stopped",
+          "invalidated",
+          "firstEnrolledAt",
+          "asOf"
+        ],
+        "additionalProperties": false,
+        "description": "The results so far. Each customer counts once, by their current enrollment."
+      },
+      "CreateCustomerGoalRequest": {
+        "type": "object",
+        "properties": {
+          "brandId": {
+            "description": "Only for a workspace with several brands: the brand the goal is in. Omit it otherwise.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SegmentId"
+              }
+            ]
+          },
+          "customerSegmentId": {
+            "description": "The customer segment that decides who is in the goal. Omit it to give the goal a LIST segment of its own, which starts empty. Add customers to that list with the customer segments API.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerSegmentationId"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The name of the goal."
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What the goal is for, in markdown. The Concierge follows it as its instructions. Write @name to let the Concierge use a tool, @(two words) when the name has spaces, and /name for a skill."
+          },
+          "completion": {
+            "$ref": "#/components/schemas/CustomerGoalCompletionInput"
+          },
+          "deadlineMinutes": {
+            "description": "Minutes after a customer starts before the goal expires for them. Omit or null for no deadline.",
+            "nullable": true,
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991
+          },
+          "maxActiveEnrollments": {
+            "default": 50,
+            "description": "How many customers the goal works at once. The others wait their turn. 50 by default. Null works everyone at once.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MaxActiveEnrollments"
+              }
+            ]
+          },
+          "channels": {
+            "default": [
+              "SMS",
+              "VOICE",
+              "EMAIL"
+            ],
+            "description": "The channels the goal may contact customers on. SMS, VOICE and EMAIL by default. The consent of the customer applies on every channel.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsentChannelType"
+            }
+          },
+          "contactPolicy": {
+            "description": "When and how often the goal contacts each customer. Omit it to start with a copy of the policy of the business.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalContactPolicyInput"
+              }
+            ]
+          },
+          "failCriteria": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalFailCriteriaInput"
+              }
+            ]
+          },
+          "purpose": {
+            "description": "Why the goal contacts customers, which sets the contact rules that apply: MARKETING for offers, SERVICE for account and support contact, COLLECTIONS for overdue payments. A goal without one reads as MARKETING. A goal that follows up a campaign takes the purpose of the campaign.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactPurpose"
+              }
+            ]
+          },
+          "mode": {
+            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch. LIVE by default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalMode"
+              }
+            ]
+          },
+          "approvalExpiryHours": {
+            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalExpiryHours"
+              }
+            ]
+          },
+          "endsAt": {
+            "description": "When the goal ends, as an ISO 8601 time. It is archived soon after, which ends its enrollments. Null runs until someone ends it.",
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "conciergeIds": {
+            "description": "The only Concierges the goal contacts customers through. Null for every Concierge.",
+            "nullable": true,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentId"
+            }
+          },
+          "agentMayEndEarly": {
+            "description": "Whether the Concierge may stop or fail the goal from a conversation, such as when the customer refuses. False on a new goal.",
+            "type": "boolean"
+          },
+          "baselinePct": {
+            "description": "Of every 100 customers, how many reach the goal without the Concierge, from your own data. Results compare with it. Null clears it.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalBaselinePct"
+              }
+            ]
+          },
+          "valuePerSuccess": {
+            "description": "What one success is worth. Send valueCurrency with it. Null clears it.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalValuePerSuccess"
+              }
+            ]
+          },
+          "valueCurrency": {
+            "description": "The ISO 4217 code of the currency, such as AUD.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalValueCurrency"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "completion"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "name": "Book a check-up",
+          "description": "Help customers who are due for a check-up to book one. Offer the next free times.",
+          "completion": {
+            "type": "EVENT",
+            "eventType": "appointment.booked"
+          },
+          "deadlineMinutes": 20160
+        }
+      },
+      "CustomerGoalCompletionInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "EVENT"
+                ],
+                "description": "Done when the event occurs."
+              },
+              "eventType": {
+                "description": "The type of the customer event.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerEventTypeName"
+                  }
+                ]
+              },
+              "where": {
+                "description": "Conditions on the details of the event. Only an event that meets all of them completes the goal.",
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "operator": {
+                      "$ref": "#/components/schemas/CustomerSegmentationOperator"
+                    },
+                    "value": {
+                      "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "ignoreCase": {
+                      "description": "Compare text without case.",
+                      "type": "boolean"
+                    },
+                    "detail": {
+                      "$ref": "#/components/schemas/CustomerEventDetailName"
+                    }
+                  },
+                  "required": [
+                    "operator",
+                    "detail"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "eventType"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ATTRIBUTE_CHANGE"
+                ],
+                "description": "Done when the profile field reaches targetValue."
+              },
+              "fieldId": {
+                "description": "The customer profile field to read.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerProfileFieldId"
+                  }
+                ]
+              },
+              "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "The value the field must reach."
+              }
+            },
+            "required": [
+              "type",
+              "fieldId",
+              "targetValue"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ATTRIBUTE_MAINTENANCE"
+                ],
+                "description": "Done when the profile field still holds targetValue at the deadline, so it needs deadlineMinutes."
+              },
+              "fieldId": {
+                "description": "The customer profile field to read.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerProfileFieldId"
+                  }
+                ]
+              },
+              "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "The value the field must reach."
+              }
+            },
+            "required": [
+              "type",
+              "fieldId",
+              "targetValue"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ANY"
+                ],
+                "description": "Done when any one of the rules is met."
+              },
+              "rules": {
+                "minItems": 2,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CustomerGoalCompletionRuleInput"
+                },
+                "description": "The rules. List each rule once."
+              }
+            },
+            "required": [
+              "type",
+              "rules"
+            ]
+          }
+        ],
+        "description": "What proves that a customer is done."
+      },
+      "CustomerGoalCompletionRuleInput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "EVENT"
+                ],
+                "description": "Done when the event occurs."
+              },
+              "eventType": {
+                "description": "The type of the customer event.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerEventTypeName"
+                  }
+                ]
+              },
+              "where": {
+                "description": "Conditions on the details of the event. Only an event that meets all of them completes the goal.",
+                "minItems": 1,
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "operator": {
+                      "$ref": "#/components/schemas/CustomerSegmentationOperator"
+                    },
+                    "value": {
+                      "description": "The value to compare with. Between takes the low end, then the high end. Exists and NotExists take none.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      ]
+                    },
+                    "ignoreCase": {
+                      "description": "Compare text without case.",
+                      "type": "boolean"
+                    },
+                    "detail": {
+                      "$ref": "#/components/schemas/CustomerEventDetailName"
+                    }
+                  },
+                  "required": [
+                    "operator",
+                    "detail"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "eventType"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ATTRIBUTE_CHANGE"
+                ],
+                "description": "Done when the profile field reaches targetValue."
+              },
+              "fieldId": {
+                "description": "The customer profile field to read.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CustomerProfileFieldId"
+                  }
+                ]
+              },
+              "path": {
+                "description": "A path into the value of the field, for a field that holds an object.",
+                "type": "string",
+                "minLength": 1
+              },
+              "targetValue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ],
+                "description": "The value the field must reach."
+              }
+            },
+            "required": [
+              "type",
+              "fieldId",
+              "targetValue"
+            ]
+          }
+        ]
+      },
+      "MaxActiveEnrollments": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 1000000
+      },
+      "CustomerGoalContactPolicyInput": {
+        "type": "object",
+        "properties": {
+          "maxOutboundTouches": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 100,
+            "description": "The most contacts each customer gets in maxOutboundTouchWindowDays. It counts every contact the business made to the customer, not only this goal’s."
+          },
+          "maxOutboundTouchWindowDays": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 90,
+            "description": "The number of days that maxOutboundTouches counts over."
+          },
+          "sendWindowStartMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30,
+            "description": "When contact may start each day, in minutes after midnight, on the hour or the half hour. 540 is 9:00."
+          },
+          "sendWindowEndMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30,
+            "description": "When contact stops each day, in minutes after midnight, on the hour or the half hour. An end before the start is an overnight window."
+          },
+          "sendWindowTimezone": {
+            "type": "string",
+            "description": "The IANA time zone the hours are read in for a customer whose own time zone is not known, such as Australia/Sydney."
+          },
+          "sendWindowWeekdays": {
+            "default": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "description": "The days contact may happen on, from 0 for Sunday to 6 for Saturday. Every day by default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Weekdays"
+              }
+            ]
+          },
+          "sendWindowZoneMode": {
+            "default": "CUSTOMER",
+            "description": "CUSTOMER reads the hours in each customer’s time zone. FIXED reads them in sendWindowTimezone for everyone.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SendWindowZoneMode"
+              }
+            ]
+          },
+          "customerRequestsMayWiden": {
+            "default": true,
+            "description": "Whether a customer who asks for contact outside these hours can get it.",
+            "type": "boolean"
+          },
+          "channelHours": {
+            "default": [],
+            "description": "Hours of one channel, in place of the send window, in minutes after midnight. Without weekdays the channel keeps sendWindowWeekdays.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundChannelHoursInput"
+            }
+          },
+          "additionalWindows": {
+            "default": [],
+            "description": "Further windows that a contact must also be inside. zone is customer or an IANA time zone. An empty channels list applies the window to every channel.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundContactWindowInput"
+            }
+          },
+          "frequencyCaps": {
+            "default": [],
+            "description": "Further limits on contacts to one customer: per local day (DAY), in the last seven days (WEEK) or in the last days days (DAYS). Without a channel a limit counts every channel.",
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundFrequencyCapInput"
+            }
+          }
+        },
+        "required": [
+          "maxOutboundTouches",
+          "maxOutboundTouchWindowDays",
+          "sendWindowStartMinute",
+          "sendWindowEndMinute",
+          "sendWindowTimezone"
+        ]
+      },
+      "OutboundChannelHoursInput": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/OutboundChannel"
+          },
+          "startMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "endMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "weekdays": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Weekdays"
+              }
+            ]
+          }
+        },
+        "required": [
+          "channel",
+          "startMinute",
+          "endMinute"
+        ]
+      },
+      "OutboundContactWindowInput": {
+        "type": "object",
+        "properties": {
+          "zone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "customer"
+                ]
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundChannel"
+            }
+          },
+          "hours": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutboundContactWindowHoursInput"
+            }
+          }
+        },
+        "required": [
+          "zone",
+          "channels",
+          "hours"
+        ]
+      },
+      "OutboundContactWindowHoursInput": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OutboundChannel"
+              }
+            ]
+          },
+          "startMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30
+          },
+          "endMinute": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439,
+            "multipleOf": 30
+          },
+          "weekdays": {
+            "$ref": "#/components/schemas/Weekdays"
+          }
+        },
+        "required": [
+          "startMinute",
+          "endMinute",
+          "weekdays"
+        ]
+      },
+      "OutboundFrequencyCapInput": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OutboundChannel"
+              }
+            ]
+          },
+          "maxTouches": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 100
+          },
+          "period": {
+            "$ref": "#/components/schemas/ContactFrequencyPeriod"
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 90
+          }
+        },
+        "required": [
+          "maxTouches",
+          "period"
+        ]
+      },
+      "CustomerGoalFailCriteriaInput": {
+        "type": "object",
+        "properties": {
+          "maxInteractions": {
+            "description": "Fail the goal for a customer after this many contacts.",
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991
+          },
+          "whenUnreachable": {
+            "description": "Fail the goal for a customer who cannot be contacted on any channel.",
+            "type": "boolean"
+          }
+        },
+        "description": "When the goal gives up on a customer."
+      },
+      "ApprovalExpiryHours": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 168
+      },
+      "GoalBaselinePct": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      },
+      "GoalValuePerSuccess": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1000000000
+      },
+      "GoalValueCurrency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "UpdateCustomerGoalRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "description": "PAUSED holds an active goal. ACTIVE resumes a paused goal or restores an archived one, which you then launch again. ARCHIVED ends its open enrollments. It is applied after the other fields. The current status changes nothing.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalStatus"
+              }
+            ]
+          },
+          "customerSegmentId": {
+            "description": "The new customer segment. Open enrollments of customers outside it end.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerSegmentationId"
+              }
+            ]
+          },
+          "name": {
+            "description": "The new name.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "description": "The new instructions, in markdown. Keep the @ and / mentions that a read returned to keep the tools and skills.",
+            "type": "string",
+            "minLength": 1
+          },
+          "completion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalCompletionInput"
+              }
+            ]
+          },
+          "deadlineMinutes": {
+            "description": "Minutes after a customer starts before the goal expires for them. Null for no deadline.",
+            "nullable": true,
+            "type": "integer",
+            "minimum": 0,
+            "exclusiveMinimum": true,
+            "maximum": 9007199254740991
+          },
+          "maxActiveEnrollments": {
+            "description": "How many customers the goal works at once. Null works everyone at once.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MaxActiveEnrollments"
+              }
+            ]
+          },
+          "channels": {
+            "description": "The channels the goal may contact customers on, in place of the current list.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConsentChannelType"
+            }
+          },
+          "contactPolicy": {
+            "description": "The whole contact policy, in place of the current one. A field left out takes its default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalContactPolicyInput"
+              }
+            ]
+          },
+          "failCriteria": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalFailCriteriaInput"
+              }
+            ]
+          },
+          "purpose": {
+            "description": "Why the goal contacts customers, which sets the contact rules that apply: MARKETING for offers, SERVICE for account and support contact, COLLECTIONS for overdue payments. A goal without one reads as MARKETING. A goal that follows up a campaign takes the purpose of the campaign.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ContactPurpose"
+              }
+            ]
+          },
+          "mode": {
+            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch. LIVE by default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalMode"
+              }
+            ]
+          },
+          "approvalExpiryHours": {
+            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApprovalExpiryHours"
+              }
+            ]
+          },
+          "endsAt": {
+            "description": "When the goal ends, as an ISO 8601 time. It is archived soon after, which ends its enrollments. Null runs until someone ends it.",
+            "nullable": true,
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "conciergeIds": {
+            "description": "The only Concierges the goal contacts customers through. Null for every Concierge.",
+            "nullable": true,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentId"
+            }
+          },
+          "agentMayEndEarly": {
+            "description": "Whether the Concierge may stop or fail the goal from a conversation, such as when the customer refuses. False on a new goal.",
+            "type": "boolean"
+          },
+          "baselinePct": {
+            "description": "Of every 100 customers, how many reach the goal without the Concierge, from your own data. Results compare with it. Null clears it.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalBaselinePct"
+              }
+            ]
+          },
+          "valuePerSuccess": {
+            "description": "What one success is worth. Send valueCurrency with it. Null clears it.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalValuePerSuccess"
+              }
+            ]
+          },
+          "valueCurrency": {
+            "description": "The ISO 4217 code of the currency, such as AUD.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalValueCurrency"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "LaunchCustomerGoalResponse": {
+        "type": "object",
+        "properties": {
+          "started": {
+            "type": "boolean",
+            "description": "True when this request started to enroll customers. False when the goal was already enrolling them, and it then looks for new ones once more."
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What to look at in the goal, in words. The launch still ran."
+          }
+        },
+        "required": [
+          "started",
+          "warnings"
+        ],
+        "additionalProperties": false
+      },
+      "GoalEnrollmentId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "24a97d5e-9b44-46d2-a778-bd7f3cc14ef0"
+      },
+      "GoalEnrollmentStatus": {
+        "type": "string",
+        "enum": [
+          "ASSIGNED",
+          "COMPLETED",
+          "FAILED",
+          "EXPIRED",
+          "INVALIDATED",
+          "STOPPED"
+        ]
+      },
+      "ListGoalEnrollmentsResponse": {
+        "type": "object",
+        "properties": {
+          "enrollments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GoalEnrollment"
+            },
+            "description": "The enrollments on this page, in ID order. A customer enrolled again has one for each time."
+          },
+          "nextCursor": {
+            "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "enrollments",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "GoalEnrollment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the enrollment.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalEnrollmentId"
+              }
+            ]
+          },
+          "customerGoalId": {
+            "description": "The goal.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalId"
+              }
+            ]
+          },
+          "customerId": {
+            "description": "The customer.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerId"
+              }
+            ]
+          },
+          "status": {
+            "description": "ASSIGNED: open. COMPLETED: the customer reached the goal. FAILED: they did not. EXPIRED: the deadline passed. STOPPED: it was ended early. INVALIDATED: it no longer counts, such as when the customer left the segment.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalEnrollmentStatus"
+              }
+            ]
+          },
+          "concludedAt": {
+            "nullable": true,
+            "description": "When it ended, as an ISO 8601 time. Null while it is open.",
+            "type": "string"
+          },
+          "concludedReason": {
+            "nullable": true,
+            "description": "Why it ended, in words. Null while it is open.",
+            "type": "string"
+          },
+          "concludedBy": {
+            "nullable": true,
+            "description": "Who ended it. PLATFORM: Lorikeet, by the rules of the goal or on a request. AGENT: the Concierge. CODE: the update code of the goal.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalEnrollmentConcluder"
+              }
+            ]
+          },
+          "case": {
+            "nullable": true,
+            "description": "The case that the enrollment works. Null for an enrollment of the customer alone.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/GoalEnrollmentCase"
+              }
+            ]
+          },
+          "parties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GoalEnrollmentParty"
+            },
+            "description": "The other people on the case, without those removed from it."
+          },
+          "startedAt": {
+            "nullable": true,
+            "description": "When the goal started to work on the customer, as an ISO 8601 time. Null while they wait their turn.",
+            "type": "string"
+          },
+          "reopenedAt": {
+            "nullable": true,
+            "description": "When it was last reopened, as an ISO 8601 time.",
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the customer was enrolled, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          }
+        },
+        "required": [
+          "id",
+          "customerGoalId",
+          "customerId",
+          "status",
+          "concludedAt",
+          "concludedReason",
+          "concludedBy",
+          "case",
+          "parties",
+          "startedAt",
+          "reopenedAt",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "CustomerId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "4cdd4f17-e076-4633-aaf7-902a4909ef93"
+      },
+      "GoalEnrollmentConcluder": {
+        "type": "string",
+        "enum": [
+          "PLATFORM",
+          "AGENT",
+          "CODE"
+        ]
+      },
+      "GoalEnrollmentCase": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string",
+            "description": "Your ID for the case."
+          },
+          "label": {
+            "nullable": true,
+            "description": "What people call the case.",
+            "type": "string"
+          },
+          "url": {
+            "nullable": true,
+            "description": "A link to the case in your system.",
+            "type": "string"
+          },
+          "facts": {
+            "nullable": true,
+            "description": "Facts about the case that the Concierge works from.",
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "nullable": true
+            }
+          }
+        },
+        "required": [
+          "reference",
+          "label",
+          "url",
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "GoalEnrollmentParty": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/GoalEnrollmentPartyId"
+          },
+          "goalEnrollmentId": {
+            "$ref": "#/components/schemas/GoalEnrollmentId"
+          },
+          "customerId": {
+            "type": "string",
+            "description": "The Lorikeet customer id of the party."
+          },
+          "role": {
+            "type": "string"
+          },
+          "rank": {
+            "nullable": true,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GoalEnrollmentPartyStatus"
+          },
+          "removedAt": {
+            "nullable": true,
+            "type": "string"
+          },
+          "removedReason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "addedBy": {
+            "$ref": "#/components/schemas/GoalEnrollmentPartySource"
+          }
+        },
+        "required": [
+          "id",
+          "goalEnrollmentId",
+          "customerId",
+          "role",
+          "rank",
+          "note",
+          "status",
+          "removedAt",
+          "removedReason",
+          "addedBy"
+        ],
+        "additionalProperties": false
+      },
+      "GoalEnrollmentPartyId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "85898d5c-b751-4a4f-a67e-bbc05dc2d177"
+      },
+      "GoalEnrollmentPartyStatus": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "REMOVED"
+        ]
+      },
+      "GoalEnrollmentPartySource": {
+        "type": "string",
+        "enum": [
+          "API",
+          "CODE",
+          "USER"
+        ]
+      },
+      "UpdateGoalEnrollmentRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ASSIGNED"
+            ],
+            "description": "ASSIGNED opens an enrollment again that failed or stopped by mistake."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Why the end was a mistake. The Concierge reads it."
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
       "GuardrailStatus": {
         "type": "string",
         "enum": [
@@ -17492,6 +21317,877 @@
           "accentColor": "#1A2B3C"
         }
       },
+      "IntegrationId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "49cb34be-3b84-40d2-a0bc-2adac0862c12"
+      },
+      "ListIntegrationsResponse": {
+        "type": "object",
+        "properties": {
+          "integrations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationSummary"
+            },
+            "description": "The integrations on this page."
+          },
+          "nextCursor": {
+            "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "integrations",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "IntegrationSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/IntegrationId"
+          },
+          "name": {
+            "nullable": true,
+            "description": "The name of the integration, or null when it has none.",
+            "type": "string"
+          },
+          "protocol": {
+            "nullable": true,
+            "description": "How the integration connects. API: HTTP requests to endpoints. MCP: an MCP server. BROWSER: a web portal. WEBHOOK: calls to your webhook. Null on some older and built-in integrations.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrationProtocol"
+              }
+            ]
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the integration is active."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "protocol",
+          "isActive",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "IntegrationProtocol": {
+        "type": "string",
+        "enum": [
+          "API",
+          "BROWSER",
+          "MCP",
+          "WEBHOOK"
+        ]
+      },
+      "Integration": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/IntegrationId"
+          },
+          "name": {
+            "nullable": true,
+            "description": "The name of the integration, or null when it has none.",
+            "type": "string"
+          },
+          "protocol": {
+            "nullable": true,
+            "description": "How the integration connects. API: HTTP requests to endpoints. MCP: an MCP server. BROWSER: a web portal. WEBHOOK: calls to your webhook. Null on some older and built-in integrations.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrationProtocol"
+              }
+            ]
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Whether the integration is active."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          },
+          "environments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationEnvironment"
+            },
+            "description": "Where the integration connects in each environment. Empty for MCP."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "protocol",
+          "isActive",
+          "createdAt",
+          "updatedAt",
+          "environments"
+        ],
+        "additionalProperties": false
+      },
+      "IntegrationEnvironment": {
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "nullable": true,
+            "description": "The ID of the environment. Null on an older integration that names no environment, when the workspace has more than one Live environment.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionEnvironmentId"
+              }
+            ]
+          },
+          "mode": {
+            "description": "Whether the environment is LIVE, STAGING or SANDBOX.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionEnvironmentMode"
+              }
+            ]
+          },
+          "baseUrl": {
+            "nullable": true,
+            "description": "The URL that endpoint paths are added to, as tools call it now. Null when the environment has none, as a webhook environment does.",
+            "type": "string"
+          },
+          "authConfigId": {
+            "nullable": true,
+            "description": "The auth config that signs requests in this environment, or null.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AuthConfigId"
+              }
+            ]
+          },
+          "allowedDomains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "BROWSER only. The domains that a browser session can reach besides the base URL. Empty for other protocols."
+          },
+          "draft": {
+            "nullable": true,
+            "description": "A change that waits for a publish, or null. Tools use the live values until POST /v1/integrations/{integrationId}/publish.",
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "description": "The version number of the draft."
+              },
+              "baseUrl": {
+                "type": "string",
+                "description": "The base URL that a publish makes live."
+              },
+              "allowedDomains": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The allowed domains that a publish makes live."
+              }
+            },
+            "required": [
+              "version",
+              "baseUrl",
+              "allowedDomains"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "environmentId",
+          "mode",
+          "baseUrl",
+          "authConfigId",
+          "allowedDomains",
+          "draft"
+        ],
+        "additionalProperties": false
+      },
+      "ExecutionEnvironmentId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "dc4501ae-cc28-4697-ae37-4b5358b77172"
+      },
+      "ExecutionEnvironmentMode": {
+        "type": "string",
+        "enum": [
+          "LIVE",
+          "STAGING",
+          "SANDBOX"
+        ]
+      },
+      "CreateIntegrationRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The name of the integration."
+          },
+          "baseUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "format": "uri",
+            "description": "The URL that endpoint paths are added to, with any version prefix, such as https://api.example.com/v2."
+          },
+          "environmentId": {
+            "description": "The environment that uses baseUrl. Omitted: your Live environment. Add others with PATCH.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionEnvironmentId"
+              }
+            ]
+          },
+          "authConfigId": {
+            "description": "The auth config that signs requests in this environment. An endpoint uses it when its requiresExtraAuth is true.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AuthConfigId"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "baseUrl"
+        ],
+        "additionalProperties": false
+      },
+      "UpdateIntegrationRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The new name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "isActive": {
+            "description": "Whether the integration is active. It cannot be set to false while tools use the integration.",
+            "type": "boolean"
+          },
+          "environments": {
+            "description": "API integrations only. The environments to add or change. Environments that you leave out stay as they are.",
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateIntegrationEnvironment"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateIntegrationEnvironment": {
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "description": "The environment to change, or to add when the integration has no such environment.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionEnvironmentId"
+              }
+            ]
+          },
+          "baseUrl": {
+            "description": "The URL that endpoint paths are added to. Required to add an environment. A change to an existing environment goes to its draft, and tools keep the live URL until you publish.",
+            "type": "string",
+            "maxLength": 2000,
+            "format": "uri"
+          },
+          "authConfigId": {
+            "description": "The auth config that signs requests in this environment. null removes it. A change is live at once.",
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AuthConfigId"
+              }
+            ]
+          }
+        },
+        "required": [
+          "environmentId"
+        ],
+        "additionalProperties": false
+      },
+      "PublishIntegrationRequest": {
+        "type": "object",
+        "properties": {
+          "environmentId": {
+            "description": "The environment whose draft goes live.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ExecutionEnvironmentId"
+              }
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "What changed and why, for the version history."
+          }
+        },
+        "required": [
+          "environmentId",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "IntegrationEndpointId": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        "example": "2318b777-a59e-4411-aaee-7903a6bf6558"
+      },
+      "ListIntegrationEndpointsResponse": {
+        "type": "object",
+        "properties": {
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IntegrationEndpointSummary"
+            },
+            "description": "The endpoints on this page, as tools call them now."
+          },
+          "nextCursor": {
+            "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "endpoints",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "IntegrationEndpointSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/IntegrationEndpointId"
+          },
+          "name": {
+            "nullable": true,
+            "description": "The name of the endpoint, or null when it has none.",
+            "type": "string"
+          },
+          "endpoint": {
+            "nullable": true,
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
+            "type": "string"
+          },
+          "method": {
+            "description": "The HTTP method.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiMethod"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "REST",
+              "GRAPHQL"
+            ],
+            "description": "REST or GRAPHQL."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "endpoint",
+          "method",
+          "createdAt",
+          "updatedAt",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "IntegrationEndpoint": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/RestIntegrationEndpoint"
+          },
+          {
+            "$ref": "#/components/schemas/GraphQlIntegrationEndpoint"
+          }
+        ]
+      },
+      "RestIntegrationEndpoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/IntegrationEndpointId"
+          },
+          "endpoint": {
+            "nullable": true,
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
+            "type": "string"
+          },
+          "method": {
+            "description": "The HTTP method.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiMethod"
+              }
+            ]
+          },
+          "contentType": {
+            "description": "The content type of the request body.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiContentType"
+              }
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 8000
+            },
+            "description": "The request headers. Each value shows as \"<redacted>\". Send \"<redacted>\" back to keep the stored value. Headers are never in a draft: a change is live at once."
+          },
+          "requiresExtraAuth": {
+            "type": "boolean",
+            "description": "Whether the request is sent with the auth config of the environment that it runs in."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "REST"
+            ],
+            "description": "A REST API with a JSON body template."
+          },
+          "requestBodyTemplate": {
+            "nullable": true,
+            "description": "A JSON body with quoted {name} placeholders that a tool fills, or null.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/JsonValue"
+              }
+            ]
+          },
+          "integrationId": {
+            "description": "The integration that the endpoint belongs to.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrationId"
+              }
+            ]
+          },
+          "name": {
+            "nullable": true,
+            "description": "The name of the endpoint, or null when it has none.",
+            "type": "string"
+          },
+          "draftVersion": {
+            "nullable": true,
+            "description": "The version number of the draft that the other fields show, or null when they show the live request. Tools send the live request until POST /v1/integrations/{integrationId}/endpoints/{endpointId}/publish.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          }
+        },
+        "required": [
+          "id",
+          "endpoint",
+          "method",
+          "contentType",
+          "headers",
+          "requiresExtraAuth",
+          "type",
+          "requestBodyTemplate",
+          "integrationId",
+          "name",
+          "draftVersion",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "GraphQlIntegrationEndpoint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/IntegrationEndpointId"
+          },
+          "endpoint": {
+            "nullable": true,
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
+            "type": "string"
+          },
+          "method": {
+            "description": "The HTTP method.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiMethod"
+              }
+            ]
+          },
+          "contentType": {
+            "description": "The content type of the request body.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiContentType"
+              }
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 8000
+            },
+            "description": "The request headers. Each value shows as \"<redacted>\". Send \"<redacted>\" back to keep the stored value. Headers are never in a draft: a change is live at once."
+          },
+          "requiresExtraAuth": {
+            "type": "boolean",
+            "description": "Whether the request is sent with the auth config of the environment that it runs in."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "GRAPHQL"
+            ],
+            "description": "A GraphQL API."
+          },
+          "graphQlOperation": {
+            "type": "string",
+            "description": "The GraphQL query or mutation."
+          },
+          "integrationId": {
+            "description": "The integration that the endpoint belongs to.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IntegrationId"
+              }
+            ]
+          },
+          "name": {
+            "nullable": true,
+            "description": "The name of the endpoint, or null when it has none.",
+            "type": "string"
+          },
+          "draftVersion": {
+            "nullable": true,
+            "description": "The version number of the draft that the other fields show, or null when they show the live request. Tools send the live request until POST /v1/integrations/{integrationId}/endpoints/{endpointId}/publish.",
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the object was created, as an ISO 8601 time."
+          },
+          "updatedAt": {
+            "type": "string",
+            "description": "When the object last changed, as an ISO 8601 time."
+          }
+        },
+        "required": [
+          "id",
+          "endpoint",
+          "method",
+          "contentType",
+          "headers",
+          "requiresExtraAuth",
+          "type",
+          "graphQlOperation",
+          "integrationId",
+          "name",
+          "draftVersion",
+          "createdAt",
+          "updatedAt"
+        ],
+        "additionalProperties": false
+      },
+      "CreateIntegrationEndpointRequest": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "maxLength": 2000,
+                "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}."
+              },
+              "contentType": {
+                "default": "application/json",
+                "description": "The content type of the request body. Default: application/json.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiContentType"
+                  }
+                ]
+              },
+              "headers": {
+                "description": "The request headers. A credential is refused: put it in the auth config of the environment and set requiresExtraAuth.",
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 8000
+                }
+              },
+              "requiresExtraAuth": {
+                "default": false,
+                "description": "Whether the request is sent with the auth config of the environment that it runs in. Default: false.",
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "REST"
+                ],
+                "description": "A REST API with a JSON body template."
+              },
+              "method": {
+                "description": "The HTTP method.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiMethod"
+                  }
+                ]
+              },
+              "requestBodyTemplate": {
+                "description": "A JSON object or array with quoted {name} placeholders that a tool fills, as in {\"amount\": \"{amount}\"}.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/JsonValue"
+                    }
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/JsonValue"
+                    }
+                  }
+                ]
+              },
+              "name": {
+                "description": "The name of the endpoint.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "endpoint",
+              "type",
+              "method"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "endpoint": {
+                "type": "string",
+                "maxLength": 2000,
+                "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}."
+              },
+              "contentType": {
+                "default": "application/json",
+                "description": "The content type of the request body. Default: application/json.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiContentType"
+                  }
+                ]
+              },
+              "headers": {
+                "description": "The request headers. A credential is refused: put it in the auth config of the environment and set requiresExtraAuth.",
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "maxLength": 8000
+                }
+              },
+              "requiresExtraAuth": {
+                "default": false,
+                "description": "Whether the request is sent with the auth config of the environment that it runs in. Default: false.",
+                "type": "boolean"
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "GRAPHQL"
+                ],
+                "description": "A GraphQL API."
+              },
+              "method": {
+                "default": "POST",
+                "description": "The HTTP method. Default: POST.",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/ApiMethod"
+                  }
+                ]
+              },
+              "graphQlOperation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "description": "The GraphQL query or mutation."
+              },
+              "name": {
+                "description": "The name of the endpoint.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "endpoint",
+              "type",
+              "graphQlOperation"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "UpdateIntegrationEndpointRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "The new name.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "type": {
+            "description": "REST or GRAPHQL.",
+            "type": "string",
+            "enum": [
+              "REST",
+              "GRAPHQL"
+            ]
+          },
+          "endpoint": {
+            "description": "The path, with {name} placeholders that a tool fills, as in /orders/{orderId}.",
+            "type": "string",
+            "maxLength": 2000
+          },
+          "method": {
+            "description": "The HTTP method.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiMethod"
+              }
+            ]
+          },
+          "contentType": {
+            "description": "The content type of the request body.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ApiContentType"
+              }
+            ]
+          },
+          "headers": {
+            "description": "The request headers, in place of the current ones. Send \"<redacted>\" to keep a stored value. A change is live at once, and is refused while a tool on the endpoint is in use.",
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 8000
+            }
+          },
+          "requestBodyTemplate": {
+            "description": "A JSON body with quoted {name} placeholders, or null to remove it.",
+            "nullable": true,
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/JsonValue"
+                }
+              }
+            ]
+          },
+          "graphQlOperation": {
+            "description": "The GraphQL query or mutation.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000
+          },
+          "requiresExtraAuth": {
+            "description": "Whether the request is sent with the auth config of the environment that it runs in.",
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PublishIntegrationEndpointRequest": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "What changed and why, for the version history."
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "additionalProperties": false
+      },
       "ListOutcomesResponse": {
         "type": "object",
         "properties": {
@@ -17901,12 +22597,6 @@
           "type"
         ],
         "additionalProperties": false
-      },
-      "IntegrationId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "49cb34be-3b84-40d2-a0bc-2adac0862c12"
       },
       "OutcomeCustomAttribute": {
         "type": "object",
@@ -19825,12 +24515,6 @@
           "updatedAt"
         ],
         "additionalProperties": false
-      },
-      "CustomerId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "4cdd4f17-e076-4633-aaf7-902a4909ef93"
       },
       "ToolMocks": {
         "type": "object",
@@ -23212,6 +27896,65 @@
           "updatedAt"
         ]
       },
+      "ListCustomersResponse": {
+        "type": "object",
+        "properties": {
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerSegmentMember"
+            },
+            "description": "The customers on this page, with who they are and how to reach them. Get one customer for its other details and its profile."
+          },
+          "nextCursor": {
+            "nullable": true,
+            "description": "Send as cursor to get the next page. Null on the last page.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "customers",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "CustomerSegmentMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The ID of the customer.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerId"
+              }
+            ]
+          },
+          "remoteId": {
+            "type": "string",
+            "description": "The unique identifier for the customer in an external third-party system."
+          },
+          "subscriberCustomerId": {
+            "type": "string",
+            "description": "Your own ID for the customer."
+          },
+          "displayName": {
+            "type": "string",
+            "description": "The name of the customer as it should be displayed in the UI."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address of the customer."
+          },
+          "phoneNumber": {
+            "type": "string",
+            "description": "The phone number of the customer."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
       "ProfileFieldListResponseDTO": {
         "type": "object",
         "properties": {
@@ -23526,11 +28269,6 @@
         "minLength": 1,
         "maxLength": 255
       },
-      "CustomerEventTypeName": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 100
-      },
       "EnrollCustomerGoalRequest": {
         "type": "object",
         "properties": {
@@ -23609,12 +28347,6 @@
           "customerGoalId",
           "customer"
         ]
-      },
-      "CustomerGoalId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "31977c1c-59a7-412d-a4a8-93ca0819743f"
       },
       "StatedTimeZone": {
         "type": "string",
@@ -23775,88 +28507,6 @@
         ],
         "additionalProperties": false
       },
-      "GoalEnrollmentParty": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/GoalEnrollmentPartyId"
-          },
-          "goalEnrollmentId": {
-            "$ref": "#/components/schemas/GoalEnrollmentId"
-          },
-          "customerId": {
-            "type": "string",
-            "description": "The Lorikeet customer id of the party."
-          },
-          "role": {
-            "type": "string"
-          },
-          "rank": {
-            "nullable": true,
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          },
-          "note": {
-            "nullable": true,
-            "type": "string"
-          },
-          "status": {
-            "$ref": "#/components/schemas/GoalEnrollmentPartyStatus"
-          },
-          "removedAt": {
-            "nullable": true,
-            "type": "string"
-          },
-          "removedReason": {
-            "nullable": true,
-            "type": "string"
-          },
-          "addedBy": {
-            "$ref": "#/components/schemas/GoalEnrollmentPartySource"
-          }
-        },
-        "required": [
-          "id",
-          "goalEnrollmentId",
-          "customerId",
-          "role",
-          "rank",
-          "note",
-          "status",
-          "removedAt",
-          "removedReason",
-          "addedBy"
-        ],
-        "additionalProperties": false
-      },
-      "GoalEnrollmentPartyId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "85898d5c-b751-4a4f-a67e-bbc05dc2d177"
-      },
-      "GoalEnrollmentId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "24a97d5e-9b44-46d2-a778-bd7f3cc14ef0"
-      },
-      "GoalEnrollmentPartyStatus": {
-        "type": "string",
-        "enum": [
-          "ACTIVE",
-          "REMOVED"
-        ]
-      },
-      "GoalEnrollmentPartySource": {
-        "type": "string",
-        "enum": [
-          "API",
-          "CODE",
-          "USER"
-        ]
-      },
       "AddGoalEnrollmentPartiesRequest": {
         "type": "object",
         "properties": {
@@ -23912,12 +28562,6 @@
           "enrollmentId",
           "partyId"
         ]
-      },
-      "CustomerSegmentationId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "89cc9e13-7c81-4151-abdc-da1eccd7203e"
       },
       "ListCustomerSegmentsResponse": {
         "type": "object",
@@ -24503,31 +29147,6 @@
           }
         ]
       },
-      "CustomerProfileFieldId": {
-        "type": "string",
-        "format": "uuid",
-        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
-        "example": "c58377ee-f1c8-48b1-acf6-4a909fbd7a9c"
-      },
-      "CustomerSegmentationOperator": {
-        "type": "string",
-        "enum": [
-          "GreaterThan",
-          "GreaterThanOrEqual",
-          "LessThan",
-          "LessThanOrEqual",
-          "Equals",
-          "NotEquals",
-          "In",
-          "NotIn",
-          "ContainsAll",
-          "Exists",
-          "NotExists",
-          "Between",
-          "Contains",
-          "StartsWith"
-        ]
-      },
       "CustomerSegmentationDateOperator": {
         "type": "string",
         "enum": [
@@ -24548,11 +29167,6 @@
         "type": "integer",
         "minimum": 0,
         "maximum": 10000
-      },
-      "CustomerEventDetailName": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 200
       },
       "CustomerSegmentationEventWindowOperator": {
         "type": "string",
@@ -25145,38 +29759,6 @@
         ],
         "additionalProperties": false
       },
-      "CustomerSegmentMember": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "description": "The ID of the customer.",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CustomerId"
-              }
-            ]
-          },
-          "remoteId": {
-            "description": "The unique identifier for the customer in an external third-party system."
-          },
-          "subscriberCustomerId": {
-            "description": "Your own ID for the customer."
-          },
-          "displayName": {
-            "description": "The name of the customer as it should be displayed in the UI."
-          },
-          "email": {
-            "description": "The email address of the customer."
-          },
-          "phoneNumber": {
-            "description": "The phone number of the customer."
-          }
-        },
-        "required": [
-          "id"
-        ],
-        "additionalProperties": false
-      },
       "AddCustomerSegmentMembersResponse": {
         "type": "object",
         "properties": {
@@ -25208,6 +29790,52 @@
         ],
         "additionalProperties": false
       },
+      "ListTeammatesResponse": {
+        "type": "object",
+        "properties": {
+          "teammates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Teammate"
+            },
+            "description": "Every teammate a conversation can be assigned to."
+          }
+        },
+        "required": [
+          "teammates"
+        ],
+        "additionalProperties": false
+      },
+      "Teammate": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The user ID of the teammate, which other endpoints take as userId.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/UserId"
+              }
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the teammate, or their email address when they have not set one."
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address of the teammate."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "UserId": {
+        "type": "string"
+      },
       "ConversationListResponseDTO": {
         "type": "object",
         "properties": {
@@ -25232,6 +29860,34 @@
       "ConversationDetailsResponseDTO": {
         "type": "object",
         "properties": {
+          "helpDeskStatus": {
+            "type": "string",
+            "example": "OPEN",
+            "enum": [
+              "OPEN",
+              "REPLIED",
+              "RESOLVED",
+              "FAILED_TO_ESCALATE"
+            ],
+            "nullable": true,
+            "description": "Where the conversation stands with your team in the help desk. Null while Concierge holds it, or when the Lorikeet help desk does not work it."
+          },
+          "assignee": {
+            "nullable": true,
+            "description": "Who holds the conversation: Concierge, a teammate or nobody. Null when the Lorikeet help desk does not work it.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConversationAssigneeDTO"
+              }
+            ]
+          },
+          "snoozedUntil": {
+            "type": "string",
+            "example": "2026-01-15T10:00:00Z",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When a snoozed conversation comes back to the team. Null when it is not snoozed."
+          },
           "relationships": {
             "description": "Active Inbox relationships. Returned to server credentials on lookup by conversation ID.",
             "type": "array",
@@ -25393,6 +30049,27 @@
           "customAttributes"
         ]
       },
+      "ConversationAssigneeDTO": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "concierge",
+              "unassigned",
+              "user"
+            ]
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The teammate. Set when type is `user`."
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
       "ConversationRelationshipDTO": {
         "type": "object",
         "properties": {
@@ -25465,6 +30142,42 @@
             "type": "string",
             "description": "The title of the conversation.",
             "example": "Question about order tracking"
+          },
+          "helpDeskStatus": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "REPLIED",
+              "RESOLVED"
+            ],
+            "description": "Set where the conversation stands with your team in the help desk. A conversation Concierge holds has no status, so assign it to a teammate or to nobody first, or in the same request."
+          },
+          "assignee": {
+            "description": "Assign the conversation to Concierge, a teammate or nobody. Send Concierge without helpDeskStatus.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConversationAssigneeDTO"
+              }
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 100,
+            "description": "The full list of tags for the conversation. Replaces the tags it has.",
+            "example": [
+              "refund"
+            ]
+          },
+          "snoozedUntil": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Snooze an open conversation until this time, at most 90 days ahead, or send null to wake it. Send without assignee or helpDeskStatus."
           }
         }
       },
@@ -25503,6 +30216,34 @@
       "ConversationUpdateResponseDTO": {
         "type": "object",
         "properties": {
+          "helpDeskStatus": {
+            "type": "string",
+            "example": "OPEN",
+            "enum": [
+              "OPEN",
+              "REPLIED",
+              "RESOLVED",
+              "FAILED_TO_ESCALATE"
+            ],
+            "nullable": true,
+            "description": "Where the conversation stands with your team in the help desk. Null while Concierge holds it, or when the Lorikeet help desk does not work it."
+          },
+          "assignee": {
+            "nullable": true,
+            "description": "Who holds the conversation: Concierge, a teammate or nobody. Null when the Lorikeet help desk does not work it.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConversationAssigneeDTO"
+              }
+            ]
+          },
+          "snoozedUntil": {
+            "type": "string",
+            "example": "2026-01-15T10:00:00Z",
+            "format": "date-time",
+            "nullable": true,
+            "description": "When a snoozed conversation comes back to the team. Null when it is not snoozed."
+          },
           "conversationId": {
             "type": "string",
             "description": "The ID of the conversation"
@@ -25539,6 +30280,17 @@
             "description": "The title of the conversation",
             "nullable": true
           },
+          "tags": {
+            "example": [
+              "refund",
+              "escalated"
+            ],
+            "description": "Tags applied to the conversation",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "updatedAt": {
             "type": "string",
             "format": "date-time",
@@ -25546,12 +30298,16 @@
           }
         },
         "required": [
+          "helpDeskStatus",
+          "assignee",
+          "snoozedUntil",
           "conversationId",
           "csatScore",
           "csatCollectedAt",
           "csatCollectionMethod",
           "csatDidThatHelp",
           "title",
+          "tags",
           "updatedAt"
         ]
       },
@@ -27833,9 +32589,6 @@
           "updatedAt"
         ],
         "additionalProperties": false
-      },
-      "UserId": {
-        "type": "string"
       },
       "CreateTeamChatMessageRequest": {
         "type": "object",

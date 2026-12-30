@@ -6,13 +6,13 @@ export interface CustomerSegmentMember {
     /** The ID of the customer. */
     id: Lorikeet.CustomerId;
     /** The unique identifier for the customer in an external third-party system. */
-    remoteId?: unknown | undefined;
+    remoteId?: string | undefined;
     /** Your own ID for the customer. */
-    subscriberCustomerId?: unknown | undefined;
+    subscriberCustomerId?: string | undefined;
     /** The name of the customer as it should be displayed in the UI. */
-    displayName?: unknown | undefined;
+    displayName?: string | undefined;
     /** The email address of the customer. */
-    email?: unknown | undefined;
+    email?: string | undefined;
     /** The phone number of the customer. */
-    phoneNumber?: unknown | undefined;
+    phoneNumber?: string | undefined;
 }

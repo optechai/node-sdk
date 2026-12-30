@@ -3314,6 +3314,509 @@ await client.concierges.restore("conciergeId", {
 </dl>
 </details>
 
+## CustomerGoals
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.CustomerGoal, Lorikeet.ListCustomerGoalsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists your customer goals, highest ranked first, without their results. Use `nextCursor` from the response to get the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.customerGoals.list({
+    cursor: "31977c1c-59a7-412d-a4a8-93ca0819743f"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.customerGoals.list({
+    cursor: "31977c1c-59a7-412d-a4a8-93ca0819743f"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListCustomerGoalsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CustomerGoalDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a customer goal. It contacts nobody until you launch it. Send `customerSegmentId` to choose who is in it, or leave it out to give the goal a list of its own.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.create({
+    name: "Book a check-up",
+    description: "Help customers who are due for a check-up to book one. Offer the next free times.",
+    completion: {
+        type: "EVENT",
+        eventType: "appointment.booked"
+    },
+    deadlineMinutes: 20160
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateCustomerGoalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">get</a>(customerGoalId, { ...params }) -> Lorikeet.CustomerGoalDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets one customer goal: its settings, its contact policy and its results so far.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.get("customerGoalId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerGoalId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetCustomerGoalsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">delete</a>(customerGoalId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a customer goal. Its open enrollments end and its queued contacts are cancelled. This cannot be undone: set `status` to `ARCHIVED` to end a goal you may want again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.delete("customerGoalId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerGoalId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteCustomerGoalsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">update</a>(customerGoalId, { ...params }) -> Lorikeet.CustomerGoalDetail</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes only the fields you send. Everything is checked before anything is saved. The settings are saved first, then `contactPolicy`, then `status`, so a goal you make active starts with its new settings. A change to a launched goal, or one that makes a goal active, is refused while it would leave nobody to contact or an outcome that cannot be read. Follow-ups that are already booked keep their time.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.update("customerGoalId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerGoalId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateCustomerGoalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">launch</a>(customerGoalId, { ...params }) -> Lorikeet.LaunchCustomerGoalResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Starts the goal: the customers of its segment are enrolled in the background and the Concierge starts to contact them. A first launch is refused while nobody can be contacted, so add customers to a list first. Launch again to enroll customers that the first launch missed. A launch through the API leaves the start and update code of the goal as it is: only a person who launches in the app turns code on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.launch("customerGoalId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerGoalId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.LaunchCustomerGoalsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">enroll</a>({ ...params }) -> Lorikeet.EnrollCustomerGoalsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds one customer to a launched goal. Lorikeet finds the customer by phone number, or creates them. On a list segment it adds them to the list. On a rule segment they must match its conditions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.enroll({
+    customerGoalId: "31977c1c-59a7-412d-a4a8-93ca0819743f",
+    customer: {
+        phoneNumber: "phoneNumber"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.EnrollCustomerGoalRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerGoalsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Guardrails
 <details><summary><code>client.guardrails.<a href="/src/api/resources/guardrails/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.GuardrailSummary, Lorikeet.ListGuardrailsResponse&gt;</code></summary>
 <dl>
@@ -4116,6 +4619,439 @@ await client.helpCenter.unpublish();
 <dd>
 
 **requestOptions:** `HelpCenterClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Integrations
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.IntegrationSummary, Lorikeet.ListIntegrationsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the integrations of your workspace, of every protocol. Get one to see its environments.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.integrations.list({
+    cursor: "49cb34be-3b84-40d2-a0bc-2adac0862c12"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.integrations.list({
+    cursor: "49cb34be-3b84-40d2-a0bc-2adac0862c12"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListIntegrationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">create</a>({ ...params }) -> Lorikeet.Integration</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates an API integration with its first environment, live at once. Add the endpoints that tools call with POST /v1/integrations/{integrationId}/endpoints.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.create({
+    name: "name",
+    baseUrl: "baseUrl"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateIntegrationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">get</a>(integrationId, { ...params }) -> Lorikeet.Integration</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets an integration with its environments. An environment with a draft shows it beside the live values.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.get("integrationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetIntegrationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">delete</a>(integrationId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an integration and its environments. Delete its endpoints first. Auth configs stay.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.delete("integrationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteIntegrationsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">update</a>(integrationId, { ...params }) -> Lorikeet.Integration</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Renames, activates or deactivates an integration, and adds or changes its environments. A new environment and a new authConfigId are live at once. A new baseUrl on an existing environment goes to its draft: publish it with POST /v1/integrations/{integrationId}/publish. Environments save in the order that you send them. When one cannot move its saved credentials to a new host, the ones before it stay saved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.update("integrationId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateIntegrationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">publish</a>(integrationId, { ...params }) -> Lorikeet.Integration</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the draft of one environment live, for every tool on the integration.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.publish("integrationId", {
+    environmentId: "dc4501ae-cc28-4697-ae37-4b5358b77172",
+    note: "note"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishIntegrationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7926,6 +8862,81 @@ await client.customers.createToken();
 </dl>
 </details>
 
+<details><summary><code>client.customers.<a href="/src/api/resources/customers/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.CustomerSegmentMember, Lorikeet.ListCustomersResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists your customers, or searches them with `query`. Use `nextCursor` from the response to get the next page, with the same `query`. A search pages through its first 10,000 matches. A customer merged into another is left out. Requires server-to-server API credentials.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.customers.list();
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.customers.list();
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListCustomersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## CustomerEvents
 <details><summary><code>client.customerEvents.<a href="/src/api/resources/customerEvents/client/Client.ts">ingest</a>({ ...params }) -> Lorikeet.IngestCustomerEventsResponse</code></summary>
 <dl>
@@ -7971,75 +8982,6 @@ await client.customerEvents.ingest({
 <dd>
 
 **requestOptions:** `CustomerEventsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## CustomerGoals
-<details><summary><code>client.customerGoals.<a href="/src/api/resources/customerGoals/client/Client.ts">enroll</a>({ ...params }) -> Lorikeet.EnrollCustomerGoalsResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Adds one customer to a launched goal. Lorikeet finds the customer by phone number, or creates them. On a list segment it adds them to the list. On a rule segment they must match its conditions.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customerGoals.enroll({
-    customerGoalId: "31977c1c-59a7-412d-a4a8-93ca0819743f",
-    customer: {
-        phoneNumber: "phoneNumber"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.EnrollCustomerGoalRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `CustomerGoalsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8409,6 +9351,62 @@ await client.customerSegments.update("customerSegmentId");
 </dl>
 </details>
 
+## Teammates
+<details><summary><code>client.teammates.<a href="/src/api/resources/teammates/client/Client.ts">list</a>() -> Lorikeet.ListTeammatesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the teammates a conversation can be assigned to: members of your workspace whose role can work conversations. Requires server-to-server API credentials and the Lorikeet help desk.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.teammates.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeammatesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Conversations
 <details><summary><code>client.conversations.<a href="/src/api/resources/conversations/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.ConversationDetailsResponseDto, Lorikeet.ConversationListResponseDto&gt;</code></summary>
 <dl>
@@ -8568,7 +9566,7 @@ await client.conversations.get("conversationId");
 <dl>
 <dd>
 
-Update fields on a conversation, such as a CSAT score collected in your own UI. Requires server-to-server API credentials.
+Update fields on a conversation, such as its help desk status, assignee and tags, or a CSAT score collected in your own UI. Requires server-to-server API credentials.
 </dd>
 </dl>
 </dd>
@@ -10346,6 +11344,310 @@ await client.conversations.voice.attachments.create({
 </dl>
 </details>
 
+## CustomerGoals Enrollments
+<details><summary><code>client.customerGoals.enrollments.<a href="/src/api/resources/customerGoals/resources/enrollments/client/Client.ts">list</a>(customerGoalId, { ...params }) -> core.Page&lt;Lorikeet.GoalEnrollment, Lorikeet.ListGoalEnrollmentsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the enrollments of a customer goal, open and ended. Use `nextCursor` from the response to get the next page.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.customerGoals.enrollments.list("customerGoalId", {
+    cursor: "24a97d5e-9b44-46d2-a778-bd7f3cc14ef0"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.customerGoals.enrollments.list("customerGoalId", {
+    cursor: "24a97d5e-9b44-46d2-a778-bd7f3cc14ef0"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**customerGoalId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerGoals.ListEnrollmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EnrollmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.enrollments.<a href="/src/api/resources/customerGoals/resources/enrollments/client/Client.ts">get</a>(enrollmentId, { ...params }) -> Lorikeet.GoalEnrollment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets one enrollment: its status, why it ended, and the case and parties it works.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.enrollments.get("enrollmentId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**enrollmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerGoals.GetEnrollmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EnrollmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.enrollments.<a href="/src/api/resources/customerGoals/resources/enrollments/client/Client.ts">delete</a>(enrollmentId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ends an open enrollment early, as `STOPPED`, and cancels its queued contacts. The enrollment stays on record. The customer stays in the segment of the goal, and a new reason to enroll them enrolls them again. One that already ended stays as it is.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.enrollments.delete("enrollmentId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**enrollmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerGoals.DeleteEnrollmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EnrollmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerGoals.enrollments.<a href="/src/api/resources/customerGoals/resources/enrollments/client/Client.ts">reopen</a>(enrollmentId, { ...params }) -> Lorikeet.GoalEnrollment</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Opens an enrollment again that failed or stopped by mistake. Send `status` as `ASSIGNED` and say why in `reason`. The Concierge works it again before its unchanged deadline. An enrollment that ended at the customer’s request or by the rules of the goal cannot be reopened. Reopening must be turned on for your account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerGoals.enrollments.reopen("enrollmentId", {
+    status: "ASSIGNED",
+    reason: "reason"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**enrollmentId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.customerGoals.UpdateGoalEnrollmentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EnrollmentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## CustomerGoals Enrollments Parties
 <details><summary><code>client.customerGoals.enrollments.parties.<a href="/src/api/resources/customerGoals/resources/enrollments/resources/parties/client/Client.ts">create</a>(enrollmentIdPathParam, { ...params }) -> Lorikeet.GoalEnrollmentPartiesResponse</code></summary>
 <dl>
@@ -11727,6 +13029,489 @@ await client.guardrails.testRuns.get("guardrailId", "runId");
 <dd>
 
 **requestOptions:** `TestRunsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Integrations Endpoints
+<details><summary><code>client.integrations.endpoints.<a href="/src/api/resources/integrations/resources/endpoints/client/Client.ts">list</a>(integrationId, { ...params }) -> core.Page&lt;Lorikeet.IntegrationEndpointSummary, Lorikeet.ListIntegrationEndpointsResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the endpoints of an integration as tools call them now. Get one to see its headers, body and draft.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.integrations.endpoints.list("integrationId", {
+    cursor: "2318b777-a59e-4411-aaee-7903a6bf6558"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.integrations.endpoints.list("integrationId", {
+    cursor: "2318b777-a59e-4411-aaee-7903a6bf6558"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.integrations.ListEndpointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EndpointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.endpoints.<a href="/src/api/resources/integrations/resources/endpoints/client/Client.ts">create</a>(integrationId, { ...params }) -> Lorikeet.IntegrationEndpoint</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds a request that tools can make through the integration. It is live at once.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.endpoints.create("integrationId", {
+    body: {
+        type: "REST",
+        endpoint: "endpoint",
+        method: "GET"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.integrations.CreateEndpointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EndpointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.endpoints.<a href="/src/api/resources/integrations/resources/endpoints/client/Client.ts">get</a>(integrationId, endpointId, { ...params }) -> Lorikeet.IntegrationEndpoint</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets an endpoint. The response shows the draft when there is one, else the live request. Header values are redacted.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.endpoints.get("integrationId", "endpointId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**endpointId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.integrations.GetEndpointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EndpointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.endpoints.<a href="/src/api/resources/integrations/resources/endpoints/client/Client.ts">delete</a>(integrationId, endpointId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes an endpoint that no tool uses.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.endpoints.delete("integrationId", "endpointId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**endpointId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.integrations.DeleteEndpointsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EndpointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.endpoints.<a href="/src/api/resources/integrations/resources/endpoints/client/Client.ts">update</a>(integrationId, endpointId, { ...params }) -> Lorikeet.IntegrationEndpoint</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Writes changes to the endpoint's draft. Publish the endpoint to make the draft live. Headers have no draft, so a header change is live at once.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.endpoints.update("integrationId", "endpointId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**endpointId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.integrations.UpdateIntegrationEndpointRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EndpointsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.endpoints.<a href="/src/api/resources/integrations/resources/endpoints/client/Client.ts">publish</a>(integrationId, endpointId, { ...params }) -> Lorikeet.IntegrationEndpoint</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the endpoint's draft live, for every tool on it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.endpoints.publish("integrationId", "endpointId", {
+    note: "note"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**integrationId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**endpointId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.integrations.PublishIntegrationEndpointRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EndpointsClient.RequestOptions` 
     
 </dd>
 </dl>

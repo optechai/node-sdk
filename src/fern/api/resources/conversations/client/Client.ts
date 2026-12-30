@@ -97,10 +97,11 @@ export class ConversationsClient {
             async (
                 request: Lorikeet.ListConversationsRequest,
             ): Promise<core.WithRawResponse<Lorikeet.ConversationListResponseDto>> => {
-                const { limit, cursor, outcome, dateTo, dateFrom, customerId } = request;
+                const { limit, cursor, helpDeskStatus, outcome, dateTo, dateFrom, customerId } = request;
                 const _queryParams: Record<string, unknown> = {
                     limit,
                     cursor,
+                    helpDeskStatus,
                     outcome,
                     dateTo,
                     dateFrom,
@@ -251,7 +252,7 @@ export class ConversationsClient {
     }
 
     /**
-     * Update fields on a conversation, such as a CSAT score collected in your own UI. Requires server-to-server API credentials.
+     * Update fields on a conversation, such as its help desk status, assignee and tags, or a CSAT score collected in your own UI. Requires server-to-server API credentials.
      *
      * @param {string} conversationId - The Lorikeet conversation ID
      * @param {Lorikeet.ConversationUpdateDto} request

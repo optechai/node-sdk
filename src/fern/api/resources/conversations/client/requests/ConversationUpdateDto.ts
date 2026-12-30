@@ -19,4 +19,22 @@ export interface ConversationUpdateDto {
     csatDidThatHelp?: boolean;
     /** The title of the conversation. */
     title?: string;
+    /** Set where the conversation stands with your team in the help desk. A conversation Concierge holds has no status, so assign it to a teammate or to nobody first, or in the same request. */
+    helpDeskStatus?: ConversationUpdateDto.HelpDeskStatus;
+    /** Assign the conversation to Concierge, a teammate or nobody. Send Concierge without helpDeskStatus. */
+    assignee?: Lorikeet.ConversationAssigneeDto;
+    /** The full list of tags for the conversation. Replaces the tags it has. */
+    tags?: string[];
+    /** Snooze an open conversation until this time, at most 90 days ahead, or send null to wake it. Send without assignee or helpDeskStatus. */
+    snoozedUntil?: string | null;
+}
+
+export namespace ConversationUpdateDto {
+    /** Set where the conversation stands with your team in the help desk. A conversation Concierge holds has no status, so assign it to a teammate or to nobody first, or in the same request. */
+    export const HelpDeskStatus = {
+        Open: "OPEN",
+        Replied: "REPLIED",
+        Resolved: "RESOLVED",
+    } as const;
+    export type HelpDeskStatus = (typeof HelpDeskStatus)[keyof typeof HelpDeskStatus];
 }
