@@ -1,8 +1,10 @@
 //! `lorikeet auth login`: OAuth 2.1 authorization code with PKCE (S256) on a
 //! loopback listener, against Clerk, which signs people in to Lorikeet. The
 //! API checks each Clerk token with Clerk on every request, so a leaked
-//! signing key can no longer mint a CLI token. Fern runs the flow, stores the
-//! tokens in the OS keyring and refreshes them.
+//! signing key can no longer mint a CLI token. Fern runs the flow and stores
+//! the access token in the OS keyring. The refresh token Clerk returns is never
+//! stored, so a sign-in lasts as long as Clerk's access token (a day), and
+//! `lorikeet auth logout` revokes the sign-in in Clerk.
 //! An API key pair in LORIKEET_CLIENT_ID / LORIKEET_CLIENT_SECRET still wins,
 //! so CI and agents keep signing requests with HMAC. The pair counts only when
 //! the shell exports it: a project's `.env`, such as the one in Lorikeet's own
@@ -12,7 +14,7 @@ use std::sync::{Arc, OnceLock};
 use fern_cli_sdk::auth::login::LoginFlow;
 use fern_cli_sdk::auth::{
     set_active_store, AuthCredentialSource, AuthProvider, BearerAuthProvider, DynAuthProvider,
-    EndpointAuthMetadata, KeyringStore, PkceLoginFlow,
+    EndpointAuthMetadata, KeyringStore, PkceLoginFlow, TokenBundle,
 };
 use fern_cli_sdk::error::CliError;
 
@@ -39,8 +41,10 @@ const CLERK_STAGING: ClerkApp = ClerkApp {
     web: "https://app-staging.lorikeetcx.ai",
 };
 
-/// `user:org:read` has Clerk ask which workspace the CLI acts in.
-const SCOPES: [&str; 4] = ["profile", "email", "user:org:read", "offline_access"];
+/// `user:org:read` has Clerk ask which workspace the CLI acts in. No
+/// `offline_access`: the CLI keeps no refresh token, though Clerk issues one
+/// on every code grant regardless.
+const SCOPES: [&str; 3] = ["profile", "email", "user:org:read"];
 
 /// The API region the CLI talks to: the region of the workspace, which checks
 /// the token was issued for it.
@@ -169,24 +173,61 @@ fn os_keyring() -> Option<Arc<dyn KeyringStore>> {
     None
 }
 
+/// A sign-in stored as a token bundle, or None for a plain `--with-token` value.
+fn sign_in(value: &str) -> Option<TokenBundle> {
+    serde_json::from_str(value).ok()
+}
+
+/// The bundle without its refresh token, or None when it holds none.
+fn without_refresh_token(value: &str) -> Option<String> {
+    let mut bundle = sign_in(value)?;
+    bundle.refresh_token.take()?;
+    bundle.to_keyring_value().ok()
+}
+
 impl KeyringStore for OsKeyringOnly {
+    /// A sign-in that an earlier CLI stored with a refresh token is revoked in
+    /// Clerk and removed on first read, so no refresh token outlives the
+    /// upgrade. The person signs in once more.
     fn get(&self, service: &str, account: &str) -> Result<Option<String>, CliError> {
-        match self.os() {
-            Some(os) => os.get(service, account),
-            None => Ok(None),
+        let Some(os) = self.os() else { return Ok(None) };
+        let value = os.get(service, account)?;
+        match value.as_deref().and_then(sign_in) {
+            Some(bundle) if bundle.refresh_token.is_some() => {
+                let revoked = revoke_in_clerk(&bundle);
+                os.delete(service, account)?;
+                match revoked {
+                    Ok(()) => eprintln!(
+                        "note: this CLI no longer keeps sign-ins past a day, so it ended your earlier sign-in. Run `lorikeet auth login` again."
+                    ),
+                    Err(e) => eprintln!(
+                        "warning: this CLI no longer keeps sign-ins past a day. It removed your earlier sign-in from this computer but couldn't end it in Clerk ({e}). Run `lorikeet auth login` again."
+                    ),
+                }
+                Ok(None)
+            }
+            _ => Ok(value),
         }
     }
+    /// Never stores a refresh token.
     fn set(&self, service: &str, account: &str, value: &str) -> Result<(), CliError> {
         match self.os() {
-            Some(os) => os.set(service, account, value),
+            Some(os) => os.set(service, account, &without_refresh_token(value).unwrap_or_else(|| value.to_string())),
             None => Err(CliError::Auth(NO_KEYRING.to_string())),
         }
     }
+    /// `auth logout` ends a stored sign-in in Clerk before it forgets it.
     fn delete(&self, service: &str, account: &str) -> Result<(), CliError> {
-        match self.os() {
-            Some(os) => os.delete(service, account),
-            None => Ok(()),
+        let Some(os) = self.os() else { return Ok(()) };
+        if let Some(bundle) = os.get(service, account)?.as_deref().and_then(sign_in) {
+            match revoke_in_clerk(&bundle) {
+                Ok(()) => eprintln!("Ended this CLI sign-in in Clerk. Your web sign-in is unaffected."),
+                Err(e) => eprintln!(
+                    "warning: couldn't end this sign-in in Clerk ({e}). It is removed from this computer and expires within a day."
+                ),
+            }
         }
+        os.delete(service, account)
     }
     fn backend_label(&self) -> String {
         match self.os() {
@@ -196,11 +237,66 @@ impl KeyringStore for OsKeyringOnly {
     }
 }
 
+/// The Clerk issuer and the CLI's OAuth client ID there, read once from the
+/// shell's environment: `login_flow` runs before `CliApp::run` loads a `.env`,
+/// so a planted `.env` can't send a token to its own issuer on logout or
+/// upgrade.
+fn clerk_client() -> (String, String) {
+    static CLIENT: OnceLock<(String, String)> = OnceLock::new();
+    CLIENT
+        .get_or_init(|| {
+            let app = clerk_app(&base_url());
+            let issuer = env("LORIKEET_CLERK_ISSUER").unwrap_or_else(|| app.issuer.to_string());
+            let client_id = env("LORIKEET_CLERK_CLIENT_ID").unwrap_or_else(|| app.client_id.to_string());
+            (issuer, client_id)
+        })
+        .clone()
+}
+
+/// Revokes a sign-in's tokens at Clerk's revocation endpoint (RFC 7009), the
+/// CLI's own grant only: a web session is a separate sign-in. Best effort: a
+/// failure is the caller's to report.
+fn revoke_in_clerk(bundle: &TokenBundle) -> Result<(), String> {
+    let (issuer, client_id) = clerk_client();
+    let mut tokens = vec![(bundle.access_token.clone(), "access_token")];
+    if let Some(refresh) = &bundle.refresh_token {
+        tokens.push((refresh.clone(), "refresh_token"));
+    }
+    // Its own thread and runtime, as the caller may or may not be inside one.
+    std::thread::spawn(move || -> Result<(), String> {
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .map_err(|e| e.to_string())?;
+        runtime.block_on(async {
+            let http = reqwest::Client::builder()
+                .connect_timeout(std::time::Duration::from_secs(10))
+                .timeout(std::time::Duration::from_secs(15))
+                .build()
+                .map_err(|e| e.to_string())?;
+            for (token, hint) in tokens {
+                let form = [("token", token.as_str()), ("token_type_hint", hint), ("client_id", client_id.as_str())];
+                let resp = http
+                    .post(format!("{issuer}/oauth/token/revoke"))
+                    .form(&form)
+                    .send()
+                    .await
+                    .map_err(|e| e.to_string())?;
+                if !resp.status().is_success() {
+                    return Err(format!("Clerk answered {}", resp.status()));
+                }
+            }
+            Ok(())
+        })
+    })
+    .join()
+    .unwrap_or_else(|_| Err("the revocation thread panicked".to_string()))
+}
+
 pub fn login_flow() -> PkceLoginFlow {
     let base = base_url();
     let app = clerk_app(&base);
-    let issuer = env("LORIKEET_CLERK_ISSUER").unwrap_or_else(|| app.issuer.to_string());
-    let client_id = env("LORIKEET_CLERK_CLIENT_ID").unwrap_or_else(|| app.client_id.to_string());
+    let (issuer, client_id) = clerk_client();
     // Clerk issues the token for this region's API, and the API refuses a
     // token issued for any other resource.
     let resource = [("resource", format!("{base}/v1"))];
@@ -214,8 +310,7 @@ pub fn login_flow() -> PkceLoginFlow {
         .token_url(format!("{issuer}/oauth/token"))
         .scopes(SCOPES)
         .authorization_params(resource.clone())
-        .token_params(resource.clone())
-        .refresh_params(resource)
+        .token_params(resource)
         .success_redirect_url(signed_in("success"))
         .error_redirect_url(signed_in("error"))
 }
