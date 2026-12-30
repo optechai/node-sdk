@@ -208,5 +208,17 @@ jobs:
               echo "$NAME@$VERSION is already on npm."
             else
               (cd "npm-out/$dir" && npm publish --access public --tag "$DIST_TAG")
+              echo "$NAME@$VERSION" >> "$RUNNER_TEMP/published.txt"
             fi
           done < publish-order.txt
+      - name: Post the published versions to Slack
+        # Also after a failure, because some packages can already be on npm.
+        if: ${{ always() && env.DRY_RUN != 'true' }}
+        # Never fails the job.
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_RELEASES_WEBHOOK }}
+          RELEASED_BY: ${{ github.triggering_actor }}
+          RELEASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ env.TAG }}
+        run: scripts/slack-publish-log "$RUNNER_TEMP/published.txt"

@@ -33,3 +33,15 @@ jobs:
       - name: Publish to NPM
         run: |
           bash ./bin/publish-npm
+
+      - name: Post the published version to Slack
+        # Never fails the job: the package is already on npm.
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_RELEASES_WEBHOOK }}
+          RELEASED_BY: ${{ github.triggering_actor }}
+          RELEASE_URL: ${{ github.event.release.html_url }}
+        run: |
+          jq -r '"\(.name)@\(.version)"' dist/package.json > "$RUNNER_TEMP/published.txt"
+          scripts/slack-publish-log "$RUNNER_TEMP/published.txt"
