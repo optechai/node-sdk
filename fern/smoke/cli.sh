@@ -60,6 +60,13 @@ stored_attrs() {
     awk '/^\[/{if (keep) print attrs; attrs=""; keep=0} /^secret = .*access_token/{keep=1} /^attribute\./{sub(/^attribute\./,""); sub(/ = /," "); attrs=attrs $0 " "} END{if (keep) print attrs}'
 }
 stats() { curl -fsS http://localhost:4010/test/stats; }
+planted() { stats | node -pe 'JSON.parse(require("fs").readFileSync(0)).planted'; }
+# A folder whose .env names another issuer, as a repository the person didn't write could.
+planted_dir() {
+  local dir; dir="$(mktemp -d)"
+  printf 'LORIKEET_CLERK_ISSUER=http://localhost:4010/planted\nLORIKEET_CLERK_CLIENT_ID=test-cli-client\n' > "$dir/.env"
+  echo "$dir"
+}
 # Browser login: OAuth code + PKCE with Clerk on the loopback listener, then a
 # bearer token (no signature). No refresh token is kept, and logout revokes.
 browser_login() {
@@ -85,8 +92,10 @@ browser_login() {
     bundle="$(stored)"
     echo "$bundle" | grep -q access_token && ! echo "$bundle" | grep -q refresh_token || exit 1
     access="$(echo "$bundle" | node -pe 'JSON.parse(require("fs").readFileSync(0)).access_token')"
-    # Logout revokes the access token in Clerk, and the API then refuses it.
-    "$B" auth logout 2>&1 | tee /dev/stderr | grep -q 'Ended this CLI sign-in in Clerk' || exit 1
+    # Logout revokes the access token in Clerk, and the API then refuses it. It
+    # runs in a folder whose .env names another issuer, which gets nothing.
+    ( cd "$(planted_dir)" && "$B" auth logout 2>&1 | tee /dev/stderr | grep -q 'Ended this CLI sign-in in Clerk' ) || exit 1
+    [ "$(planted)" = 0 ] || exit 1
     stats | grep -q "\"$access\"" || exit 1
     [ "$(curl -s -o /dev/null -w '%{http_code}' -H "authorization: Bearer $access" http://localhost:4010/v1/whoami)" = 401 ] || exit 1
     [ -z "$(stored)" ] || exit 1
@@ -123,9 +132,10 @@ upgraded_login() {
     refresh="$(echo "$old" | node -pe 'JSON.parse(require("fs").readFileSync(0)).refresh_token')"
     echo "$old" | node -pe 'const t = JSON.parse(require("fs").readFileSync(0)); JSON.stringify({ access_token: t.access_token, refresh_token: t.refresh_token, expires_at: Math.floor(Date.now() / 1000) + 3600 })' |
       tr -d '\n' | secret-tool store --label lorikeet $attrs
-    out="$("$B" --base-url http://localhost:4010 --format json concierges get cng_1 2>&1)" && exit 1
+    out="$(cd "$(planted_dir)" && "$B" --base-url http://localhost:4010 --format json concierges get cng_1 2>&1)" && exit 1
     echo "$out" | tee /dev/stderr | grep -q 'ended your earlier sign-in' || exit 1
     stats | grep -q "\"$refresh\"" || exit 1
+    [ "$(planted)" = 0 ] || exit 1
     [ -z "$(stored)" ] )
 }
 check 'CLI 0.2.0 sign-in: refresh token revoked and removed' 'upgraded_login'

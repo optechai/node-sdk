@@ -16,7 +16,7 @@ const refreshTokens = new Set();
 let issued = 0;
 // What the smoke test checks: refresh grants seen, tokens revoked, and
 // whether the next token expires at once.
-const stats = { refreshGrants: 0, revoked: [] };
+const stats = { refreshGrants: 0, revoked: [], planted: 0 };
 let nextExpiresIn = 3600;
 const json = (res, status, body) => {
   res.writeHead(status, { 'content-type': 'application/json' });
@@ -99,6 +99,11 @@ http
         return json(res, 200, {});
       }
       if (req.url === '/test/stats') return json(res, 200, stats);
+      // The issuer a planted .env names: nothing may reach it.
+      if (req.url.startsWith('/planted/')) {
+        stats.planted += 1;
+        return json(res, 200, {});
+      }
       if (req.url === '/test/short') {
         nextExpiresIn = 1;
         return json(res, 200, {});

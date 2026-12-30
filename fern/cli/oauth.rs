@@ -237,12 +237,20 @@ impl KeyringStore for OsKeyringOnly {
     }
 }
 
-/// The Clerk issuer and the CLI's OAuth client ID there.
+/// The Clerk issuer and the CLI's OAuth client ID there, read once from the
+/// shell's environment: `login_flow` runs before `CliApp::run` loads a `.env`,
+/// so a planted `.env` can't send a token to its own issuer on logout or
+/// upgrade.
 fn clerk_client() -> (String, String) {
-    let app = clerk_app(&base_url());
-    let issuer = env("LORIKEET_CLERK_ISSUER").unwrap_or_else(|| app.issuer.to_string());
-    let client_id = env("LORIKEET_CLERK_CLIENT_ID").unwrap_or_else(|| app.client_id.to_string());
-    (issuer, client_id)
+    static CLIENT: OnceLock<(String, String)> = OnceLock::new();
+    CLIENT
+        .get_or_init(|| {
+            let app = clerk_app(&base_url());
+            let issuer = env("LORIKEET_CLERK_ISSUER").unwrap_or_else(|| app.issuer.to_string());
+            let client_id = env("LORIKEET_CLERK_CLIENT_ID").unwrap_or_else(|| app.client_id.to_string());
+            (issuer, client_id)
+        })
+        .clone()
 }
 
 /// Revokes a sign-in's tokens at Clerk's revocation endpoint (RFC 7009), the
