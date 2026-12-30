@@ -20,6 +20,13 @@ help_lists_whoami() {
 }
 check 'whoami is in the help, its group is not' 'help_lists_whoami'
 check 'whoami names the API key' 'run whoami | tee /dev/stderr | grep -q test-client'
+whoami_table() {
+  local out; out="$("$B" --base-url http://localhost:4010 --format table whoami)"
+  echo "$out" >&2
+  grep -qE '^workspace\.name +Acme' <<<"$out" && grep -qE '^scopes\.tickets +read' <<<"$out"
+}
+check 'whoami table shows the whole reply, not only the scopes' 'whoami_table'
+check 'whoami JSON keeps scopes as a list' 'run whoami | grep -q "\"tickets:read\""'
 check 'whoami as a flag value stays a value' 'run concierges create --name whoami --description Billing | grep -q whoami'
 # A refused credential is an error, not an empty answer.
 refused() {
