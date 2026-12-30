@@ -34,8 +34,11 @@ routes that need other credentials (security events).
 
 ## Names
 
-`scripts/fern-names.mjs` gives every operation a group and a method name: the v3 name
-(`fern/v3-api.md`) or an entry in `EXTRA`, then the 4.1 rename in `scripts/fern-renames.mjs`.
+Each route in `optechai/support` declares its name: `@PublicApi({ sdk: 'guardrails.discardDraft' })`,
+or `sdk: false` for a route outside the SDK. The spec carries it as `x-fern-sdk-group-name` and
+`x-fern-sdk-method-name`, and `scripts/fern-names.mjs` reads it from there. For an operation with no
+name in the spec, the script falls back to the v3 name (`fern/v3-api.md`) or an entry in `EXTRA`,
+then the 4.1 rename in `scripts/fern-renames.mjs`. The fallback goes when the pinned spec has every name.
 It writes method names in kebab case. Fern gives the SDK the camel-case form (`discardDraft`)
 and the CLI the kebab-case form (`discard-draft`), so the two surfaces always match.
 
