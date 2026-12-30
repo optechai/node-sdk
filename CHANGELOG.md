@@ -1,5 +1,27 @@
 # Changelog
 
+## 4.4.0
+
+### Added
+
+* **tables:** `tables` and `tables.rows` methods list, create, read and update tables and their rows. `tables.rows.createBatch` adds many rows in one call, and `tables.rows.delete` removes a row.
+* **qaChecks:** methods for QA checks: drafts, versions, publishing and test runs (#270).
+* **conversations.teamChat:** methods for the team chat of a conversation, with `streamEvents` for live updates (#265).
+* **guardrails, tools:** `testRuns.create` and `testRuns.get`.
+* **conversations.voice:** `voice.attachments.create` shares files with a call.
+* **insights, account:** `insights.metrics` (#262) and `account.whoami` (#269).
+* **messages:** a ticket message has `components` and `quickReplies`.
+
+### Changed
+
+* **spec:** regenerated from the current public API spec (#275).
+* **messages:** `TicketMessageDto.attachments` holds `MessageAttachmentDto` items, which add the transcript of a customer's audio file.
+
+### Removed
+
+* **guardrails:** `guardrails.publish` no longer takes `testOverrideReason`. The API refuses it.
+* **security events:** the `customer.viewed_unmasked` event type.
+
 ## 4.3.0
 
 ### Added
