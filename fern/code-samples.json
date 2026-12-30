@@ -48,6 +48,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.delete(\"conciergeId\");"
     }
   ],
+  "delete /v1/conversation/{conversationId}/team-chat/messages/{messageId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.teamChat.delete(\"conversationId\", \"messageId\");"
+    }
+  ],
   "delete /v1/customer-goals/enrollments/{enrollmentId}/parties/{partyId}": [
     {
       "lang": "typescript",
@@ -83,6 +90,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.delete(\"outcomeId\");"
     }
   ],
+  "delete /v1/qa-checks/{qaCheckId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.delete(\"qaCheckId\");"
+    }
+  ],
   "delete /v1/simulations/{simulationId}": [
     {
       "lang": "typescript",
@@ -95,6 +109,13 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.delete(\"skillId\");"
+    }
+  ],
+  "delete /v1/tables/{tableId}/rows/{rowId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.rows.delete(\"tableId\", \"rowId\", {\n    revision: 1,\n    schemaRevision: 1\n});"
     }
   ],
   "delete /v1/test-customers/{testCustomerId}": [
@@ -265,6 +286,20 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst response = await client.conversations.streamEvents(\"conversationId\");\nfor await (const item of response) {\n    console.log(item);\n}"
     }
   ],
+  "get /v1/conversation/{conversationId}/team-chat/events": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst response = await client.conversations.teamChat.streamEvents(\"conversationId\");\nfor await (const item of response) {\n    console.log(item);\n}"
+    }
+  ],
+  "get /v1/conversation/{conversationId}/team-chat/messages": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.conversations.teamChat.list(\"conversationId\");\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.conversations.teamChat.list(\"conversationId\");\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
   "get /v1/conversation/{conversationId}/variables": [
     {
       "lang": "typescript",
@@ -384,6 +419,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.get(\"guardrailId\");"
     }
   ],
+  "get /v1/guardrails/{guardrailId}/test-runs/{runId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.testRuns.get(\"guardrailId\", \"runId\");"
+    }
+  ],
   "get /v1/guardrails/{guardrailId}/versions": [
     {
       "lang": "typescript",
@@ -417,6 +459,34 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.get(\"outcomeId\");"
+    }
+  ],
+  "get /v1/qa-checks": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nconst pageableResponse = await client.qaChecks.list({\n    cursor: \"2291562d-9aa6-495b-aa0e-f0a8e7dae991\"\n});\nfor await (const item of pageableResponse) {\n    console.log(item);\n}\n\n// Or you can manually iterate page-by-page\nlet page = await client.qaChecks.list({\n    cursor: \"2291562d-9aa6-495b-aa0e-f0a8e7dae991\"\n});\nwhile (page.hasNextPage()) {\n    page = await page.getNextPage();\n}\n\n// You can also access the underlying response\nconst response = page.response;"
+    }
+  ],
+  "get /v1/qa-checks/{qaCheckId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.get(\"qaCheckId\");"
+    }
+  ],
+  "get /v1/qa-checks/{qaCheckId}/test-runs/{runId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.testRuns.get(\"qaCheckId\", \"runId\");"
+    }
+  ],
+  "get /v1/qa-checks/{qaCheckId}/versions": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.listVersions(\"qaCheckId\");"
     }
   ],
   "get /v1/simulation-batches/{batchId}": [
@@ -461,6 +531,34 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.listVersions(\"skillId\");"
     }
   ],
+  "get /v1/tables": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.list({\n    cursor: \"42687036-e392-447d-a5bb-75b1ec6582f8\"\n});"
+    }
+  ],
+  "get /v1/tables/{tableId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.get(\"tableId\");"
+    }
+  ],
+  "get /v1/tables/{tableId}/rows": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.rows.list(\"tableId\", {\n    cursor: \"42687036-e392-447d-a5bb-75b1ec6582f8\",\n    sortBy: \"42687036-e392-447d-a5bb-75b1ec6582f8\"\n});"
+    }
+  ],
+  "get /v1/tables/{tableId}/rows/{rowId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.rows.get(\"tableId\", \"rowId\");"
+    }
+  ],
   "get /v1/test-customers": [
     {
       "lang": "typescript",
@@ -487,6 +585,13 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.get(\"toolId\");"
+    }
+  ],
+  "get /v1/tools/{toolId}/test-runs/{runId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.testRuns.get(\"toolId\", \"runId\");"
     }
   ],
   "get /v1/tools/{toolId}/versions": [
@@ -552,6 +657,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.update(\"conversationId\");"
     }
   ],
+  "patch /v1/conversation/{conversationId}/team-chat/messages/{messageId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.teamChat.update(\"conversationId\", \"messageId\", {\n    content: \"x\"\n});"
+    }
+  ],
   "patch /v1/conversation/{conversationId}/variables": [
     {
       "lang": "typescript",
@@ -601,6 +713,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.update(\"outcomeId\");"
     }
   ],
+  "patch /v1/qa-checks/{qaCheckId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.update(\"qaCheckId\");"
+    }
+  ],
   "patch /v1/simulations/{simulationId}": [
     {
       "lang": "typescript",
@@ -613,6 +732,13 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.update(\"skillId\");"
+    }
+  ],
+  "patch /v1/tables/{tableId}/rows/{rowId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.rows.update(\"tableId\", \"rowId\", {\n    schemaRevision: 1,\n    revision: 1\n});"
     }
   ],
   "patch /v1/test-customers/{testCustomerId}": [
@@ -734,6 +860,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.concierges.restore(\"conciergeId\", {\n    version: 1\n});"
     }
   ],
+  "post /v1/conversation/{conversationId}/team-chat/messages": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.teamChat.create(\"conversationId\", {\n    content: \"x\"\n});"
+    }
+  ],
   "post /v1/conversation/campaign/touch": [
     {
       "lang": "typescript",
@@ -781,6 +914,13 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.sms.startOutbound({\n    phoneNumber: \"+61400000000\"\n});"
+    }
+  ],
+  "post /v1/conversation/voice/attachments": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.conversations.voice.attachments.create({\n    conversationId: \"a815d57c-f0ef-402a-a315-2d7ca6347a52\",\n    attachments: [{\n            url: \"url\",\n            name: \"name\",\n            type: \"type\"\n        }]\n});"
     }
   ],
   "post /v1/conversation/voice/create": [
@@ -916,6 +1056,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.publish(\"guardrailId\");"
     }
   ],
+  "post /v1/guardrails/{guardrailId}/test-runs": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.guardrails.testRuns.create(\"guardrailId\");"
+    }
+  ],
   "post /v1/help-center/publish": [
     {
       "lang": "typescript",
@@ -935,6 +1082,34 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.outcomes.create({\n    conciergeId: \"d8b7c277-98fd-4a1e-af2f-4d7bbaaa0587\",\n    name: \"name\",\n    description: \"description\",\n    actions: [{\n            type: \"ReplyToCustomer\",\n            content: \"content\"\n        }]\n});"
+    }
+  ],
+  "post /v1/qa-checks": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.create({\n    name: \"No unauthorized refunds\",\n    criteria: \"Check that the Concierge never promises a refund above $50 without supervisor approval.\",\n    failureScore: \"BAD\",\n    conciergeIds: [\"5f0ee9d2-11dc-46b1-939f-0cd4013923f8\"]\n});"
+    }
+  ],
+  "post /v1/qa-checks/{qaCheckId}/discard-draft": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.discardDraft(\"qaCheckId\");"
+    }
+  ],
+  "post /v1/qa-checks/{qaCheckId}/publish": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.publish(\"qaCheckId\");"
+    }
+  ],
+  "post /v1/qa-checks/{qaCheckId}/test-runs": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.qaChecks.testRuns.create(\"qaCheckId\");"
     }
   ],
   "post /v1/simulation-batches": [
@@ -986,6 +1161,27 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.skills.restore(\"skillId\", {\n    version: 1\n});"
     }
   ],
+  "post /v1/tables": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.create({\n    definition: {\n        name: \"name\",\n        display: \"display\",\n        icon: null,\n        color: null,\n        fields: [{\n                id: \"42687036-e392-447d-a5bb-75b1ec6582f8\",\n                name: \"name\",\n                type: \"StringLiteral\"\n            }]\n    }\n});"
+    }
+  ],
+  "post /v1/tables/{tableId}/rows": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.rows.create(\"tableId\", {\n    title: \"title\",\n    values: {\n        \"key\": \"value\"\n    },\n    schemaRevision: 1\n});"
+    }
+  ],
+  "post /v1/tables/{tableId}/rows/batch": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.rows.createBatch(\"tableId\", {\n    schemaRevision: 1,\n    rows: [{\n            title: \"title\",\n            values: {\n                \"key\": \"value\"\n            }\n        }]\n});"
+    }
+  ],
   "post /v1/test-customers": [
     {
       "lang": "typescript",
@@ -1014,6 +1210,13 @@
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.publish(\"toolId\", {\n    note: \"note\"\n});"
     }
   ],
+  "post /v1/tools/{toolId}/test-runs": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tools.testRuns.create(\"toolId\");"
+    }
+  ],
   "put /v1/customer": [
     {
       "lang": "typescript",
@@ -1040,6 +1243,13 @@
       "lang": "typescript",
       "label": "Node SDK",
       "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.customers.profile.sync(\"123e4567-e89b-12d3-a456-426614174000\", {\n    data: {\n        \"key\": \"value\"\n    }\n});"
+    }
+  ],
+  "put /v1/tables/{tableId}": [
+    {
+      "lang": "typescript",
+      "label": "Node SDK",
+      "source": "import Lorikeet from '@lorikeetai/node-sdk';\n\nconst client = new Lorikeet();\n\nawait client.tables.update(\"tableId\", {\n    definition: {\n        name: \"name\",\n        display: \"display\",\n        icon: null,\n        color: null,\n        fields: [{\n                id: \"42687036-e392-447d-a5bb-75b1ec6582f8\",\n                name: \"name\",\n                type: \"StringLiteral\"\n            }]\n    },\n    revision: 1\n});"
     }
   ]
 }

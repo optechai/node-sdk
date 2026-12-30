@@ -28,6 +28,7 @@ export namespace Channel {
         liveVersion: number | null;
         /** The number of the draft version, or null when there is no draft. */
         draftVersion: number | null;
+        customComponents: Lorikeet.CustomComponents;
         /** The key of the chat widget. It is safe to put in a browser. Null when the channel has no Lorikeet chat widget. */
         publicKey: string | null;
         /** The environment of the chat widget, or null when there is no widget. */

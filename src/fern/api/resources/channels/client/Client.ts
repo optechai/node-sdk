@@ -380,7 +380,7 @@ export class ChannelsClient {
     }
 
     /**
-     * `displayName` changes at once. `conciergeId` changes the draft, which goes live when you publish it.
+     * `displayName` changes at once. `conciergeId` and `customComponents` change the draft, which goes live when you publish it.
      *
      * @param {string} channelId
      * @param {Lorikeet.UpdateChannelRequest} request

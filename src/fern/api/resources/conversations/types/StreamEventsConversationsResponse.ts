@@ -13,6 +13,9 @@ export type StreamEventsConversationsResponse =
      * A streaming message is complete. No more deltas follow. */
     | Lorikeet.StreamEventsConversationsResponse.MessageCompleted
     /**
+     * Audio files on a customer's message were transcribed after the message was created. Where transcript statuses are on, it is also sent when transcription fails, so a client waiting on a `pending` transcript gets `ready` or `unavailable`. */
+    | Lorikeet.StreamEventsConversationsResponse.MessageTranscribed
+    /**
      * The agent handed the conversation to a human. */
     | Lorikeet.StreamEventsConversationsResponse.ConversationEscalated
     /**
@@ -53,7 +56,10 @@ export namespace StreamEventsConversationsResponse {
             pending: boolean;
             createdAt: string;
             attachments: Data.Attachments.Item[];
+            /** Choices the agent offered with its reply, for your UI to show as buttons. When the customer picks one, send its `payload`, or its `label` when it has none, as the customer's next message, with `origin` set to `{ type: 'quick_reply', messageId }` for this message. Show them only while this is the latest message in the conversation. A reply that streams in as message.delta events gets its choices on message.completed instead. Empty until Lorikeet turns on quick replies for your workspace's API chats; the agent then offers choices on its own. */
             quickReplies: Data.QuickReplies.Item[];
+            /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+            components: Lorikeet.StreamEventsConversationsResponseMessageCreatedDataComponentsItem[];
             /** The display name of a human agent. Only on human_agent messages. */
             authorName?: string | undefined;
         }
@@ -76,6 +82,20 @@ export namespace StreamEventsConversationsResponse {
                     name: string;
                     /** The MIME type. */
                     type: string;
+                    /** The speech in a customer's audio file, such as a voice note. Present only when `transcriptStatus` is `ready`. */
+                    transcript?: string | undefined;
+                    /** Whether the transcript of a customer's audio file is ready. `pending`: transcription has not run yet; it runs when the agent takes the customer's turn, and a `message.transcribed` event follows. It stays pending if the agent does not take the turn, such as after a handoff to a human. `ready`: `transcript` holds the text. `unavailable`: there will be no transcript, because transcription failed, heard no speech, or is off in workspaces that keep data in Australia. Only on audio files the customer sent, in workspaces where Lorikeet has turned transcript statuses on. */
+                    transcriptStatus?: Item.TranscriptStatus | undefined;
+                }
+
+                export namespace Item {
+                    /** Whether the transcript of a customer's audio file is ready. `pending`: transcription has not run yet; it runs when the agent takes the customer's turn, and a `message.transcribed` event follows. It stays pending if the agent does not take the turn, such as after a handoff to a human. `ready`: `transcript` holds the text. `unavailable`: there will be no transcript, because transcription failed, heard no speech, or is off in workspaces that keep data in Australia. Only on audio files the customer sent, in workspaces where Lorikeet has turned transcript statuses on. */
+                    export const TranscriptStatus = {
+                        Pending: "pending",
+                        Ready: "ready",
+                        Unavailable: "unavailable",
+                    } as const;
+                    export type TranscriptStatus = (typeof TranscriptStatus)[keyof typeof TranscriptStatus];
                 }
             }
 
@@ -134,6 +154,10 @@ export namespace StreamEventsConversationsResponse {
             role: Data.Role;
             /** The whole message text, so a client that missed deltas still has it. */
             content: string;
+            /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+            components: Lorikeet.StreamEventsConversationsResponseMessageCompletedDataComponentsItem[];
+            /** Quick-reply choices attached to the completed message, when any. Absent until Lorikeet turns on quick replies for your workspace's API chats. */
+            quickReplies?: Data.QuickReplies.Item[] | undefined;
         }
 
         export namespace Data {
@@ -144,6 +168,69 @@ export namespace StreamEventsConversationsResponse {
                 HumanAgent: "human_agent",
             } as const;
             export type Role = (typeof Role)[keyof typeof Role];
+            export type QuickReplies = QuickReplies.Item[];
+
+            export namespace QuickReplies {
+                export interface Item {
+                    /** The button text. */
+                    label: string;
+                    /** The text to send when the customer picks it. Defaults to the label. */
+                    payload?: string | undefined;
+                }
+            }
+        }
+    }
+
+    export interface MessageTranscribed {
+        type: "message.transcribed";
+        conversationId: string;
+        createdAt: string;
+        data: StreamEventsConversationsResponseMessageTranscribed.Data;
+    }
+
+    export namespace StreamEventsConversationsResponseMessageTranscribed {
+        export interface Data {
+            messageId: string;
+            /** Who wrote the message: the customer, the AI agent, or a human agent on your team. */
+            role: Data.Role;
+            /** All the message's attachments, each audio file with its `transcriptStatus` and, when `ready`, its `transcript`. */
+            attachments: Data.Attachments.Item[];
+        }
+
+        export namespace Data {
+            /** Who wrote the message: the customer, the AI agent, or a human agent on your team. */
+            export const Role = {
+                Customer: "customer",
+                Agent: "agent",
+                HumanAgent: "human_agent",
+            } as const;
+            export type Role = (typeof Role)[keyof typeof Role];
+            export type Attachments = Attachments.Item[];
+
+            export namespace Attachments {
+                export interface Item {
+                    /** Where to download the file. */
+                    url: string;
+                    /** The file name. */
+                    name: string;
+                    /** The MIME type. */
+                    type: string;
+                    /** The speech in a customer's audio file, such as a voice note. Present only when `transcriptStatus` is `ready`. */
+                    transcript?: string | undefined;
+                    /** Whether the transcript of a customer's audio file is ready. `pending`: transcription has not run yet; it runs when the agent takes the customer's turn, and a `message.transcribed` event follows. It stays pending if the agent does not take the turn, such as after a handoff to a human. `ready`: `transcript` holds the text. `unavailable`: there will be no transcript, because transcription failed, heard no speech, or is off in workspaces that keep data in Australia. Only on audio files the customer sent, in workspaces where Lorikeet has turned transcript statuses on. */
+                    transcriptStatus?: Item.TranscriptStatus | undefined;
+                }
+
+                export namespace Item {
+                    /** Whether the transcript of a customer's audio file is ready. `pending`: transcription has not run yet; it runs when the agent takes the customer's turn, and a `message.transcribed` event follows. It stays pending if the agent does not take the turn, such as after a handoff to a human. `ready`: `transcript` holds the text. `unavailable`: there will be no transcript, because transcription failed, heard no speech, or is off in workspaces that keep data in Australia. Only on audio files the customer sent, in workspaces where Lorikeet has turned transcript statuses on. */
+                    export const TranscriptStatus = {
+                        Pending: "pending",
+                        Ready: "ready",
+                        Unavailable: "unavailable",
+                    } as const;
+                    export type TranscriptStatus = (typeof TranscriptStatus)[keyof typeof TranscriptStatus];
+                }
+            }
         }
     }
 

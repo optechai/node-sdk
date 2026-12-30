@@ -10,6 +10,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as Lorikeet from "../../../index.js";
+import { TestRunsClient } from "../resources/testRuns/client/Client.js";
 
 export declare namespace ToolsClient {
     export type Options = BaseClientOptions;
@@ -19,9 +20,14 @@ export declare namespace ToolsClient {
 
 export class ToolsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ToolsClient.Options>;
+    protected _testRuns: TestRunsClient | undefined;
 
     constructor(options: ToolsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get testRuns(): TestRunsClient {
+        return (this._testRuns ??= new TestRunsClient(this._options));
     }
 
     /**
