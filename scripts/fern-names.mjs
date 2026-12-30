@@ -288,7 +288,9 @@ for (const [p, item] of Object.entries(spec.paths).sort(([a], [b]) => a.localeCo
 }
 if (missing.length) {
   console.error(
-    `No SDK name for: ${missing.join(', ')}. Name them on the route in optechai/support, with @PublicApi({ sdk: 'group.method' }).`,
+    `No SDK name for: ${missing.join(
+      ', ',
+    )}. Name them on the route in optechai/support, with @PublicApi({ sdk: 'group.method' }).`,
   );
   process.exit(1);
 }
