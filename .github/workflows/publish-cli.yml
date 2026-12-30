@@ -71,7 +71,7 @@ jobs:
           perl -0pi -e 's/(name = "fern-cli-sdk"\nversion = )"0\.0\.0"/$1"$ENV{VERSION}"/' Cargo.lock
           grep -A2 '^name = "fern-cli-sdk"' Cargo.toml Cargo.lock | grep -q "\"$VERSION\"" || { echo "::error::Version not set"; exit 1; }
       - name: Install an OS keyring (Secret Service) for the login checks
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dbus gnome-keyring
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dbus gnome-keyring libsecret-tools
       - name: Smoke test (signing, SSE, browser login, no-keyring refusal)
         run: |
           (cd .fern-out/cli && cargo build --locked)
