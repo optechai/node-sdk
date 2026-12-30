@@ -285,6 +285,32 @@ paths:
         resumable: true
         terminator: "[LORIKEET_STREAM_END]"
       parameters: [{"name":"Last-Event-ID","in":"header","description":"Resume after this event ID. Browsers send it on reconnect. Takes precedence over the lastEventId query parameter.","required":false,"schema":{"type":"string"},"x-fern-parameter-name":"lastEventIdHeader"},{"name":"lastEventId","required":false,"in":"query","description":"Resume after this event ID. Same as the Last-Event-ID header, for clients that cannot set headers.","schema":{"type":"string"}},{"name":"types","required":false,"in":"query","description":"Comma-separated event categories to receive: message, conversation, agent, wait_time. Defaults to all. stream.reset is always sent.","schema":{"type":"string"}},{"name":"conversationId","required":true,"in":"path","description":"The Lorikeet conversation ID","schema":{"format":"uuid"}}]
+  "/v1/conversation/{conversationId}/team-chat/events":
+    get:
+      x-fern-sdk-group-name: [conversations, teamChat]
+      x-fern-sdk-method-name: stream-events
+      x-fern-streaming:
+        format: sse
+        resumable: true
+        terminator: "[LORIKEET_STREAM_END]"
+  "/v1/conversation/{conversationId}/team-chat/messages":
+    get:
+      x-fern-sdk-group-name: [conversations, teamChat]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.messages
+    post:
+      x-fern-sdk-group-name: [conversations, teamChat]
+      x-fern-sdk-method-name: create
+  "/v1/conversation/{conversationId}/team-chat/messages/{messageId}":
+    patch:
+      x-fern-sdk-group-name: [conversations, teamChat]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [conversations, teamChat]
+      x-fern-sdk-method-name: delete
   "/v1/conversation/{conversationId}/variables":
     get:
       x-fern-sdk-group-name: [conversations, variables]
@@ -330,6 +356,10 @@ paths:
     post:
       x-fern-sdk-group-name: [conversations, sms]
       x-fern-sdk-method-name: start-outbound
+  "/v1/conversation/voice/attachments":
+    post:
+      x-fern-sdk-group-name: [conversations, voice, attachments]
+      x-fern-sdk-method-name: create
   "/v1/conversation/voice/create":
     post:
       x-fern-sdk-group-name: [conversations, voice]
@@ -512,6 +542,14 @@ paths:
     post:
       x-fern-sdk-group-name: [guardrails]
       x-fern-sdk-method-name: publish
+  "/v1/guardrails/{guardrailId}/test-runs":
+    post:
+      x-fern-sdk-group-name: [guardrails, testRuns]
+      x-fern-sdk-method-name: create
+  "/v1/guardrails/{guardrailId}/test-runs/{runId}":
+    get:
+      x-fern-sdk-group-name: [guardrails, testRuns]
+      x-fern-sdk-method-name: get
   "/v1/guardrails/{guardrailId}/versions":
     get:
       x-fern-sdk-group-name: [guardrails]
@@ -552,13 +590,48 @@ paths:
     delete:
       x-fern-sdk-group-name: [outcomes]
       x-fern-sdk-method-name: delete
-  "/v1/security-events":
+  "/v1/qa-checks":
     get:
-      x-fern-ignore: true
-  "/v1/showcases":
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.qaChecks
     post:
-      x-fern-ignore: true
-  "/v1/showcases/{code}":
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: create
+  "/v1/qa-checks/{qaCheckId}":
+    get:
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: delete
+  "/v1/qa-checks/{qaCheckId}/discard-draft":
+    post:
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: discard-draft
+  "/v1/qa-checks/{qaCheckId}/publish":
+    post:
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: publish
+  "/v1/qa-checks/{qaCheckId}/test-runs":
+    post:
+      x-fern-sdk-group-name: [qaChecks, testRuns]
+      x-fern-sdk-method-name: create
+  "/v1/qa-checks/{qaCheckId}/test-runs/{runId}":
+    get:
+      x-fern-sdk-group-name: [qaChecks, testRuns]
+      x-fern-sdk-method-name: get
+  "/v1/qa-checks/{qaCheckId}/versions":
+    get:
+      x-fern-sdk-group-name: [qaChecks]
+      x-fern-sdk-method-name: list-versions
+  "/v1/security-events":
     get:
       x-fern-ignore: true
   "/v1/simulation-batches":
@@ -631,6 +704,41 @@ paths:
     get:
       x-fern-sdk-group-name: [skills]
       x-fern-sdk-method-name: list-versions
+  "/v1/tables":
+    get:
+      x-fern-sdk-group-name: [tables]
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: [tables]
+      x-fern-sdk-method-name: create
+  "/v1/tables/{tableId}":
+    get:
+      x-fern-sdk-group-name: [tables]
+      x-fern-sdk-method-name: get
+    put:
+      x-fern-sdk-group-name: [tables]
+      x-fern-sdk-method-name: update
+  "/v1/tables/{tableId}/rows":
+    get:
+      x-fern-sdk-group-name: [tables, rows]
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: [tables, rows]
+      x-fern-sdk-method-name: create
+  "/v1/tables/{tableId}/rows/{rowId}":
+    get:
+      x-fern-sdk-group-name: [tables, rows]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [tables, rows]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [tables, rows]
+      x-fern-sdk-method-name: delete
+  "/v1/tables/{tableId}/rows/batch":
+    post:
+      x-fern-sdk-group-name: [tables, rows]
+      x-fern-sdk-method-name: create-batch
   "/v1/test-customers":
     get:
       x-fern-sdk-group-name: [testCustomers]
@@ -681,6 +789,14 @@ paths:
     post:
       x-fern-sdk-group-name: [tools]
       x-fern-sdk-method-name: publish
+  "/v1/tools/{toolId}/test-runs":
+    post:
+      x-fern-sdk-group-name: [tools, testRuns]
+      x-fern-sdk-method-name: create
+  "/v1/tools/{toolId}/test-runs/{runId}":
+    get:
+      x-fern-sdk-group-name: [tools, testRuns]
+      x-fern-sdk-method-name: get
   "/v1/tools/{toolId}/versions":
     get:
       x-fern-sdk-group-name: [tools]

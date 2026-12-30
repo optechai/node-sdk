@@ -193,6 +193,7 @@ export namespace ExportTicketsResponse {
                 AssignFailed: "assign-failed",
                 AssignTimeout: "assign-timeout",
                 BundleFailed: "bundle-failed",
+                ToolsOff: "tools-off",
                 UnreachedAgent: "unreached-agent",
             } as const;
             export type RolloutReason = (typeof RolloutReason)[keyof typeof RolloutReason];

@@ -7,6 +7,7 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface UpdateChannelRequest {
+    customComponents?: Lorikeet.ChannelCustomComponents;
     /** The Concierge that answers on the channel. It changes the draft. */
     conciergeId?: Lorikeet.AgentId;
     /** The new display name. It changes at once. */
