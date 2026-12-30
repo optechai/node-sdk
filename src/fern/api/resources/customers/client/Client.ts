@@ -661,4 +661,99 @@ export class CustomersClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v1/customer/token");
     }
+
+    /**
+     * Lists your customers, or searches them with `query`. Use `nextCursor` from the response to get the next page, with the same `query`. A search pages through its first 10,000 matches. A customer merged into another is left out. Requires server-to-server API credentials.
+     *
+     * @param {Lorikeet.ListCustomersRequest} request
+     * @param {CustomersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Lorikeet.BadRequestError}
+     * @throws {@link Lorikeet.ForbiddenError}
+     * @throws {@link errors.LorikeetError}
+     * @throws {@link errors.LorikeetTimeoutError}
+     *
+     * @example
+     *     await client.customers.list()
+     */
+    public async list(
+        request: Lorikeet.ListCustomersRequest = {},
+        requestOptions?: CustomersClient.RequestOptions,
+    ): Promise<core.Page<Lorikeet.CustomerSegmentMember, Lorikeet.ListCustomersResponse>> {
+        const list = core.HttpResponsePromise.interceptFunction(
+            async (
+                request: Lorikeet.ListCustomersRequest,
+            ): Promise<core.WithRawResponse<Lorikeet.ListCustomersResponse>> => {
+                const { limit, cursor, query } = request;
+                const _queryParams: Record<string, unknown> = {
+                    limit,
+                    cursor,
+                    query,
+                };
+                const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+                const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+                    _authRequest.headers,
+                    this._options?.headers,
+                    mergeOnlyDefinedHeaders({
+                        "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
+                        "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
+                    }),
+                    requestOptions?.headers,
+                );
+                const _response = await (this._options.fetcher ?? core.fetcher)({
+                    url: core.url.join(
+                        (await core.Supplier.get(this._options.baseUrl)) ??
+                            (await core.Supplier.get(this._options.environment)) ??
+                            environments.LorikeetEnvironment.Default,
+                        "v1/customers",
+                    ),
+                    method: "GET",
+                    headers: _headers,
+                    queryString: core.url
+                        .queryBuilder()
+                        .addMany(_queryParams)
+                        .mergeAdditional(requestOptions?.queryParams)
+                        .build(),
+                    timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+                    maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+                    abortSignal: requestOptions?.abortSignal,
+                    fetchFn: this._options?.fetch,
+                    logging: this._options.logging,
+                });
+                if (_response.ok) {
+                    return {
+                        data: _response.body as Lorikeet.ListCustomersResponse,
+                        rawResponse: _response.rawResponse,
+                    };
+                }
+                if (_response.error.reason === "status-code") {
+                    switch (_response.error.statusCode) {
+                        case 400:
+                            throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                        case 403:
+                            throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                        default:
+                            throw new errors.LorikeetError({
+                                statusCode: _response.error.statusCode,
+                                body: _response.error.body,
+                                rawResponse: _response.rawResponse,
+                            });
+                    }
+                }
+                return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v1/customers");
+            },
+        );
+        const dataWithRawResponse = await list(request).withRawResponse();
+        return new core.Page<Lorikeet.CustomerSegmentMember, Lorikeet.ListCustomersResponse>({
+            response: dataWithRawResponse.data,
+            rawResponse: dataWithRawResponse.rawResponse,
+            hasNextPage: (response) =>
+                response?.nextCursor != null &&
+                !(typeof response?.nextCursor === "string" && response?.nextCursor === ""),
+            getItems: (response) => response?.customers ?? [],
+            loadPage: (response) => {
+                return list(core.setObjectProperty(request, "cursor", response?.nextCursor));
+            },
+        });
+    }
 }

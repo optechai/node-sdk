@@ -392,10 +392,53 @@ paths:
     post:
       x-fern-sdk-group-name: [customerEvents]
       x-fern-sdk-method-name: ingest
+  "/v1/customer-goals":
+    get:
+      x-fern-sdk-group-name: [customerGoals]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.customerGoals
+    post:
+      x-fern-sdk-group-name: [customerGoals]
+      x-fern-sdk-method-name: create
+  "/v1/customer-goals/{customerGoalId}":
+    get:
+      x-fern-sdk-group-name: [customerGoals]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [customerGoals]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [customerGoals]
+      x-fern-sdk-method-name: delete
+  "/v1/customer-goals/{customerGoalId}/enrollments":
+    get:
+      x-fern-sdk-group-name: [customerGoals, enrollments]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.enrollments
+  "/v1/customer-goals/{customerGoalId}/launch":
+    post:
+      x-fern-sdk-group-name: [customerGoals]
+      x-fern-sdk-method-name: launch
   "/v1/customer-goals/enroll":
     post:
       x-fern-sdk-group-name: [customerGoals]
       x-fern-sdk-method-name: enroll
+  "/v1/customer-goals/enrollments/{enrollmentId}":
+    get:
+      x-fern-sdk-group-name: [customerGoals, enrollments]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [customerGoals, enrollments]
+      x-fern-sdk-method-name: reopen
+    delete:
+      x-fern-sdk-group-name: [customerGoals, enrollments]
+      x-fern-sdk-method-name: delete
   "/v1/customer-goals/enrollments/{enrollmentId}/parties":
     post:
       x-fern-sdk-group-name: [customerGoals, enrollments, parties]
@@ -513,6 +556,14 @@ paths:
     post:
       x-fern-sdk-group-name: [customers]
       x-fern-sdk-method-name: create-token
+  "/v1/customers":
+    get:
+      x-fern-sdk-group-name: [customers]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.customers
   "/v1/guardrails":
     get:
       x-fern-sdk-group-name: [guardrails]
@@ -573,6 +624,56 @@ paths:
     get:
       x-fern-sdk-group-name: [insights]
       x-fern-sdk-method-name: metrics
+  "/v1/integrations":
+    get:
+      x-fern-sdk-group-name: [integrations]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.integrations
+    post:
+      x-fern-sdk-group-name: [integrations]
+      x-fern-sdk-method-name: create
+  "/v1/integrations/{integrationId}":
+    get:
+      x-fern-sdk-group-name: [integrations]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [integrations]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [integrations]
+      x-fern-sdk-method-name: delete
+  "/v1/integrations/{integrationId}/endpoints":
+    get:
+      x-fern-sdk-group-name: [integrations, endpoints]
+      x-fern-sdk-method-name: list
+      x-fern-pagination:
+        cursor: $request.cursor
+        next_cursor: $response.nextCursor
+        results: $response.endpoints
+    post:
+      x-fern-sdk-group-name: [integrations, endpoints]
+      x-fern-sdk-method-name: create
+  "/v1/integrations/{integrationId}/endpoints/{endpointId}":
+    get:
+      x-fern-sdk-group-name: [integrations, endpoints]
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: [integrations, endpoints]
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: [integrations, endpoints]
+      x-fern-sdk-method-name: delete
+  "/v1/integrations/{integrationId}/endpoints/{endpointId}/publish":
+    post:
+      x-fern-sdk-group-name: [integrations, endpoints]
+      x-fern-sdk-method-name: publish
+  "/v1/integrations/{integrationId}/publish":
+    post:
+      x-fern-sdk-group-name: [integrations]
+      x-fern-sdk-method-name: publish
   "/v1/outcomes":
     get:
       x-fern-sdk-group-name: [outcomes]
@@ -739,6 +840,10 @@ paths:
     post:
       x-fern-sdk-group-name: [tables, rows]
       x-fern-sdk-method-name: create-batch
+  "/v1/teammates":
+    get:
+      x-fern-sdk-group-name: [teammates]
+      x-fern-sdk-method-name: list
   "/v1/test-customers":
     get:
       x-fern-sdk-group-name: [testCustomers]

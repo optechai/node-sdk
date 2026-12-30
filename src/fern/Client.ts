@@ -18,12 +18,14 @@ import { GuardrailsClient } from "./api/resources/guardrails/client/Client.js";
 import { HelpCenterClient } from "./api/resources/helpCenter/client/Client.js";
 import { IngestClient } from "./api/resources/ingest/client/Client.js";
 import { InsightsClient } from "./api/resources/insights/client/Client.js";
+import { IntegrationsClient } from "./api/resources/integrations/client/Client.js";
 import { OutcomesClient } from "./api/resources/outcomes/client/Client.js";
 import { QaChecksClient } from "./api/resources/qaChecks/client/Client.js";
 import { SimulationBatchesClient } from "./api/resources/simulationBatches/client/Client.js";
 import { SimulationsClient } from "./api/resources/simulations/client/Client.js";
 import { SkillsClient } from "./api/resources/skills/client/Client.js";
 import { TablesClient } from "./api/resources/tables/client/Client.js";
+import { TeammatesClient } from "./api/resources/teammates/client/Client.js";
 import { TestCustomersClient } from "./api/resources/testCustomers/client/Client.js";
 import { TicketsClient } from "./api/resources/tickets/client/Client.js";
 import { ToolsClient } from "./api/resources/tools/client/Client.js";
@@ -48,8 +50,10 @@ export class LorikeetClient {
     protected _brands: BrandsClient | undefined;
     protected _channels: ChannelsClient | undefined;
     protected _concierges: ConciergesClient | undefined;
+    protected _customerGoals: CustomerGoalsClient | undefined;
     protected _guardrails: GuardrailsClient | undefined;
     protected _helpCenter: HelpCenterClient | undefined;
+    protected _integrations: IntegrationsClient | undefined;
     protected _outcomes: OutcomesClient | undefined;
     protected _qaChecks: QaChecksClient | undefined;
     protected _simulations: SimulationsClient | undefined;
@@ -60,8 +64,8 @@ export class LorikeetClient {
     protected _tools: ToolsClient | undefined;
     protected _customers: CustomersClient | undefined;
     protected _customerEvents: CustomerEventsClient | undefined;
-    protected _customerGoals: CustomerGoalsClient | undefined;
     protected _customerSegments: CustomerSegmentsClient | undefined;
+    protected _teammates: TeammatesClient | undefined;
     protected _conversations: ConversationsClient | undefined;
     protected _insights: InsightsClient | undefined;
     protected _tickets: TicketsClient | undefined;
@@ -107,12 +111,20 @@ export class LorikeetClient {
         return (this._concierges ??= new ConciergesClient(this._options));
     }
 
+    public get customerGoals(): CustomerGoalsClient {
+        return (this._customerGoals ??= new CustomerGoalsClient(this._options));
+    }
+
     public get guardrails(): GuardrailsClient {
         return (this._guardrails ??= new GuardrailsClient(this._options));
     }
 
     public get helpCenter(): HelpCenterClient {
         return (this._helpCenter ??= new HelpCenterClient(this._options));
+    }
+
+    public get integrations(): IntegrationsClient {
+        return (this._integrations ??= new IntegrationsClient(this._options));
     }
 
     public get outcomes(): OutcomesClient {
@@ -155,12 +167,12 @@ export class LorikeetClient {
         return (this._customerEvents ??= new CustomerEventsClient(this._options));
     }
 
-    public get customerGoals(): CustomerGoalsClient {
-        return (this._customerGoals ??= new CustomerGoalsClient(this._options));
-    }
-
     public get customerSegments(): CustomerSegmentsClient {
         return (this._customerSegments ??= new CustomerSegmentsClient(this._options));
+    }
+
+    public get teammates(): TeammatesClient {
+        return (this._teammates ??= new TeammatesClient(this._options));
     }
 
     public get conversations(): ConversationsClient {

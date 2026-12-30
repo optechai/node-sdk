@@ -9,6 +9,8 @@ export interface ListConversationsRequest {
     limit?: number;
     /** Opaque cursor for the next page of results */
     cursor?: string;
+    /** Only include conversations your team holds in the Lorikeet help desk with one of these statuses, comma-separated (e.g. `OPEN,REPLIED`). One of: OPEN, REPLIED, RESOLVED, FAILED_TO_ESCALATE. */
+    helpDeskStatus?: string;
     /** Only include conversations with one of these outcomes, comma-separated (e.g. `waitingForCustomerReply,waitingForClarification`). One of: independentlyResolvedFromTriage, independentlyResolvedFromMessageCheck, automatedFromTriage, automatedFromMessageCheck, independentlyResolved, escalatedAsFallback, reassigned, escalatedAfterFollowUpQuestion, withHelpFromAgent, badRating, workflowNotRolledOut, reassignedWithoutReplying, errored, messageCheckDuringConvo, waitingForCustomerReply, interruptedByAgentReply, unableToAnswer, escalatedDueToGuardrail, escalatedOtherReason, successfulOutcomeButNoReply, cancelledDuringConvo, reassignedAfterRefMaterialReply, firstMessageEscalatedMessageCheck, missingReferenceMaterial, messageCheckNoEscalation, autoClosedWaitingForClarification, waitingForClarification, noGoodWorkflowMatch, matchNotAttemptedBecauseTriagedAway, matchNotAttemptedBecauseTriageClosed, notMatchedForUnknownReason, notProcessed_noActionableMessages, notProcessed_invalidTicket, notProcessed_dataSourceCannotActionTicket, notProcessed_assignedToSomeoneElse, notProcessed_missingOrExcludedTags, notProcessed_agentMessage, notProcessed_other, refusal_immediateRequestToSpeakToHuman, refusal_midConversationRequestToSpeakToHuman, voiceCallEndedUnresolved, customerDidNotRespond, unknown. */
     outcome?: string;
     /** Only include conversations created on or before this date */

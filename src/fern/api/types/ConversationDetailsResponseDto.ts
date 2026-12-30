@@ -3,6 +3,12 @@
 import type * as Lorikeet from "../index.js";
 
 export interface ConversationDetailsResponseDto {
+    /** Where the conversation stands with your team in the help desk. Null while Concierge holds it, or when the Lorikeet help desk does not work it. */
+    helpDeskStatus?: (ConversationDetailsResponseDto.HelpDeskStatus | null) | undefined;
+    /** Who holds the conversation: Concierge, a teammate or nobody. Null when the Lorikeet help desk does not work it. */
+    assignee?: (Lorikeet.ConversationAssigneeDto | null) | undefined;
+    /** When a snoozed conversation comes back to the team. Null when it is not snoozed. */
+    snoozedUntil?: (string | null) | undefined;
     /** Active Inbox relationships. Returned to server credentials on lookup by conversation ID. */
     relationships?: Lorikeet.ConversationRelationshipDto[] | undefined;
     /** The ID of the conversation */
@@ -38,6 +44,14 @@ export interface ConversationDetailsResponseDto {
 }
 
 export namespace ConversationDetailsResponseDto {
+    /** Where the conversation stands with your team in the help desk. Null while Concierge holds it, or when the Lorikeet help desk does not work it. */
+    export const HelpDeskStatus = {
+        Open: "OPEN",
+        Replied: "REPLIED",
+        Resolved: "RESOLVED",
+        FailedToEscalate: "FAILED_TO_ESCALATE",
+    } as const;
+    export type HelpDeskStatus = (typeof HelpDeskStatus)[keyof typeof HelpDeskStatus];
     /** Whether the conversation is a real live conversation or a test conversation */
     export const Type = {
         Live: "Live",
