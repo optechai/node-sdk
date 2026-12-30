@@ -19,9 +19,11 @@ import { HelpCenterClient } from "./api/resources/helpCenter/client/Client.js";
 import { IngestClient } from "./api/resources/ingest/client/Client.js";
 import { InsightsClient } from "./api/resources/insights/client/Client.js";
 import { OutcomesClient } from "./api/resources/outcomes/client/Client.js";
+import { QaChecksClient } from "./api/resources/qaChecks/client/Client.js";
 import { SimulationBatchesClient } from "./api/resources/simulationBatches/client/Client.js";
 import { SimulationsClient } from "./api/resources/simulations/client/Client.js";
 import { SkillsClient } from "./api/resources/skills/client/Client.js";
+import { TablesClient } from "./api/resources/tables/client/Client.js";
 import { TestCustomersClient } from "./api/resources/testCustomers/client/Client.js";
 import { TicketsClient } from "./api/resources/tickets/client/Client.js";
 import { ToolsClient } from "./api/resources/tools/client/Client.js";
@@ -49,9 +51,11 @@ export class LorikeetClient {
     protected _guardrails: GuardrailsClient | undefined;
     protected _helpCenter: HelpCenterClient | undefined;
     protected _outcomes: OutcomesClient | undefined;
+    protected _qaChecks: QaChecksClient | undefined;
     protected _simulations: SimulationsClient | undefined;
     protected _simulationBatches: SimulationBatchesClient | undefined;
     protected _skills: SkillsClient | undefined;
+    protected _tables: TablesClient | undefined;
     protected _testCustomers: TestCustomersClient | undefined;
     protected _tools: ToolsClient | undefined;
     protected _customers: CustomersClient | undefined;
@@ -59,8 +63,8 @@ export class LorikeetClient {
     protected _customerGoals: CustomerGoalsClient | undefined;
     protected _customerSegments: CustomerSegmentsClient | undefined;
     protected _conversations: ConversationsClient | undefined;
-    protected _tickets: TicketsClient | undefined;
     protected _insights: InsightsClient | undefined;
+    protected _tickets: TicketsClient | undefined;
     protected _account: AccountClient | undefined;
 
     constructor(options: LorikeetClient.Options) {
@@ -115,6 +119,10 @@ export class LorikeetClient {
         return (this._outcomes ??= new OutcomesClient(this._options));
     }
 
+    public get qaChecks(): QaChecksClient {
+        return (this._qaChecks ??= new QaChecksClient(this._options));
+    }
+
     public get simulations(): SimulationsClient {
         return (this._simulations ??= new SimulationsClient(this._options));
     }
@@ -125,6 +133,10 @@ export class LorikeetClient {
 
     public get skills(): SkillsClient {
         return (this._skills ??= new SkillsClient(this._options));
+    }
+
+    public get tables(): TablesClient {
+        return (this._tables ??= new TablesClient(this._options));
     }
 
     public get testCustomers(): TestCustomersClient {
@@ -155,12 +167,12 @@ export class LorikeetClient {
         return (this._conversations ??= new ConversationsClient(this._options));
     }
 
-    public get tickets(): TicketsClient {
-        return (this._tickets ??= new TicketsClient(this._options));
-    }
-
     public get insights(): InsightsClient {
         return (this._insights ??= new InsightsClient(this._options));
+    }
+
+    public get tickets(): TicketsClient {
+        return (this._tickets ??= new TicketsClient(this._options));
     }
 
     public get account(): AccountClient {

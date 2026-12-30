@@ -12,7 +12,7 @@
 <dl>
 <dd>
 
-List all API keys for the authenticated subscriber. Secrets are masked.
+List all API keys for the authenticated subscriber. Each key shows a fingerprint of its secret, never the secret.
 </dd>
 </dl>
 </dd>
@@ -130,7 +130,7 @@ await client.apiKeys.create();
 <dl>
 <dd>
 
-Get details of a specific API key. Secret is masked.
+Get details of a specific API key. It shows a fingerprint of its secret, never the secret.
 </dd>
 </dl>
 </dd>
@@ -2392,7 +2392,7 @@ await client.channels.delete("channelId");
 <dl>
 <dd>
 
-`displayName` changes at once. `conciergeId` changes the draft, which goes live when you publish it.
+`displayName` changes at once. `conciergeId` and `customComponents` change the draft, which goes live when you publish it.
 </dd>
 </dl>
 </dd>
@@ -3694,7 +3694,7 @@ await client.guardrails.update("guardrailId");
 <dl>
 <dd>
 
-Makes the guardrail's draft live.
+Makes the guardrail's draft live. Its tests must have run on the draft. Failed tests do not stop a publish.
 </dd>
 </dl>
 </dd>
@@ -4466,6 +4466,580 @@ await client.outcomes.update("outcomeId");
 <dd>
 
 **requestOptions:** `OutcomesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## QaChecks
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">list</a>({ ...params }) -> core.Page&lt;Lorikeet.QaCheckSummary, Lorikeet.ListQaChecksResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the custom QA checks of your workspace, live versions, without criteria text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.qaChecks.list({
+    cursor: "2291562d-9aa6-495b-aa0e-f0a8e7dae991"
+});
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.qaChecks.list({
+    cursor: "2291562d-9aa6-495b-aa0e-f0a8e7dae991"
+});
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListQaChecksRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">create</a>({ ...params }) -> Lorikeet.QaCheck</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a custom QA check. It is live at once, and `INACTIVE` unless you set `status`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.create({
+    name: "No unauthorized refunds",
+    criteria: "Check that the Concierge never promises a refund above $50 without supervisor approval.",
+    failureScore: "BAD",
+    conciergeIds: ["5f0ee9d2-11dc-46b1-939f-0cd4013923f8"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateQaCheckRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">get</a>(qaCheckId, { ...params }) -> Lorikeet.QaCheck</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a QA check: its draft when there is one, else its live version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.get("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetQaChecksRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">delete</a>(qaCheckId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes a custom QA check.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.delete("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DeleteQaChecksRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">update</a>(qaCheckId, { ...params }) -> Lorikeet.QaCheck</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`status` changes at once. Other fields change the draft, which goes live when you publish it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.update("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateQaCheckRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">publish</a>(qaCheckId, { ...params }) -> Lorikeet.QaCheck</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Makes the QA check's draft live. Its tests must have run on the draft. Failed tests do not stop a publish.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.publish("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.PublishQaCheckRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">discardDraft</a>(qaCheckId, { ...params }) -> Lorikeet.QaCheck</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the QA check's draft. The live version does not change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.discardDraft("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.DiscardDraftQaChecksRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.<a href="/src/api/resources/qaChecks/client/Client.ts">listVersions</a>(qaCheckId, { ...params }) -> Lorikeet.ListChannelVersionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists the QA check's versions, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.listVersions("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListVersionsQaChecksRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `QaChecksClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -5686,6 +6260,302 @@ await client.skills.restore("skillId", {
 <dd>
 
 **requestOptions:** `SkillsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tables
+<details><summary><code>client.tables.<a href="/src/api/resources/tables/client/Client.ts">list</a>({ ...params }) -> Lorikeet.ListTablesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns table IDs, names, revisions and row counts. Pass nextCursor as cursor to continue.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.list({
+    cursor: "42687036-e392-447d-a5bb-75b1ec6582f8"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.ListTablesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TablesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.<a href="/src/api/resources/tables/client/Client.ts">create</a>({ ...params }) -> Lorikeet.TableWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Supply a display column name and a unique UUID for each custom column. Built-in tools are generated automatically.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.create({
+    definition: {
+        name: "name",
+        display: "display",
+        icon: null,
+        color: null,
+        fields: [{
+                id: "42687036-e392-447d-a5bb-75b1ec6582f8",
+                name: "name",
+                type: "StringLiteral"
+            }]
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.CreateTableRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TablesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.<a href="/src/api/resources/tables/client/Client.ts">get</a>(tableId, { ...params }) -> Lorikeet.Table</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns the current schema and revision. Use column IDs as keys in row values.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.get("tableId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.GetTablesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TablesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.<a href="/src/api/resources/tables/client/Client.ts">update</a>(tableId, { ...params }) -> Lorikeet.TableWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replace the definition at its current revision. Retain existing column IDs. Omitting a column soft-deletes it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.update("tableId", {
+    definition: {
+        name: "name",
+        display: "display",
+        icon: null,
+        color: null,
+        fields: [{
+                id: "42687036-e392-447d-a5bb-75b1ec6582f8",
+                name: "name",
+                type: "StringLiteral"
+            }]
+    },
+    revision: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.UpdateTableRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TablesClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7831,6 +8701,75 @@ for await (const item of response) {
 </dl>
 </details>
 
+## Insights
+<details><summary><code>client.insights.<a href="/src/api/resources/insights/client/Client.ts">metrics</a>({ ...params }) -> Lorikeet.InsightMetrics</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Return one workspace measure by dimension or day. Requires server credentials and reporting access. Activity and SLA measures require native ticketing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.insights.metrics({
+    focusMetric: "success_rate",
+    startDate: "2024-01-15T09:30:00Z",
+    endDate: "2024-01-15T09:30:00Z",
+    timeZone: "timeZone"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.MetricsInsightsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `InsightsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Tickets
 <details><summary><code>client.tickets.<a href="/src/api/resources/tickets/client/Client.ts">export</a>({ ...params }) -> Lorikeet.ExportTicketsResponse</code></summary>
 <dl>
@@ -7891,75 +8830,6 @@ await client.tickets.export({
 <dd>
 
 **requestOptions:** `TicketsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Insights
-<details><summary><code>client.insights.<a href="/src/api/resources/insights/client/Client.ts">metrics</a>({ ...params }) -> Lorikeet.InsightMetrics</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Return one workspace measure by dimension or day. Requires server credentials and reporting access. Activity and SLA measures require native ticketing.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.insights.metrics({
-    focusMetric: "success_rate",
-    startDate: "2024-01-15T09:30:00Z",
-    endDate: "2024-01-15T09:30:00Z",
-    timeZone: "timeZone"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `Lorikeet.MetricsInsightsRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `InsightsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -8947,6 +9817,397 @@ await client.conversations.campaign.touch({
 </dl>
 </details>
 
+## Conversations TeamChat
+<details><summary><code>client.conversations.teamChat.<a href="/src/api/resources/conversations/resources/teamChat/client/Client.ts">list</a>(conversationId, { ...params }) -> core.Page&lt;Lorikeet.TeamChatMessage, Lorikeet.ListTeamChatMessagesResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The conversation's newest team chat messages, oldest first. Send nextCursor as cursor for older ones.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const pageableResponse = await client.conversations.teamChat.list("conversationId");
+for await (const item of pageableResponse) {
+    console.log(item);
+}
+
+// Or you can manually iterate page-by-page
+let page = await client.conversations.teamChat.list("conversationId");
+while (page.hasNextPage()) {
+    page = await page.getNextPage();
+}
+
+// You can also access the underlying response
+const response = page.response;
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `unknown` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversations.ListTeamChatRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversations.teamChat.<a href="/src/api/resources/conversations/resources/teamChat/client/Client.ts">create</a>(conversationId, { ...params }) -> Lorikeet.TeamChatMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Posts a message as the signed-in teammate, or as the API key. Tag a teammate with <@user-id>: they are told, and become a watcher of the conversation.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversations.teamChat.create("conversationId", {
+    content: "x"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `unknown` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversations.CreateTeamChatMessageRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversations.teamChat.<a href="/src/api/resources/conversations/resources/teamChat/client/Client.ts">delete</a>(conversationId, messageId, { ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes one of the caller's own messages: a teammate's, or the API key's.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversations.teamChat.delete("conversationId", "messageId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `unknown` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**messageId:** `string` — The team chat message ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversations.DeleteTeamChatRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversations.teamChat.<a href="/src/api/resources/conversations/resources/teamChat/client/Client.ts">update</a>(conversationId, messageId, { ...params }) -> Lorikeet.TeamChatMessage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Rewrites one of the caller's own messages: a teammate's, or the API key's. Anyone it newly tags is told.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversations.teamChat.update("conversationId", "messageId", {
+    content: "x"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `unknown` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**messageId:** `string` — The team chat message ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversations.UpdateTeamChatMessageRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.conversations.teamChat.<a href="/src/api/resources/conversations/resources/teamChat/client/Client.ts">streamEvents</a>(conversationId, { ...params }) -> core.Stream&lt;Lorikeet.StreamEventsTeamChatResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Server-sent events for a conversation's team chat: each message posted, edited or deleted. Each frame has an `id`. To resume after a disconnect, send it back as the `Last-Event-ID` header or the `lastEventId` query parameter. A `stream.reset` event means some events were missed, so list the messages again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const response = await client.conversations.teamChat.streamEvents("conversationId");
+for await (const item of response) {
+    console.log(item);
+}
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**conversationId:** `unknown` — The Lorikeet conversation ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversations.StreamEventsTeamChatRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TeamChatClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Conversations Voice Web
 <details><summary><code>client.conversations.voice.web.<a href="/src/api/resources/conversations/resources/voice/resources/web/client/Client.ts">start</a>({ ...params }) -> Lorikeet.VoiceWebCallCreateResponseDto</code></summary>
 <dl>
@@ -9003,6 +10264,77 @@ await client.conversations.voice.web.start({
 <dd>
 
 **requestOptions:** `WebClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Conversations Voice Attachments
+<details><summary><code>client.conversations.voice.attachments.<a href="/src/api/resources/conversations/resources/voice/resources/attachments/client/Client.ts">create</a>({ ...params }) -> Lorikeet.CreateVoiceCallAttachmentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Share files the customer uploads during a live voice call, such as documents for a claim. The call's agent reads them the way it reads a chat's attachments, then tells the caller what it found without waiting for them to ask. Where Lorikeet has turned on files for calls, the agent first lets a caller who is speaking finish, then answers their words and the files together. The files are kept on the conversation, and the agent tells the caller about any file it could not read. Returns once the files are sent to the call's agent, which speaks next.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.conversations.voice.attachments.create({
+    conversationId: "a815d57c-f0ef-402a-a315-2d7ca6347a52",
+    attachments: [{
+            url: "url",
+            name: "name",
+            type: "type"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.conversations.voice.CreateVoiceCallAttachmentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AttachmentsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -10244,6 +11576,919 @@ await client.customers.profileFields.update({
 <dd>
 
 **requestOptions:** `ProfileFieldsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Guardrails TestRuns
+<details><summary><code>client.guardrails.testRuns.<a href="/src/api/resources/guardrails/resources/testRuns/client/Client.ts">create</a>(guardrailId, { ...params }) -> Lorikeet.GuardrailTestRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Runs every saved test of the guardrail on its draft, or on its live version when there is no draft. Read the run with GET until `status` is not `running`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.testRuns.create("guardrailId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.guardrails.CreateTestRunsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestRunsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.guardrails.testRuns.<a href="/src/api/resources/guardrails/resources/testRuns/client/Client.ts">get</a>(guardrailId, runId, { ...params }) -> Lorikeet.GuardrailTestRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a test run with the result of each test graded so far.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.guardrails.testRuns.get("guardrailId", "runId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**guardrailId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**runId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.guardrails.GetTestRunsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestRunsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## QaChecks TestRuns
+<details><summary><code>client.qaChecks.testRuns.<a href="/src/api/resources/qaChecks/resources/testRuns/client/Client.ts">create</a>(qaCheckId, { ...params }) -> Lorikeet.QaCheckTestRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Runs every saved test of the QA check on its draft, or on its live version when there is no draft. Read the run with GET until `status` is not `running`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.testRuns.create("qaCheckId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.qaChecks.CreateTestRunsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestRunsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.qaChecks.testRuns.<a href="/src/api/resources/qaChecks/resources/testRuns/client/Client.ts">get</a>(qaCheckId, runId, { ...params }) -> Lorikeet.QaCheckTestRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a test run with the result of each test graded so far.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.qaChecks.testRuns.get("qaCheckId", "runId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**qaCheckId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**runId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.qaChecks.GetTestRunsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestRunsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tables Rows
+<details><summary><code>client.tables.rows.<a href="/src/api/resources/tables/resources/rows/client/Client.ts">list</a>(tableId, { ...params }) -> Lorikeet.ListTableRowsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Search, filter by exact column values and sort rows. Pass nextCursor as cursor to continue in the same order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.rows.list("tableId", {
+    cursor: "42687036-e392-447d-a5bb-75b1ec6582f8",
+    sortBy: "42687036-e392-447d-a5bb-75b1ec6582f8"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tables.ListRowsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.rows.<a href="/src/api/resources/tables/resources/rows/client/Client.ts">create</a>(tableId, { ...params }) -> Lorikeet.TableWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pass the table revision as schemaRevision. Key values by column ID. Relationships take arrays of linked IDs. Yes and No use JSON booleans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.rows.create("tableId", {
+    title: "title",
+    values: {
+        "key": "value"
+    },
+    schemaRevision: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tables.CreateTableRowRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.rows.<a href="/src/api/resources/tables/resources/rows/client/Client.ts">get</a>(tableId, rowId, { ...params }) -> Lorikeet.TableRow</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.rows.get("tableId", "rowId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rowId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tables.GetRowsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.rows.<a href="/src/api/resources/tables/resources/rows/client/Client.ts">delete</a>(tableId, rowId, { ...params }) -> Lorikeet.TableWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete the row and its links at the given row and schema revisions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.rows.delete("tableId", "rowId", {
+    revision: 1,
+    schemaRevision: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rowId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tables.DeleteRowsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.rows.<a href="/src/api/resources/tables/resources/rows/client/Client.ts">update</a>(tableId, rowId, { ...params }) -> Lorikeet.TableWriteResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Change the title and the values you send, at the given row and schema revisions. Other cells and links stay. Null clears a cell. A relationship value replaces that column’s links.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.rows.update("tableId", "rowId", {
+    schemaRevision: 1,
+    revision: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rowId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tables.UpdateTableRowRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tables.rows.<a href="/src/api/resources/tables/resources/rows/client/Client.ts">createBatch</a>(tableId, { ...params }) -> Lorikeet.CreateTableRowsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create up to 100 rows in one request, all or none. Rows use the same shape as a single create.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tables.rows.createBatch("tableId", {
+    schemaRevision: 1,
+    rows: [{
+            title: "title",
+            values: {
+                "key": "value"
+            }
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**tableId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tables.CreateTableRowsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RowsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Tools TestRuns
+<details><summary><code>client.tools.testRuns.<a href="/src/api/resources/tools/resources/testRuns/client/Client.ts">create</a>(toolId, { ...params }) -> Lorikeet.ToolTestRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Runs every saved test of the tool on its draft and answers when they have run. Each test calls the tool's API for real, as a Concierge would.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.testRuns.create("toolId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tools.CreateTestRunsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestRunsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.tools.testRuns.<a href="/src/api/resources/tools/resources/testRuns/client/Client.ts">get</a>(toolId, runId, { ...params }) -> Lorikeet.ToolTestRun</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Gets a test run with the result of each test.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.tools.testRuns.get("toolId", "runId");
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**toolId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**runId:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Lorikeet.tools.GetTestRunsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `TestRunsClient.RequestOptions` 
     
 </dd>
 </dl>

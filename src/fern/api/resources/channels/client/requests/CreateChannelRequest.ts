@@ -15,6 +15,7 @@ export interface CreateChannelRequest {
     mode: CreateChannelRequest.Mode;
     /** The Concierge that answers on the channel. */
     conciergeId: Lorikeet.AgentId;
+    customComponents?: Lorikeet.ChannelCustomComponents;
     /** The name of the channel in the Lorikeet app. */
     displayName: string;
     /** The environment of the chat widget. A STAGING channel answers with the same live Concierge, but its conversations stay out of reports and start no outbound work. */

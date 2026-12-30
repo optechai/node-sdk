@@ -24,7 +24,7 @@ export class ApiKeysClient {
     }
 
     /**
-     * List all API keys for the authenticated subscriber. Secrets are masked.
+     * List all API keys for the authenticated subscriber. Each key shows a fingerprint of its secret, never the secret.
      *
      * @param {ApiKeysClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -164,7 +164,7 @@ export class ApiKeysClient {
     }
 
     /**
-     * Get details of a specific API key. Secret is masked.
+     * Get details of a specific API key. It shows a fingerprint of its secret, never the secret.
      *
      * @param {string} id - The API key ID (UUID)
      * @param {Lorikeet.GetApiKeysRequest} request

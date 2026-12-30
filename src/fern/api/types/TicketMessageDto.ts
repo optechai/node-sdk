@@ -9,12 +9,16 @@ export interface TicketMessageDto {
     type: TicketMessageDto.Type;
     /** The content of the message. Markdown on plain text. */
     content: string;
+    /** Rich content to draw with the message text, in order, each at its `textOffset`. Empty when the reply has none. */
+    components: Lorikeet.TicketMessageDtoComponentsItem[];
     /** The raw content of the message. Usually HTML. */
     rawContent: string;
     /** The timestamp of the message. */
     createdAt: string;
-    /** Attachments that were attached to the message */
-    attachments: Lorikeet.AttachmentDto[];
+    /** Attachments that were attached to the message. A customer's audio file carries its transcript once transcription finishes. */
+    attachments: Lorikeet.MessageAttachmentDto[];
+    /** Choices the agent offered with its reply, for your UI to show as buttons. When the customer picks one, send its `payload`, or its `label` when it has none, as the customer's next message, with `origin` set to `{ type: 'quick_reply', messageId }` for this message. Show them only while this is the latest message in the conversation. Empty when the message has none, and on every message until Lorikeet turns on quick replies for your workspace's API chats; the agent then offers choices on its own. */
+    quickReplies: Lorikeet.QuickReplyDto[];
 }
 
 export namespace TicketMessageDto {

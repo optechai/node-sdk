@@ -7,7 +7,9 @@ export interface ToolMockEntry {
     /** Raw API response by default. Use mapped only for an already-transformed result recovered from a recorded tool call; it bypasses the output transform and mapping. */
     responseMode?: ToolMockEntry.ResponseMode | undefined;
     cases?: Lorikeet.ToolMockCase[] | undefined;
+    replay?: Lorikeet.ToolMockReplay | undefined;
     failure?: Lorikeet.ToolMockFailure | undefined;
+    recordedHelpers?: Record<string, Record<string, ToolMockEntry.RecordedHelpers.Value>> | undefined;
     /** The tool runs for real in the simulation and nothing recorded is saved. Honoured only for a read-only API or Integration tool. */
     live?: boolean | undefined;
 }
@@ -19,4 +21,24 @@ export namespace ToolMockEntry {
         Mapped: "mapped",
     } as const;
     export type ResponseMode = (typeof ResponseMode)[keyof typeof ResponseMode];
+
+    export namespace RecordedHelpers {
+        export interface Value {
+            response?: Lorikeet.ToolMockJsonValue | undefined;
+            /** Raw API response by default. Use mapped only for an already-transformed result recovered from a recorded tool call; it bypasses the output transform and mapping. */
+            responseMode?: Value.ResponseMode | undefined;
+            cases?: Lorikeet.ToolMockCase[] | undefined;
+            replay?: Lorikeet.ToolMockReplay | undefined;
+            failure?: Lorikeet.ToolMockFailure | undefined;
+        }
+
+        export namespace Value {
+            /** Raw API response by default. Use mapped only for an already-transformed result recovered from a recorded tool call; it bypasses the output transform and mapping. */
+            export const ResponseMode = {
+                Raw: "raw",
+                Mapped: "mapped",
+            } as const;
+            export type ResponseMode = (typeof ResponseMode)[keyof typeof ResponseMode];
+        }
+    }
 }

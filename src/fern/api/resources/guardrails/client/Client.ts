@@ -10,6 +10,7 @@ import * as environments from "../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
 import * as Lorikeet from "../../../index.js";
+import { TestRunsClient } from "../resources/testRuns/client/Client.js";
 
 export declare namespace GuardrailsClient {
     export type Options = BaseClientOptions;
@@ -19,9 +20,14 @@ export declare namespace GuardrailsClient {
 
 export class GuardrailsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<GuardrailsClient.Options>;
+    protected _testRuns: TestRunsClient | undefined;
 
     constructor(options: GuardrailsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get testRuns(): TestRunsClient {
+        return (this._testRuns ??= new TestRunsClient(this._options));
     }
 
     /**
@@ -471,7 +477,7 @@ export class GuardrailsClient {
     }
 
     /**
-     * Makes the guardrail's draft live.
+     * Makes the guardrail's draft live. Its tests must have run on the draft. Failed tests do not stop a publish.
      *
      * @param {string} guardrailId
      * @param {Lorikeet.PublishGuardrailRequest} request

@@ -5,7 +5,9 @@ export interface ApiKeyResponseDto {
     id: string;
     /** Public client ID used in API requests */
     clientId: string;
-    /** Masked preview of the secret key */
+    /** Fingerprint of the secret key: the first 12 hex characters of its SHA-256 hash. It contains no characters of the secret. */
+    clientSecretFingerprint: string;
+    /** Deprecated. Use clientSecretFingerprint, which this repeats. */
     clientSecretPreview: string;
     /** Environment label for the API key */
     env: string;

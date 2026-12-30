@@ -9,6 +9,7 @@ import * as environments from "../../../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../../../errors/index.js";
 import * as Lorikeet from "../../../../../index.js";
+import { AttachmentsClient } from "../resources/attachments/client/Client.js";
 import { WebClient } from "../resources/web/client/Client.js";
 
 export declare namespace VoiceClient {
@@ -20,6 +21,7 @@ export declare namespace VoiceClient {
 export class VoiceClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<VoiceClient.Options>;
     protected _web: WebClient | undefined;
+    protected _attachments: AttachmentsClient | undefined;
 
     constructor(options: VoiceClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -27,6 +29,10 @@ export class VoiceClient {
 
     public get web(): WebClient {
         return (this._web ??= new WebClient(this._options));
+    }
+
+    public get attachments(): AttachmentsClient {
+        return (this._attachments ??= new AttachmentsClient(this._options));
     }
 
     /**
