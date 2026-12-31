@@ -20,6 +20,8 @@ export interface Concierge {
     outcomeIds: Lorikeet.OutcomeId[];
     /** The guardrails that check the messages of the Concierge. */
     guardrailIds: Lorikeet.GuardrailId[];
+    /** The ticket variables that a caller supplies when it starts the Concierge: another Concierge that calls it, or an outbound action that targets it. Empty when the Concierge declares none. */
+    inputVariables: Lorikeet.ConciergeInputVariables;
     version: Lorikeet.ChannelVersion;
     /** The number of the live version, or null when no version is live. */
     liveVersion: number | null;

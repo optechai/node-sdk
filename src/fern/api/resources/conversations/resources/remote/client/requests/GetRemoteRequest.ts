@@ -4,4 +4,7 @@
  * @example
  *     {}
  */
-export type GetRemoteRequest = {};
+export interface GetRemoteRequest {
+    /** The Lorikeet channel the conversation came in on, for a remote ID that more than one channel holds. */
+    channelId?: string;
+}

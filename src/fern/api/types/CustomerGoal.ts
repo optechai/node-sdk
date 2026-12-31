@@ -27,9 +27,15 @@ export interface CustomerGoal {
     conciergeIds: Lorikeet.AgentId[] | null;
     /** Why the goal contacts customers, which sets the contact rules that apply. Null reads as MARKETING. */
     purpose: Lorikeet.ContactPurpose | null;
-    /** LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch. */
+    /** How the goal reaches customers. INBOUND_AND_OUTBOUND (Inbound and outbound): The goal messages its customers. INBOUND_ONLY (Inbound only): Nothing is sent. Concierges raise the goal when customers get in touch. */
+    reach: Lorikeet.CustomerGoalReach;
+    /** INBOUND_AND_OUTBOUND only: how its messages are sent. AUTONOMOUS (Autonomous): Each message goes out as soon as the goal plans it. APPROVE (Approve first): Each message waits in Needs review until someone approves it. Null for INBOUND_ONLY. */
+    sending: Lorikeet.CustomerGoalSending | null;
+    /** INBOUND_ONLY only. Anyone who gets in touch about it can join: Concierges can add anyone who gets in touch about it, not only its audience, as for an outage. Always false for INBOUND_AND_OUTBOUND. */
+    openToAnyone: boolean;
+    /** Deprecated: use reach and sending. LIVE is INBOUND_AND_OUTBOUND sending AUTONOMOUS, APPROVE is INBOUND_AND_OUTBOUND sending APPROVE, and SILENT is INBOUND_ONLY. */
     mode: Lorikeet.CustomerGoalMode;
-    /** APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default. */
+    /** Sending APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default. */
     approvalExpiryHours: number | null;
     /** When the goal is archived by itself, as an ISO 8601 time. Null runs until someone ends it. */
     endsAt: string | null;
