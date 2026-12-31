@@ -142,7 +142,11 @@ export class ConciergesClient {
      *         description: "Answers questions from customers of the Acme app.",
      *         instructions: "Be brief and friendly. Escalate refund requests over $500.",
      *         guardrailIds: ["a67324fb-e714-476c-a3dc-830979e987cf"],
-     *         skillIds: ["3f448558-14e6-45e5-8cd1-cab896547c41"]
+     *         skillIds: ["3f448558-14e6-45e5-8cd1-cab896547c41"],
+     *         inputVariables: [{
+     *                 name: "orderId",
+     *                 required: true
+     *             }]
      *     })
      */
     public create(
@@ -384,7 +388,7 @@ export class ConciergesClient {
     }
 
     /**
-     * Updates a Concierge. `name` and `description` change at once. `instructions` and `guardrailIds` change the draft, which goes live when you publish.
+     * Updates a Concierge. `name` and `description` change at once. `instructions`, `guardrailIds`, `skillIds` and `inputVariables` change the draft, which goes live when you publish.
      *
      * @param {string} conciergeId
      * @param {Lorikeet.UpdateConciergeRequest} request

@@ -2066,7 +2066,7 @@
             }
           },
           "400": {
-            "description": "The request body is invalid, or brandId is missing and the workspace has more than one brand."
+            "description": "The request body is invalid, brandId is missing and the workspace has more than one brand, or an input variable is not a ticket variable declared for the brand."
           },
           "403": {
             "description": "The request does not use server-to-server API credentials."
@@ -2152,7 +2152,7 @@
         "x-public-api": true
       },
       "patch": {
-        "description": "Updates a Concierge. `name` and `description` change at once. `instructions` and `guardrailIds` change the draft, which goes live when you publish.",
+        "description": "Updates a Concierge. `name` and `description` change at once. `instructions`, `guardrailIds`, `skillIds` and `inputVariables` change the draft, which goes live when you publish.",
         "operationId": "ConciergeController_update",
         "parameters": [
           {
@@ -2166,7 +2166,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The Concierge was updated. name and description change at once. instructions and guardrailIds change the draft, which goes live on publish. guardrailIds replaces the whole list.",
+            "description": "The Concierge was updated. name and description change at once. instructions, guardrailIds, skillIds and inputVariables change the draft, which goes live on publish. guardrailIds, skillIds and inputVariables each replace the whole list.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2176,7 +2176,7 @@
             }
           },
           "400": {
-            "description": "The request body is invalid."
+            "description": "The request body is invalid, or an input variable is not a ticket variable declared for the brand."
           },
           "403": {
             "description": "The request does not use server-to-server API credentials."
@@ -10700,6 +10700,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "channelId",
+            "required": false,
+            "in": "query",
+            "description": "The Lorikeet channel the conversation came in on, for a remote ID that more than one channel holds.",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -10718,6 +10727,9 @@
           },
           "404": {
             "description": "Conversation not found"
+          },
+          "409": {
+            "description": "More than one channel holds a conversation with this remote ID. Send channelId."
           }
         },
         "summary": "Get conversation details by remote conversation ID",
@@ -10785,6 +10797,15 @@
             "description": "The Lorikeet conversation ID",
             "schema": {
               "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 255 characters. A retry with the same key and body within 24 hours returns the first response, with the Idempotent-Replayed header, and changes nothing. A key used with a different body is refused with 422.",
+            "required": false,
+            "schema": {
               "type": "string"
             }
           }
@@ -11020,6 +11041,9 @@
           },
           "404": {
             "description": "Conversation not found"
+          },
+          "409": {
+            "description": "A request with this Idempotency-Key is still running, or failed or did not finish and may have taken effect. Check the result before sending a new request with a new key."
           }
         },
         "summary": "Update a conversation",
@@ -11999,6 +12023,15 @@
         "operationId": "TeamChatController_createMessage",
         "parameters": [
           {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "Up to 255 characters. A retry with the same key and body within 24 hours returns the first response, with the Idempotent-Replayed header, and changes nothing. A key used with a different body is refused with 422.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "conversationId",
             "required": true,
             "in": "path",
@@ -12024,6 +12057,9 @@
           },
           "404": {
             "description": "The conversation does not exist."
+          },
+          "409": {
+            "description": "A request with this Idempotency-Key is still running, or failed or did not finish and may have taken effect. Check the result before sending a new request with a new key."
           }
         },
         "summary": "Post a team chat message",
@@ -17763,6 +17799,14 @@
             },
             "description": "The guardrails that check the messages of the Concierge."
           },
+          "inputVariables": {
+            "description": "The ticket variables that a caller supplies when it starts the Concierge: another Concierge that calls it, or an outbound action that targets it. Empty when the Concierge declares none.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConciergeInputVariables"
+              }
+            ]
+          },
           "version": {
             "$ref": "#/components/schemas/ChannelVersion"
           },
@@ -17806,6 +17850,7 @@
           "skillIds",
           "outcomeIds",
           "guardrailIds",
+          "inputVariables",
           "version",
           "liveVersion",
           "draftVersion",
@@ -17838,6 +17883,28 @@
         "format": "uuid",
         "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
         "example": "9feeb367-ef5f-4d5c-aabb-a27f8edd48f6"
+      },
+      "ConciergeInputVariables": {
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "required"
+          ],
+          "additionalProperties": false
+        }
       },
       "CreateConciergeRequest": {
         "type": "object",
@@ -17881,6 +17948,14 @@
             "items": {
               "$ref": "#/components/schemas/SkillId"
             }
+          },
+          "inputVariables": {
+            "description": "The ticket variables that a caller supplies when it starts the Concierge. Each name must be a ticket variable declared for the brand.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConciergeInputVariablesInput"
+              }
+            ]
           }
         },
         "required": [
@@ -17897,6 +17972,33 @@
           ],
           "skillIds": [
             "3f448558-14e6-45e5-8cd1-cab896547c41"
+          ],
+          "inputVariables": [
+            {
+              "name": "orderId",
+              "required": true
+            }
+          ]
+        }
+      },
+      "ConciergeInputVariablesInput": {
+        "maxItems": 50,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "required"
           ]
         }
       },
@@ -17934,6 +18036,14 @@
             "items": {
               "$ref": "#/components/schemas/SkillId"
             }
+          },
+          "inputVariables": {
+            "description": "The input variables, in place of the current list. Send [] to clear them. They change the draft.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConciergeInputVariablesInput"
+              }
+            ]
           }
         },
         "additionalProperties": false
@@ -18094,8 +18204,30 @@
               }
             ]
           },
+          "reach": {
+            "description": "How the goal reaches customers. INBOUND_AND_OUTBOUND (Inbound and outbound): The goal messages its customers. INBOUND_ONLY (Inbound only): Nothing is sent. Concierges raise the goal when customers get in touch.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalReach"
+              }
+            ]
+          },
+          "sending": {
+            "nullable": true,
+            "description": "INBOUND_AND_OUTBOUND only: how its messages are sent. AUTONOMOUS (Autonomous): Each message goes out as soon as the goal plans it. APPROVE (Approve first): Each message waits in Needs review until someone approves it. Null for INBOUND_ONLY.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalSending"
+              }
+            ]
+          },
+          "openToAnyone": {
+            "type": "boolean",
+            "description": "INBOUND_ONLY only. Anyone who gets in touch about it can join: Concierges can add anyone who gets in touch about it, not only its audience, as for an outage. Always false for INBOUND_AND_OUTBOUND."
+          },
           "mode": {
-            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch.",
+            "deprecated": true,
+            "description": "Deprecated: use reach and sending. LIVE is INBOUND_AND_OUTBOUND sending AUTONOMOUS, APPROVE is INBOUND_AND_OUTBOUND sending APPROVE, and SILENT is INBOUND_ONLY.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerGoalMode"
@@ -18104,7 +18236,7 @@
           },
           "approvalExpiryHours": {
             "nullable": true,
-            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default.",
+            "description": "Sending APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -18157,6 +18289,9 @@
           "channels",
           "conciergeIds",
           "purpose",
+          "reach",
+          "sending",
+          "openToAnyone",
           "mode",
           "approvalExpiryHours",
           "endsAt",
@@ -18600,6 +18735,20 @@
           "COLLECTIONS"
         ]
       },
+      "CustomerGoalReach": {
+        "type": "string",
+        "enum": [
+          "INBOUND_AND_OUTBOUND",
+          "INBOUND_ONLY"
+        ]
+      },
+      "CustomerGoalSending": {
+        "type": "string",
+        "enum": [
+          "AUTONOMOUS",
+          "APPROVE"
+        ]
+      },
       "CustomerGoalMode": {
         "type": "string",
         "enum": [
@@ -18691,8 +18840,30 @@
               }
             ]
           },
+          "reach": {
+            "description": "How the goal reaches customers. INBOUND_AND_OUTBOUND (Inbound and outbound): The goal messages its customers. INBOUND_ONLY (Inbound only): Nothing is sent. Concierges raise the goal when customers get in touch.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalReach"
+              }
+            ]
+          },
+          "sending": {
+            "nullable": true,
+            "description": "INBOUND_AND_OUTBOUND only: how its messages are sent. AUTONOMOUS (Autonomous): Each message goes out as soon as the goal plans it. APPROVE (Approve first): Each message waits in Needs review until someone approves it. Null for INBOUND_ONLY.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalSending"
+              }
+            ]
+          },
+          "openToAnyone": {
+            "type": "boolean",
+            "description": "INBOUND_ONLY only. Anyone who gets in touch about it can join: Concierges can add anyone who gets in touch about it, not only its audience, as for an outage. Always false for INBOUND_AND_OUTBOUND."
+          },
           "mode": {
-            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch.",
+            "deprecated": true,
+            "description": "Deprecated: use reach and sending. LIVE is INBOUND_AND_OUTBOUND sending AUTONOMOUS, APPROVE is INBOUND_AND_OUTBOUND sending APPROVE, and SILENT is INBOUND_ONLY.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerGoalMode"
@@ -18701,7 +18872,7 @@
           },
           "approvalExpiryHours": {
             "nullable": true,
-            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default.",
+            "description": "Sending APPROVE only: the hours a held contact waits for review before it is cancelled. Null for the default.",
             "type": "integer",
             "minimum": -9007199254740991,
             "maximum": 9007199254740991
@@ -18766,6 +18937,9 @@
           "channels",
           "conciergeIds",
           "purpose",
+          "reach",
+          "sending",
+          "openToAnyone",
           "mode",
           "approvalExpiryHours",
           "endsAt",
@@ -19241,8 +19415,29 @@
               }
             ]
           },
+          "reach": {
+            "description": "How the goal reaches customers. INBOUND_AND_OUTBOUND (Inbound and outbound): The goal messages its customers. INBOUND_ONLY (Inbound only): Nothing is sent. Concierges raise the goal when customers get in touch. INBOUND_AND_OUTBOUND by default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalReach"
+              }
+            ]
+          },
+          "sending": {
+            "description": "INBOUND_AND_OUTBOUND only: how its messages are sent. AUTONOMOUS (Autonomous): Each message goes out as soon as the goal plans it. APPROVE (Approve first): Each message waits in Needs review until someone approves it. AUTONOMOUS by default on a new goal; an update that leaves it out keeps the goal's.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalSending"
+              }
+            ]
+          },
+          "openToAnyone": {
+            "description": "INBOUND_ONLY only. Anyone who gets in touch about it can join: Concierges can add anyone who gets in touch about it, not only its audience, as for an outage. True by default when a goal becomes inbound only; an update that leaves it out keeps the goal's.",
+            "type": "boolean"
+          },
           "mode": {
-            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch. LIVE by default.",
+            "deprecated": true,
+            "description": "Deprecated: use reach and sending. LIVE is INBOUND_AND_OUTBOUND sending AUTONOMOUS, APPROVE is INBOUND_AND_OUTBOUND sending APPROVE, and SILENT is INBOUND_ONLY.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerGoalMode"
@@ -19250,7 +19445,7 @@
             ]
           },
           "approvalExpiryHours": {
-            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24.",
+            "description": "Sending APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24.",
             "nullable": true,
             "allOf": [
               {
@@ -19985,8 +20180,29 @@
               }
             ]
           },
+          "reach": {
+            "description": "How the goal reaches customers. INBOUND_AND_OUTBOUND (Inbound and outbound): The goal messages its customers. INBOUND_ONLY (Inbound only): Nothing is sent. Concierges raise the goal when customers get in touch. INBOUND_AND_OUTBOUND by default.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalReach"
+              }
+            ]
+          },
+          "sending": {
+            "description": "INBOUND_AND_OUTBOUND only: how its messages are sent. AUTONOMOUS (Autonomous): Each message goes out as soon as the goal plans it. APPROVE (Approve first): Each message waits in Needs review until someone approves it. AUTONOMOUS by default on a new goal; an update that leaves it out keeps the goal's.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerGoalSending"
+              }
+            ]
+          },
+          "openToAnyone": {
+            "description": "INBOUND_ONLY only. Anyone who gets in touch about it can join: Concierges can add anyone who gets in touch about it, not only its audience, as for an outage. True by default when a goal becomes inbound only; an update that leaves it out keeps the goal's.",
+            "type": "boolean"
+          },
           "mode": {
-            "description": "LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch. LIVE by default.",
+            "deprecated": true,
+            "description": "Deprecated: use reach and sending. LIVE is INBOUND_AND_OUTBOUND sending AUTONOMOUS, APPROVE is INBOUND_AND_OUTBOUND sending APPROVE, and SILENT is INBOUND_ONLY.",
             "allOf": [
               {
                 "$ref": "#/components/schemas/CustomerGoalMode"
@@ -19994,7 +20210,7 @@
             ]
           },
           "approvalExpiryHours": {
-            "description": "APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24.",
+            "description": "Sending APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24.",
             "nullable": true,
             "allOf": [
               {
