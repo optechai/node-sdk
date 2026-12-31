@@ -17,4 +17,6 @@ export interface UpdateConciergeRequest {
     guardrailIds?: Lorikeet.GuardrailId[];
     /** The skills, in place of the current list. They change the draft. */
     skillIds?: Lorikeet.SkillId[];
+    /** The input variables, in place of the current list. Send [] to clear them. They change the draft. */
+    inputVariables?: Lorikeet.ConciergeInputVariablesInput;
 }

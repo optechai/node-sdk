@@ -35,9 +35,15 @@ export interface CreateCustomerGoalRequest {
     failCriteria?: Lorikeet.CustomerGoalFailCriteriaInput;
     /** Why the goal contacts customers, which sets the contact rules that apply: MARKETING for offers, SERVICE for account and support contact, COLLECTIONS for overdue payments. A goal without one reads as MARKETING. A goal that follows up a campaign takes the purpose of the campaign. */
     purpose?: Lorikeet.ContactPurpose;
-    /** LIVE sends. APPROVE holds each contact until a person approves it in the app. SILENT sends nothing: Concierges tell customers about the goal when they get in touch. LIVE by default. */
+    /** How the goal reaches customers. INBOUND_AND_OUTBOUND (Inbound and outbound): The goal messages its customers. INBOUND_ONLY (Inbound only): Nothing is sent. Concierges raise the goal when customers get in touch. INBOUND_AND_OUTBOUND by default. */
+    reach?: Lorikeet.CustomerGoalReach;
+    /** INBOUND_AND_OUTBOUND only: how its messages are sent. AUTONOMOUS (Autonomous): Each message goes out as soon as the goal plans it. APPROVE (Approve first): Each message waits in Needs review until someone approves it. AUTONOMOUS by default on a new goal; an update that leaves it out keeps the goal's. */
+    sending?: Lorikeet.CustomerGoalSending;
+    /** INBOUND_ONLY only. Anyone who gets in touch about it can join: Concierges can add anyone who gets in touch about it, not only its audience, as for an outage. True by default when a goal becomes inbound only; an update that leaves it out keeps the goal's. */
+    openToAnyone?: boolean;
+    /** Deprecated: use reach and sending. LIVE is INBOUND_AND_OUTBOUND sending AUTONOMOUS, APPROVE is INBOUND_AND_OUTBOUND sending APPROVE, and SILENT is INBOUND_ONLY. */
     mode?: Lorikeet.CustomerGoalMode;
-    /** APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24. */
+    /** Sending APPROVE only: the hours a held contact waits for review before it is cancelled, at most 168. Null uses the default of 24. */
     approvalExpiryHours?: Lorikeet.ApprovalExpiryHours | null;
     /** When the goal ends, as an ISO 8601 time. It is archived soon after, which ends its enrollments. Null runs until someone ends it. */
     endsAt?: string | null;

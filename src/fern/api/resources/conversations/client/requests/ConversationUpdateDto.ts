@@ -7,6 +7,8 @@ import type * as Lorikeet from "../../../../index.js";
  *     {}
  */
 export interface ConversationUpdateDto {
+    /** Up to 255 characters. A retry with the same key and body within 24 hours returns the first response, with the Idempotent-Replayed header, and changes nothing. A key used with a different body is refused with 422. */
+    "Idempotency-Key"?: string;
     /** Send alone. Remove a link without changing either ticket status. */
     deleteRelationship?: Lorikeet.DeleteConversationRelationshipDto;
     /** Send alone. Link two Inbox conversations from the same customer. DUPLICATE_OF resolves the source without a reply. */
