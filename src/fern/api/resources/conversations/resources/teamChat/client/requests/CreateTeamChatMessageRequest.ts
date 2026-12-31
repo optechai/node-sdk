@@ -7,6 +7,8 @@
  *     }
  */
 export interface CreateTeamChatMessageRequest {
+    /** Up to 255 characters. A retry with the same key and body within 24 hours returns the first response, with the Idempotent-Replayed header, and changes nothing. A key used with a different body is refused with 422. */
+    "Idempotency-Key"?: string;
     /** The message in markdown. Tag a teammate with <@user-id>: they are told, and become a watcher of the conversation. */
     content: string;
 }
