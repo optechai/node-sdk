@@ -82,7 +82,7 @@ export namespace StreamEventsConversationsResponse {
                     name: string;
                     /** The MIME type. */
                     type: string;
-                    /** The speech in a customer's audio file, such as a voice note. Present only when `transcriptStatus` is `ready`. */
+                    /** The speech in an audio file. On a customer's file, such as a voice note, present only when `transcriptStatus` is `ready`. On an agent's voice note, the words it speaks, which are also the message's `content`: show the audio or the text, not both. */
                     transcript?: string | undefined;
                     /** Whether the transcript of a customer's audio file is ready. `pending`: transcription has not run yet; it runs when the agent takes the customer's turn, and a `message.transcribed` event follows. It stays pending if the agent does not take the turn, such as after a handoff to a human. `ready`: `transcript` holds the text. `unavailable`: there will be no transcript, because transcription failed, heard no speech, or is off in workspaces that keep data in Australia. Only on audio files the customer sent, in workspaces where Lorikeet has turned transcript statuses on. */
                     transcriptStatus?: Item.TranscriptStatus | undefined;
@@ -215,7 +215,7 @@ export namespace StreamEventsConversationsResponse {
                     name: string;
                     /** The MIME type. */
                     type: string;
-                    /** The speech in a customer's audio file, such as a voice note. Present only when `transcriptStatus` is `ready`. */
+                    /** The speech in an audio file. On a customer's file, such as a voice note, present only when `transcriptStatus` is `ready`. On an agent's voice note, the words it speaks, which are also the message's `content`: show the audio or the text, not both. */
                     transcript?: string | undefined;
                     /** Whether the transcript of a customer's audio file is ready. `pending`: transcription has not run yet; it runs when the agent takes the customer's turn, and a `message.transcribed` event follows. It stays pending if the agent does not take the turn, such as after a handoff to a human. `ready`: `transcript` holds the text. `unavailable`: there will be no transcript, because transcription failed, heard no speech, or is off in workspaces that keep data in Australia. Only on audio files the customer sent, in workspaces where Lorikeet has turned transcript statuses on. */
                     transcriptStatus?: Item.TranscriptStatus | undefined;

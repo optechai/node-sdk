@@ -19,4 +19,6 @@ export interface CreateSimulationBatchRequest {
     simulationIds?: Lorikeet.SimulationId[];
     /** The channel whose settings the runs use. Omitted: a chat channel of the Concierge, else of its brand, else of the workspace. */
     channelId?: Lorikeet.ChannelConfigId;
+    /** Who speaks first. inbound: the simulated customer contacts the Concierge. outbound: the Concierge contacts the customer first, on any channel: it calls on voice and writes the first message on the others. Runs never contact a real customer. Default: inbound. */
+    direction?: Lorikeet.SimulationDirection;
 }

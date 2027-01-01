@@ -31,6 +31,7 @@ export class RemoteClient {
      *
      * @throws {@link Lorikeet.BadRequestError}
      * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link Lorikeet.ConflictError}
      * @throws {@link errors.LorikeetError}
      * @throws {@link errors.LorikeetTimeoutError}
      *
@@ -47,9 +48,13 @@ export class RemoteClient {
 
     private async __get(
         remoteConversationId: string,
-        _request: Lorikeet.conversations.GetRemoteRequest = {},
+        request: Lorikeet.conversations.GetRemoteRequest = {},
         requestOptions?: RemoteClient.RequestOptions,
     ): Promise<core.WithRawResponse<Lorikeet.ConversationDetailsResponseDto>> {
+        const { channelId } = request;
+        const _queryParams: Record<string, unknown> = {
+            channelId,
+        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -69,7 +74,11 @@ export class RemoteClient {
             ),
             method: "GET",
             headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -89,6 +98,8 @@ export class RemoteClient {
                     throw new Lorikeet.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Lorikeet.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.LorikeetError({
                         statusCode: _response.error.statusCode,
