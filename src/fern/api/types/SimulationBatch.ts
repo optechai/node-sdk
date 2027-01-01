@@ -8,6 +8,8 @@ export interface SimulationBatch {
     conciergeId: Lorikeet.AgentId | null;
     /** completed when every run has ended, canceled runs included. A failed run still completes the batch: read failed and the state of each run. */
     status: Lorikeet.SimulationBatchStatus;
+    /** inbound: the simulated customer contacts the Concierge first. outbound: the Concierge contacts the customer first. */
+    direction: Lorikeet.SimulationDirection;
     /** The number of runs. */
     total: number;
     /** The number of runs that passed. */

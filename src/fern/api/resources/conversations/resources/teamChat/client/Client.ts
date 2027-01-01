@@ -130,6 +130,7 @@ export class TeamChatClient {
      *
      * @throws {@link Lorikeet.ForbiddenError}
      * @throws {@link Lorikeet.NotFoundError}
+     * @throws {@link Lorikeet.ConflictError}
      * @throws {@link errors.LorikeetError}
      * @throws {@link errors.LorikeetTimeoutError}
      *
@@ -151,11 +152,13 @@ export class TeamChatClient {
         request: Lorikeet.conversations.CreateTeamChatMessageRequest,
         requestOptions?: TeamChatClient.RequestOptions,
     ): Promise<core.WithRawResponse<Lorikeet.TeamChatMessage>> {
+        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
             mergeOnlyDefinedHeaders({
+                "Idempotency-Key": idempotencyKey,
                 "X-Lorikeet-Client-Source": requestOptions?.clientSource ?? this._options?.clientSource,
                 "x-lorikeet-signature": requestOptions?.lorikeetSignature ?? this._options?.lorikeetSignature,
             }),
@@ -173,7 +176,7 @@ export class TeamChatClient {
             contentType: "application/json",
             queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
             requestType: "json",
-            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -190,6 +193,8 @@ export class TeamChatClient {
                     throw new Lorikeet.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Lorikeet.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new Lorikeet.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.LorikeetError({
                         statusCode: _response.error.statusCode,

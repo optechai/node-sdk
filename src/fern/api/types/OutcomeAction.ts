@@ -10,6 +10,7 @@ export type OutcomeAction =
     | Lorikeet.OutcomeAction.EscalateToHuman
     | Lorikeet.OutcomeAction.GatherCsat
     | Lorikeet.OutcomeAction.SetPriority
+    | Lorikeet.OutcomeAction.SetCsat
     | Lorikeet.OutcomeAction.PostToSlack
     | Lorikeet.OutcomeAction.SetIntercomCustomAttributes
     | Lorikeet.OutcomeAction.ToolCall;
@@ -41,6 +42,10 @@ export namespace OutcomeAction {
 
     export interface SetPriority extends Lorikeet.SetPriorityAction {
         type: "SetPriority";
+    }
+
+    export interface SetCsat extends Lorikeet.SetCsatAction {
+        type: "SetCsat";
     }
 
     export interface PostToSlack extends Lorikeet.PostToSlackAction {
